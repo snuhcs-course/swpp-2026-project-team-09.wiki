@@ -2,17 +2,19 @@
 
 **Team 9, Bonnie and Claude:** 김태현 · 안진영 · 윤유상 · 함재현
 
-This page keeps a short log of every standup meeting. Each iteration has its own section, and entries within an iteration are listed with the newest first.
+This page keeps a short log of the team's meetings. Each iteration has its own section with two parts:
+
+- **Team meetings:** the three meetings scheduled in every iteration, which are the kickoff meeting, the mid-iteration check-in and the iteration review.
+- **Daily standups:** short daily updates, listed with the newest first.
 
 ## Format
 
-- One entry per meeting, headed by its date.
-- Each member writes what they did since the last standup, what they will do next, and anything that blocks them. Write "None" when there is nothing to report.
-- Key points lists decisions and action items that came out of the meeting.
+- **Team meetings** record what was discussed, what was decided and the action items that follow, with an owner for each item.
+- **Daily standups** have one entry per meeting, headed by its date. Each member writes what they did since the last standup, what they will do next, and anything that blocks them. Write "None" when there is nothing to report. Key points lists decisions and action items that came out of the meeting.
 - Link related issues or pull requests where possible.
 
 <details>
-<summary><b>Template</b></summary>
+<summary><b>Daily standup template</b></summary>
 
 ```markdown
 <details>
@@ -46,7 +48,71 @@ This page keeps a short log of every standup meeting. Each iteration has its own
 
 </details>
 
-## Iteration 1: Planning and Prototyping (2026-09-26 – 2026-10-09, PM: 윤유상)
+## Iteration 1: Planning and Prototyping (2026-09-28 – 2026-10-09, PM: 윤유상)
+
+### Kickoff meeting (2026-09-28)
+
+**PM:** 윤유상
+
+**Iteration 1 goal:** a runnable Android prototype in which a student joins a Party for a campus event and finds its members on the map.
+
+#### Decisions
+
+1. **Roadmap:** Iteration 1 finishes most of the core features. Iteration 2 connects the AI features and finishes implementing all features. From Iteration 3, the team focuses on testing, review, improving existing features and expansion, including starting deployment.
+2. **Way of working:** spec, then tickets, then pull requests.
+   1. The PM of each iteration writes the spec in `.scratch/` with `/grill-with-docs`, based on the final proposal, the schedule and team discussion.
+   2. Each owner splits the spec into tickets with `/to-tickets` in their own session. One ticket becomes one pull request.
+   3. The owner implements a ticket with `/implement`.
+3. The skill settings are kept in the repository, so that everyone works with the same skills and rules.
+4. **Servers:** the backend is split into main, socket, match and worker servers. Redis holds volatile data and reduces load. PostgreSQL holds persistent data.
+5. **Clients:** the mobile app uses Expo (React Native) and the admin web uses Next.js.
+6. **Map:** Kakao Map, because it provides walking routes.
+7. **Admin:** the admin web handles basic management of user data and events.
+8. **External APIs:** Google sign-in, dining, timetable and events are checked first. The shuttle is shown by its approximate position between stops instead of exact GPS.
+9. **Milestones:** the first pass of the backend is done by 10-02. The mid-iteration check-in on 10-04 reviews it together with the wireframes and adjusts the tasks.
+10. **Meetings:** each member posts a daily scrum in the team DM around midnight, with what they did today and will do tomorrow. The mid-iteration check-in is held at the end of the first week of each iteration, and the iteration review on its last day.
+
+#### Discussion
+
+- **Server roles:** the main server handles most APIs and connects to the main database (PostgreSQL with PostGIS). The socket server is the direct channel to the app over Socket.IO, and its main job is delivering locations. The match server does event matching with AI and has its own database. The worker server runs background data updates and may turn out to be unnecessary.
+- **Backend guidelines:** the backend side will give the frontend some guidelines to build on.
+- **Frontend:** work starts around 09-30 with provisional login, map and timetable screens. The wireframes matter most, and about a week until 10-04 goes into them. The event-to-party, friend meetup, dining and shuttle screens are built on the wireframes afterwards.
+- **Admin:** the admin web covers tasks that are awkward to do directly in the database. In Iteration 1 it covers creating and editing events.
+- **External APIs:** official access seems to go through larger institutions. The feeds are actually connected in the feed task on 10-01.
+- **Wrap-up order:** backend tests, then the test plan and results, then the iteration review, then the meeting logs.
+- **Naming:** the mid-iteration check-in is called that so that it is not confused with the course's midterm presentation.
+
+#### Open questions
+
+To settle by the mid-iteration check-in.
+
+1. **Deployment timing:** the team agreed to start deployment in Iteration 3, but the schedule has no deployment task before Iteration 5.
+2. **Map switch:** the prototype uses Naver Map. Either the whole map moves to Kakao, or the map stays on Naver and only walking routes come from Kakao's REST API. Someone also needs to register the Kakao app and get its key.
+3. **Socket role:** send location data over the socket, or send only a change signal and let the app fetch the data over HTTP, as the prototype does.
+4. **Worker server:** keep it or move its jobs to the main server. This should be decided before the feeds are connected.
+5. **AI matching:** keep matching rule-based in Iteration 1 and add AI in Iteration 2, or not.
+6. **Admin scope:** when user data management is added. Iteration 1 covers events only.
+7. **Spec folders:** one `.scratch/` folder per iteration, or one per feature as in the current rules.
+8. **Skills in the repository:** only the settings documents, or the skill files as well.
+9. **Backend guidelines:** who writes them and in what format.
+
+#### Action items
+
+| Owner | Action | Due | Task |
+|---|---|---|---|
+| 윤유상 | Write the Iteration 1 spec in `.scratch/` | 09-29 | P3 |
+| 윤유상, 김태현 | Finish the first pass of the backend: feeds, basic matching and location sync | 10-02 | P7, P8 |
+| 안진영, 함재현 | Demo use cases, wireframes and UI transitions | 10-04 | P9 |
+| 윤유상 | Run the mid-iteration check-in, settle the open questions and update the tasks | 10-04 | P10, P11 |
+| Everyone | Post the daily scrum in the team DM around midnight | Daily | - |
+
+Owners and deadlines of the other tasks are in the project schedule.
+
+### Mid-iteration check-in (planned 2026-10-04)
+
+### Iteration review (planned 2026-10-09)
+
+### Daily standups
 
 <details open>
 <summary><b>2026-09-28 (Mon)</b></summary>
@@ -75,3 +141,43 @@ This page keeps a short log of every standup meeting. Each iteration has its own
 -
 
 </details>
+
+## Iteration 2: Implementation and Testing (2026-10-10 – 2026-10-23, PM: 안진영)
+
+### Kickoff meeting (planned 2026-10-10)
+
+### Mid-iteration check-in (planned 2026-10-18)
+
+### Iteration review (planned 2026-10-23)
+
+### Daily standups
+
+## Iteration 3: Advanced Testing and Evaluation (2026-10-24 – 2026-11-06, PM: 김태현)
+
+### Kickoff meeting (planned 2026-10-24)
+
+### Mid-iteration check-in (planned 2026-11-01)
+
+### Iteration review (planned 2026-11-06)
+
+### Daily standups
+
+## Iteration 4: Hardening and UAT (2026-11-07 – 2026-11-20, PM: 함재현)
+
+### Kickoff meeting (planned 2026-11-07)
+
+### Mid-iteration check-in (planned 2026-11-15)
+
+### Iteration review (planned 2026-11-20)
+
+### Daily standups
+
+## Iteration 5: Release and Beta Testing (2026-11-21 – 2026-12-04, PM: 김태현)
+
+### Kickoff meeting (planned 2026-11-21)
+
+### Mid-iteration check-in (planned 2026-11-29)
+
+### Iteration review (planned 2026-12-04)
+
+### Daily standups
