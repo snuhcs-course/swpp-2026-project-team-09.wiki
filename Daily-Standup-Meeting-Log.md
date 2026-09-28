@@ -10,7 +10,12 @@ This page keeps a short log of the team's meetings. Each iteration has its own s
 ## Format
 
 - **Team meetings** record what was discussed, what was decided and the action items that follow, with an owner for each item.
-- **Daily standups** have one entry per meeting, headed by its date. Each member writes what they did since the last standup, what they will do next, and anything that blocks them. Write "None" when there is nothing to report. Key points lists decisions and action items that came out of the meeting.
+- **Daily standups** have one entry per day, headed by its date. Each member posts to the team DM around midnight and writes:
+  - **Today:** what they did today, with the task ID from the schedule.
+  - **Tomorrow:** what they will do tomorrow.
+  - **Issues & Needs:** anything the team should know, such as what blocks them, decisions they need from the team, help they need from others, and risks or suggestions to think about.
+
+  Write "None" when there is nothing to report. Key points lists decisions and action items that came out of the day.
 - Link related issues or pull requests where possible.
 
 <details>
@@ -21,24 +26,24 @@ This page keeps a short log of the team's meetings. Each iteration has its own s
 <summary><b>YYYY-MM-DD (Day)</b></summary>
 
 **김태현**
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
 
 **안진영**
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
 
 **윤유상**
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
 
 **함재현**
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
 
 **Key points**
 -
@@ -118,27 +123,42 @@ Owners and deadlines of the other tasks are in the project schedule.
 <summary><b>2026-09-28 (Mon)</b></summary>
 
 **김태현**
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Today:
+  - Attended the Iteration 1 kickoff meeting (P1).
+  - Read the official NestJS documentation to learn the overall backend workflow and its main building blocks.
+  - Implemented some of the P4 tickets and reviewed code.
+  - Wrote the Iteration 1 kickoff meeting log.
+- 🔧 Tomorrow: Implement the remaining P4 tickets and finish the reviews.
+- 💬 Issues & Needs: Git was unfamiliar at first and slowed things down early on, but it is fine now.
 
 **안진영**
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Today:
+  - Attended the Iteration 1 kickoff meeting (P1).
+  - Set up the design system (logo, colors, button corner radius and other design elements) and sketched the main screen and some features in the wireframe (P9).
+- 🔧 Tomorrow: Review the wireframe so far, organize the app's features, and list the prompts needed to continue the wireframe (P9).
+- 💬 Issues & Needs:
+  - The map in the wireframe is a screenshot from Kakao Map for now, because the map environment is not set up yet.
+  - Some planned features need a feasibility check with the backend, and the team needs to judge whether the scope is right.
 
 **윤유상**
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
 
 **함재현**
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠️ Blockers:
+- ✅ Today:
+  - Attended the Iteration 1 kickoff meeting (P1).
+  - Set up the design system (logo, colors, button corner radius and other design elements) and sketched the main screen and some features in the wireframe (P9).
+- 🔧 Tomorrow: Review the wireframe so far, organize the app's features, and list the prompts needed to continue the wireframe (P9).
+- 💬 Issues & Needs:
+  - The map in the wireframe is a screenshot from Kakao Map for now, because the map environment is not set up yet.
+  - Some planned features need a feasibility check with the backend, and the team needs to judge whether the scope is right.
 
 **Key points**
--
+- The Iteration 1 kickoff meeting was held. Its decisions, open questions and action items are in [Kickoff meeting](#kickoff-meeting-2026-09-28).
+- First drafts of [Requirements and Specifications](01.-Requirements-and-Specifications) and [Design Documentation](02.-Design-Documentation) are on the wiki.
+- The wireframe uses a Kakao Map screenshot until the map environment is ready. This ties into the open question on how to switch the map.
+- The frontend (안진영, 함재현) will check with the backend (윤유상, 김태현) whether the planned features are feasible and whether the scope is right.
 
 </details>
 
