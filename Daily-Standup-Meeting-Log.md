@@ -5,7 +5,7 @@
 This page keeps a short log of the team's meetings. Each iteration has its own section with two parts:
 
 - **Team meetings:** the three meetings scheduled in every iteration, which are the kickoff meeting, the mid-iteration check-in and the iteration review.
-- **Daily standups:** short daily updates, listed with the newest first.
+- **Daily standups:** short daily updates, listed in date order with the newest at the bottom.
 
 ## Format
 
@@ -125,38 +125,6 @@ Owners and deadlines of the other tasks are in the project schedule.
 
 ### 🗓️ Daily standups
 
-<details open>
-<summary><b>2026-09-29 (Tue)</b></summary>
-
-**김태현**
-- ✅ Today: Implemented and reviewed most of the remaining P4 tickets.
-- 🔧 Tomorrow:
-- 💬 Issues & Needs:
-
-**안진영**
-- ✅ Today:
-  - Revised the wireframe, editing, removing and adding parts of it (P9).
-  - Thought through features beyond the proposal that would be good to have, including ideas 안진영 and 함재현 had discussed earlier, and worked out their interfaces and how to implement them.
-- 🔧 Tomorrow:
-- 💬 Issues & Needs:
-
-**윤유상**
-- ✅ Today: Implemented and reviewed most of the remaining P4 tickets.
-- 🔧 Tomorrow:
-- 💬 Issues & Needs:
-
-**함재현**
-- ✅ Today:
-  - Revised the wireframe, editing, removing and adding parts of it (P9).
-  - Thought through features beyond the proposal that would be good to have, including ideas 안진영 and 함재현 had discussed earlier, and worked out their interfaces and how to implement them.
-- 🔧 Tomorrow:
-- 💬 Issues & Needs:
-
-**Key points**
--
-
-</details>
-
 <details>
 <summary><b>2026-09-28 (Mon)</b></summary>
 
@@ -201,6 +169,38 @@ Owners and deadlines of the other tasks are in the project schedule.
 - First drafts of [Requirements and Specifications](01.-Requirements-and-Specifications) and [Design Documentation](02.-Design-Documentation) are on the wiki.
 - The wireframe uses a Kakao Map screenshot until the map environment is ready. This ties into the open question on how to switch the map.
 - The frontend (안진영, 함재현) will check with the backend (윤유상, 김태현) whether the planned features are feasible and whether the scope is right.
+
+</details>
+
+<details open>
+<summary><b>2026-09-29 (Tue)</b></summary>
+
+**김태현**
+- ✅ Today: Implemented and reviewed most of the remaining P4 tickets.
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**안진영**
+- ✅ Today:
+  - Revised the wireframe, editing, removing and adding parts of it (P9).
+  - Thought through features beyond the proposal that would be good to have, including ideas 안진영 and 함재현 had discussed earlier, and worked out their interfaces and how to implement them.
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**윤유상**
+- ✅ Today: Implemented and reviewed most of the remaining P4 tickets.
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**함재현**
+- ✅ Today:
+  - Revised the wireframe, editing, removing and adding parts of it (P9).
+  - Thought through features beyond the proposal that would be good to have, including ideas 안진영 and 함재현 had discussed earlier, and worked out their interfaces and how to implement them.
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**Key points**
+-
 
 </details>
 
