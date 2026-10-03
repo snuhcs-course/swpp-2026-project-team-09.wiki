@@ -172,7 +172,7 @@ Owners and deadlines of the other tasks are in the project schedule.
 
 </details>
 
-<details open>
+<details>
 <summary><b>2026-09-29 (Tue)</b></summary>
 
 **김태현**
@@ -196,6 +196,66 @@ Owners and deadlines of the other tasks are in the project schedule.
 - ✅ Today:
   - Revised the wireframe, editing, removing and adding parts of it (P9).
   - Thought through features beyond the proposal that would be good to have, including ideas 안진영 and 함재현 had discussed earlier, and worked out their interfaces and how to implement them.
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**Key points**
+-
+
+</details>
+
+<details>
+<summary><b>2026-09-30 (Wed)</b></summary>
+
+**김태현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**함재현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**Key points**
+-
+
+</details>
+
+<details open>
+<summary><b>2026-10-01 (Thu)</b></summary>
+
+**김태현**
+- ✅ Today: Refined the spec before starting P7, then started implementing it.
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**안진영**
+- ✅ Today:
+  - Added to the wireframe (P9): tabs for public parties and personal meetups; creating, editing and deleting parties and party recruitment posts; a loading screen; and more.
+  - Updated the wireframe so that almost every button leads to its function or screen.
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**윤유상**
+- ✅ Today: Refined the spec before starting P7, then started implementing it.
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**함재현**
+- ✅ Today:
+  - Added to the wireframe (P9): tabs for public parties and personal meetups; creating, editing and deleting parties and party recruitment posts; a loading screen; and more.
+  - Updated the wireframe so that almost every button leads to its function or screen.
 - 🔧 Tomorrow:
 - 💬 Issues & Needs:
 
