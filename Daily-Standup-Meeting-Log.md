@@ -126,6 +126,38 @@ Owners and deadlines of the other tasks are in the project schedule.
 ### 🗓️ Daily standups
 
 <details open>
+<summary><b>2026-09-29 (Tue)</b></summary>
+
+**김태현**
+- ✅ Today: Implemented and reviewed most of the remaining P4 tickets.
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**안진영**
+- ✅ Today:
+  - Revised the wireframe, editing, removing and adding parts of it (P9).
+  - Thought through features beyond the proposal that would be good to have, including ideas 안진영 and 함재현 had discussed earlier, and worked out their interfaces and how to implement them.
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**윤유상**
+- ✅ Today: Implemented and reviewed most of the remaining P4 tickets.
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**함재현**
+- ✅ Today:
+  - Revised the wireframe, editing, removing and adding parts of it (P9).
+  - Thought through features beyond the proposal that would be good to have, including ideas 안진영 and 함재현 had discussed earlier, and worked out their interfaces and how to implement them.
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**Key points**
+-
+
+</details>
+
+<details>
 <summary><b>2026-09-28 (Mon)</b></summary>
 
 **김태현**
