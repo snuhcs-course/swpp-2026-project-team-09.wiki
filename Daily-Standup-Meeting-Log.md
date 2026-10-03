@@ -209,6 +209,8 @@ Owners and deadlines of the other tasks are in the project schedule.
 
 **김태현**
 - ✅ Today:
+  - Got a Kakao SDK key.
+  - Sent an email about the shuttle data.
 - 🔧 Tomorrow:
 - 💬 Issues & Needs:
 
@@ -232,14 +234,12 @@ Owners and deadlines of the other tasks are in the project schedule.
 
 </details>
 
-<details open>
+<details>
 <summary><b>2026-10-01 (Thu)</b></summary>
 
 **김태현**
 - ✅ Today: Refined the spec before starting P7, then started implementing it.
 - 🔧 Tomorrow:
-  - Get a Kakao SDK key.
-  - Send an email about the shuttle data.
 - 💬 Issues & Needs:
 
 **안진영**
@@ -250,7 +250,9 @@ Owners and deadlines of the other tasks are in the project schedule.
 - 💬 Issues & Needs:
 
 **윤유상**
-- ✅ Today: Refined the spec before starting P7, then started implementing it.
+- ✅ Today:
+  - Refined the spec before starting P7, then started implementing it.
+  - Implemented P7 ticket 1 and finished reviewing it.
 - 🔧 Tomorrow:
 - 💬 Issues & Needs:
 
@@ -258,6 +260,44 @@ Owners and deadlines of the other tasks are in the project schedule.
 - ✅ Today:
   - Added to the wireframe (P9): tabs for public parties and personal meetups; creating, editing and deleting parties and party recruitment posts; a loading screen; and more.
   - Updated the wireframe so that almost every button leads to its function or screen.
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**Key points**
+-
+
+</details>
+
+<details open>
+<summary><b>2026-10-02 (Fri)</b></summary>
+
+**김태현**
+- ✅ Today:
+  - Implemented P7 tickets 2 to 5 using AI.
+  - Researched the shuttle data and sent an email about it.
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**안진영**
+- ✅ Today:
+  - Worked on setting a party as public or private and adding friends to it in the wireframe (P9).
+  - Created the event AI matching tab in the wireframe (P9).
+  - Organized the terms the frontend and backend use for feature elements.
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**윤유상**
+- ✅ Today:
+  - Reviewed and revised the implemented P7 tickets 2 to 5.
+  - Finished tickets 3 and 5 and merged them.
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**함재현**
+- ✅ Today:
+  - Worked on setting a party as public or private and adding friends to it in the wireframe (P9).
+  - Created the event AI matching tab in the wireframe (P9).
+  - Organized the terms the frontend and backend use for feature elements.
 - 🔧 Tomorrow:
 - 💬 Issues & Needs:
 
