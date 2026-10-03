@@ -238,6 +238,8 @@ Owners and deadlines of the other tasks are in the project schedule.
 **김태현**
 - ✅ Today: Refined the spec before starting P7, then started implementing it.
 - 🔧 Tomorrow:
+  - Get a Kakao SDK key.
+  - Send an email about the shuttle data.
 - 💬 Issues & Needs:
 
 **안진영**
