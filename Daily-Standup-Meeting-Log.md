@@ -55,13 +55,13 @@ This page keeps a short log of the team's meetings. Each iteration has its own s
 
 ## Iteration 1: Planning and Prototyping (2026-09-28 – 2026-10-09, PM: 윤유상)
 
-### Kickoff meeting (2026-09-28)
+### 🚀 Kickoff meeting (2026-09-28)
 
 **PM:** 윤유상
 
 **Iteration 1 goal:** a runnable Android prototype in which a student joins a Party for a campus event and finds its members on the map.
 
-#### Decisions
+#### 📌 Decisions
 
 1. **Roadmap:** Iteration 1 finishes most of the core features. Iteration 2 connects the AI features and finishes implementing all features. From Iteration 3, the team focuses on testing, review, improving existing features and expansion, including starting deployment.
 2. **Way of working:** spec, then tickets, then pull requests.
@@ -77,7 +77,7 @@ This page keeps a short log of the team's meetings. Each iteration has its own s
 9. **Milestones:** the first pass of the backend is done by 10-02. The mid-iteration check-in on 10-04 reviews it together with the wireframes and adjusts the tasks.
 10. **Meetings:** each member posts a daily scrum in the team DM around midnight, with what they did today and will do tomorrow. The mid-iteration check-in is held at the end of the first week of each iteration, and the iteration review on its last day.
 
-#### Discussion
+#### 🗣️ Discussion
 
 - **Server roles:** the main server handles most APIs and connects to the main database (PostgreSQL with PostGIS). The socket server is the direct channel to the app over Socket.IO, and its main job is delivering locations. The match server does event matching with AI and has its own database. The worker server runs background data updates and may turn out to be unnecessary.
 - **Backend guidelines:** the backend side will give the frontend some guidelines to build on.
@@ -87,7 +87,7 @@ This page keeps a short log of the team's meetings. Each iteration has its own s
 - **Wrap-up order:** backend tests, then the test plan and results, then the iteration review, then the meeting logs.
 - **Naming:** the mid-iteration check-in is called that so that it is not confused with the course's midterm presentation.
 
-#### Open questions
+#### ❓ Open questions
 
 To settle by the mid-iteration check-in.
 
@@ -101,7 +101,7 @@ To settle by the mid-iteration check-in.
 8. **Skills in the repository:** only the settings documents, or the skill files as well.
 9. **Backend guidelines:** who writes them and in what format.
 
-#### Action items
+#### 📋 Action items
 
 | Owner | Action | Due | Task |
 |---|---|---|---|
@@ -113,11 +113,17 @@ To settle by the mid-iteration check-in.
 
 Owners and deadlines of the other tasks are in the project schedule.
 
-### Mid-iteration check-in (planned 2026-10-04)
+---
 
-### Iteration review (planned 2026-10-09)
+### 🔍 Mid-iteration check-in (planned 2026-10-04)
 
-### Daily standups
+---
+
+### 🏁 Iteration review (planned 2026-10-09)
+
+---
+
+### 🗓️ Daily standups
 
 <details open>
 <summary><b>2026-09-28 (Mon)</b></summary>
@@ -142,7 +148,11 @@ Owners and deadlines of the other tasks are in the project schedule.
 
 **윤유상**
 - ✅ Today:
-- 🔧 Tomorrow:
+  - Led the Iteration 1 kickoff meeting as PM (P1).
+  - Implemented some of the P4 tickets and reviewed code.
+  - Wrote the first versions of Requirements and Specifications (P2) and Design Documentation (P3).
+  - Worked out and wrote a detailed spec for each task through grilling sessions, based on the schedule and the proposal.
+- 🔧 Tomorrow: Implement the remaining P4 tickets and finish the reviews.
 - 💬 Issues & Needs:
 
 **함재현**
@@ -155,7 +165,7 @@ Owners and deadlines of the other tasks are in the project schedule.
   - Some planned features need a feasibility check with the backend, and the team needs to judge whether the scope is right.
 
 **Key points**
-- The Iteration 1 kickoff meeting was held. Its decisions, open questions and action items are in [Kickoff meeting](#kickoff-meeting-2026-09-28).
+- The Iteration 1 kickoff meeting was held. Its decisions, open questions and action items are in [Kickoff meeting](#-kickoff-meeting-2026-09-28).
 - First drafts of [Requirements and Specifications](01.-Requirements-and-Specifications) and [Design Documentation](02.-Design-Documentation) are on the wiki.
 - The wireframe uses a Kakao Map screenshot until the map environment is ready. This ties into the open question on how to switch the map.
 - The frontend (안진영, 함재현) will check with the backend (윤유상, 김태현) whether the planned features are feasible and whether the scope is right.
@@ -164,40 +174,64 @@ Owners and deadlines of the other tasks are in the project schedule.
 
 ## Iteration 2: Implementation and Testing (2026-10-10 – 2026-10-23, PM: 안진영)
 
-### Kickoff meeting (planned 2026-10-10)
+### 🚀 Kickoff meeting (planned 2026-10-10)
 
-### Mid-iteration check-in (planned 2026-10-18)
+---
 
-### Iteration review (planned 2026-10-23)
+### 🔍 Mid-iteration check-in (planned 2026-10-18)
 
-### Daily standups
+---
+
+### 🏁 Iteration review (planned 2026-10-23)
+
+---
+
+### 🗓️ Daily standups
 
 ## Iteration 3: Advanced Testing and Evaluation (2026-10-24 – 2026-11-06, PM: 김태현)
 
-### Kickoff meeting (planned 2026-10-24)
+### 🚀 Kickoff meeting (planned 2026-10-24)
 
-### Mid-iteration check-in (planned 2026-11-01)
+---
 
-### Iteration review (planned 2026-11-06)
+### 🔍 Mid-iteration check-in (planned 2026-11-01)
 
-### Daily standups
+---
+
+### 🏁 Iteration review (planned 2026-11-06)
+
+---
+
+### 🗓️ Daily standups
 
 ## Iteration 4: Hardening and UAT (2026-11-07 – 2026-11-20, PM: 함재현)
 
-### Kickoff meeting (planned 2026-11-07)
+### 🚀 Kickoff meeting (planned 2026-11-07)
 
-### Mid-iteration check-in (planned 2026-11-15)
+---
 
-### Iteration review (planned 2026-11-20)
+### 🔍 Mid-iteration check-in (planned 2026-11-15)
 
-### Daily standups
+---
+
+### 🏁 Iteration review (planned 2026-11-20)
+
+---
+
+### 🗓️ Daily standups
 
 ## Iteration 5: Release and Beta Testing (2026-11-21 – 2026-12-04, PM: 김태현)
 
-### Kickoff meeting (planned 2026-11-21)
+### 🚀 Kickoff meeting (planned 2026-11-21)
 
-### Mid-iteration check-in (planned 2026-11-29)
+---
 
-### Iteration review (planned 2026-12-04)
+### 🔍 Mid-iteration check-in (planned 2026-11-29)
 
-### Daily standups
+---
+
+### 🏁 Iteration review (planned 2026-12-04)
+
+---
+
+### 🗓️ Daily standups
