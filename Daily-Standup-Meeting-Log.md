@@ -268,7 +268,7 @@ Owners and deadlines of the other tasks are in the project schedule.
 
 </details>
 
-<details open>
+<details>
 <summary><b>2026-10-02 (Fri)</b></summary>
 
 **김태현**
@@ -298,6 +298,92 @@ Owners and deadlines of the other tasks are in the project schedule.
   - Worked on setting a party as public or private and adding friends to it in the wireframe (P9).
   - Created the event AI matching tab in the wireframe (P9).
   - Organized the terms the frontend and backend use for feature elements.
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**Key points**
+-
+
+</details>
+
+<details>
+<summary><b>2026-10-03 (Sat)</b></summary>
+
+**김태현**
+- ✅ Today: Wrapped up the P7 implementation, which should be done soon.
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**함재현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**Key points**
+-
+
+</details>
+
+<details>
+<summary><b>2026-10-04 (Sun)</b></summary>
+
+**김태현**
+- ✅ Today:
+  - Attended the mid-iteration check-in (P10) and wrote up the meeting notes.
+  - Finished implementing P7.
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**함재현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**Key points**
+-
+
+</details>
+
+<details open>
+<summary><b>2026-10-05 (Mon)</b></summary>
+
+**김태현**
+- ✅ Today: Reviewed the implemented P8 tickets and left comments.
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues & Needs:
+
+**함재현**
+- ✅ Today:
 - 🔧 Tomorrow:
 - 💬 Issues & Needs:
 
