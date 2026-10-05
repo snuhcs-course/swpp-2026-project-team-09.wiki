@@ -115,7 +115,59 @@ Owners and deadlines of the other tasks are in the project schedule.
 
 ---
 
-### 🔍 Mid-iteration check-in (planned 2026-10-04)
+### 🔍 Mid-iteration check-in (2026-10-04)
+
+#### 1. Requirements and other documents
+
+- The documents will be worked on and submitted on Thursday. Drafts already exist.
+- The goal is to have the backend roughly done before Thursday.
+
+#### 2. Backend progress
+
+- P4, P5 and P7 are done, and P8 is planned to start today. Once P8 is done, the backend will be almost complete.
+- After that, the plan is to refine the backend based on the wireframes and implement additional APIs.
+
+**P4** (about 16 tickets)
+- The skills are also kept and managed inside the project.
+- `.github` includes CI and a PR template. The frontend PRs that are currently open should also be updated to follow the template. Attaching screenshots under Test results makes it faster to see the progress.
+- The four servers, main, match, socket and worker, are set up.
+
+**P5:** researched how to get the shuttle, dining and event data.
+
+**P7:** implemented the feeds based on the P5 research.
+- **Haengsha:** event information is crawled and then extracted with AI.
+  - AI was going to be left out of Iteration 1, but it will be added.
+  - Token usage is close to zero, so a personal AI is connected for now.
+- **Shuttle:** for now, it is only possible to see which stop the shuttle is at.
+  - Campus Management Division: there was a miscommunication. The email was rewritten for the on-campus circular shuttle and sent again.
+  - 학사공 (배프팀): the team has been put in touch with the company. If needed, the team has to ask the staff member in charge again to move forward, and there will be a cost.
+- **Dining:** the job that collects the menus periodically is implemented.
+
+**P8** (planned)
+- Basic Party features and location sync.
+
+#### 3. Frontend progress
+
+- The wireframes for all screens are done. Apart from small fixes, no big changes are expected.
+
+#### 4. Discussion and decisions on P06
+
+**Way of working** ✅
+- The frontend implements screens with fake data first. Once that is done, it passes its requirements to the backend, which then implements what is needed.
+
+**Data integration** ✅
+- Only the interfaces are fixed first, and the mock data is written to match them.
+
+**Merge policy** ✅
+- No separate branch is created for each P. Work is merged straight into main.
+- Squash merge is used, so merging a whole P at once would erase all of its commit history. Merges into main are therefore done per ticket.
+
+**P06 scope** ✅
+- The original P06 task had pulled in later steps, such as the P9 wireframes and the detailed implementation from P13 onward, and turned into one large task.
+- The scope is reduced to the login screen and the map screen that appears after login.
+- Anything else is handled by adding a task when needed.
+- iOS: the other parts have no problems, and only the map module needs to be set up separately (?).
+- **Final scope: map, login, iOS**
 
 ---
 
