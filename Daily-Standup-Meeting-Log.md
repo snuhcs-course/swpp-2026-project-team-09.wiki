@@ -90,6 +90,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **김태현**
 - ✅ Today: Implemented and reviewed most of the remaining P4 tickets.
+- 🔧 Tomorrow: Get a Kakao SDK key and ask about the shuttle data.
 
 **안진영**
 - ✅ Today:
@@ -114,6 +115,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - ✅ Today:
   - Got a Kakao SDK key.
   - Sent an email about the shuttle data.
+- 🔧 Tomorrow: Refine the P7 spec against the real sources, then start implementing it.
 
 **안진영**
 - ✅ Today:
@@ -140,6 +142,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **김태현**
 - ✅ Today: Refined the spec before starting P7, then started implementing it.
+- 🔧 Tomorrow: Implement P7 tickets 2 to 5 with the agent and follow up on the shuttle data.
 
 **안진영**
 - ✅ Today:
@@ -166,6 +169,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - ✅ Today:
   - Implemented P7 tickets 2 to 5 using AI.
   - Researched the shuttle data and sent an email about it.
+- 🔧 Tomorrow: Wrap up the P7 implementation.
 
 **안진영**
 - ✅ Today:
@@ -192,6 +196,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **김태현**
 - ✅ Today: Wrapped up the P7 implementation, which should be done soon.
+- 🔧 Tomorrow: Attend the mid-iteration check-in (P10) and finish P7.
 
 **안진영**
 - ✅ Today: Read the repository and the wireframes, and wrote the first spec and tickets for P6 ([#33](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/33)).
@@ -217,6 +222,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - ✅ Today:
   - Attended the mid-iteration check-in (P10) and wrote up the meeting notes.
   - Finished implementing P7.
+- 🔧 Tomorrow: Review the implemented P8 tickets and post the mid-iteration check-in notes on the GitHub Wiki.
 
 **안진영**
 - ✅ Today: After the mid-iteration check-in (P10), reduced P6 to the login and map screens with mock data first, and rewrote its spec into 12 tickets ([#49](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/49)).
