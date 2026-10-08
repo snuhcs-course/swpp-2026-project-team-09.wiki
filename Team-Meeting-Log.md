@@ -4,12 +4,12 @@ This page logs the team's meetings, with one section per iteration. Every iterat
 
 Each meeting has one entry. Click a meeting to open it.
 
-- **Agenda:** one line on what the meeting is for.
+- **Agenda:** what the meeting is for.
 - **Attendees:** who took part.
-- **Decisions:** what the team agreed on. They come first, because they are what a reader looks for.
-- **Discussion:** what was said and why, without repeating the decisions.
-- **Open questions:** what is still open and by when it should be settled. Leave the section out when there are none.
-- **Action items:** who does what by when, with the task ID from the schedule. Leave the section out when there are none.
+- **Decisions:** what the team agreed on.
+- **Discussion:** what was said and why.
+- **Open questions:** what is still open. Optional.
+- **Action items:** who does what by when. Optional.
 
 <details>
 <summary><b>Meeting template</b></summary>
