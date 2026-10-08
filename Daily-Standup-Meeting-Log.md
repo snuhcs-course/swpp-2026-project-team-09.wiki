@@ -354,11 +354,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **윤유상 (PM)**
 - ✅ Today:
-  - Added the wireframe captures and app screenshots to the wiki.
-  - Prepared the `iteration-1-demo` branch with its README and demo video.
-  - Finished the Requirements and Specifications, the Design Documentation and the AI Collaboration Report, and submitted Iteration 1.
-  - Held the iteration review.
-- 🔧 Tomorrow: Join the Iteration 2 kickoff meeting.
+- 🔧 Tomorrow:
+- 💬 Issues:
 
 **함재현**
 - ✅ Today:
