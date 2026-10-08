@@ -1,11 +1,11 @@
 This page logs the team's meetings, with one section per iteration. Every iteration has a kickoff meeting, a mid-iteration check-in and an iteration review, and other team meetings are added under their date. Daily updates are in the [Daily Standup Meeting Log](Daily-Standup-Meeting-Log).
 
-Each entry records what was discussed, what was decided and the action items that follow, with an owner for each item.
+Each entry records what was discussed, what was decided and the action items that follow, with an owner for each item. Click a meeting to open it.
 
 ## Iteration 1: Planning and Prototyping (2026-09-28 – 2026-10-09, PM: 윤유상)
 
-
-### 🚀 Kickoff meeting (2026-09-28)
+<details>
+<summary><b>🚀 Kickoff meeting (2026-09-28)</b></summary>
 
 **PM:** 윤유상
 
@@ -63,9 +63,10 @@ To settle by the mid-iteration check-in.
 
 Owners and deadlines of the other tasks are in the project schedule.
 
----
+</details>
 
-### 🔍 Mid-iteration check-in (2026-10-04)
+<details>
+<summary><b>🔍 Mid-iteration check-in (2026-10-04)</b></summary>
 
 #### 1. Requirements and other documents
 
@@ -118,3 +119,16 @@ Owners and deadlines of the other tasks are in the project schedule.
 - Anything else is handled by adding a task when needed.
 - iOS: the other parts have no problems, and only the map module needs to be set up separately (?).
 - **Final scope: map, login, iOS**
+
+</details>
+
+<details>
+<summary><b>🏁 Iteration review (2026-10-09)</b></summary>
+
+#### 📌 Decisions
+
+#### 🗣️ Discussion
+
+#### 📋 Action items
+
+</details>
