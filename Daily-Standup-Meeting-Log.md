@@ -367,7 +367,7 @@ Owners and deadlines of the other tasks are in the project schedule.
 - 💬 Issues & Needs:
 
 **안진영**
-- ✅ Today:
+- ✅ Today: Read the repository and the wireframes, and wrote the first spec and tickets for P6 ([#33](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/33)).
 - 🔧 Tomorrow:
 - 💬 Issues & Needs:
 
@@ -397,7 +397,7 @@ Owners and deadlines of the other tasks are in the project schedule.
 - 💬 Issues & Needs:
 
 **안진영**
-- ✅ Today:
+- ✅ Today: After the mid-iteration check-in (P10), reduced P6 to the login and map screens with mock data first, and rewrote its spec into 12 tickets ([#49](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/49)).
 - 🔧 Tomorrow:
 - 💬 Issues & Needs:
 
@@ -425,7 +425,7 @@ Owners and deadlines of the other tasks are in the project schedule.
 - 💬 Issues & Needs:
 
 **안진영**
-- ✅ Today:
+- ✅ Today: Implemented P6 tickets 1 to 6 on mock data: the wireframes' design system ported to the app, the mock API client, and the loading, login, onboarding and map-component screens (#50–#55).
 - 🔧 Tomorrow:
 - 💬 Issues & Needs:
 
