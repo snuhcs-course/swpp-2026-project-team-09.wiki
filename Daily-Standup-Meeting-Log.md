@@ -317,6 +317,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
   - Reviewed the TA meeting feedback and proposed ideas (profile status).
   - Finished the draft of the AI Collaboration Report for Iteration 1.
 - 🔧 Tomorrow:
+  - Review the Requirements and Specifications and the Design Documentation.
+  - Sharpen the ideas for the direction of Iteration 2.
+  - Attend the Iteration 1 review meeting and write up the meeting notes.
 - 💬 Issues:
 
 **안진영**
