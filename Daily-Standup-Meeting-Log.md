@@ -320,7 +320,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **김태현**
 - ✅ Today:
-  - Reviewed the TA meeting feedback and proposed ideas (profile status).
+  - Reviewed the TA meeting feedback and proposed ideas (friend status prediction).
   - Finished the draft of the AI Collaboration Report for Iteration 1.
 - 🔧 Tomorrow:
   - Review the Requirements and Specifications and the Design Documentation.
