@@ -1,5 +1,3 @@
-# Daily Standup Meeting Log
-
 **Team 9, Bonnie and Claude:** 김태현 · 안진영 · 윤유상 · 함재현
 
 This page logs the team's daily standups, with one section per iteration and the newest day at the bottom. Kickoff meetings, mid-iteration check-ins, iteration reviews and other team meetings are in the [Team Meeting Log](Team-Meeting-Log).
