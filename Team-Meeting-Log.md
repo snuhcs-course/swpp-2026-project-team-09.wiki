@@ -66,7 +66,7 @@ Each meeting has one entry. Click a meeting to open it.
 6. **Clients:** the mobile app uses Expo (React Native) and the admin web uses Next.js.
 7. **Map:** Kakao Map, because it provides walking routes.
 8. **Admin:** the admin web handles basic management of user data and events.
-9. **External APIs:** Google sign-in, dining, timetable and events are checked first. The shuttle is shown by its approximate position between stops instead of exact GPS.
+9. **External APIs:** Google sign-in, dining, timetable and events are checked first. The shuttle is shown at the stop it is at. Between two stops, it is shown at the stop it left, because the source gives no position in between.
 10. **Milestones:** the first pass of the backend is done by 10-02. The mid-iteration check-in on 10-04 reviews it together with the wireframes and adjusts the tasks.
 11. **Meetings:** each member posts a daily scrum in the team DM around midnight, with what they did today and will do tomorrow. The mid-iteration check-in is held at the end of the first week of each iteration, and the iteration review on its last day.
 
