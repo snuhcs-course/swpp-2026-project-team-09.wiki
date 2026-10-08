@@ -239,7 +239,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 </details>
 
-<details open>
+<details>
 <summary><b>2026-10-05 (Mon)</b></summary>
 
 **김태현**
