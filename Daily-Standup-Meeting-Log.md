@@ -126,9 +126,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **윤유상 (PM)**
 - ✅ Today:
-  - Finished P4: the profile, onboarding and the lobby (#18), and two fixes for tests that failed now and then (#16, #19).
-  - Reviewed and merged the sign-out and session ticket (#9), then merged P4 into 1.0/Main (#21).
-  - Added CI that runs every project's checks on each push (#22) and closed the data stores to the network (#23).
+  - Finished P4: the profile, onboarding and the lobby ([#18](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/18)), and two fixes for tests that failed now and then ([#16](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/16), [#19](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/19)).
+  - Reviewed and merged the sign-out and session ticket ([#9](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/9)), then merged P4 into 1.0/Main ([#21](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/21)).
+  - Added CI that runs every project's checks on each push ([#22](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/22)) and closed the data stores to the network ([#23](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/23)).
   - Put the team's agent skills in the repository.
 - 🔧 Tomorrow: Review the P5 research and the P7 spec and tickets.
 
@@ -202,8 +202,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **윤유상 (PM)**
 - ✅ Today:
-  - Merged P07-06: the list's entries are now Places, with outlines from the national map (#32).
-  - Reviewed the shuttle ticket, P07-04 (#31).
+  - Merged P07-06: the list's entries are now Places, with outlines from the national map ([#32](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/32)).
+  - Reviewed the shuttle ticket, P07-04 ([#31](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/31)).
 - 🔧 Tomorrow: Hold the mid-iteration check-in, and split the P8 spec into tickets.
 - 💬 Issues: Building outlines from OpenStreetMap did not line up well with Kakao Map, so P07-06 switched to the national map. Finding and adopting it took longer than planned.
 
@@ -228,8 +228,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **윤유상 (PM)**
 - ✅ Today:
   - Held the mid-iteration check-in.
-  - Reviewed and merged the events ticket, P07-02 (#30).
-  - Split the P8 spec into tickets (#35) and opened pull requests for P08-01 to P08-12 (#36–#48).
+  - Reviewed and merged the events ticket, P07-02 ([#30](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/30)).
+  - Split the P8 spec into tickets ([#35](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/35)) and opened pull requests for P08-01 to P08-12 ([#36](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/36)–[#48](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/48)).
 - 🔧 Tomorrow: Review and merge the P8 pull requests.
 
 **함재현**
@@ -250,8 +250,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **윤유상 (PM)**
 - ✅ Today:
-  - Merged the P8 tickets: Friends, Quests, Parties, Meetups, Matching, timetables and Class Quests (#37–#48, #58, #60).
-  - Revised the P8 spec so that people gather around a Quest and a Party is for being together now (#57, #63).
+  - Merged the P8 tickets: Friends, Quests, Parties, Meetups, Matching, timetables and Class Quests ([#37](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/37)–[#48](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/48), [#58](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/58), [#60](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/60)).
+  - Revised the P8 spec so that people gather around a Quest and a Party is for being together now ([#57](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/57), [#63](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/63)).
 - 🔧 Tomorrow: Connect the app to the servers and start the remaining tasks, P12 to P20.
 
 **함재현**
@@ -277,8 +277,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **윤유상 (PM)**
 - ✅ Today:
   - Decided to implement the rest of the integration tasks in one shot from the finished wireframes.
-  - Built them in one orchestrated agent run and opened pull requests: the admin site (P12), the Party and event flow (P13), Friends and Meetups (P14), the dining and shuttle layers (P15), flow tests (P16), background sharing (P17), the setup guide (P18), wireframe adaptation (P19) and the demo data (P20-01) (#65–#72).
-  - Tested the app on an Android device and fixed the map and pin problems found (#73).
+  - Built them in one orchestrated agent run and opened pull requests: the admin site (P12), the Party and event flow (P13), Friends and Meetups (P14), the dining and shuttle layers (P15), flow tests (P16), background sharing (P17), the setup guide (P18), wireframe adaptation (P19) and the demo data (P20-01) ([#65](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/65)–[#72](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/72)).
+  - Tested the app on an Android device and fixed the map and pin problems found ([#73](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/73)).
 - 🔧 Tomorrow: Draft the slides for the TA meeting and continue testing the open pull requests.
 
 **함재현**
@@ -327,7 +327,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **윤유상 (PM)**
 - ✅ Today:
-  - Merged the remaining pull requests into 1.0/Main (#65–#73).
+  - Merged the remaining pull requests into 1.0/Main ([#65](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/65)–[#73](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/73)).
   - Researched directions for the project after the TA feedback.
 - 🔧 Tomorrow: Prepare the `iteration-1-demo` branch with its README and demo video, finish the documents, submit, and hold the iteration review.
 - 💬 Issues: The project needs an AI feature that clearly shows technical depth, but it is hard to come up with one.
