@@ -338,3 +338,31 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 </details>
+
+<details>
+<summary><b>2026-10-09 (Fri)</b></summary>
+
+**김태현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상 (PM)**
+- ✅ Today:
+  - Added the wireframe captures and app screenshots to the wiki.
+  - Prepared the `iteration-1-demo` branch with its README and demo video.
+  - Finished the Requirements and Specifications, the Design Documentation and the AI Collaboration Report, and submitted Iteration 1.
+  - Held the iteration review.
+- 🔧 Tomorrow: Join the Iteration 2 kickoff meeting.
+
+**함재현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
