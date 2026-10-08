@@ -76,9 +76,8 @@ Each meeting has one entry. Click a meeting to open it.
 - **Backend guidelines:** the backend side will give the frontend some guidelines to build on.
 - **Frontend:** work starts around 09-30 with provisional login, map and timetable screens. The wireframes matter most, and about a week until 10-04 goes into them. The event-to-party, friend meetup, dining and shuttle screens are built on the wireframes afterwards.
 - **Admin:** the admin web covers tasks that are inconvenient to do directly in the database. In Iteration 1 it covers creating and editing events.
-- **External APIs:** official access seems to go through larger institutions. The feeds are actually connected in the feed task on 10-01.
+- **SNU SSO:** access to the SNU SSO login portal seems to be given only to larger institutions.
 - **Wrap-up order:** backend tests, then the test plan and results, then the iteration review, then the meeting logs.
-- **Naming:** the mid-iteration check-in is called that so that it is not confused with the course's midterm presentation.
 
 #### ❓ Open questions
 
