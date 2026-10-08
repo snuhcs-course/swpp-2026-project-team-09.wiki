@@ -75,7 +75,7 @@ Each meeting has one entry. Click a meeting to open it.
 - **Server roles:** the main server handles most APIs and connects to the main database (PostgreSQL with PostGIS). The socket server is the direct channel to the app over Socket.IO, and its main job is delivering locations. The match server does event matching with AI and has its own database. The worker server runs background data updates and may turn out to be unnecessary.
 - **Backend guidelines:** the backend side will give the frontend some guidelines to build on.
 - **Frontend:** work starts around 09-30 with provisional login, map and timetable screens. The wireframes matter most, and about a week until 10-04 goes into them. The event-to-party, friend meetup, dining and shuttle screens are built on the wireframes afterwards.
-- **Admin:** the admin web covers tasks that are awkward to do directly in the database. In Iteration 1 it covers creating and editing events.
+- **Admin:** the admin web covers tasks that are inconvenient to do directly in the database. In Iteration 1 it covers creating and editing events.
 - **External APIs:** official access seems to go through larger institutions. The feeds are actually connected in the feed task on 10-01.
 - **Wrap-up order:** backend tests, then the test plan and results, then the iteration review, then the meeting logs.
 - **Naming:** the mid-iteration check-in is called that so that it is not confused with the course's midterm presentation.
