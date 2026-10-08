@@ -12,7 +12,7 @@ Each member posts to the team DM around midnight. Each day has one entry, headed
 - **Tomorrow:** what they will do tomorrow.
 - **Issues:** what blocks them, and decisions or help they need from the team. Leave the line out when there is nothing to report.
 
-Link related issues or pull requests where possible. Click a date to open that day's log.
+The PM of the iteration has (PM) next to their name. Link related issues or pull requests where possible. Click a date to open that day's log.
 
 <details>
 <summary><b>Daily standup template</b></summary>
@@ -69,13 +69,14 @@ Link related issues or pull requests where possible. Click a date to open that d
   - The map in the wireframe is a screenshot from Kakao Map for now, because the map environment is not set up yet.
   - Some planned features need a feasibility check with the backend, and the team needs to judge whether the scope is right.
 
-**윤유상**
+**윤유상 (PM)**
 - ✅ Today:
   - Led the Iteration 1 kickoff meeting as PM (P1).
   - Implemented some of the P4 tickets and reviewed code.
   - Wrote the first versions of Requirements and Specifications (P2) and Design Documentation (P3).
   - Worked out and wrote a detailed spec for each task through grilling sessions, based on the schedule and the proposal.
 - 🔧 Tomorrow: Implement the remaining P4 tickets and finish the reviews.
+- 💬 Issues: The grilling sessions led to about 100 questions and took very long.
 
 **함재현**
 - ✅ Today:
@@ -99,8 +100,9 @@ Link related issues or pull requests where possible. Click a date to open that d
   - Revised the wireframe, editing, removing and adding parts of it (P9).
   - Thought through features beyond the proposal that would be good to have, including ideas 안진영 and 함재현 had discussed earlier, and worked out their interfaces and how to implement them.
 
-**윤유상**
+**윤유상 (PM)**
 - ✅ Today: Implemented and reviewed most of the remaining P4 tickets.
+- 🔧 Tomorrow: Finish P4 with the profile, onboarding and lobby ticket, and merge P4 into 1.0/Main.
 
 **함재현**
 - ✅ Today:
@@ -122,10 +124,13 @@ Link related issues or pull requests where possible. Click a date to open that d
 - 🔧 Tomorrow:
 - 💬 Issues:
 
-**윤유상**
+**윤유상 (PM)**
 - ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+  - Finished P4: the profile, onboarding and the lobby (#18), and two fixes for tests that failed now and then (#16, #19).
+  - Reviewed and merged the sign-out and session ticket (#9), then merged P4 into 1.0/Main (#21).
+  - Added CI that runs every project's checks on each push (#22) and closed the data stores to the network (#23).
+  - Put the team's agent skills in the repository.
+- 🔧 Tomorrow: Review the P5 research and the P7 spec and tickets.
 
 **함재현**
 - ✅ Today:
@@ -145,10 +150,11 @@ Link related issues or pull requests where possible. Click a date to open that d
   - Added to the wireframe (P9): tabs for public parties and personal meetups; creating, editing and deleting parties and party recruitment posts; a loading screen; and more.
   - Updated the wireframe so that almost every button leads to its function or screen.
 
-**윤유상**
+**윤유상 (PM)**
 - ✅ Today:
   - Refined the spec before starting P7, then started implementing it.
   - Implemented P7 ticket 1 and finished reviewing it.
+- 🔧 Tomorrow: Review P7 tickets 2 to 5.
 
 **함재현**
 - ✅ Today:
@@ -171,10 +177,11 @@ Link related issues or pull requests where possible. Click a date to open that d
   - Created the event AI matching tab in the wireframe (P9).
   - Organized the terms the frontend and backend use for feature elements.
 
-**윤유상**
+**윤유상 (PM)**
 - ✅ Today:
   - Reviewed and revised the implemented P7 tickets 2 to 5.
   - Finished tickets 3 and 5 and merged them.
+- 🔧 Tomorrow: Finish P07-06, which takes building outlines from the national map, and review the shuttle ticket.
 
 **함재현**
 - ✅ Today:
@@ -193,10 +200,12 @@ Link related issues or pull requests where possible. Click a date to open that d
 **안진영**
 - ✅ Today: Read the repository and the wireframes, and wrote the first spec and tickets for P6 ([#33](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/33)).
 
-**윤유상**
+**윤유상 (PM)**
 - ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+  - Merged P07-06: the list's entries are now Places, with outlines from the national map (#32).
+  - Reviewed the shuttle ticket, P07-04 (#31).
+- 🔧 Tomorrow: Hold the mid-iteration check-in, and split the P8 spec into tickets.
+- 💬 Issues: Building outlines from OpenStreetMap did not line up well with Kakao Map, so P07-06 switched to the national map. Finding and adopting it took longer than planned.
 
 **함재현**
 - ✅ Today:
@@ -216,10 +225,12 @@ Link related issues or pull requests where possible. Click a date to open that d
 **안진영**
 - ✅ Today: After the mid-iteration check-in (P10), reduced P6 to the login and map screens with mock data first, and rewrote its spec into 12 tickets ([#49](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/49)).
 
-**윤유상**
+**윤유상 (PM)**
 - ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+  - Held the mid-iteration check-in.
+  - Reviewed and merged the events ticket, P07-02 (#30).
+  - Split the P8 spec into tickets (#35) and opened pull requests for P08-01 to P08-12 (#36–#48).
+- 🔧 Tomorrow: Review and merge the P8 pull requests.
 
 **함재현**
 - ✅ Today:
@@ -237,10 +248,89 @@ Link related issues or pull requests where possible. Click a date to open that d
 **안진영**
 - ✅ Today: Implemented P6 tickets 1 to 6 on mock data: the wireframes' design system ported to the app, the mock API client, and the loading, login, onboarding and map-component screens (#50–#55).
 
-**윤유상**
+**윤유상 (PM)**
+- ✅ Today:
+  - Merged the P8 tickets: Friends, Quests, Parties, Meetups, Matching, timetables and Class Quests (#37–#48, #58, #60).
+  - Revised the P8 spec so that people gather around a Quest and a Party is for being together now (#57, #63).
+- 🔧 Tomorrow: Connect the app to the servers and start the remaining tasks, P12 to P20.
+
+**함재현**
 - ✅ Today:
 - 🔧 Tomorrow:
 - 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-10-06 (Tue)</b></summary>
+
+**김태현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상 (PM)**
+- ✅ Today:
+  - Decided to implement the rest of the integration tasks in one shot from the finished wireframes.
+  - Built them in one orchestrated agent run and opened pull requests: the admin site (P12), the Party and event flow (P13), Friends and Meetups (P14), the dining and shuttle layers (P15), flow tests (P16), background sharing (P17), the setup guide (P18), wireframe adaptation (P19) and the demo data (P20-01) (#65–#72).
+  - Tested the app on an Android device and fixed the map and pin problems found (#73).
+- 🔧 Tomorrow: Draft the slides for the TA meeting and continue testing the open pull requests.
+
+**함재현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-10-07 (Wed)</b></summary>
+
+**김태현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상 (PM)**
+- ✅ Today: Drafted the slides for the TA meeting.
+- 🔧 Tomorrow: Merge the open pull requests and study how to answer the TA's feedback.
+
+**함재현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-10-08 (Thu)</b></summary>
+
+**김태현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상 (PM)**
+- ✅ Today:
+  - Merged the remaining pull requests into 1.0/Main (#65–#73).
+  - Researched directions for the project after the TA feedback.
+- 🔧 Tomorrow: Prepare the `iteration-1-demo` branch with its README and demo video, finish the documents, submit, and hold the iteration review.
+- 💬 Issues: The project needs an AI feature that clearly shows technical depth, but it is hard to come up with one.
 
 **함재현**
 - ✅ Today:
