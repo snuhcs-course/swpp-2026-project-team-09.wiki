@@ -239,7 +239,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-10-05 (Mon)</b></summary>
 
 **김태현**
-- ✅ Today: Reviewed the implemented P8 tickets and left comments.
+- ✅ Today:
+  - Reviewed the implemented P8 tickets and left comments.
+  - Added the mid-iteration check-in notes to the Team Meeting Log.
 
 **안진영**
 - ✅ Today: Implemented P6 tickets 1 to 6 on mock data: the wireframes' design system ported to the app, the mock API client, and the loading, login, onboarding and map-component screens (#50–#55).
@@ -288,9 +290,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-10-07 (Wed)</b></summary>
 
 **김태현**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Set up the demo environment (servers and builds) for the TA meeting and ran the real flow tests.
+- 🔧 Tomorrow: Review the TA meeting feedback, propose ideas, and finish the draft of the AI Collaboration Report.
 
 **안진영**
 - ✅ Today:
@@ -313,6 +314,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **김태현**
 - ✅ Today:
+  - Reviewed the TA meeting feedback and proposed ideas (profile status).
+  - Finished the draft of the AI Collaboration Report for Iteration 1.
 - 🔧 Tomorrow:
 - 💬 Issues:
 
