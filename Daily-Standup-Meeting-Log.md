@@ -248,6 +248,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - ✅ Today:
   - Reviewed the implemented P8 tickets and left comments.
   - Added the mid-iteration check-in notes to the Team Meeting Log.
+- 🔧 Tomorrow: Prepare the iOS and Android builds and the demo.
 
 **안진영**
 - ✅ Today: Implemented P6 tickets 1 to 6 on mock data: the wireframes' design system ported to the app, the mock API client, and the loading, login, onboarding and map-component screens (#50–#55).
@@ -269,9 +270,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-10-06 (Tue)</b></summary>
 
 **김태현**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: After the frontend–backend integration PRs went up (#65–#72), started preparing the iOS build for the demo: got an extra native app key, prepared the `.env` files and looked up how to configure them.
+- 🔧 Tomorrow: Set up the demo environment (servers and builds) for the TA meeting and run the flows end to end.
 
 **안진영**
 - ✅ Today:
@@ -326,7 +326,6 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
   - Review the Requirements and Specifications and the Design Documentation.
   - Sharpen the ideas for the direction of Iteration 2.
   - Attend the Iteration 1 review meeting and write up the meeting notes.
-- 💬 Issues:
 
 **안진영**
 - ✅ Today:
