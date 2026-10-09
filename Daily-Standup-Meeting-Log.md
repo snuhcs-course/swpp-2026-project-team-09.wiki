@@ -422,6 +422,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
   - Drafted the Requirements and Specifications and the Design Documentation, the documents the PM submits.
   - Reviewed the AI Collaboration Report.
   - Held the Iteration 1 review meeting.
+  - Made the final Iteration 1 submission.
 - 🔧 Tomorrow:
   - Hold the Iteration 2 kickoff meeting.
   - Think through the AI feature and the direction of the app so that both can be settled, and ask the TA about them.
