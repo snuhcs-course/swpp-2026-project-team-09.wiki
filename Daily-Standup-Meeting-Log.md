@@ -6,7 +6,9 @@ Each member posts to the team DM around midnight. Each day has one entry, headed
 
 - **Today:** what they did today, with the task ID from the schedule.
 - **Tomorrow:** what they will do tomorrow.
-- **Issues:** what blocks them, and decisions or help they need from the team. Leave the line out when there is nothing to report.
+- **Issues:** what blocks them, and decisions or help they need from the team.
+
+Every entry keeps all three lines. A line with nothing to report is left blank.
 
 The PM of the iteration has (PM) next to their name. Link related issues or pull requests where possible. Click a date to open that day's log.
 
@@ -91,21 +93,27 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **김태현**
 - ✅ Today: Implemented and reviewed most of the remaining P4 tickets.
 - 🔧 Tomorrow: Get a Kakao SDK key and ask about the shuttle data.
+- 💬 Issues:
 
 **안진영**
 - ✅ Today:
   - Revised the wireframe, editing, removing and adding parts of it (P9).
   - Thought through features beyond the proposal that would be good to have, including ideas 안진영 and 함재현 had discussed earlier, and worked out their interfaces and how to implement them.
+- 🔧 Tomorrow:
+- 💬 Issues:
 
 **윤유상 (PM)**
 - ✅ Today: Implemented and reviewed most of the remaining P4 tickets.
 - 🔧 Tomorrow: Finish P4 with the profile, onboarding and lobby ticket, and merge P4 into 1.0/Main.
+- 💬 Issues:
 
 **함재현**
 - ✅ Today:
   - Revised the wireframe, editing, removing and adding parts of it (P9).
   - Thought through features beyond the proposal that would be good to have, including ideas 안진영 and 함재현 had discussed earlier, and worked out their interfaces and how to implement them.
 - 🔧 Tomorrow: Discuss with 안진영 what to fix and how to improve usability.
+- 💬 Issues:
+
 </details>
 
 <details>
@@ -116,11 +124,12 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
   - Got a Kakao SDK key.
   - Sent an email about the shuttle data.
 - 🔧 Tomorrow: Refine the P7 spec against the real sources, then start implementing it.
+- 💬 Issues:
 
 **안진영**
 - ✅ Today: Revised the wireframe (P9).
 - 🔧 Tomorrow: Add the Party screens and the loading screen to the wireframe (P9).
-- 💬 Issues: None
+- 💬 Issues:
 
 **윤유상 (PM)**
 - ✅ Today:
@@ -129,6 +138,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
   - Added CI that runs every project's checks on each push ([#22](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/22)) and closed the data stores to the network ([#23](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/23)).
   - Put the team's agent skills in the repository.
 - 🔧 Tomorrow: Review the P5 research and the P7 spec and tickets.
+- 💬 Issues:
 
 **함재현**
 - ✅ Today:
@@ -143,23 +153,28 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **김태현**
 - ✅ Today: Refined the spec before starting P7, then started implementing it.
 - 🔧 Tomorrow: Implement P7 tickets 2 to 5 with the agent and follow up on the shuttle data.
+- 💬 Issues:
 
 **안진영**
 - ✅ Today:
   - Added to the wireframe (P9): tabs for public parties and personal meetups; creating, editing and deleting parties and party recruitment posts; a loading screen; and more.
   - Updated the wireframe so that almost every button leads to its function or screen.
+- 🔧 Tomorrow:
+- 💬 Issues:
 
 **윤유상 (PM)**
 - ✅ Today:
   - Refined the spec before starting P7, then started implementing it.
   - Implemented P7 ticket 1 and finished reviewing it.
 - 🔧 Tomorrow: Review P7 tickets 2 to 5.
+- 💬 Issues:
 
 **함재현**
 - ✅ Today:
   - Added to the wireframe (P9): tabs for public parties and personal meetups; creating, editing and deleting parties and party recruitment posts; a loading screen; and more.
   - Updated the wireframe so that almost every button leads to its function or screen.
 - 🔧 Tomorrow: Decide whether to remove the buttons that aren’t clickable in the app wireframe, connect them to actual functionality, or revise them.
+- 💬 Issues:
 
 </details>
 
@@ -171,25 +186,30 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
   - Implemented P7 tickets 2 to 5 using AI.
   - Researched the shuttle data and sent an email about it.
 - 🔧 Tomorrow: Wrap up the P7 implementation.
+- 💬 Issues:
 
 **안진영**
 - ✅ Today:
   - Worked on setting a party as public or private and adding friends to it in the wireframe (P9).
   - Created the event AI matching tab in the wireframe (P9).
   - Organized the terms the frontend and backend use for feature elements.
+- 🔧 Tomorrow:
+- 💬 Issues:
 
 **윤유상 (PM)**
 - ✅ Today:
   - Reviewed and revised the implemented P7 tickets 2 to 5.
   - Finished tickets 3 and 5 and merged them.
 - 🔧 Tomorrow: Finish P07-06, which takes building outlines from the national map, and review the shuttle ticket.
+- 💬 Issues:
 
 **함재현**
 - ✅ Today:
   - Worked on setting a party as public or private and adding friends to it in the wireframe (P9).
   - Created the event AI matching tab in the wireframe (P9).
   - Organized the terms the frontend and backend use for feature elements.
-- 🔧 Tomorrow: 
+- 🔧 Tomorrow:
+- 💬 Issues:
 
 </details>
 
@@ -199,9 +219,12 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **김태현**
 - ✅ Today: Wrapped up the P7 implementation, which should be done soon.
 - 🔧 Tomorrow: Attend the mid-iteration check-in (P10) and finish P7.
+- 💬 Issues:
 
 **안진영**
 - ✅ Today: Read the repository and the wireframes, and wrote the first spec and tickets for P6 ([#33](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/33)).
+- 🔧 Tomorrow:
+- 💬 Issues:
 
 **윤유상 (PM)**
 - ✅ Today:
@@ -225,9 +248,12 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
   - Attended the mid-iteration check-in (P10) and wrote up the meeting notes.
   - Finished implementing P7.
 - 🔧 Tomorrow: Review the implemented P8 tickets and post the mid-iteration check-in notes on the GitHub Wiki.
+- 💬 Issues:
 
 **안진영**
 - ✅ Today: After the mid-iteration check-in (P10), reduced P6 to the login and map screens with mock data first, and rewrote its spec into 12 tickets ([#49](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/49)).
+- 🔧 Tomorrow:
+- 💬 Issues:
 
 **윤유상 (PM)**
 - ✅ Today:
@@ -235,6 +261,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
   - Reviewed and merged the events ticket, P07-02 ([#30](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/30)).
   - Split the P8 spec into tickets ([#35](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/35)) and opened pull requests for P08-01 to P08-12 ([#36](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/36)–[#48](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/48)).
 - 🔧 Tomorrow: Review and merge the P8 pull requests.
+- 💬 Issues:
 
 **함재현**
 - ✅ Today: Reviewed the changes and risks in the P06 spec PR (#49).
@@ -251,19 +278,24 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
   - Reviewed the implemented P8 tickets and left comments.
   - Added the mid-iteration check-in notes to the Team Meeting Log.
 - 🔧 Tomorrow: Prepare the iOS and Android builds and the demo.
+- 💬 Issues:
 
 **안진영**
 - ✅ Today: Implemented P6 tickets 1 to 6 on mock data: the wireframes' design system ported to the app, the mock API client, and the loading, login, onboarding and map-component screens (#50–#55).
+- 🔧 Tomorrow:
+- 💬 Issues:
 
 **윤유상 (PM)**
 - ✅ Today:
   - Merged the P8 tickets: Friends, Quests, Parties, Meetups, Matching, timetables and Class Quests ([#37](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/37)–[#48](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/48), [#58](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/58), [#60](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/60)).
   - Revised the P8 spec so that people gather around a Quest and a Party is for being together now ([#57](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/57), [#63](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/63)).
 - 🔧 Tomorrow: Connect the app to the servers and start the remaining tasks, P12 to P20.
+- 💬 Issues:
 
 **함재현**
 - ✅ Today: Built P06-07 (Android Kakao map module), opened #56 and merged it. Set up the Android emulator to run the app. Reviewed #49 again, plus #50–#52 and the P06-04–06 PRs, and merged #50 and #51.
 - 🔧 Tomorrow: Build P06-11 (iOS Kakao map module), P06-12 (server connection and Google sign-in).
+- 💬 Issues:
 
 </details>
 
@@ -273,6 +305,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **김태현**
 - ✅ Today: After the frontend–backend integration PRs went up (#65–#72), started preparing the iOS build for the demo: got an extra native app key, prepared the `.env` files and looked up how to configure them.
 - 🔧 Tomorrow: Set up the demo environment (servers and builds) for the TA meeting and run the flows end to end.
+- 💬 Issues:
 
 **안진영**
 - ✅ Today: Finished the main screen of P6: markers, cards and the route ([#61](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/61)) and the lists and controls around the map ([#62](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/62)), and reviewed the Android map module ([#56](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/56)).
@@ -285,10 +318,12 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
   - Built them in one orchestrated agent run and opened pull requests: the admin site (P12), the Party and event flow (P13), Friends and Meetups (P14), the dining and shuttle layers (P15), flow tests (P16), background sharing (P17), the setup guide (P18), wireframe adaptation (P19) and the demo data (P20-01) ([#65](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/65)–[#72](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/72)).
   - Tested the app on an Android device and fixed the map and pin problems found ([#73](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/73)).
 - 🔧 Tomorrow: Draft the slides for the TA meeting and continue testing the open pull requests.
+- 💬 Issues:
 
 **함재현**
 - ✅ Today: Built P06-11 and tested it on the iOS simulator and my own iPhone. Fixed four items from the #64 review (Kakao logo visibility, scene plugin, Podfile check error, queuing requests before the app is ready) and pushed them. Built P06-12 (server connection and Google sign-in) and pushed it so a teammate could take it over.
 - 🔧 Tomorrow: Review open PRs (#70, #71) and test the development branch on real devices.
+- 💬 Issues:
 
 </details>
 
@@ -298,19 +333,22 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **김태현**
 - ✅ Today: Set up the demo environment (servers and builds) for the TA meeting and ran the real flow tests.
 - 🔧 Tomorrow: Review the TA meeting feedback, propose ideas, and finish the draft of the AI Collaboration Report.
+- 💬 Issues:
 
 **안진영**
 - ✅ Today: Presented at the TA meeting and made the Android demo build.
 - 🔧 Tomorrow: Prepare the wireframe materials for submission.
-- 💬 Issues: None
+- 💬 Issues:
 
 **윤유상 (PM)**
 - ✅ Today: Drafted the slides for the TA meeting.
 - 🔧 Tomorrow: Merge the open pull requests and study how to answer the TA's feedback.
+- 💬 Issues:
 
 **함재현**
 - ✅ Today: Reviewed #70 and #71. Built the development branch on a real Android phone and an iPhone and tested it.
 - 🔧 Tomorrow: Pull the latest 1.0/main and turn the usability problems found during testing into a spec.
+- 💬 Issues:
 
 </details>
 
@@ -325,11 +363,12 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
   - Review the Requirements and Specifications and the Design Documentation.
   - Sharpen the ideas for the direction of Iteration 2.
   - Attend the Iteration 1 review meeting and write up the meeting notes.
+- 💬 Issues:
 
 **안진영**
 - ✅ Today: Prepared the wireframe materials for submission.
 - 🔧 Tomorrow:
-- 💬 Issues: None
+- 💬 Issues:
 
 **윤유상 (PM)**
 - ✅ Today:
