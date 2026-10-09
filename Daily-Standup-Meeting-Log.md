@@ -399,7 +399,12 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **윤유상 (PM)**
 - ✅ Today:
+  - Drafted the Requirements and Specifications and the Design Documentation, the documents the PM submits.
+  - Reviewed the AI Collaboration Report.
+  - Held the Iteration 1 review meeting.
 - 🔧 Tomorrow:
+  - Hold the Iteration 2 kickoff meeting.
+  - Think through the AI feature and the direction of the app so that both can be settled, and ask the TA about them.
 - 💬 Issues:
 
 **함재현**
