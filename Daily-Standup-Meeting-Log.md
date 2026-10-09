@@ -105,7 +105,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - ✅ Today:
   - Revised the wireframe, editing, removing and adding parts of it (P9).
   - Thought through features beyond the proposal that would be good to have, including ideas 안진영 and 함재현 had discussed earlier, and worked out their interfaces and how to implement them.
-
+- 🔧 Tomorrow: Discuss with 안진영 what to fix and how to improve usability.
 </details>
 
 <details>
@@ -159,6 +159,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - ✅ Today:
   - Added to the wireframe (P9): tabs for public parties and personal meetups; creating, editing and deleting parties and party recruitment posts; a loading screen; and more.
   - Updated the wireframe so that almost every button leads to its function or screen.
+- 🔧 Tomorrow: Decide whether to remove the buttons that aren’t clickable in the app wireframe, connect them to actual functionality, or revise them.
 
 </details>
 
@@ -188,6 +189,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
   - Worked on setting a party as public or private and adding friends to it in the wireframe (P9).
   - Created the event AI matching tab in the wireframe (P9).
   - Organized the terms the frontend and backend use for feature elements.
+- 🔧 Tomorrow: 
 
 </details>
 
@@ -235,9 +237,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 🔧 Tomorrow: Review and merge the P8 pull requests.
 
 **함재현**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Reviewed the changes and risks in the P06 spec PR (#49).
+- 🔧 Tomorrow: Re-review the updated #49 and review the P06 ticket PRs that follow.
+- 💬 Issues: The P06 rewrite leaves no clear owner for the timetable and Private Event server APIs. The P07 and P08 specs need to be aligned with it.
 
 </details>
 
@@ -260,9 +262,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 🔧 Tomorrow: Connect the app to the servers and start the remaining tasks, P12 to P20.
 
 **함재현**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Built P06-07 (Android Kakao map module), opened #56 and merged it. Set up the Android emulator to run the app. Reviewed #49 again, plus #50–#52 and the P06-04–06 PRs, and merged #50 and #51.
+- 🔧 Tomorrow: Build P06-11 (iOS Kakao map module), P06-12 (server connection and Google sign-in).
 
 </details>
 
@@ -286,9 +287,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 🔧 Tomorrow: Draft the slides for the TA meeting and continue testing the open pull requests.
 
 **함재현**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Built P06-11 and tested it on the iOS simulator and my own iPhone. Fixed four items from the #64 review (Kakao logo visibility, scene plugin, Podfile check error, queuing requests before the app is ready) and pushed them. Built P06-12 (server connection and Google sign-in) and pushed it so a teammate could take it over.
+- 🔧 Tomorrow: Review open PRs (#70, #71) and test the development branch on real devices.
 
 </details>
 
@@ -309,9 +309,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 🔧 Tomorrow: Merge the open pull requests and study how to answer the TA's feedback.
 
 **함재현**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Reviewed #70 and #71. Built the development branch on a real Android phone and an iPhone and tested it.
+- 🔧 Tomorrow: Pull the latest 1.0/main and turn the usability problems found during testing into a spec.
 
 </details>
 
@@ -340,9 +339,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: The project needs an AI feature that clearly shows technical depth, but it is hard to come up with one.
 
 **함재현**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Ran a grilling session on the usability fixes, which produced the P27 spec and 9 tickets. Started building them on 1.0/P27-usage-fixes and finished P27-01 and P27-08.
+- 🔧 Tomorrow: Finish the remaining P27 tickets and open the PR. Build iteration-1 demo and test app usabilities.
+- 💬 Issues: Running tests in parallel across agents overloaded the Mac and forced a hard restart. I turned off iCloud sync, which was the cause, and capped how many tests run at once.
 
 </details>
 
@@ -365,7 +364,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **함재현**
-- ✅ Today:
+- ✅ Today: Built P27-02–07 and P27-09, applied the fixes from code review, and opened PR #74. Reviewed the risks in #74 and wrote a summary of its test, backend and API changes.
 - 🔧 Tomorrow:
 - 💬 Issues:
 
