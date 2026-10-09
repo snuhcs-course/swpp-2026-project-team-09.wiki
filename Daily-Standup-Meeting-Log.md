@@ -409,8 +409,14 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **김태현**
 - ✅ Today:
+  - Reviewed the documents to be submitted.
+  - Attended the Iteration 1 review meeting, wrote up the meeting notes and updated the wiki.
 - 🔧 Tomorrow:
+  - Attend the Iteration 2 kickoff meeting.
+  - Write and refine the spec.
 - 💬 Issues:
+  - A rule for leaving comments in the code needs to be added from now on.
+  - Prompts need to be recorded on the wiki as we go.
 
 **안진영**
 - ✅ Today:
