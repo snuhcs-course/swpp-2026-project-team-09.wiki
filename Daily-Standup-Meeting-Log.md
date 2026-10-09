@@ -118,9 +118,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 🔧 Tomorrow: Refine the P7 spec against the real sources, then start implementing it.
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Revised the wireframe (P9).
+- 🔧 Tomorrow: Add the Party screens and the loading screen to the wireframe (P9).
+- 💬 Issues: None
 
 **윤유상 (PM)**
 - ✅ Today:
@@ -275,9 +275,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 🔧 Tomorrow: Set up the demo environment (servers and builds) for the TA meeting and run the flows end to end.
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Finished the main screen of P6: markers, cards and the route ([#61](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/61)) and the lists and controls around the map ([#62](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/62)), and reviewed the Android map module ([#56](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/56)).
+- 🔧 Tomorrow: Present at the TA meeting and make the Android demo build.
+- 💬 Issues: CI on 1.0/Main failed after #56 and #59 were both merged; the fix went in with #61.
 
 **윤유상 (PM)**
 - ✅ Today:
@@ -300,9 +300,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 🔧 Tomorrow: Review the TA meeting feedback, propose ideas, and finish the draft of the AI Collaboration Report.
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Presented at the TA meeting and made the Android demo build.
+- 🔧 Tomorrow: Prepare the wireframe materials for submission.
+- 💬 Issues: None
 
 **윤유상 (PM)**
 - ✅ Today: Drafted the slides for the TA meeting.
@@ -327,9 +327,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
   - Attend the Iteration 1 review meeting and write up the meeting notes.
 
 **안진영**
-- ✅ Today:
+- ✅ Today: Prepared the wireframe materials for submission.
 - 🔧 Tomorrow:
-- 💬 Issues:
+- 💬 Issues: None
 
 **윤유상 (PM)**
 - ✅ Today:
