@@ -134,17 +134,24 @@ To settle by the mid-iteration check-in.
 <details>
 <summary><b>🏁 Iteration review (2026-10-09)</b></summary>
 
-**Agenda:**
+**Agenda:** Close Iteration 1 and talk about the direction of Iteration 2.
 
-**Attendees:**
+**Attendees:** 김태현, 안진영, 윤유상, 함재현
 
 #### 📌 Decisions
 
+1. **Closing Iteration 1:** After this meeting, only today's daily standup and this meeting log remain.
+2. **Next meeting:** The Iteration 2 kickoff is on 2026-10-10 at 13:00.
+
 #### 🗣️ Discussion
 
-#### 📋 Action items
+- **AI in Iteration 2:** Iteration 2 brings in AI, and the team needs criteria to evaluate it. A benchmark would record which model and which prompt gave which score, so that the choices rest on evidence.
+- **Testing document:** The testing plan is written from the start of the iteration, not at its end.
+- **Server:** The servers should be deployed. Checking the app against servers that run locally is getting hard.
+- **Main feature:** The app has many small features and needs one main feature that ties them together.
 
-| Owner | Action | Due |
-|---|---|---|
+#### ❓ Open questions
+
+1. **Main feature:** What the main feature is. The team thinks it through and prepares to get the TA's feedback once more next week.
 
 </details>
