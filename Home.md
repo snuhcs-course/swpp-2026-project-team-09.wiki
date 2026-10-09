@@ -8,10 +8,10 @@ SNU Now is an AI-powered social map for SNU's Gwanak campus. Students use the ma
 
 | Document | Status |
 |---|---|
-| [00. Project Proposal](00.-Project-Proposal) | Published (revised proposal, 2026-09-25) |
-| [01. Requirements and Specifications](01.-Requirements-and-Specifications) | Draft 0.1 (2026-09-28) |
-| [02. Design Documentation](02.-Design-Documentation) | Draft 0.1 (2026-09-28) |
-| [03. AI Collaboration Report – Iteration 1](AI-Collaboration-Report-–-Iteration-1) | Published (2026-10-09), with the [Iteration 1 – Prompt Log](Iteration-1-–-Prompt-Log) |
+| [Project Proposal](Project-Proposal) | Published (revised proposal, 2026-09-25) |
+| [Requirements and Specifications](Requirements-and-Specifications) | Draft 0.1 (2026-09-28) |
+| [Design Documentation](Design-Documentation) | Draft 0.1 (2026-09-28) |
+| [AI Collaboration Report – Iteration 1](AI-Collaboration-Report-–-Iteration-1) | Published (2026-10-09), with the [Iteration 1 – Prompt Log](Iteration-1-–-Prompt-Log) |
 | Testing Documentation | Planned for Iteration 1 |
 | [Daily Standup Meeting Log](Daily-Standup-Meeting-Log) | Started (2026-09-28) |
 | [Team Meeting Log](Team-Meeting-Log) | Started (2026-09-28) |
