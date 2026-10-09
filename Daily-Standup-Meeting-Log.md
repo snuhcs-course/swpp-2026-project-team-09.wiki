@@ -208,7 +208,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
   - Worked on setting a party as public or private and adding friends to it in the wireframe (P9).
   - Created the event AI matching tab in the wireframe (P9).
   - Organized the terms the frontend and backend use for feature elements.
-- 🔧 Tomorrow:
+- 🔧 Tomorrow: Work out the scope of P06 and what work the finished wireframe calls for.
 - 💬 Issues:
 
 </details>
@@ -408,8 +408,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **함재현**
-- ✅ Today: Built P27-02–07 and P27-09, applied the fixes from code review, and opened PR [#74](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/74). Reviewed the risks in [#74](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/74) and wrote a summary of its test, backend and API changes.
-- 🔧 Tomorrow:
+- ✅ Today: Built P27-02–07 and P27-09, applied the fixes from code review, and opened PR [#74](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/74). Reviewed the risks in [#74](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/74) and wrote a summary of its test, backend and API changes. Built a demo with the fixes and used it on real phones, recorded a live demo video, and updated the README for the Iteration 1 demo.
+- 🔧 Tomorrow: Discuss the direction and scope of the Iteration 2 implementation with the team to start Iteration 2, and think about where to take novelty and technical depth.
 - 💬 Issues:
 
 </details>
