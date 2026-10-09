@@ -141,8 +141,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **함재현**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Refined the wireframe's main map, bottom navigation and login screen, and added the Today's Footprints replay animation (P09).
+- 🔧 Tomorrow: Work out how to bring the wireframe into the project: share it as an artifact link, or add it to the repository as code.
 - 💬 Issues:
 
 </details>
@@ -234,8 +234,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: Building outlines from OpenStreetMap did not line up well with Kakao Map, so P07-06 switched to the national map. Finding and adopting it took longer than planned.
 
 **함재현**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Thought through the scope of P06 and, based on the finished wireframe, what work it should include.
+- 🔧 Tomorrow: Review the P06 spec and tickets.
 - 💬 Issues:
 
 </details>
