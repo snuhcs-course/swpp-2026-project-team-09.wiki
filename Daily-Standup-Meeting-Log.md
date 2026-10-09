@@ -99,8 +99,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - ✅ Today:
   - Revised the wireframe, editing, removing and adding parts of it (P9).
   - Thought through features beyond the proposal that would be good to have, including ideas 안진영 and 함재현 had discussed earlier, and worked out their interfaces and how to implement them.
-- 🔧 Tomorrow:
-- 💬 Issues:
+- 🔧 Tomorrow: Continue the wireframe (P9).
+- 💬 Issues: None
 
 **윤유상 (PM)**
 - ✅ Today: Implemented and reviewed most of the remaining P4 tickets.
@@ -129,7 +129,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **안진영**
 - ✅ Today: Revised the wireframe (P9).
 - 🔧 Tomorrow: Add the Party screens and the loading screen to the wireframe (P9).
-- 💬 Issues:
+- 💬 Issues: None
 
 **윤유상 (PM)**
 - ✅ Today:
@@ -161,8 +161,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - ✅ Today:
   - Added to the wireframe (P9): tabs for public parties and personal meetups; creating, editing and deleting parties and party recruitment posts; a loading screen; and more.
   - Updated the wireframe so that almost every button leads to its function or screen.
-- 🔧 Tomorrow:
-- 💬 Issues:
+- 🔧 Tomorrow: Continue the wireframe (P9).
+- 💬 Issues: None
 
 **윤유상 (PM)**
 - ✅ Today:
@@ -195,8 +195,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
   - Worked on setting a party as public or private and adding friends to it in the wireframe (P9).
   - Created the event AI matching tab in the wireframe (P9).
   - Organized the terms the frontend and backend use for feature elements.
-- 🔧 Tomorrow:
-- 💬 Issues:
+- 🔧 Tomorrow: Start planning the frontend (P6).
+- 💬 Issues: None
 
 **윤유상 (PM)**
 - ✅ Today:
@@ -225,8 +225,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **안진영**
 - ✅ Today: Read the repository and the wireframes, and wrote the first spec and tickets for P6 ([#33](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/33)).
-- 🔧 Tomorrow:
-- 💬 Issues:
+- 🔧 Tomorrow: Settle the scope of P6.
+- 💬 Issues: None
 
 **윤유상 (PM)**
 - ✅ Today:
@@ -254,8 +254,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **안진영**
 - ✅ Today: After the mid-iteration check-in (P10), reduced P6 to the login and map screens with mock data first, and rewrote its spec into 12 tickets ([#49](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/49)).
-- 🔧 Tomorrow:
-- 💬 Issues:
+- 🔧 Tomorrow: Start implementing P6.
+- 💬 Issues: The first plan for P6 was too large, so the first attempt (#33, #34) was closed and implementation started a day late.
 
 **윤유상 (PM)**
 - ✅ Today:
@@ -286,8 +286,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **안진영**
 - ✅ Today: Implemented P6 tickets 1 to 6 on mock data: the wireframes' design system ported to the app, the mock API client, and the loading, login, onboarding and map-component screens (#50–#55).
-- 🔧 Tomorrow:
-- 💬 Issues:
+- 🔧 Tomorrow: Continue the P6 screens.
+- 💬 Issues: Google sign-in could not be checked on a device yet: it needs an Android build and a registered client.
 
 **윤유상 (PM)**
 - ✅ Today:
@@ -352,7 +352,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **안진영**
 - ✅ Today: Presented at the TA meeting and made the Android demo build.
 - 🔧 Tomorrow: Prepare the wireframe materials for submission.
-- 💬 Issues:
+- 💬 Issues: None
 
 **윤유상 (PM)**
 - ✅ Today: Drafted the slides for the TA meeting.
@@ -383,8 +383,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **안진영**
 - ✅ Today: Prepared the wireframe materials for submission.
-- 🔧 Tomorrow:
-- 💬 Issues:
+- 🔧 Tomorrow: Wrap up Iteration 1.
+- 💬 Issues: None
 
 **윤유상 (PM)**
 - ✅ Today:
@@ -419,9 +419,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
   - Prompts need to be recorded on the wiki as we go.
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Wrapped up Iteration 1.
+- 🔧 Tomorrow: Plan Iteration 2.
+- 💬 Issues: None
 
 **윤유상 (PM)**
 - ✅ Today:
