@@ -264,8 +264,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **함재현**
-- ✅ Today: Reviewed the changes and risks in the P06 spec PR (#49).
-- 🔧 Tomorrow: Re-review the updated #49 and review the P06 ticket PRs that follow.
+- ✅ Today: Reviewed the changes and risks in the P06 spec PR ([#49](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/49)).
+- 🔧 Tomorrow: Re-review the updated [#49](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/49) and review the P06 ticket PRs that follow.
 - 💬 Issues: The P06 rewrite leaves no clear owner for the timetable and Private Event server APIs. The P07 and P08 specs need to be aligned with it.
 
 </details>
@@ -293,7 +293,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **함재현**
-- ✅ Today: Built P06-07 (Android Kakao map module), opened #56 and merged it. Set up the Android emulator to run the app. Reviewed #49 again, plus #50–#52 and the P06-04–06 PRs, and merged #50 and #51.
+- ✅ Today: Built P06-07 (Android Kakao map module), opened [#56](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/56) and merged it. Set up the Android emulator to run the app. Reviewed [#49](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/49) again, plus [#50](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/50)–[#52](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/52) and the P06-04–06 PRs, and merged [#50](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/50) and [#51](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/51).
 - 🔧 Tomorrow: Build P06-11 (iOS Kakao map module), P06-12 (server connection and Google sign-in).
 - 💬 Issues:
 
@@ -321,8 +321,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **함재현**
-- ✅ Today: Built P06-11 and tested it on the iOS simulator and my own iPhone. Fixed four items from the #64 review (Kakao logo visibility, scene plugin, Podfile check error, queuing requests before the app is ready) and pushed them. Built P06-12 (server connection and Google sign-in) and pushed it so a teammate could take it over.
-- 🔧 Tomorrow: Review open PRs (#70, #71) and test the development branch on real devices.
+- ✅ Today: Built P06-11 and tested it on the iOS simulator and my own iPhone. Fixed four items from the [#64](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/64) review (Kakao logo visibility, scene plugin, Podfile check error, queuing requests before the app is ready) and pushed them. Built P06-12 (server connection and Google sign-in) and pushed it so a teammate could take it over.
+- 🔧 Tomorrow: Review open PRs ([#70](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/70), [#71](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/71)) and test the development branch on real devices.
 - 💬 Issues:
 
 </details>
@@ -346,7 +346,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **함재현**
-- ✅ Today: Reviewed #70 and #71. Built the development branch on a real Android phone and an iPhone and tested it.
+- ✅ Today: Reviewed [#70](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/70) and [#71](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/71). Built the development branch on a real Android phone and an iPhone and tested it.
 - 🔧 Tomorrow: Pull the latest 1.0/main and turn the usability problems found during testing into a spec.
 - 💬 Issues:
 
@@ -403,7 +403,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **함재현**
-- ✅ Today: Built P27-02–07 and P27-09, applied the fixes from code review, and opened PR #74. Reviewed the risks in #74 and wrote a summary of its test, backend and API changes.
+- ✅ Today: Built P27-02–07 and P27-09, applied the fixes from code review, and opened PR [#74](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/74). Reviewed the risks in [#74](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/74) and wrote a summary of its test, backend and API changes.
 - 🔧 Tomorrow:
 - 💬 Issues:
 
