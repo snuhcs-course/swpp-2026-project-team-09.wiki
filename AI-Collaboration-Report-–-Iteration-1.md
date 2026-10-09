@@ -24,7 +24,7 @@ Outside this flow, Claude Design made the wireframes and design system, ported i
 
 ## 2. Prompt History
 
-- [윤유상, 09-28, [#3](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/3)] "/implement .scratch/iteration-1/P04-repo-setup/issues/13-mobile-app-placeholder.md - /karp 스킬을 따라 작업해줘. …"
+- [윤유상, 09-28, [#3](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/3)] "/implement .scratch/iteration-1/P04-repo-setup/issues/13-mobile-app-placeholder.md - /karpathy-guidelines 스킬을 따라 작업해줘. …"
 - [김태현, 09-28, [Wiki](Team-Meeting-Log)] "… (slack 파일 링크) 이게 미팅로그거든? 이거 기반으로 채워봐. …"
 - [안진영, 10-05, [#53](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/53)] "로그인페이지는 다시 만들어야할거같아. … 도메인이@snu.ac.kr 인지 확인하고 아니면 저 로그인 실패했단 문구가 뜨도록 해야해. …"
 - [함재현, 10-08, [#74](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/74)] "/ask-matt p27에 있는 모든 티켓 한 번의 프롬프트로 구현시키고 싶고, …"

@@ -15,7 +15,7 @@ Prompts sent to Claude Code during Iteration 1 (2026-09-28 ~ 2026-10-09), quoted
 ## Implementation and design
 
 - [09-28] "/implement .scratch/iteration-1/P04-repo-setup/issues/13-mobile-app-placeholder.md
-  - /karp 스킬을 따라 작업해줘.
+  - /karpathy-guidelines 스킬을 따라 작업해줘.
   - 1.0/P04-repo-setup 최신에서 1.0/P04-13-mobile-app-placeholder 브랜치를 만들어 작업해.
   - oxlint/Prettier/pnpm 버전은 main server(01, PR #2) 설정을 기준으로 맞춰줘.
   - 개발 서버를 띄운 뒤 Android 에뮬레이터에서 placeholder 화면이 보이는지 확인해줘. SDK는 ~/Library/Android/sdk에 있고 adb/emulator가 PATH에 없으니 ANDROID_HOME을 잡아서 써. AVD는 Medium_Phone_API_36.
