@@ -2,7 +2,7 @@
 
 The full prompt log behind the [AI Collaboration Report – Iteration 1](AI-Collaboration-Report-–-Iteration-1).
 
-Prompts sent to Claude Code during Iteration 1 (2026-09-28 ~ 2026-10-11), quoted verbatim and grouped by purpose. Within each group, entries are in date order.
+Prompts sent to Claude Code during Iteration 1 (2026-09-28 ~ 2026-10-09), quoted verbatim and grouped by purpose. Within each group, entries are in date order.
 
 ## Spec, scoping and working rules
 
@@ -15,12 +15,13 @@ Prompts sent to Claude Code during Iteration 1 (2026-09-28 ~ 2026-10-11), quoted
 ## Implementation and design
 
 - [09-28] "/implement .scratch/iteration-1/P04-repo-setup/issues/13-mobile-app-placeholder.md
-  - /karpathy-guidelines 스킬을 따라 작업해줘.
+  - /karp 스킬을 따라 작업해줘.
   - 1.0/P04-repo-setup 최신에서 1.0/P04-13-mobile-app-placeholder 브랜치를 만들어 작업해.
   - oxlint/Prettier/pnpm 버전은 main server(01, PR #2) 설정을 기준으로 맞춰줘.
   - 개발 서버를 띄운 뒤 Android 에뮬레이터에서 placeholder 화면이 보이는지 확인해줘. SDK는 ~/Library/Android/sdk에 있고 adb/emulator가 PATH에 없으니 ANDROID_HOME을 잡아서 써. AVD는 Medium_Phone_API_36.
   - 끝나면 PR 템플릿대로 base를 1.0/P04-repo-setup으로 PR을 열고, 머지하지 말고 리뷰 대기 상태로 둬."
-- [10-05] (/implement) "P06 1번 티켓. 닫은 PR #34의 디자인 시스템 코드를 가져와서 시작해. 새 티켓에 맞게 안 쓰는 컴포넌트는 빼고 빠진 건 추가하고, 웹 스크린샷을 찍어서 디자인 시스템 미리보기와 비교해서 다른 곳을 고쳐."
+- [10-04] (first run of P06 ticket 01; its pull requests #33 and #34 were closed unmerged) "p06 1번 티켓 구현해줘. 이미 정해둔 디자인시스템이 (artifact link)"
+- [10-05] "/implement P06 1번 티켓. 닫은 PR #34의 디자인 시스템 코드를 가져와서 시작해. 새 티켓에 맞게 안 쓰는 컴포넌트는 빼고 빠진 건 추가하고, 웹 스크린샷을 찍어서 디자인 시스템 미리보기와 비교해서 고쳐."
 - [10-05] "로그인페이지는 다시 만들어야할거같아. 1. 서울대를 눌렀을때 google 로 로그인하는 내가 준 [Image #5] 사진처럼 떠야하고 눌러서 로그인했을때 도메인이@snu.ac.kr 인지 확인하고 아니면 저 로그인 실패했단 문구가 뜨도록 해야해. 2. 약관 동의는 완전 로그인 끝나고 메인페이지 넘어가기전에 처음 한번만 뜨는걸로 해. 3. 와이어프레임이 아티팩트가 왜 맥북에서 볼때랑 윈도우에서 볼때랑 다른지 모르겠는데 맥북에서 보면 마크 주변에 일렁거리는 원형 이펙트와 마스코트가 있고, 저 서울대 주변 이펙트가 오른쪽에 잘린것처럼보이지 않도록 되어있어. 이부분 수정해야해"
 - [10-06] (orchestration of the remaining P12–P20 tickets)
   "\#\# 목표
@@ -87,4 +88,4 @@ Prompts sent to Claude Code during Iteration 1 (2026-09-28 ~ 2026-10-11), quoted
 
 ## Documentation
 
-- [09-28] (wiki session) "Daily standup meeting log를 살짝 수정할거야, 일단 지금은 매일매일의 로그만 남기게 되어있잖아? [링크] 여기서 schedule을 보면 team meeting이 iter마다 kickoff, mid-iteration, review 이렇게 세번이 기본적으로 잡혀있지? 이 세 항목도 각 iter마다 미팅로그를 만들어서 해당 문서에 추가할거야, 적당히 너가 틀을 만들어놓고 iter1의 kickoff meeting은 [링크] 이게 미팅로그거든? 이거 기반으로 채워봐. 주의할 점은 미팅로그지 자세한 스펙 설명, 등등.. 불필요한 데이터는 다 버려도 돼, 실제로 회의를 통해 결정한 것들, 알아야 하는 것들, 얘기를 나눈 것들에 대한 정보를 작성해줘. 푸쉬는 하지말고 일단 작성만 해"
+- [09-28] (wiki session) "Daily standup meeting log를 살짝 수정할거야, 일단 지금은 매일매일의 로그만 남기게 되어있잖아? [링크] 여기서 schedule을 보면 team meeting이 iter마다 kickoff, mid-iteration, review 이렇게 세번이 기본적으로 잡혀있지? 이 세 항목도 각 iter마다 미팅로그를 만들어서 해당 문서에 추가할거야, 적당히 너가 틀을 만들어놓고 iter1의 kickoff meeting은 (slack 파일 링크) 이게 미팅로그거든? 이거 기반으로 채워봐. 주의할 점은 미팅로그지 자세한 스펙 설명, 등등.. 불필요한 데이터는 다 버려도 돼, 실제로 회의를 통해 결정한 것들, 알아야 하는 것들, 얘기를 나눈 것들에 대한 정보를 작성해줘. 푸쉬는 하지말고 일단 작성만 해"
