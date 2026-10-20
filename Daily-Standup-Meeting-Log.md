@@ -455,8 +455,10 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **김태현**
 - ✅ Today:
+  - Attended the Iteration 2 kickoff meeting (P1).
+  - Received the access details for the CPU and GPU servers.
 - 🔧 Tomorrow:
-- 💬 Issues:
+- 💬 Issues: It is still unclear how we will build enough technical depth into the project.
 
 **안진영 (PM)**
 - ✅ Today: Attended the Iteration 2 kickoff meeting (P1).
@@ -481,8 +483,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-10-11 (Sun)</b></summary>
 
 **김태현**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: None
+- 🔧 Tomorrow: None
 - 💬 Issues:
 
 **안진영 (PM)**
@@ -506,8 +508,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-10-12 (Mon)</b></summary>
 
 **김태현**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: None
+- 🔧 Tomorrow: None
 - 💬 Issues:
 
 **안진영 (PM)**
@@ -534,8 +536,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-10-13 (Tue)</b></summary>
 
 **김태현**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: None
+- 🔧 Tomorrow: None
 - 💬 Issues:
 
 **안진영 (PM)**
@@ -559,8 +561,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-10-14 (Wed)</b></summary>
 
 **김태현**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: None
+- 🔧 Tomorrow: None
 - 💬 Issues:
 
 **안진영 (PM)**
@@ -584,8 +586,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-10-15 (Thu)</b></summary>
 
 **김태현**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: None
+- 🔧 Tomorrow: None
 - 💬 Issues:
 
 **안진영 (PM)**
@@ -609,8 +611,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-10-16 (Fri)</b></summary>
 
 **김태현**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Checked the specs and status of the CPU server.
+- 🔧 Tomorrow: Write the Dev Server deployment spec and build the deployment (P04-05).
 - 💬 Issues:
 
 **안진영 (PM)**
@@ -635,8 +637,10 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **김태현**
 - ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+  - Wrote the Dev Server deployment spec ([#78](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/78)) and built the deployment ([#82](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/82)) (P04-05).
+  - Fixed the Sub Quest tests that failed once their day had passed ([#79](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/79)).
+- 🔧 Tomorrow: Apply the review round of [#82](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/82) (P04-05).
+- 💬 Issues: Even port 80 of the server cannot be reached from off campus.
 
 **안진영 (PM)**
 - ✅ Today: Wrote the P6 spec and tickets ([#81](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/81)) and finished P06-01, 02, 07; wrote the P13 spec and tickets ([#88](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/88)) and finished P13-03.
@@ -663,8 +667,10 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-10-18 (Sun)</b></summary>
 
 **김태현**
-- ✅ Today:
+- ✅ Today: Applied the review round of [#82](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/82) (P04-05).
 - 🔧 Tomorrow:
+  - Go to campus, connect to the server and check that the deployment works.
+  - Publish the deployed version as a GitHub release.
 - 💬 Issues:
 
 **안진영 (PM)**
@@ -693,7 +699,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **김태현**
 - ✅ Today:
-- 🔧 Tomorrow:
+  - Went to campus, connected to the server and checked that the deployment works.
+  - Published the deployed version as a GitHub release ([dev-2026-10-19](https://github.com/snuhcs-course/swpp-2026-project-team-09/releases/tag/dev-2026-10-19)).
+- 🔧 Tomorrow: None
 - 💬 Issues:
 
 **안진영 (PM)**
@@ -720,7 +728,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-10-20 (Tue)</b></summary>
 
 **김태현**
-- ✅ Today:
+- ✅ Today: None
 - 🔧 Tomorrow:
 - 💬 Issues:
 
