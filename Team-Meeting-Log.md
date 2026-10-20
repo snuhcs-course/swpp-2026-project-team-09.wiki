@@ -161,26 +161,36 @@ To settle by the mid-iteration check-in.
 <details>
 <summary><b>🚀 Kickoff meeting (2026-10-10)</b></summary>
 
-**Agenda:**
+**Agenda:** Agree on the Iteration 2 goal, the roadmap, the way of working and the technical setup.
 
-**Attendees:**
+**Attendees:** 김태현, 안진영, 윤유상, 함재현
 
 #### 📌 Decisions
 
-1. **Topic:**
+1. **Iteration 2 goal:** build the AI assistant, strengthen testing, set up CI/CD and run the backend on the Dev server. Until now the servers ran locally for debugging.
+2. **Meetup retired:** the Meetup and the private Party overlapped. The Meetup is removed and its endpoint now makes a private Party, so networking keeps only public and private Parties.
+3. **AI party matching dropped:** it is removed from the scope.
+4. **Mocks replaced:** the features that run on the wireframe mocks are implemented for real. All logic lives in the backend, and the app only sends requests.
 
 #### 🗣️ Discussion
 
-- **Topic:**
-
-#### ❓ Open questions
-
-1. **Topic:**
+- **Testing:** tests already exist, but they are strengthened in this iteration.
+- **Why AI party matching was dropped:** it blurred the core experience, which is either friends meeting while sharing their locations or AI matching strangers, and the app should be about one of them. The scope was also too wide, and the matching is hard to evaluate.
+- **Where the logic lives:** the team chose between writing the logic in the app and only sending requests to the backend, or the reverse, and decided to keep all logic in the backend.
 
 #### 📋 Action items
 
 | Owner | Action | Due |
 |---|---|---|
+| 안진영 | Write the Iteration 2 specs (P2) | 10-11 |
+| 김태현 | Build and test workflow, and deploy to the Dev server (P3, P5) | 10-15 |
+| 윤유상 | Connect the backend to the server (P4) | 10-14 |
+| 안진영 | Party and Quest UI (P6) | 10-17 |
+| 안진영, 함재현 | Timetable OCR (P13) | 10-18 |
+| 함재현 | AI activity chat (P7), personal events (P8) | 10-17 |
+| 안진영, 윤유상, 김태현 | Unit, integration and end-to-end tests (P9–P11) | 10-17 |
+| 윤유상, 김태현 | Cache updates and notifications (P12) | 10-18 |
+| 안진영 | Run the mid-iteration check-in (P14) | 10-18 |
 
 </details>
 
