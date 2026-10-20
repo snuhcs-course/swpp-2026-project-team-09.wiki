@@ -496,8 +496,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **함재현**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Organized and refined the materials on technical depth and novelty for the mid-iteration meeting.
+- 🔧 Tomorrow: Discuss the direction of Iteration 2 at the mid-iteration meeting.
 - 💬 Issues:
 
 </details>
