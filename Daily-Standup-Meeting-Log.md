@@ -459,9 +459,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Attended the Iteration 2 kickoff meeting (P1).
+- 🔧 Tomorrow: Write the specs for the Iteration 2 tasks (P2).
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -484,9 +484,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Wrote the specs for the Iteration 2 tasks (P2).
+- 🔧 Tomorrow: Update the wireframes for the new features.
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -509,9 +509,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Updated the wireframes for the new Iteration 2 features.
+- 🔧 Tomorrow: None
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -534,9 +534,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: None
+- 🔧 Tomorrow: None
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -559,9 +559,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: None
+- 🔧 Tomorrow: Research the AI agent system and the OCR pipeline.
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -584,9 +584,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Researched the AI agent system and checked a pipeline for timetable OCR.
+- 🔧 Tomorrow: None
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -609,9 +609,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: None
+- 🔧 Tomorrow: Write the P6 and P13 specs and start their tickets.
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -634,9 +634,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Wrote the P6 spec and tickets ([#81](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/81)) and finished P06-01, 02, 07; wrote the P13 spec and tickets ([#88](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/88)) and finished P13-03.
+- 🔧 Tomorrow: Finish the remaining P6 and P13 tickets.
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -659,9 +659,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Finished P06-03~06, P06-08 and P13-01, 02, 04; P6 and P13 are done.
+- 🔧 Tomorrow: Build the Android APK and prepare the midterm presentation (P15).
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -684,9 +684,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Built the Android APK, drafted the midterm presentation (P15), and recorded the agent hours and tokens of P6 and P13.
+- 🔧 Tomorrow: Revise the midterm presentation.
+- 💬 Issues: The APK cannot reach the Dev server from off campus.
 
 **윤유상**
 - ✅ Today:
@@ -709,9 +709,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Revised the midterm presentation (P15) and added the Iteration 2 section to this log.
+- 🔧 Tomorrow: Give the midterm presentation (P16).
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
