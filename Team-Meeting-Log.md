@@ -155,3 +155,83 @@ To settle by the mid-iteration check-in.
 1. **Main feature:** What the main feature is. The team thinks it through and prepares to get the TA's feedback once more next week.
 
 </details>
+
+## Iteration 2: AI Features and Integration (2026-10-10 – 2026-10-23, PM: 안진영)
+
+<details>
+<summary><b>🚀 Kickoff meeting (2026-10-10)</b></summary>
+
+**Agenda:**
+
+**Attendees:**
+
+#### 📌 Decisions
+
+1. **Topic:**
+
+#### 🗣️ Discussion
+
+- **Topic:**
+
+#### ❓ Open questions
+
+1. **Topic:**
+
+#### 📋 Action items
+
+| Owner | Action | Due |
+|---|---|---|
+
+</details>
+
+<details>
+<summary><b>🔍 Mid-iteration check-in (2026-10-18)</b></summary>
+
+**Agenda:**
+
+**Attendees:**
+
+#### 📌 Decisions
+
+1. **Topic:**
+
+#### 🗣️ Discussion
+
+- **Topic:**
+
+#### ❓ Open questions
+
+1. **Topic:**
+
+#### 📋 Action items
+
+| Owner | Action | Due |
+|---|---|---|
+
+</details>
+
+<details>
+<summary><b>🏁 Iteration review (2026-10-23)</b></summary>
+
+**Agenda:**
+
+**Attendees:**
+
+#### 📌 Decisions
+
+1. **Topic:**
+
+#### 🗣️ Discussion
+
+- **Topic:**
+
+#### ❓ Open questions
+
+1. **Topic:**
+
+#### 📋 Action items
+
+| Owner | Action | Due |
+|---|---|---|
+
+</details>
