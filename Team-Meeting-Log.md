@@ -178,6 +178,11 @@ To settle by the mid-iteration check-in.
 - **Why AI party matching was dropped:** it blurred the core experience, which is either friends meeting while sharing their locations or AI matching strangers, and the app should be about one of them. The scope was also too wide, and the matching is hard to evaluate.
 - **Where the logic lives:** the team chose between writing the logic in the app and only sending requests to the backend, or the reverse, and decided to keep all logic in the backend.
 
+#### ❓ Open questions
+
+1. **AI backbone:** which model and framework the AI assistant is built on.
+2. **Evaluation:** how to evaluate the AI assistant.
+
 #### 📋 Action items
 
 | Owner | Action | Due |
