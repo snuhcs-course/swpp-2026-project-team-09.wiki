@@ -202,26 +202,39 @@ To settle by the mid-iteration check-in.
 <details>
 <summary><b>🔍 Mid-iteration check-in (2026-10-18)</b></summary>
 
-**Agenda:**
+**Agenda:** Check the progress, find a way past the server issues that slow development down, and prepare the midterm presentation.
 
-**Attendees:**
+**Attendees:** 김태현, 안진영, 윤유상, 함재현
 
 #### 📌 Decisions
 
-1. **Topic:**
+1. **AI backbone:** the AI assistant runs on Claude Haiku 5.5.
+2. **Evaluation:** how to evaluate the AI assistant is decided after the midterm presentation.
+3. **Timetable OCR:** its accuracy is improved again in the usage fixes (P20).
+4. **Server and builds:** after the midterm presentation, the team tries moving the Dev server to AWS and adding OTA updates, so that a merged feature reaches a phone without a new build.
 
 #### 🗣️ Discussion
 
-- **Topic:**
+- **Progress:** P6, P7, P8 and P13 are implemented, and the AI assistant was confirmed to work.
+- **Timetable OCR:** it fails on a fair number of screenshots.
+- **Server:** the school server blocks connections from outside the campus network, which is the biggest bottleneck in development.
+- **Builds:** every build takes long, so checking a merged feature on a phone is slow. Moving the server to AWS and adding OTA updates came up as the answer.
 
 #### ❓ Open questions
 
-1. **Topic:**
+1. **OCR accuracy:** how to raise the accuracy of the timetable OCR.
+2. **Tool-call limit:** the AI assistant fails fairly often when it hits the limit on tool calls. How to solve this.
 
 #### 📋 Action items
 
 | Owner | Action | Due |
 |---|---|---|
+| 안진영 | Prepare the midterm presentation (P15) | 10-19 |
+| All | Midterm presentation (P16) | 10-21 |
+| 김태현 | Move the Dev server to AWS and add OTA updates | After 10-21 |
+| 함재현 | Improve the timetable OCR in the usage fixes (P20) | 10-22 |
+| 함재현 | Fix the AI assistant's failures on the tool-call limit | 10-22 |
+| 안진영, 함재현 | Decide how to evaluate the AI assistant (P19) | 10-22 |
 
 </details>
 
