@@ -745,8 +745,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **함재현**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Worked out how to improve the P07 chat's structure: carry a short summary of each turn's tool calls into the next turn, log the tools it calls, ask back when a request is ambiguous, and measure its accuracy with an evaluation harness.
+- 🔧 Tomorrow: Turn the improvements and the evaluation harness into a spec and tickets.
+- 💬 Issues: None
 
 </details>
