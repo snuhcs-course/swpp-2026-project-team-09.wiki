@@ -498,8 +498,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **함재현**
-- ✅ Today: Organized and refined the materials on technical depth and novelty for the mid-iteration meeting.
-- 🔧 Tomorrow: Discuss the direction of Iteration 2 at the mid-iteration meeting.
+- ✅ Today: Organized and refined the materials on technical depth and novelty for the meeting on the project's direction.
+- 🔧 Tomorrow: Discuss the direction of Iteration 2 at the meeting.
 - 💬 Issues:
 
 </details>
@@ -526,7 +526,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - ✅ Today:
   - Extended "make a Quest in one sentence" so the AI can also edit, find and join Parties through the backend. Listed what the AI can and cannot do and what the server must handle.
   - Checked whether voice input is feasible (STT → LLM → our own tools). Proposed a harness for it, with accuracy and prompt-injection safety as the metrics.
-  - Combined the ideas into one theme, "a campus Assistant that makes plans", with its test plan and metrics, and wrote it up as a mid-iteration summary.
+  - Combined the ideas into one theme, "a campus Assistant that makes plans", with its test plan and metrics, and wrote it up as a summary for the meeting.
 - 🔧 Tomorrow: Turn the Assistant theme into a P07 spec.
 - 💬 Issues:
 
