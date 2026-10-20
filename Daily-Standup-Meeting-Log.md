@@ -680,9 +680,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **함재현**
 - ✅ Today:
   - Implemented and merged P07-01 to 08: the chat sheet with menus and small talk ([#84](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/84), [#87](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/87)), keeping the conversation and failing safely ([#90](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/90)), the shuttle ([#97](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/97)), finding Global Events ([#101](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/101)) and recruiting Quests ([#102](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/102)), proposing and making Parties ([#103](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/103), [#104](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/104)), and opening the filled party form from 수정 ([#105](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/105)).
-  - Reviewed 안진영's P06 and P13 PRs ([#83](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/83), [#85](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/85), [#88](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/88), [#89](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/89)). Then ran an agent loop that reviewed, approved and merged the rest ([#91](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/91)–[#100](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/100)).
+  - Reviewed 안진영's P06 and P13 PRs ([#83](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/83), [#85](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/85), [#88](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/88), [#89](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/89)). Then reviewed, approved and merged the rest ([#91](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/91)–[#100](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/100)).
   - Drew a diagram of how the AI chat handles a user's input.
-  - Recorded the agent hours and tokens for P07.
   - Built 2.0/Main with P06, P07 and P13 on an iPhone with a local server and started using it.
 - 🔧 Tomorrow: Fix the chat problems found on the phone and summarize the features Iteration 2 added.
 - 💬 Issues: P07-01 was merged into the wrong base by mistake, so it was reverted ([#86](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/86)) and opened again as [#87](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/87).
@@ -709,10 +708,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **함재현**
 - ✅ Today:
-  - Summarized what P06, P07 and P13 add for users compared with Iteration 1.
   - Wrote P07-09 from bugs found on the phone: the chat input shook, hid behind the keyboard and the keyboard could not be dismissed. Fixed them, rebuilt the app and opened [#106](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/106).
   - Went through how the chat turns a prompt into tool calls, and compared it with the agent structures in related papers to find what to improve.
-  - Reviewed and redrew the diagrams of the party-making chat flow and of the whole app's features.
+  - Reviewed and redrew the diagrams of the party-making chat flow and of the whole app's features in mid-term presentation document.
 - 🔧 Tomorrow: Improve the chat's tool-calling flow based on the paper comparison, and work out how to measure its accuracy.
 - 💬 Issues:
 
