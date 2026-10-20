@@ -551,9 +551,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **함재현**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Reviewed the wireframe frames 안진영 updated for the Assistant chat.
+- 🔧 Tomorrow: None
+- 💬 Issues: None
 
 </details>
 
@@ -576,9 +576,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **함재현**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: None
+- 🔧 Tomorrow: None
+- 💬 Issues: None
 
 </details>
 
@@ -601,9 +601,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **함재현**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: None
+- 🔧 Tomorrow: None
+- 💬 Issues: None
 
 </details>
 
@@ -627,8 +627,10 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **함재현**
 - ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+  - Listed what the Assistant should handle first (menus, shuttle, Global Events, Quests, making Parties) to start the P07 spec.
+  - Looked into how an LLM calls tools and whether the chat needs an agent framework such as LangChain or LangGraph.
+- 🔧 Tomorrow: Write the P07 spec and tickets through a grilling session.
+- 💬 Issues: None
 
 </details>
 
