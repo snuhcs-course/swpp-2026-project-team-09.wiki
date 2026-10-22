@@ -12,6 +12,8 @@
 
 - [Iteration 1](AI-Collaboration-Report-–-Iteration-1)
   - [Prompt Log](Iteration-1-–-Prompt-Log)
+- Iteration 2
+  - [Prompt Log](Iteration-2-–-Prompt-Log)
 
 **Logs**
 
