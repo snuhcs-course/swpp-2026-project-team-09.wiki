@@ -140,30 +140,30 @@ On a slow or busy machine add `--maxWorkers=2`. admin has no coverage provider i
 
 | Component | Frameworks | Target (lines) | Actual: statements / branches / functions / **lines** | Tests (files) | Passed / failed / skipped | Command / report |
 | --- | --- | --- | --- | --- | --- | --- |
-| main-server | Vitest, Testcontainers, supertest, coverage-v8 | 90 % (branches 80 %) | 95.9 / 89.7 / 98.0 / **95.8 %** ✅ | 1694 (127) | 1694 / 0 / 0 in CI; locally 9 timeouts, see below | [report](images/iteration-2/testing/coverage-main-server.png) |
-| match-server | Vitest, Testcontainers, coverage-v8 | 85 % (branches 75 %) | 96.0 / 83.3 / 97.3 / **96.1 %** ✅ | 73 (11) | 73 / 0 / 0 in CI; locally 1 | [report](images/iteration-2/testing/coverage-match-server.png) |
-| socket-server | Vitest, Testcontainers, coverage-v8 | 85 % (branches 75 %) | 89.9 / 79.3 / 96.6 / **89.7 %** ✅ | 31 (6) | 31 / 0 / 0 in CI; locally 1 | [report](images/iteration-2/testing/coverage-socket-server.png) |
-| worker-server | Vitest, coverage-v8 | 85 % (branches 75 %) | 93.8 / 87.4 / 96.8 / **93.8 %** ✅ | 141 (12) | 141 / 0 / 0 (previous commit in CI; see below) | [report](images/iteration-2/testing/coverage-worker-server.png) |
-| admin | Vitest, Testing Library, coverage-v8 | 70 % | 67.4 / 70.0 / 74.3 / **66.6 %** ❌ | 85 (15) | 85 / 0 / 0 | [report](images/iteration-2/testing/coverage-admin.png) |
+| main-server | Vitest, Testcontainers, supertest, coverage-v8 | 90 % (branches 80 %) | 95.9 / 89.7 / 98.0 / **95.8 %** ✅ | 1694 (127) | 1694 / 0 / 0 in CI; locally 9 timeouts, see below | [report](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-main-server.png) |
+| match-server | Vitest, Testcontainers, coverage-v8 | 85 % (branches 75 %) | 96.0 / 83.3 / 97.3 / **96.1 %** ✅ | 73 (11) | 73 / 0 / 0 in CI; locally 1 | [report](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-match-server.png) |
+| socket-server | Vitest, Testcontainers, coverage-v8 | 85 % (branches 75 %) | 89.9 / 79.3 / 96.6 / **89.7 %** ✅ | 31 (6) | 31 / 0 / 0 in CI; locally 1 | [report](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-socket-server.png) |
+| worker-server | Vitest, coverage-v8 | 85 % (branches 75 %) | 93.8 / 87.4 / 96.8 / **93.8 %** ✅ | 141 (12) | 141 / 0 / 0 (previous commit in CI; see below) | [report](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-worker-server.png) |
+| admin | Vitest, Testing Library, coverage-v8 | 70 % | 67.4 / 70.0 / 74.3 / **66.6 %** ❌ | 85 (15) | 85 / 0 / 0 | [report](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-admin.png) |
 | mobile, logic (`api`, `features`) | Jest, jest-expo, Testing Library | 80 % | api 86.0 %, features 97.5 % (statements) ✅ | | | |
 | mobile, UI (`screens`, `design-system`) | | 60 % | screens 94.7 %, design-system 99.1 % (statements) ✅ | | | |
-| mobile overall | | 70 % | 93.6 / 86.2 / 93.8 / **93.9 %** ✅ | 1260 (143) | 1260 / 0 / 0 in CI; locally 1 timing test | [report](images/iteration-2/testing/coverage-mobile.png) |
-| flow-tests | Vitest, Docker Compose | every flow passes | — | 11 (5) | 11 / 0 / 0 in CI | [summary](images/iteration-2/testing/coverage-flow-tests.png) |
-| infra | bats, shell fakes | all pass | — | 40 bats + 45 manifest checks | 85 / 0 / 0 | [summary](images/iteration-2/testing/coverage-infra.png) |
+| mobile overall | | 70 % | 93.6 / 86.2 / 93.8 / **93.9 %** ✅ | 1260 (143) | 1260 / 0 / 0 in CI; locally 1 timing test | [report](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-mobile.png) |
+| flow-tests | Vitest, Docker Compose | every flow passes | — | 11 (5) | 11 / 0 / 0 in CI | [summary](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-flow-tests.png) |
+| infra | bats, shell fakes | all pass | — | 40 bats + 45 manifest checks | 85 / 0 / 0 | [summary](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-infra.png) |
 
 No test is skipped in any component.
 
 <details>
 <summary>Coverage reports (screenshots)</summary>
 
-![main-server coverage](images/iteration-2/testing/coverage-main-server.png)
-![match-server coverage](images/iteration-2/testing/coverage-match-server.png)
-![socket-server coverage](images/iteration-2/testing/coverage-socket-server.png)
-![worker-server coverage](images/iteration-2/testing/coverage-worker-server.png)
-![admin coverage](images/iteration-2/testing/coverage-admin.png)
-![mobile coverage](images/iteration-2/testing/coverage-mobile.png)
-![flow-tests results](images/iteration-2/testing/coverage-flow-tests.png)
-![infra results](images/iteration-2/testing/coverage-infra.png)
+![main-server coverage](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-main-server.png)
+![match-server coverage](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-match-server.png)
+![socket-server coverage](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-socket-server.png)
+![worker-server coverage](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-worker-server.png)
+![admin coverage](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-admin.png)
+![mobile coverage](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-mobile.png)
+![flow-tests results](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-flow-tests.png)
+![infra results](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-infra.png)
 
 </details>
 
