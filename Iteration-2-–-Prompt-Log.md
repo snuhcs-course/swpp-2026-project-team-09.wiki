@@ -100,6 +100,13 @@ Prompts sent to Claude Code during Iteration 2 (2026-10-10 ~ 2026-10-23), quoted
   "수정할게. COmment 와 상대 수정 커밋 오가다가 merge에 문제 없으면 그냥 APPROve 및 머지 해줘. 다시 말하지만 안진영이 올린 pr만이야"
 - [함재현, 10-18] (after noticing the loop posted no suggestions) "리뷰하고 코멘트는 계속 달고 있는 거지? 최근에 안 달고 있길래" → "제안 사항은 달지 않는 건가" → "앞으로는 제안도 달아줘. 마찬가지로 mock 관련 문제면 달지 말고"
 - [안진영, 10-18, P13] (a `/grill-me` with a baseline plan and reference screenshots; the plan's table is cut here) "/grill-me 그 와중에 우린 p13 구현을 해보자. p13은 timetable ocr이고 지금 우리 앱에서 시간표올리는곳에서 시간표 사진만 올려도 자동으로 정보를 추출해서 (ocr) 시간표 칸에 적용되고, 앞으로 우리 퀘스트 등에도 반영되도록하는거야. 기본적인 ocr은 일단 on device로 구현해보자. 다음 plan을 baseline으로 삼고 너가 수정하거나 다르게 구현하고싶은 부분이 있다면 그렇게 해도 좋아. 사진은 다음 레퍼런스를 참고해서 만들고, 실제로 돌려보며 정확도도 분석해. 사진 : "C:\Users\andy0808opp\Downloads\KakaoTalk_20261018_010503540_01.zip"
+
+  계획 : 1. 보여준 4장에서 실제로 달라지는 것
+  차이 / 예시 (첨부 사진) / 대응
+  시간 라벨 형식 / SNUTT: 9…23 (24h) / 에브리타임: 9,10,11,12,1,2…8 (오전·오후 표시 없음) / 라벨 순서로 12h 펼치기 (아래 §2)
+  시작 시각·세로 배율 / 9시부터 시작하지만 한 시간당 픽셀 수가 사진마다 다름 / 매 이미지마다 직선 피팅
+  열 개수 / 월–금, 또는 월–토(3번째 사진) / 요일 헤더 OCR로 열 위치 결정
+  …"
 - [안진영, 10-18, [#88](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/88)] (answers to the P13 grilling, then `/to-tickets`)
   "언급안한 질문은 추천대로 진행.
   3. 일단 내가 준 4장의 사진에서만 제대로 됬는지 확인해. 이후에 iter 3때 본격적으로 데이터 많이 만들어서 정확도 실험해볼거니까. 합성사진은 아직 만들지마.
