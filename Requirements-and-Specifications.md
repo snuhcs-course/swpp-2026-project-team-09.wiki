@@ -513,6 +513,7 @@ The wireframes cover the whole app and were drawn before implementation. Section
 - **Sharing and leaving are confirmed first.** Joining a party, starting or leaving an activation, ending a friendship and signing out each ask in a sheet before anything happens.
 - **Loading, empty and error states look the same everywhere:** a spinner, the screen's own empty sentence, or "불러오지 못했어요" with "다시 시도".
 - **A lost connection keeps what the screen showed.** The app fetches the current state by itself when the connection returns. A session that cannot be renewed, or was replaced on another phone, leads to Sign-in.
+
 | Refused sign-in | A list that failed to load | An empty list | A warning in a form |
 |:-:|:-:|:-:|:-:|
 | ![](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-1/app-login-refused.png) | ![](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-1/app-error-state.png) | ![](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-1/app-quests-empty.png) | ![](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-1/app-timetable-overlap.png) |
