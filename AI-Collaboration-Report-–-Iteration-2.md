@@ -8,7 +8,6 @@
 
 **Tools used:** Claude Code (Opus 5.5), Claude Design (wireframes)
 
-> **Draft.** So far this page holds 안진영's and 함재현's cases. The other members add their own prompts, AI outputs worth noting and manual edits. The team then reviews everyone's Iteration 2 agent sessions (course [AI Agent Session Exporter](https://github.com/snuhcs-course/session-exporter)) before the findings are final. Full prompts go on the [Prompt Log](Iteration-2-–-Prompt-Log).
 
 ## 1. Where AI Was Used
 
