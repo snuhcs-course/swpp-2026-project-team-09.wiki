@@ -241,25 +241,31 @@ To settle by the mid-iteration check-in.
 <details>
 <summary><b>🏁 Iteration review (2026-10-23)</b></summary>
 
-**Agenda:**
+**Agenda:** Review Iteration 2 and agree on the open decisions.
 
-**Attendees:**
+**Attendees:** 김태현, 안진영, 윤유상, 함재현
 
 #### 📌 Decisions
 
-1. **Topic:**
+1. **Push notifications:** Push alarms and notifications are held until Iteration 3.
+2. **AWS:** Moving the servers to AWS is done.
 
 #### 🗣️ Discussion
 
-- **Topic:**
+- **AI in Iteration 3:** After running the experiments with the AI metric, the team needs a plan to raise the Assistant's agentic performance.
+- **SNU SSO:** The team asks the IT center (정보화본부) whether SNU's SSO can be used. If it can, plan features built on it, such as reserving study spaces.
 
 #### ❓ Open questions
 
-1. **Topic:**
+1. **STT and autocomplete for the AI chat:** Thinking through the user scenarios, neither seems likely to be used. STT is dropped. Autocomplete is checked against its scenarios again at the Iteration 3 kickoff, which decides whether to add it.
+2. **Technical depth:** A user scenario that needs the AI Assistant and shows technical depth.
 
 #### 📋 Action items
 
 | Owner | Action | Due |
 |---|---|---|
+| Team | Ask the IT center whether SNU's SSO can be used | Iteration 3 |
+| Team | Re-check the autocomplete scenarios and decide | Iteration 3 kickoff (2026-10-24) |
+| Team | Draft an AI Assistant user scenario with technical depth | Iteration 3 kickoff (2026-10-24) |
 
 </details>
