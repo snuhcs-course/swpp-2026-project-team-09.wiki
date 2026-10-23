@@ -2,11 +2,9 @@
 
 The full prompt log behind the [AI Collaboration Report – Iteration 2](AI-Collaboration-Report-–-Iteration-2).
 
-Prompts sent to Claude Code during Iteration 2 (2026-10-10 ~ 2026-10-23), quoted verbatim, tagged with author and date, and grouped by purpose and then by task. Within each task, entries are in date order.
+Prompts sent to Claude Code during Iteration 2 (2026-10-10 ~ 2026-10-23), quoted verbatim, tagged with author and date, and grouped by purpose. Within each group, entries are in date order.
 
 ## Spec, scoping and working rules
-
-**P04-05 Dev Server**
 
 - [김태현, 10-17, P04-05] (attached the server guide and the schedule, and started P4 and P5 together) "@"server/swpp_server_안내.xlsx"
   [Google 문서 링크]
@@ -54,14 +52,8 @@ Prompts sent to Claude Code during Iteration 2 (2026-10-10 ~ 2026-10-23), quoted
   - 운영 단계(bootstrap 실행, 비밀값 채우기, 첫 배포, APK 빌드와 scp, WebSocket 120초 검증)는 PR 머지 후 development에서 수행하는 운영 티켓이 된다는 것을 Further Notes에 적어줘. /to-tickets가 코드 티켓과 분리하도록.
   - 레포 규칙: 새 소스 파일(sh, yaml, Caddyfile, bats)마다 AI-generated 박스 주석, 티켓 완료 시 ## Comments에 Agent usage 기록. 스펙에 한 줄씩 언급해줘."
 - [김태현, 10-17, P04-05] (asked for the /to-tickets prompt to be rewritten so that the session only makes tickets and does not implement them) "지금 이 세션에선 구현까지 시키지 않을거잖아, to ticket만 하는 프롬프트를 다시 작성해줘."
-
-**P07 AI chat**
-
 - [함재현, 10-17, P07] (the /grill-with-docs that started the P07 spec; cut here) "/grill-with-docs 현재 앱에는 여러 가지 기능들이 있는데, 메뉴/셔틀위치/식당/공부공간(아직 구현안됨) 등을 파악하는 util 기능들과, … 이번 P07에서는 현재 메인 화면 하단 바 바로 위에 있는 검색창을 눌렀을 때 ai와의 챗을 할 수 있는 ui 화면 및 기능을 추가하고자 함. … 이 p07에서는 그걸 위한 langchain, langgraph, 이런 툴들과 … 인간의 Prompt로부터 필요한 내용을 파싱하고, 정제된 데이터로 넘기고, 따라서 정확도를 높일 수 있는 툴들을 같이 설계하고 싶어."
 - [함재현, 10-17, P07] (working rule added to every /implement that followed) "… 에이전트를 여러 개 돌리거나 테스트를 백그라운드에서 여러 개를 동시에 돌릴 때 cpu, ram 등 이 기기의 resource 사용량이 지나치게 올라가지 않도록 할 것. 동시에 작업하는 것은 3개 이하로 둬."
-
-**P13 Timetable OCR**
-
 - [안진영, 10-18, P13] (a `/grill-me` with a baseline plan and reference screenshots; the plan's table is cut here) "/grill-me 그 와중에 우린 p13 구현을 해보자. p13은 timetable ocr이고 지금 우리 앱에서 시간표올리는곳에서 시간표 사진만 올려도 자동으로 정보를 추출해서 (ocr) 시간표 칸에 적용되고, 앞으로 우리 퀘스트 등에도 반영되도록하는거야. 기본적인 ocr은 일단 on device로 구현해보자. 다음 plan을 baseline으로 삼고 너가 수정하거나 다르게 구현하고싶은 부분이 있다면 그렇게 해도 좋아. 사진은 다음 레퍼런스를 참고해서 만들고, 실제로 돌려보며 정확도도 분석해. 사진 : "C:\Users\andy0808opp\Downloads\KakaoTalk_20261018_010503540_01.zip"
 
   계획 : 1. 보여준 4장에서 실제로 달라지는 것
@@ -70,9 +62,6 @@ Prompts sent to Claude Code during Iteration 2 (2026-10-10 ~ 2026-10-23), quoted
   시작 시각·세로 배율 / 9시부터 시작하지만 한 시간당 픽셀 수가 사진마다 다름 / 매 이미지마다 직선 피팅
   열 개수 / 월–금, 또는 월–토(3번째 사진) / 요일 헤더 OCR로 열 위치 결정
   …"
-
-**P09–P11 Tests**
-
 - [김태현, 10-22, P09–P11] (started the P09–P11 grilling with the three testing lectures and the Testing Documentation guideline) "@"Week6/Week 6-2. Testing (Part 1) v1.1.pdf" @"Week7/Week 7-1. Testing (Part II).pdf" @"Week8/Week 8-1. Testing (Part III).pdf" @"Week7/4 - Testing Documentation Guidelines.pdf"
   /grill-with-docs  P9, P10, P11 task인 unit, integration, end-to-end test 작업을 시작할거야. 첨부한 Testing 1,2,3 pdf 파일은 교수님이 강의하신 수업 자료이고, testing document guideline pdf는 이번 iteration2가 끝날때 Wiki에 작성해야 하는 testing document에 대한 가이드라인이야.
   우리 코드베이스에 어느정도 testing 코드들이 이미 구현이 되어있는데, 이것들은 사실 .md 파일에 써 있는대로 AI가 알아서 만들어준거고, 이 자료들을 통해서 이번 task들을 통해 제대로 testing 파트를 구축하려고 해. 첨부한 자료들의 평가 기준에 부합하도록 작업을 하는게 목표야. grill을 하기전에 먼저 지금 로컬의 git 상태를 origin과 동일하게 맞춰놓고, 현 상태를 파악한 다음 시작해줘. 세개의 task들이 다른 task지만 큰 틀을 맞추기 위해서 같이 grill하는거고 작업 자체는 task 하나씩, 제일 먼저 unit test부터 시작할 예정이야."
@@ -85,38 +74,19 @@ Prompts sent to Claude Code during Iteration 2 (2026-10-10 ~ 2026-10-23), quoted
 
 ## Implementation and design
 
-**P04-05 Dev Server**
-
 - [김태현, 10-18, [#82](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/82)] (applied review items 1–3 on #82 with a subagent in the same session) "ok 그냥 여기서 서브에이전트로 바로 돌리자, 모델은 이 세션의 모델을 상속하면 되고, 말한것처럼 1-3을 하면 되고, PR 본문도 고쳐야 하면 고치고, 푸시까지 하면 돼."
-
-**P07 AI chat**
-
 - [함재현, 10-19, [#106]] "… 흔들림은 티켓에 "/diagnosing-bugs로 폰에서 먼저 확인"이라고 적혀 있지만 그 단계는 건너뛰어. 대신 원인이 무엇이든 루프가 생길 수 없는 구조로 고쳐: … 새 라이브러리(react-native-keyboard-controller 등)는 설치하지 마. … 나는 다 끝난 뒤에 직접 빌드해서 폰으로 확인할 거야. 세션 중에 폰 확인을 요청하지 마."
-
-**P13 Timetable OCR**
-
 - [안진영, 10-22, [#113](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/113)] (three messages in a row; the second and third were added while the agent worked, and turned the fix into an inventory and a plan PR first)
   "자 우리도 fix branch ocr에서 파서 좀 고쳐보자 시간표를 신뢰도 값을 신경쓰지말고 반영해보자 일단. 그거때문에 아예 틀리는 경우가 있는거같아, 아님 할수있는데 거절하는경우도 있는거같아서. 그리고 그전에 일단 inspect해보고 일반적인 시간표 사진줬을때 실패할수있는경우를 찾아보고 고쳐봐"
   "그리고 다크모드는 [Image] 못읽는거같아 너무 특정케이스에 대해서 rule based로 하면안될듯?"
   "그리고 일단 어떻게 고쳐야할지 계획나오면 pr올려"
-
-**P09–P11 Tests**
-
 - [김태현, 10-23, P09–P11] (an idea for later, not a task) "근데 이건 그냥 추가적인 얘기인데(작업을 하자는건 아니야), 지금 naming 한 파일들. 코드베이스에서 보기에 좀 안이쁘거든? 너무 그냥 규칙 없이 나열이라 해야하나, 뭔가 디렉토리를 test 종류별로 나눠서 담아주거나 깔끔하게 정리하는 방법이 있으려나?"
 
 ## Testing and verification
 
-**P03 Build and test workflow**
-
 - [김태현, 10-17, P03] (set the goal of P03 against the Testing Documentation guideline) "@"Week7/4 - Testing Documentation Guidelines.pdf"
   이건 우리가 작성해야 하는 testing document의 가이드라인이야, 내가 P3에서 하려는 task는 위에 보낸 두 강의자료를 참고하고, 이 가이드라인이 요구하는 흐름에 맞게 우리 프로젝트를 이끌어나가도록 하는게 목표야, 그러기 위해서 지금 우리 코드베이스의 test관련 요소들이 지금 어떤 상태인지, 어떻게 바뀌어야 하는지를 알아야 해. 이 세션에서 대화를 통해 내가 P3의 스펙을 만들고 티켓화해서 작업을 시작하기 전에 해야 할것들, 알아야할 것들을 명확히 하려고 해. 나를 그릴링해도 좋아. 일단 개요를 한번 잡아봐"
-
-**Sub Quest test fix**
-
 - [김태현, 10-17, [#79](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/79)] (asked for a review only, before any change) "근데 날짜 하드코딩된거 수정한거, 저렇게 수정하는게 맞는 방식이야? 전체 테스트 코드에 영향 안주게 가능하면 날짜 변경은 test case specific 하게 했으면 좋겠네. 그냥 리뷰만 한번 해봐 일단"
-
-**P09–P11 Tests**
-
 - [김태현, 10-22, P09–P11] (implemented all 16 test tickets in one run) "/implement-spec .scratch/iteration-2/P09-unit-tests/spec.md .scratch/iteration-2/P10-integration-tests/spec.md .scratch/iteration-2/P11-e2e-tests/spec.md
 
   - 세 spec의 티켓 16개를 하나의 task graph로 본다. Blocked by에 P09/P10/P11을 넘나드는 의존이 있다. P09-11(공식 측정)은 ready-for-human이라 이번 실행에서 뺀다.
@@ -127,9 +97,6 @@ Prompts sent to Claude Code during Iteration 2 (2026-10-10 ~ 2026-10-23), quoted
   - implementer는 동시에 최대 3개까지 돌린다. mobile Jest 전체 실행, flow-tests 스택, Gradle 빌드와 에뮬레이터는 서로 겹치지 않게 한다. flow-tests 스택은 한 번에 하나만 띄운다(Compose project 이름이 같다). 부하 때문에 timeout이 나면 2개로 줄인다.
   - 개발 중에는 테스트 파일 단위로 돌리고, 패키지 전체 테스트는 티켓 끝에 한 번만 돌린다."
 - [김태현, 10-23, P09–P11] (the official measurement; the results stayed out of the repo and went to the Testing Documentation writer) "응 공식측정을 티켓대로 전부 돌리고, 결과는 어디 다른 곳에 쓰지 말고 내가 직접 testing doc을 쓰는 사람에게 전달해줄 수 있도록 가이드라인에 그대로 사용할 수 있는 데이터들을 .md로 정리해서 이 세션에 파일로 보내줘."
-
-**P20 Usage fixes**
-
 - [함재현, 10-23, P20] (checking all six P20 tickets on the phone at once; the last message came after the fix for #125's review, which made presses at the left edge work over an open panel or sheet)
   "이제 p20 구현은 다 되었으니 폰으로 확인할 일만 남았음. 이거 빌드 다시 해야됨? …"
   "그럼 안드로이드 폰에서 쓴다 치고 도커로 해보자. usb 연결해야됨? 내가 해야하는거 알려줘"
@@ -138,8 +105,6 @@ Prompts sent to Claude Code during Iteration 2 (2026-10-10 ~ 2026-10-23), quoted
   "오 잘 되는 것 같은데, 네가 한 번 더 해볼래?"
 
 ## Build, deployment and infrastructure
-
-**P04-05 Dev Server**
 
 - [김태현, 10-17, P04-05] (the question that led to pull-based deployment) "이거 지금 학교 IP로 밖에 접근이 안되잖아, 학교에 가지 않고도 작업을 이어갈 수 있으려면 어느단계까지 해야하지? 한번 배포 세팅해놓고 github 메인 브랜치에 새로 커밋이 업데이트되면 자동으로 pull해서 version change가 자동으로 서버에서 이루어지도록 할 수 있나? 우리가 수동으로 직접 접속해서 안댕겨줘도"
 - [김태현, 10-17, [#82](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/82)] (implemented tickets 01–05 in one run; cut here) "/implement-spec .scratch/iteration-2/P04-05-dev-deploy/spec.md
@@ -165,14 +130,9 @@ Prompts sent to Claude Code during Iteration 2 (2026-10-10 ~ 2026-10-23), quoted
 - [김태현, 10-17, P04-05] (teammates outside the campus could not reach the server) "지금 서버에 접속이 안되거든? 학교에서 학교와이파이로 앱 로그인까진 됐는데, 뿌린 apk를 다운받은 외부에 있던 팀원들은 접속이 안돼, 80번 포트는 열려있고 우리 구현도 그렇게 되도록 만든거 아니야? 혹시 우리쪽에서 문제가 있는지 찾아볼 수 있나?"
 - [김태현, 10-18, P04-05] (a read-only check: nothing may change or be left behind) "1단계를 해달라 하면 너 그냥 혼자 확인해볼 수 있어? 대신 작업이 끝났을때 지금 상태에서 아무것도 바뀌면 안되고, 아무것도 생겨있으면 안돼. PR같은게 올라가는건 당연히 아니겠고 ㅇㅇ"
 - [김태현, 10-19, P04-05] (rebuilt the apps once the server was ready) "서버는 준비 다 끝났고 앱 빌드만 다시 해줘. ios 내 핸드폰 연결해놨으니까 이거 먼저 빌드해주고, 그다음에 apk도 빌드해서 폴더, github release 해줘"
-
-**AWS**
-
 - [김태현, 10-21, AWS] (the start of the move to AWS) "우리 서버를 AWS free tier 로 옮기려고 하거든? 일단 뭐 고쳐야하는건 제외하고 AWS 서비스를 써본적이 없어서 뭘 골라야 할지 모르는데 우리 스펙에 맞게 뭘 해야하는지 조사해서 알려줘."
 
 ## Documentation and communication
-
-**Library reservation inquiry**
 
 - [김태현, 10-22, Email] (a draft inquiry to the IT center about reserving library seats from the app) "우리 서비스에 한가지 기능을 추가하고 싶은데, 이게 가능하려면 서울대학교 정보화본부에 문의 메일을 작성해야 할 것 같아. 다음 사항들 고려 후 정보화본부에 넣을 수 있는 메일의 초안을 작성해줘.
 
@@ -182,14 +142,9 @@ Prompts sent to Claude Code during Iteration 2 (2026-10-10 ~ 2026-10-23), quoted
   4. 우리 팀원들 나머지 3명도 진행상황을 알 수 있도록 참조로 넣을것
   5. 우리 앱에서 해당 기능을 어떻게 이용할 수 있게 되는지 넣을 것. (현재 도서관 앱이 있는데 그걸 말고 우리 앱을 써야하는 차별점) 예를 들면 우리는 AI chat 기능으로 자연어로 바로 도서관 자리중 맘에 드는 자리, 시간만큼, 바로 예약할 수 있게 될거고, 그룹스터디룸의 경우도 AI가 학번을 모아서 예약하는 시간을 단축시키고 편의성을 증진할 수 있는게 일단 내가 떠오르는 우리 앱의 차별점이야"
 - [김태현, 10-22, Email] (checked where the AI got the address from) "학술정보 시스템 운영은 메일 어디서 가져온건지 소스 알려줘, 그리고 왜 참조에 넣어 받는 사람에 넣으면 안돼?"
-
-**Wiki**
-
 - [함재현, 10-23, Wiki] (gathering this page's own entries from the sessions; nothing was posted until reviewed) "프로젝트 깃허브 위키에 있는 prompt log 문서 양식 확인해보고, 안진영이 이미 쓴 예시들 양식 읽어봐. 그러고 각각의 카테고리에 대해 내 세션에서 찾을 만한 프롬프트들 다 뒤져봐. '생략'이나 '...' 등이 필요하면 적당히 넣어서 분량 조절하고. 깃허브에 올리지 말고, 나에게 (카테고리) - (내 프롬프트) 이런 식으로 뭐 넣으면 좋을지 검토해서 말해"
 
 ## Planning, meetings and presentations
-
-**Midterm presentation**
 
 - [김태현, 10-19, Slides] (review of the architecture slide) "[Google 문서 링크]
 
