@@ -4,7 +4,7 @@
 
 **Team 9, Bonnie and Claude:** 김태현, 안진영, 윤유상, 함재현
 
-**Written by:** 안진영 (draft) | **Contributors:** 김태현, 안진영, 윤유상, 함재현
+**Written by:** 안진영 (draft), 함재현 | **Contributors:** 김태현, 안진영, 윤유상, 함재현
 
 **Tools used:** Claude Code (Opus 5.5), Claude Design (wireframes)
 
@@ -59,9 +59,8 @@ Outside this flow, AI also runs inside the product: the P07 Assistant calls Clau
 
 ## 6. Manual Fixes and Why
 
-안진영 edited no code by hand this iteration. People made these calls instead of the agent:
+No code was hand-edited; People made these calls instead of the agent:
 
-- **Room-link floor** ([#113](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/113), 함재현's review): keep a 0.5 confidence floor only for linking rooms. Why: otherwise a misread digit could point to the wrong building.
 - **Wording:** the documents' party / active party / Quest wording.
 - **P07 Assistant** ([#80](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/80), 함재현): no LangChain or LangGraph; a Proposal card instead of direct writes; friends' locations never go to the model.
 - **P19 answers** ([#107](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/107), 함재현's review): an ambiguous request is answered correctly only with TOOL+ASK; known failures keep the desired answer.
