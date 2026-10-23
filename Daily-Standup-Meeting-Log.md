@@ -771,8 +771,10 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **함재현**
 - ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+  - Reviewed the AI metric spec PR ([#107](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/107)) and decided how its benchmark cases score ambiguous requests: answer one option, then ask about the other.
+- 🔧 Tomorrow: Re-review #107 and review the P19 benchmark PRs.
+- 💬 Issues: None
+
 
 </details>
 
@@ -796,8 +798,13 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **함재현**
 - ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+  - Re-reviewed and merged the AI metric spec ([#107](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/107)), then reviewed and merged the benchmark PRs ([#108](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/108), [#110](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/110), [#111](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/111)) and the timetable fixes ([#113](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/113), [#115](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/115)).
+  - Set the scope of the usability fixes (P20) instead: checked each problem found while using the app against the code, then wrote a plan and split it into 6 tickets ([#116](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/116)).
+  - Implemented P20-01 to 05 and opened their PRs ([#118](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/118)–[#122](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/122)).
+  - Started P20-06.
+- 🔧 Tomorrow: Finish P20-06 and check every P20 ticket on a phone.
+- 💬 Issues: Since the server moved to AWS, front-end changes can only be tried before merging with a new app build against a local server.
+
 
 </details>
 
@@ -820,8 +827,13 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **함재현**
+**함재현**
 - ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+  - Finished P20-06, swiping back from the left edge and between the 파티 tab's tabs, and opened [#125](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/125).
+  - Built all P20 tickets together on an Android phone with a local server, checked them and recorded the results in the tickets.
+  - Fixed the taps that P20-06's left-edge swipe blocked, from its review, and checked the fix on the phone.
+- 🔧 Tomorrow: Discuss the user stories and the direction of development for Iteration 3.
+- 💬 Issues: None
+
 
 </details>
