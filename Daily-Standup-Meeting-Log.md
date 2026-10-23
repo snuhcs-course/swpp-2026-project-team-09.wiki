@@ -655,7 +655,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - ✅ Today:
   - Reviewed, fixed, and merged [#79](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/79).
   - Found a race around `matching-changed` in a flow test and put a fix on a branch.
-  - Started reviewing [#78](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/78) and [#82](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/82) (P04-05).
+  - Supported 김태현's deployment to the school server by reviewing [#78](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/78) and [#82](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/82) (P04-05).
 - 🔧 Tomorrow: Finish reviewing #78 and #82 (P04-05).
 - 💬 Issues: None
 
@@ -688,7 +688,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **윤유상**
 - ✅ Today:
   - Attended the mid-iteration check-in (P14).
-  - Approved [#78](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/78) and reviewed [#82](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/82) (P04-05).
+  - Supported 김태현's deployment to the school server: approved [#78](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/78) and reviewed [#82](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/82) (P04-05).
 - 🔧 Tomorrow: Review the midterm slides (P15).
 - 💬 Issues: None
 
@@ -779,7 +779,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **윤유상**
 - ✅ Today:
-  - Merged [#82](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/82) (P04-05).
+  - Approved and merged 김태현's deployment to the school server, [#82](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/82) (P04-05).
   - Decided to keep building the Dev Server's images on the server instead of pulling them from GHCR.
   - Designed Production on AWS EKS and wrote its spec and tickets ([#109](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/109)) (A01).
   - Looked into booking library rooms through the AI chat.
