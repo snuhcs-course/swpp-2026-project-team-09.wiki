@@ -1,57 +1,57 @@
 # SNU Now: Testing Documentation
 
 **Team 9, Bonnie and Claude:** 김태현 · 안진영 · 윤유상 · 함재현
-**Version:** 2.0 (Iteration 2), draft · **Last updated:** 2026-10-22
 
-This page is the team's testing strategy and its results, kept separate from the [Design Documentation](Design-Documentation). Each activity has a **Plan** (what is tested, how, by whom, to what standard) and **Results** (what was measured, against the plan). Plans are commitments: once submitted, a goal is not rewritten; a revised goal is added next to the original with the reason in that iteration's Results.
+**Version:** 2.0 (Iteration 2) · **Last updated:** 2026-10-23
+
+This page is the team's testing strategy and its results. It is kept separate from the [Design Documentation](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Design-Documentation). Each testing activity has a **Plan** (what is tested, how, by whom, and to what standard) and **Results** (what was measured, against the plan). Plans are commitments: a submitted goal is never rewritten. A revised or added goal sits next to the original, and its reason is given in that iteration's Results.
 
 | Section | First required | Status |
-| --- | --- | --- |
-| [1. Test Responsibility & Schedule](#1-test-responsibility--schedule) | Iteration 2 | Plan written |
-| [2. Unit & Integration Testing](#2-unit--integration-testing) | Iteration 2 | Plan and first results |
+|---|---|---|
+| [1. Test Responsibility & Schedule](#1-test-responsibility--schedule) | Iteration 2 | Plan in effect |
+| [2. Unit & Integration Testing](#2-unit--integration-testing) | Iteration 2 | Plan and Iteration 2 results |
 | [3. AI Module Testing](#3-ai-module-testing) | Iteration 3 | To be completed in Iteration 3 |
-| [4. Acceptance Testing](#4-acceptance-testing) | Iteration 3 (plan), 4 (results) | To be completed in Iteration 3 |
+| [4. Acceptance Testing](#4-acceptance-testing) | Iteration 3 (plan), Iteration 4 (results) | Plan in Iteration 3, results in Iteration 4 |
 | [5. Alpha & Beta Testing](#5-alpha--beta-testing) | Iteration 5 | To be completed in Iteration 5 |
-
----
 
 ## 1. Test Responsibility & Schedule
 
 ### Who
 
-SNU Now is a client–server system: one app, an admin site and four servers ([Design Documentation](Design-Documentation), section 2). Each component has an owner who keeps its tests healthy and reviews test changes in it.
+SNU Now is a client–server system: one mobile app, an admin site and three servers ([Design Documentation](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Design-Documentation), section 2). A fourth, match-server, is still in the code at the measured commit `3cc027d4` and its tests still run in CI, although its feature, AI matching, was retired in Iteration 2; it keeps its owner and targets until it is removed from the code. Each component has an owner who keeps its tests healthy and reviews test changes in it.
 
 | Component | What its tests cover | Owner |
-| --- | --- | --- |
-| main-server (NestJS) | REST API, auth, Quests and Parties, Friends, location sharing, timetable, menus, shuttle, Global Events, the AI Assistant | 윤유상 (the Assistant module: 함재현) |
+|---|---|---|
+| main-server (NestJS) | REST API, auth, parties and active parties, Quests, Friends, location sharing, timetable, menus, shuttle, Global Events, the AI Assistant | 윤유상 (the Assistant module: 함재현) |
 | match-server | matching rounds and placement | 윤유상 |
 | socket-server | live signals and positions over Socket.IO | 윤유상 |
 | worker-server | Collections: menus, events, shuttle | 윤유상 |
 | admin (Next.js) | the admin site's pages and its server calls | 김태현 |
-| mobile (Expo / React Native) | screens, features, the API client, the map, on-device timetable OCR | 안진영, 함재현 |
-| flow-tests | demo flows across the four running servers | 김태현 |
+| mobile (Expo / React Native) | screens, features, the API client, the map, on-device timetable OCR; the device runs (Maestro on the Android emulator) | 안진영, 함재현 |
+| flow-tests | end-to-end flows across the four running servers, and the admin site in a browser | 김태현 |
 | infra (deploy and release scripts, k8s manifests, Terraform) | the Dev Server's deploy, Releases, Production on EKS | 김태현 |
 | AI evaluation (`main-server/eval/`, from Iteration 3) | the Assistant's benchmark | 안진영 |
 
 **Policy for new code.**
+
 - The author of a change writes its tests and submits them **in the same pull request**. A feature PR without tests for its new behaviour is sent back in review.
 - A bug fix comes with a test that fails before the fix and passes after it.
-- Every PR to the main line (`2.0/Main` in Iteration 2) gets a review by another member before it is merged; the reviewer checks the tests as well as the code.
+- Every PR to the main line (`2.0/Main` in Iteration 2) gets a review by another member before it is merged. The reviewer checks the tests as well as the code.
 - Code written with an AI agent follows the same rules; the PR says how it was tested.
 
 ### When
 
 | When | What runs | Where |
-| --- | --- | --- |
-| Every push to any branch, so every PR | per component: `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test` (main-server, match-server, socket-server, worker-server, admin, mobile, flow-tests); `deploy-scripts` and `release-script` (shellcheck + bats); `terraform` (fmt, validate); `manifests` | GitHub Actions, [`.github/workflows/ci.yml`](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/2.0/Main/.github/workflows/ci.yml) |
+|---|---|---|
+| Every push to any branch, so every PR | per component: `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test` (main-server, match-server, socket-server, worker-server, admin, mobile, flow-tests); `deploy-scripts` and `release-script` (shellcheck and bats); `terraform` (fmt, validate); `manifests` | GitHub Actions, [`.github/workflows/ci.yml`](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/2.0/Main/.github/workflows/ci.yml) |
 | Before a merge to the main line | every CI job of the PR's head commit green, and an approving review | team rule (see below) |
-| Before a deploy | the Dev Server deploys `development` only when the five server checks pass; a Production Release waits for every CI job of its commit | `infra/deploy`, `.github/workflows/release.yml` |
-| End of each iteration | coverage of every component (section 2.2), recorded on this page | by hand, the commands in 2.1 |
+| Before a deploy | the Dev Server deploys the `development` branch only after the CI jobs of main-server, match-server, socket-server, worker-server and flow-tests pass on its latest commit; a Production Release waits for every CI job of its commit | `infra/deploy`, `.github/workflows/release.yml` |
+| End of each iteration | the full measurement: each component's coverage (`pnpm test:cov`), flow-tests' `pnpm test` and `pnpm test:admin-ui`, and mobile's device runs (`pnpm build:mock-apk`, then `pnpm test:device` on the Android emulator); recorded in 2.2 | by hand, with the commands under "[Reproducible commands](#reproducible-commands)" in 2.1 |
 | Manually, from Iteration 3 | the AI Assistant's benchmark (`pnpm eval`), which calls the real model and costs credit | `main-server/eval/` |
 
-**Tests that must pass before a merge:** all CI jobs listed above. This is a team rule; GitHub does not enforce it yet (`2.0/Main` has no branch protection or required checks). A job that fails for a reason outside the code (for example a runner timing out while downloading pnpm) is re-run, and the PR is merged only once it is green.
+The admin-site browser run (`pnpm test:admin-ui`) and the device runs need a browser or an Android emulator and are not part of CI. They run at the end of each iteration, with the coverage measurement.
 
----
+**Tests that must pass before a merge:** all CI jobs in the first row above. This is a team rule; GitHub does not enforce it yet (`2.0/Main` has no branch protection or required checks). A job that fails for a reason outside the code (for example a runner timing out while downloading pnpm) is re-run, and the PR is merged only once it is green.
 
 ## 2. Unit & Integration Testing
 
@@ -59,141 +59,406 @@ SNU Now is a client–server system: one app, an admin site and four servers ([D
 
 #### Test levels
 
-| Level | Meaning in this project | Where |
-| --- | --- | --- |
-| Unit | one module, function or component in isolation; only boundaries (fetch, native modules, the clock) are faked | mobile and admin (`__tests__/`), the AI benchmark's scorer (`main-server/test/eval-*`) |
-| Integration | a server started in-process (`startApp`) against **real** PostgreSQL and Redis containers, driven through its HTTP API or socket; outside services are stubbed | every server's `test/*.e2e-spec.ts` |
-| System | the four servers running together in Docker Compose, driven like the app | `flow-tests/` |
+The levels follow the team's architecture decision record [ADR 0007](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/3cc027d4709b24f1ddb63e4d80c777c5931a00cf/docs/adr/0007-test-levels-by-what-a-test-starts.md), "A test's level follows what it starts, and its file name says the level". A test's level is in its file name: `.unit.test.ts(x)`, `.integration.test.ts(x)` or `.e2e.test.ts`. A Maestro flow's level is its folder, `mobile/maestro/integration/` or `mobile/maestro/e2e/` (at `3cc027d4` every flow is in `integration/`). Anyone adding a test can file it at the right level by checking what it starts.
 
-The servers are tested mostly at the integration level on purpose: their logic lives in queries, transactions and Redis expiries, which a unit test with a mocked repository would not exercise. Internal parts are not mocked; only what is outside the system is (the Kakao and Google APIs, the AI model, the other servers).
+| Level | Meaning in this project (ADR 0007) | Where (at commit `3cc027d4`) |
+|---|---|---|
+| Unit | A unit test calls one module of ours, a function, class, hook or component, directly. It does no I/O and starts none of our runtimes. | main-server, match-server, socket-server, worker-server: `test/*.unit.test.ts`; admin: `__tests__/*.unit.test.ts`; mobile: `__tests__/**/*.unit.test.ts(x)`; tooling, counted apart: the AI benchmark's scorer, `main-server/test/eval-*` |
+| Integration | An integration test joins two or more of our layers, or crosses a real boundary. The app on an emulator against its own mock data is an integration test. | main-server, match-server, socket-server, worker-server: `test/*.integration.test.ts`; admin, mobile: `__tests__/**/*.integration.test.ts(x)`; mobile's device runs: `mobile/maestro/integration/`; tooling, counted apart: `main-server/test/eval-*` and flow-tests' harness self-test, `flow-tests/test/stack.integration.test.ts` |
+| End-to-end | An end-to-end test drives the whole system from outside, as a User or an Administrator would. | flow-tests: `test/**/*.e2e.test.ts` |
+
+"Tooling" tests check the test tooling (the AI benchmark's scorer, the flow-tests harness), not the product. They run with the product's tests but are counted apart from them.
+
+The servers are tested mostly at the integration level on purpose. Their rules live in queries, transactions and Redis expiries, which a unit test with a mocked repository would not exercise. Their integration tests start the server in-process (with a shared test helper, `startApp`) and drive it through its HTTP API or socket, against **real** containers where the server uses them: PostgreSQL and Redis for main-server, PostgreSQL for match-server, Redis for socket-server. worker-server uses neither and reads saved pages of its sources. Only what is outside the system is stubbed: the Kakao and Google APIs, the AI model, and the other servers. Pure logic, such as each server's settings schema, has unit tests beside them.
 
 #### Frameworks
 
 | Component | Test framework | Mocks, fakes and test data | Coverage tool |
-| --- | --- | --- | --- |
-| main-server | Vitest 4.1 | Testcontainers 12 (PostgreSQL built from `test/`'s Dockerfile, `redis:8`); supertest; `ScriptedModel` on the AI SDK's `MockLanguageModelV4` in place of the model; `MatchServerStub`, `KakaoStub`; `vi.spyOn` on the clock | @vitest/coverage-v8 |
-| match-server | Vitest 4.1 | Testcontainers (PostgreSQL); supertest; `MainServerStub` | @vitest/coverage-v8 |
-| socket-server | Vitest 4.1 | Testcontainers (Redis); socket.io-client; supertest | @vitest/coverage-v8 |
-| worker-server | Vitest 4.1 | saved HTML/JSON pages of the sources (`test/pages/`); `MainServerStub`; fake timers | @vitest/coverage-v8 |
-| admin | Vitest 4.1 (jsdom pages; a built-site project over real HTTP) | Testing Library (React); `FakeMainServer`; fake Google sign-in; fake Kakao maps | @vitest/coverage-v8 (to be added to the package; see 2.2) |
-| mobile | Jest 29 with jest-expo 57 | Testing Library (React Native); `jest.mock` for native modules (location, secure store, maps, ML Kit OCR, image picker), socket.io-client and Google sign-in; the in-app mock API (`src/api/mock`); fake timers; saved OCR outputs of reference screenshots | Jest coverage (babel / istanbul) |
-| flow-tests | Vitest 4.1, one file at a time | none: the real stack, with stand-ins for every outside source | not measured |
-| infra | bats; shell fakes for apt-get, git, systemctl, gh, docker | — | not measured |
+|---|---|---|---|
+| main-server | Vitest 4.1.11 | Testcontainers 12 (PostgreSQL built from `test/`'s Dockerfile, `redis:8`); supertest; `ScriptedModel` on the AI SDK's `MockLanguageModelV4` in place of the model; `MatchServerStub`, `KakaoStub`; `vi.spyOn` on the clock | @vitest/coverage-v8 |
+| match-server | Vitest 4.1.11 | Testcontainers (PostgreSQL); supertest; `MainServerStub` | @vitest/coverage-v8 |
+| socket-server | Vitest 4.1.11 | Testcontainers (Redis); socket.io-client; supertest | @vitest/coverage-v8 |
+| worker-server | Vitest 4.1.11 | saved HTML/JSON pages of the sources (`test/pages/`); supertest; `MainServerStub`; fake timers | @vitest/coverage-v8 |
+| admin | Vitest 4.1.11 (jsdom pages; a built-site project over real HTTP) | Testing Library (React); `FakeMainServer`; fake Google sign-in; fake Kakao maps | @vitest/coverage-v8 |
+| mobile | Jest 29.7.0 with jest-expo 57 | Testing Library (React Native); `jest.mock` for native modules (location, secure store, maps, ML Kit OCR, image picker), socket.io-client and Google sign-in; the in-app mock API (`src/api/mock`); fake timers; saved OCR outputs of reference screenshots | Jest coverage, Istanbul (`coverageProvider: 'babel'`) |
+| mobile, device runs (`pnpm test:device`) | Maestro 2.11.0 on the Android emulator 37.1.11.0 (AVD `Medium_Phone`, API 36, `arm64-v8a`) | the mock APK (`pnpm build:mock-apk`): the app answers from its own mock data and reaches no server | not measured |
+| flow-tests (`pnpm test`) | Vitest 4.1.11, one file at a time | none: the real stack in Docker Compose, with stand-ins for every outside source | not measured |
+| flow-tests, admin site in a browser (`pnpm test:admin-ui`) | Vitest 4.1.11 with Playwright 1.64.1, Chromium 156.0.8078.4 | none: the admin site in a browser against the flow stack | not measured |
+| infra | bats 1.14.0 (CI on Ubuntu: 1.13.0); `infra/production/k8s/test/targets.sh` for the k8s manifests (kubectl v1.36.3, jq 1.7.1, rsync) | shell fakes for apt-get, git, systemctl, gh, docker | not measured |
+
+The servers and admin use V8 coverage; mobile uses Istanbul. The two tools find branches differently, so a server's branch figure and mobile's are not comparable.
 
 #### Coverage goals
 
-Targets are set per component, by how much of it is logic. They were fixed on 2026-10-22, before the run reported in 2.2.
+Targets are set per component, by how much of it is logic. Every goal is judged on the whole suite, `pnpm test:cov` in the component's folder, which runs the unit and integration tests together. Every goal below was set before the Iteration 2 run in 2.2, last in commit [`e72cc650`](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/e72cc6505216810fecd42b4de629ee84f2cafaeb) on 2026-10-23. From Iteration 3 on, a goal that changes keeps the original next to it, with the reason in that iteration's Results.
+
+**Goals by component.**
 
 | Component | Layer | Lines | Branches | Why |
-| --- | --- | --- | --- | --- |
+|---|---|---|---|---|
 | main-server | API server (business logic) | ≥ 90 % | ≥ 80 % | holds the rules every client relies on |
 | match-server, socket-server, worker-server | supporting services | ≥ 85 % | ≥ 75 % | small services, mostly glue around logic that is tested |
-| admin | operator UI | ≥ 70 % | — | thin UI over main-server; map widgets are third-party |
+| admin | operator UI | ≥ 70 % | ≥ 70 % | thin UI over main-server; map widgets are third-party |
 | mobile: logic (`src/api`, `src/features`) | client model | ≥ 80 % | — | data shaping and rules on the phone |
 | mobile: UI (`src/screens`, `src/design-system`) | client view | ≥ 60 % | — | screens are harder to test and partly checked on devices |
-| mobile overall | client | ≥ 70 % | — | |
-| flow-tests | system | every flow passes | — | no coverage: it runs the servers' built images |
+| mobile overall | client | ≥ 70 % | — | mixes logic, screens and wrappers of native modules |
+| flow-tests | end-to-end | every flow passes | — | no coverage: it runs the servers' built images |
+
+Why the targets differ: main-server holds the rules every client relies on, so its targets are the highest. The supporting servers are thinner glue around tested logic. On the clients, logic is held higher than screens, and mobile overall sits between the two because it mixes logic, screens and wrappers of native modules that only run on a phone. Of the clients, only admin has a branch target: its rules are in its branches (refusals, states), while most of mobile's branches are rendering states.
+
+**Goals by file set, journey and device run.**
+
+| File set | Target | Why |
+|---|---|---|
+| Servers' services, controllers, gateways, collectors and guards (`src/**/*.{service,controller,gateway,collector,guard}.ts`), whole suite | The component's own target above; controllers' branch figure not targeted | They hold the rules and the wiring every request passes through. Controllers' branches are mostly the decorator artefact. |
+| Servers' entry points, seeds and command-line scripts: main-server `src/{main,seed,demo-seed,demo-walk,load-seed}.ts`, match-server and socket-server `src/main.ts`, worker-server `src/{main,collect,collect-sources,demo-menus}.ts` | Reported only | No test starts a process. |
+| mobile I/O wrappers (`src/position/**`, `src/live/**`), whole suite | Lines ≥ 85 %, branches ≥ 70 % | They wrap the location service and the socket, where a fault is silent on a phone. |
+| mobile in-app mock (`src/api/mock/**`), route files (`src/app/**`), catalogue (`src/catalogue/**`) | Reported only | Test data, route entries and a development screen. |
+| The end-to-end journeys (A1, A2, W1, W2) | Every journey passes | They drive the system as a User or an Administrator would. |
+| The device runs (M1, M2), integration | Every flow passes | The app on a device against its own mock data. |
+
+- **The decorator artefact.** The servers compile with NestJS's `emitDecoratorMetadata`. On each decorated class or member, the compiled code checks whether a type exists at run time, and coverage counts that check as a branch whose other arm no test can take. Controllers are mostly decorators, so their branch figure has no target. For the servers' row, the lines target covers the whole file set and the branch target the set without controllers.
+- **The journeys and device flows.** A1 and A2 drive the servers through their public interfaces (`pnpm test` in `flow-tests/`). W1 and W2 drive the admin site in a browser (`pnpm test:admin-ui`). M1 (first run, then a relaunch to the map) and M2 (an Invite Link, opened on a warm start and on a cold start) drive the app on the emulator (`pnpm test:device`). M2 is two flows and passes only when both do.
 
 #### Scope and exclusions
 
-- **Counted:** every source file under `src/` of each component, including files no test loads, which then count as 0 %.
+- **Counted:** every `.ts` and `.tsx` source file under `src/` of each component, including files no test loads, which then count as 0 %.
 - **Excluded:** generated code (the Prisma client, `src/generated/`), type declarations (`*.d.ts`), tests and test support, configuration files, and third-party code in `node_modules`.
-- **Counted although low on purpose** (kept in, so the numbers are honest): process entry points (`main.ts`, seed and demo scripts), the in-app mock API, and wrappers around native modules that only run on a phone.
-- **Isolation:** databases and Redis are fresh containers per test run (Testcontainers), each test file creates its own data; outside services are stubs or saved pages; the clock is fixed where times matter; the AI model is a scripted stand-in, so no test calls OpenRouter.
+- **Counted although low on purpose** (kept in, so the numbers are honest): process entry points (`main.ts`, seed and demo scripts), the in-app mock API, and wrappers around native modules that only run on a phone. The entry points and the mock API are also reported as file sets of their own, with no target (see [Coverage goals](#coverage-goals)).
+- **File sets:** after each coverage run, `scripts/coverage-by-file-set.ts` reads the package's `coverage/coverage-summary.json` and prints the figures of each file set above. A set's figure sums covered and total over its files, then takes the percentage; it is not an average of the files' percentages. Per-folder figures are in the coverage report screenshots in 2.2 ([Supporting evidence](#supporting-evidence)); per-file figures are on [Testing Documentation – Iteration 2 Coverage Details](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-2-Coverage-Details).
+- **Timed checks under coverage:** the timetable OCR's timed checks skip themselves when coverage instruments the code, because instrumentation slows the code they time. They run in CI's `pnpm test`, which has no coverage.
+- **Isolation:** databases and Redis are fresh containers per test run (Testcontainers), and each test file creates its own data. Outside services are stubs or saved pages. The clock is fixed where times matter. The AI model is a scripted stand-in, so no test calls OpenRouter, the model service the AI Assistant uses outside tests.
+- **Isolation of the device runs:** the device runs install the mock APK. The app answers from its own mock data and reaches no server.
 
 #### Reproducible commands
 
-Environment: **Node 24** (`.nvmrc`; `nvm use 24`), **pnpm 12.6.0** (`corepack enable`; every `package.json` pins `packageManager: pnpm@12.6.0`), **Docker** for main-server, match-server, socket-server and flow-tests. No `.env` is needed: the tests build their own settings. Install each component with `pnpm install --frozen-lockfile`.
+The figures in 2.2 come from the commands below, each run once, in this order. Another developer can copy-paste them and get the same reports, apart from timings and one line in match-server: `src/matching/round.service.ts` line 72, the round timer's error handler, runs only when a round the timer started fails during the tests, so match-server's figures can differ by that line between runs. Every target is met either way.
 
-```sh
-# Tests only, as CI runs them (in each component's folder)
-pnpm test
+**Required environment, as measured on 2026-10-23.** Install these once, by hand, before the blocks. mobile/README.md gives the Android and Maestro steps, under [Build the app for Android](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/3cc027d4709b24f1ddb63e4d80c777c5931a00cf/mobile/README.md#build-the-app-for-android) and [Device runs](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/3cc027d4709b24f1ddb63e4d80c777c5931a00cf/mobile/README.md#device-runs).
 
-# Coverage, the four servers and admin (Vitest)
-pnpm exec vitest run --coverage --coverage.provider=v8 \
-  --coverage.include='src/**' --coverage.exclude='src/generated/**' \
-  --coverage.reporter=text-summary --coverage.reporter=html --coverage.reportOnFailure
+- **Shell:** paste the blocks into zsh or bash, in order and in one shell. The first line turns on comments in zsh, which otherwise passes `# …` to the commands as arguments.
+- **macOS on Apple Silicon**, as measured, with Homebrew. The device runs need an arm64 host: the mock APK is built for `arm64-v8a` only.
+- **Node 24.14.0**, the version pinned in `.nvmrc`. With nvm, `nvm install` and `nvm use` in the repository root read it.
+- **pnpm 12.6.0**, the `packageManager` of every `package.json`. If `pnpm --version` prints another version, type `npx pnpm@12.6.0` wherever the blocks say `pnpm`.
+- **Docker** (Docker Desktop), running: main-server, match-server, socket-server and flow-tests start containers.
+- **JDK 17** (Homebrew's `openjdk@17`) for `build:mock-apk` and `test:device`, which point `JAVA_HOME` at it themselves.
+- **Android SDK and emulator:** Android Studio with Android SDK Platform and Build-Tools 36, Platform-Tools (`adb`) and the Android Emulator. The AVD `Medium_Phone`: Android Studio's "Medium Phone" device profile with the system image `system-images;android-36;google_apis_playstore;arm64-v8a`.
+- **Maestro 2.11.0**, the CLI at `~/.maestro/bin/maestro`: `maestro.zip` from the release `cli-2.11.0` of `mobile-dev-inc/maestro` on GitHub, unpacked to that path.
+- **`KAKAO_NATIVE_APP_KEY`**, the Kakao native app key, which the team shares privately with its members (`mobile/.env.example`). Before pasting the blocks, run `export KAKAO_NATIVE_APP_KEY=<the key>` in the same shell; the install block writes it into `mobile/.env`. It is never written on this page. `mobile/.env` is the only environment file needed: only `build:mock-apk` reads it, and no package's tests need a `.env`.
+- **For the infra checks** (beside the coverage measurement): bats (1.14.0 in the run), and kubectl, jq and rsync, which `targets.sh` needs.
 
-# Coverage, mobile (Jest)
-pnpm exec jest --ci --coverage --coverageProvider=babel \
-  --collectCoverageFrom='src/**/*.{ts,tsx}' --collectCoverageFrom='!src/**/*.d.ts' \
-  --coverageReporters=text-summary --coverageReporters=html --coverageDirectory=/tmp/mobile-coverage
+Get the measured commit and check the environment:
 
-# System tests (Docker Compose v2)
-cd flow-tests && pnpm test
+```
+setopt interactive_comments 2>/dev/null || true
+# The measured commit. A fresh clone checks out main, where .nvmrc says 24 and
+# test:admin-ui, build:mock-apk and test:device do not exist yet.
+git clone https://github.com/snuhcs-course/swpp-2026-project-team-09.git
+cd swpp-2026-project-team-09
+git checkout --detach 3cc027d4709b24f1ddb63e4d80c777c5931a00cf   # on 2.0/Main: the squash merge of PR #124
+nvm install      # reads .nvmrc
+nvm use
+node --version   # v24.14.0
+pnpm --version   # 12.6.0; otherwise type npx pnpm@12.6.0 for pnpm below
+docker version   # Docker Desktop, running
+export ANDROID_HOME=$HOME/Library/Android/sdk
+export PATH=$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator
+JAVA_HOME=$(brew --prefix openjdk@17)/libexec/openjdk.jdk/Contents/Home ~/.maestro/bin/maestro --version   # 2.11.0
+```
 
-# Infra
-bats --recursive infra/deploy .github/release
+Install, once:
+
+```
+for p in admin flow-tests main-server match-server mobile socket-server worker-server; do (cd "$p" && pnpm install --frozen-lockfile); done
+(cd flow-tests && pnpm exec playwright install chromium)   # Chromium for test:admin-ui, once
+cp mobile/.env.example mobile/.env && sed -i '' "s|^KAKAO_NATIVE_APP_KEY=.*|KAKAO_NATIVE_APP_KEY=$KAKAO_NATIVE_APP_KEY|" mobile/.env
+```
+
+Coverage, in the order of the Iteration 2 run, each followed by its file-set table:
+
+```
+for p in main-server match-server socket-server worker-server admin mobile; do
+  (cd "$p" && pnpm test:cov && node ../scripts/coverage-by-file-set.ts coverage/coverage-summary.json)
+done
+```
+
+flow-tests, then the device runs on the Android emulator:
+
+```
+(cd flow-tests && pnpm test)
+(cd flow-tests && pnpm test:admin-ui)
+(cd mobile && pnpm build:mock-apk)   # stops while KAKAO_NATIVE_APP_KEY is empty in mobile/.env
+$ANDROID_HOME/emulator/emulator -avd Medium_Phone -no-snapshot-load -no-audio &
+until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; do sleep 2; done
+# test:device stops unless exactly one device is connected, arm64-v8a on API 36, and Maestro is 2.11.0.
+(cd mobile && pnpm test:device)   # exits 1 at 3cc027d4: M2 on a cold start fails (see 2.2); M1 and M2 on a warm start pass
+adb emu kill
+```
+
+Infra, beside the coverage measurement:
+
+```
+bats --recursive infra/deploy .github/release   # exits 1 on macOS: 8 of release.bats's 13 tests need GNU bash and date; CI on Ubuntu passes all 40
 infra/production/k8s/test/targets.sh
 ```
 
-On a slow or busy machine add `--maxWorkers=2`. admin has no coverage provider installed yet: run `pnpm add -D @vitest/coverage-v8@4.1.11` in `admin/` first (to be committed in Iteration 3).
+- **What each command gives.** In each component, `pnpm test` runs its tests without coverage, as CI does. `pnpm test:cov` runs the whole suite; its coverage settings (provider, files counted, reporters) are in each package's own test config, so no coverage flags are typed.
+- **Reports.** Each coverage run prints a text summary and writes its report to `coverage/` in its package (`index.html`, `coverage-summary.json`, `lcov.info`); the next run writes over it, so the file-set table is printed after each run, before the next one. `pnpm test:admin-ui` writes `flow-tests/admin-ui-results/junit.xml`. `pnpm test:device` writes `mobile/device-results/<date>T<time>-<commit>/report.xml` and Maestro's screenshots. Its `logs/` folder holds the logcat, which contains the Kakao key: share the report and the screenshots, not the logs.
+- **Without the key**, `build:mock-apk` stops with "KAKAO\_NATIVE\_APP\_KEY is not set in mobile/.env", and `test:device` then stops with "no APK at …: run pnpm build:mock-apk first".
 
 ### 2.2 Results
 
-#### Iteration 2
+#### Iteration 2: summary
 
-- **Date:** 2026-10-22, 16:44–18:30 KST
-- **Commit:** [`d05aacb`](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/d05aacb7d889ac800b4a42d04cf5f06f792809ba) on `2.0/Main`
-- **Machine:** WSL2, 8 cores, 9 GB; Node 24.21.0, pnpm 12.6.0
-- **Commands:** as in 2.1, with `--maxWorkers=2`
+- **Date:** 2026-10-23, 17:11–17:42 KST
+- **Commit:**  [`3cc027d4`](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/3cc027d4709b24f1ddb63e4d80c777c5931a00cf) on `2.0/Main`, the squash merge of [PR #124](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/124) (merged 16:23 KST, before the run). The pull request's last head, `ada9ebcd`, has the same tree.
+- **Machine:** MacBook Air, Apple M2, macOS 26.6.2; Node 24.14.0, pnpm 12.6.0
+- **Commands:** those in 2.1, [Reproducible commands](#reproducible-commands), each run once
+- **CI at the same commit:** run [39917404454](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/39917404454) passed.
 
-| Component | Frameworks | Target (lines) | Actual: statements / branches / functions / **lines** | Tests (files) | Passed / failed / skipped | Command / report |
-| --- | --- | --- | --- | --- | --- | --- |
-| main-server | Vitest, Testcontainers, supertest, coverage-v8 | 90 % (branches 80 %) | 95.9 / 89.7 / 98.0 / **95.8 %** ✅ | 1694 (127) | 1694 / 0 / 0 in CI; locally 9 timeouts, see below | [report](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-main-server.png) |
-| match-server | Vitest, Testcontainers, coverage-v8 | 85 % (branches 75 %) | 96.0 / 83.3 / 97.3 / **96.1 %** ✅ | 73 (11) | 73 / 0 / 0 in CI; locally 1 | [report](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-match-server.png) |
-| socket-server | Vitest, Testcontainers, coverage-v8 | 85 % (branches 75 %) | 89.9 / 79.3 / 96.6 / **89.7 %** ✅ | 31 (6) | 31 / 0 / 0 in CI; locally 1 | [report](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-socket-server.png) |
-| worker-server | Vitest, coverage-v8 | 85 % (branches 75 %) | 93.8 / 87.4 / 96.8 / **93.8 %** ✅ | 141 (12) | 141 / 0 / 0 (previous commit in CI; see below) | [report](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-worker-server.png) |
-| admin | Vitest, Testing Library, coverage-v8 | 70 % | 67.4 / 70.0 / 74.3 / **66.6 %** ❌ | 85 (15) | 85 / 0 / 0 | [report](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-admin.png) |
-| mobile, logic (`api`, `features`) | Jest, jest-expo, Testing Library | 80 % | api 86.0 %, features 97.5 % (statements) ✅ | | | |
-| mobile, UI (`screens`, `design-system`) | | 60 % | screens 94.7 %, design-system 99.1 % (statements) ✅ | | | |
-| mobile overall | | 70 % | 93.6 / 86.2 / 93.8 / **93.9 %** ✅ | 1260 (143) | 1260 / 0 / 0 in CI; locally 1 timing test | [report](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-mobile.png) |
-| flow-tests | Vitest, Docker Compose | every flow passes | — | 11 (5) | 11 / 0 / 0 in CI | [summary](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-flow-tests.png) |
-| infra | bats, shell fakes | all pass | — | 40 bats + 45 manifest checks | 85 / 0 / 0 | [summary](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-infra.png) |
+**Outcome:** every coverage target is met on the whole suite, and flow-tests and the end-to-end journeys pass. One goal is not met: device run M2 on a cold start (a product defect). Infra's tests, CI jobs with no coverage goal, pass 40 of 40 in CI at the same commit; on the Mac 8 of the 40 bats tests fail because macOS's bash and `date` lack features they use. Coverage per file and per test file: [Testing Documentation – Iteration 2 Coverage Details](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-2-Coverage-Details).
 
-No test is skipped in any component.
+Actual is the whole suite (`pnpm test:cov`: unit and integration tests together), and every target is judged on it. Unit-only figures, which have no target, are on the [Coverage Details page](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-2-Coverage-Details). The last column names the subsection of [Supporting evidence](#supporting-evidence) that holds each tool's own report.
 
-<details>
-<summary>Coverage reports (screenshots)</summary>
+| Component | Frameworks | Target | Actual: statements / branches / functions / lines | Tests (files) | Passed / failed / skipped | Date | Command / report |
+|---|---|---|---|---|---|---|---|
+| main-server | Vitest 4.1.11, Testcontainers, supertest, coverage-v8 | lines 90 %, branches 80 % | 95.95 / 89.63 / 98.06 / **95.81 %** ✅ | 1598 (120); AI benchmark tests 173 (10) apart | 1598 / 0 / 0; benchmark 173 / 0 / 0 | 2026-10-23 | `pnpm test:cov` in `main-server/`; Evidence: [main-server](#main-server) |
+| match-server | Vitest 4.1.11, Testcontainers, supertest, coverage-v8 | lines 85 %, branches 75 % | 95.66 / 84.72 / 95.94 / **95.79 %** ✅ | 99 (14) | 99 / 0 / 0 | 2026-10-23 | `pnpm test:cov` in `match-server/`; Evidence: [match-server](#match-server) |
+| socket-server | Vitest 4.1.11, Testcontainers, supertest, coverage-v8 | lines 85 %, branches 75 % | 90.00 / 79.31 / 96.66 / **89.77 %** ✅ | 56 (8) | 56 / 0 / 0 | 2026-10-23 | `pnpm test:cov` in `socket-server/`; Evidence: [socket-server](#socket-server) |
+| worker-server | Vitest 4.1.11, supertest, coverage-v8 | lines 85 %, branches 75 % | 93.84 / 87.40 / 96.80 / **93.84 %** ✅ | 148 (13) | 148 / 0 / 0 | 2026-10-23 | `pnpm test:cov` in `worker-server/`; Evidence: [worker-server](#worker-server) |
+| admin | Vitest 4.1.11, Testing Library, coverage-v8 | lines 70 %; branches 70 % | 73.03 / 74.88 / 81.41 / **71.93 %** ✅ | 150 (18) | 150 / 0 / 0 | 2026-10-23 | `pnpm test:cov` in `admin/`; Evidence: [admin](#admin) |
+| mobile, logic (`src/api`, `src/features`) | Jest 29.7.0, jest-expo, Testing Library, Istanbul (`coverageProvider: 'babel'`) | lines 80 % | 94.20 / 85.06 / 94.12 / **94.39 %** ✅ | in mobile overall | in mobile overall | 2026-10-23 | `pnpm test:cov` in `mobile/`; Evidence: [mobile (Jest)](#mobile-jest), coverage report; file sets in [File-set goals](#file-set-goals) |
+| mobile, UI (`src/screens`, `src/design-system`) | Jest 29.7.0, jest-expo, Testing Library, Istanbul (`coverageProvider: 'babel'`) | lines 60 % | 95.08 / 88.32 / 94.81 / **95.19 %** ✅ | in mobile overall | in mobile overall | 2026-10-23 | `pnpm test:cov` in `mobile/`; Evidence: [mobile (Jest)](#mobile-jest), coverage report; file sets in [File-set goals](#file-set-goals) |
+| mobile overall | Jest 29.7.0, jest-expo, Testing Library, Istanbul (`coverageProvider: 'babel'`) | lines 70 % | 93.91 / 86.46 / 93.89 / **94.14 %** ✅ | 1888 (161) | 1883 / 0 / 4 (+1 todo) | 2026-10-23 | `pnpm test:cov` in `mobile/`; Evidence: [mobile (Jest)](#mobile-jest) |
+| mobile, device runs (M1, M2) | Maestro 2.11.0, Android emulator 37.1.11.0 (API 36) | every flow passes | — ❌ | 3 flows (3 files) | 2 / 1 / 0 | 2026-10-23 | `pnpm test:device` in `mobile/`; Evidence: [mobile: device runs](#mobile-device-runs) |
+| flow-tests | Vitest 4.1.11, Docker Compose; Playwright 1.64.1 (Chromium 156.0.8078.4) for `test:admin-ui` | every flow passes | — ✅ | `pnpm test`: 11 (6), harness self-test 2 (1) apart; `pnpm test:admin-ui`: 2 (1) | 11 / 0 / 0; self-test 2 / 0 / 0; admin-ui 2 / 0 / 0 | 2026-10-23 | `pnpm test` and `pnpm test:admin-ui` in `flow-tests/`; Evidence: [flow-tests](#flow-tests), [flow-tests: admin UI](#flow-tests-admin-ui) |
 
-![main-server coverage](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-main-server.png)
-![match-server coverage](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-match-server.png)
-![socket-server coverage](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-socket-server.png)
-![worker-server coverage](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-worker-server.png)
-![admin coverage](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-admin.png)
-![mobile coverage](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-mobile.png)
-![flow-tests results](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-flow-tests.png)
-![infra results](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-infra.png)
+mobile's logic and UI figures, and the file-set goals in the next subsection, are file-set sums (2.1, [Scope and exclusions](#scope-and-exclusions)). Infra is not in the table: its bats tests and manifest checks are CI jobs in the merge gate ([section 1](#1-test-responsibility--schedule)) with no coverage goal, and [Known environment failure](#known-environment-failure-releasebats-on-macos-infra) below gives their result.
 
-</details>
+**Skipped tests.** Only in mobile: 4 skipped and 1 todo, all in `mobile/__tests__/timetable-ocr-screenshots.unit.test.ts`. The 4 are the file's timed OCR checks. They skip themselves when coverage instruments the code (`'__coverage__' in globalThis ? it.skip : it`), because instrumentation slows the code they time; without coverage, as in CI's `pnpm test`, they run. The todo is the `dark-1` screenshot case, which waits for its ML Kit output and ground truth to be saved in the fixtures. No other test in any package is skipped.
 
-**Breakdown worth noting.**
-- main-server: every module is at 95 % statements or more; most are at 100 %. The weakest branch figures are `lobby` (50 %), `menus` (67 %), `demo` (74 %) and `shuttle` (78 %). The root folder (5 %) holds the entry and seed scripts, which no test starts. Every one of the server's 131 endpoints is called by at least one test (checked by hand during Iteration 2).
-- mobile: the timetable OCR parser is at 97 %. `screens/me` (87 %) and `api` (86 %) are the lowest folders; within `api`, the in-app mock API (`src/api/mock`) pulls the number down, as it is test data rather than product code.
+**Failures.** Two, of which one misses a goal; every other test passed.
 
-**Known failures and why.** In CI every test of every component passes. Locally, on the measuring machine:
-- 4 startup tests (main-server 2, match-server 1, socket-server 1) time out: `Test timed out in 5000ms`. They connect to `127.0.0.1:1` and expect the connection to be refused at once; under WSL the connection hangs instead. They pass in CI.
-- 7 more main-server tests, 8 worker-server tests and 1 mobile timing test (the OCR must read a screenshot in under 500 ms in Node; it took 528 ms) failed only under coverage instrumentation on a heavily loaded machine. Re-run alone, each passed.
-- flow-tests could not reach the stack's ports from WSL; CI's last full run passed 11/11. The CI run of `d05aacb` itself failed in `worker-server` and `flow-tests` before any test ran, because the runner could not download pnpm (a network timeout); the previous commit, `be10903`, passed every job.
+- **M2 on a cold start (device runs).** 1 of the 3 device flows failed, because of a product defect.
+- **`release.bats`** **on macOS (infra).** 8 of the 40 bats tests fail on the Mac because macOS's bash and `date` lack features the tests use. This is an environment problem, not a goal missed: CI on Ubuntu passes all 40 at the same commit.
 
-**Short of target: admin (66.6 % lines against 70 %).**
-- The admin site's built-site tests run the site in another process, which coverage in the test process cannot see; the health routes and the main-server client (13 %) are covered there but not counted.
-- The Kakao map components are replaced by fakes in tests and sit at 0–9 %.
-- The `places` page is at 32 %.
-- **Action for Iteration 3:** add `@vitest/coverage-v8` and a `test:cov` script to admin; collect coverage from the built-site project too (or move those checks into the jsdom project); add tests for the `places` page. The 70 % target stays.
+The reason and the action for each are in [Short of target and known failures](#short-of-target-and-known-failures).
 
-**Next steps for Iteration 3.**
-- Add a coverage job to CI so these numbers are produced on every push instead of by hand.
-- Turn on required status checks for the main line.
-- Raise main-server's branch coverage in `lobby`, `menus` and `shuttle`.
+#### File-set goals
 
----
+Results of the file-set goals in 2.1, on the whole suite. The journeys and device runs of 2.1 are in [End-to-end journeys and device runs](#end-to-end-journeys-and-device-runs) below.
+
+| File set | Target | Result |
+|---|---|---|
+| Servers' services, controllers, gateways, collectors and guards (`src/**/*.{service,controller,gateway,collector,guard}.ts`) | The server's own lines target on the set; its branch target on the set without controllers | Lines (whole set) / branches (set without controllers): main-server 98.89 / 94.73 %, match-server 98.32 / 86.79 %, socket-server 100.00 / 78.57 %, worker-server 100.00 / 96.15 % ✅ |
+| Servers' controllers, branches | Not targeted | main-server 52.17 %, match-server 50.00 %, socket-server 50.00 %, worker-server 100.00 % (reported only); their lines are at 100.00 % in all four servers |
+| Servers' entry points, seeds and command-line scripts | Reported only | Lines: main-server 1.31 %, match-server 0.00 %, socket-server 0.00 %, worker-server 41.46 % |
+| mobile I/O wrappers (`src/position/**`, `src/live/**`) | Lines ≥ 85 %, branches ≥ 70 % | Lines 88.37 %, branches 78.05 % ✅ |
+| mobile in-app mock (`src/api/mock/**`), route files (`src/app/**`), catalogue (`src/catalogue/**`) | Reported only | Lines 72.50 %, 82.95 %, 86.95 % |
+
+#### Short of target and known failures
+
+##### M2 on a cold start (device runs: every flow passes)
+
+**Result.**  `pnpm test:device` passed 2 of 3 flows. M2 checks that an Invite Link opens the accept screen (US-FRIEND-01, scenario 2), in two flows: with the app running (warm start) and with the app stopped (cold start). The cold-start flow failed at the step that waits for the Invite screen's title: `Assertion is false: "유지안님의 친구 초대" is visible`. The title reads "Yujian's friend invitation". M2 fails when either of its flows fails. M1 passed.
+
+**Reason: a product defect.** The app drops an Invite Link that starts it from cold and opens the map instead of the accept screen.
+
+- Rerun alone right after (from 17:41 KST), the cold-start flow failed again at the same step.
+- With adb alone, without Maestro, after the measurement: on a cold start the link reaches the app (`LaunchState: COLD`), and the app shows the map. With the app running, the same link opens the accept screen. The adb output is on the [Coverage Details page](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-2-Coverage-Details).
+- The warm-start flow, the same link through the same screens, passed (57.52 s).
+- The same failure was seen when the device flows were first run, at [`cf793ecd`](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/cf793ecd94a904c7e51f7f94ff004ff7fd376007).
+
+<img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/device-m2-cold-vs-warm.png" alt="M2 on the emulator: the cold-start flow ends on the map, the warm-start flow on the accept screen" width="86%">
+
+**Action.** In Iteration 3 the team fixes how the app opens an Invite Link on a cold start (follow-up issue: "An Invite Link that starts the stopped app lands on the map, on Android", not yet triaged). Then `pnpm test:device` runs again on the same emulator, and its result is reported under Iteration 3 in 2.2; this result and the goal stay as recorded. A suspected cause, recorded in the ticket that added the device runs, is expo-router's race on `Linking.getInitialURL()` on Android; it has not been checked yet.
+
+##### Known environment failure: `release.bats` on macOS (infra)
+
+**Result.** 32 of 40 bats tests passed on the Mac. The 8 failures are all in `.github/release/test/release.bats` (8 of its 13 tests); the 27 tests in `infra/deploy` pass. `targets.sh` passed 45 of 45 checks. Rerun alone after the measurement, `release.bats` failed the same 8 of 13.
+
+**Reason: the Mac's shell tools, not the scripts.** 7 tests call `mapfile`, which macOS's `/bin/bash` 3.2.57 lacks (it exists from bash 4). 1 test calls GNU `date -d`, which BSD `date` lacks. CI runs the same files on Ubuntu, with GNU bash and `date` (bats 1.13.0). At the same commit, CI run [39917404454](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/39917404454) passed 40 of 40: `release-script` 13 of 13 and `deploy-scripts` 27 of 27.
+
+**Action.** CI's 40 of 40 at `3cc027d4` is infra's result of record: `release.bats` assumes the GNU bash and `date` of CI and of the release runner, which the Mac lacks. The scripts and their tests do not change.
+
+#### Test counts
+
+By level, as defined in 2.1 [Test levels](#test-levels) (by file suffix), from the whole-suite reports. Each cell: tests (files). Tooling tests, which test the project's own test tools rather than the product, are counted apart.
+
+| Package | Unit | Integration | End-to-end | Total |
+|---|---|---|---|---|
+| main-server | 102 (4) | 1496 (116) | — | 1598 (120) |
+| match-server | 39 (4) | 60 (10) | — | 99 (14) |
+| socket-server | 32 (2) | 24 (6) | — | 56 (8) |
+| worker-server | 100 (8) | 48 (5) | — | 148 (13) |
+| admin | 65 (3) | 85 (15) | — | 150 (18) |
+| mobile | 862 (62) | 1026 (99) | — | 1888 (161) |
+| flow-tests | — | — | 13 (7): `pnpm test` 11 (6), `test:admin-ui` 2 (1) | 13 (7) |
+| **Product total** | **1200 (83)** | **2739 (251)** | **13 (7)** | **3952 (341)** |
+| main-server's AI benchmark tests (`test/eval-*`), tooling | 94 (5) | 79 (5) | — | 173 (10) |
+| flow-tests' harness self-test (`stack.integration.test.ts`), tooling | — | 2 (1) | — | 2 (1) |
+| **Tooling total (Jest and Vitest)** | **94 (5)** | **81 (6)** | — | **175 (11)** |
+| mobile device runs (`pnpm test:device`), apart from Jest | — | 3 flows (3 files) | — | 3 flows |
+
+All Jest and Vitest tests, product and tooling: 4127 in 352 files, plus the 3 device flows. mobile's count includes its 4 skipped and 1 todo tests.
+
+#### End-to-end journeys and device runs
+
+Iteration 2 added four end-to-end journeys and two device runs that check user stories from outside: A1 and A2 drive the running servers as the app would; W1 and W2 drive the admin site in a browser; M1 and M2 run the app on an Android emulator against its own mock data. Story IDs refer to [Requirements and Specifications](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Requirements-and-Specifications).
+
+| Journey | What it checks | Story, scenario | Level | Command (folder) | Result | Time |
+|---|---|---|---|---|---|---|
+| A1 | A sign-in on a second phone ends the first phone's Session, and only the second phone's positions reach a Friend | US-AUTH-02, 1; NFR-07 | end-to-end | `pnpm test` (`flow-tests/`) | ✅ passed | 1.70 s |
+| A2 | A Leader accepts two Users into an approval party and ends the party with its active party; the other members are told each time | US-QUEST-03, 1 and 2 | end-to-end | `pnpm test` (`flow-tests/`) | ✅ passed | 0.31 s |
+| W1 | An Administrator publishes a Draft on the admin site, and a connected User is told and sees it | US-ADMIN-01, 1 | end-to-end | `pnpm test:admin-ui` (`flow-tests/`) | ✅ passed | 1.47 s |
+| W2 | A Draft without a start or a position cannot be published; the site names what is missing, and no User is told | US-ADMIN-01, 2 | end-to-end | `pnpm test:admin-ui` (`flow-tests/`) | ✅ passed | 2.45 s |
+| M1 | First run, then a relaunch to the map | US-AUTH-01, 1 | integration (device run) | `pnpm test:device` (`mobile/`) | ✅ passed | 44.25 s |
+| M2, warm start | An Invite Link opened while the app runs shows the accept screen | US-FRIEND-01, 2 | integration (device run) | `pnpm test:device` (`mobile/`) | ✅ passed | 57.52 s |
+| M2, cold start | An Invite Link that starts the stopped app shows the accept screen | US-FRIEND-01, 2 | integration (device run) | `pnpm test:device` (`mobile/`) | ❌ failed | 74.85 s |
+
+Times are the JUnit reports' times for each test. The device runs are not among mobile's Jest counts; the device suite took 176.64 s by its report. Device run M2 is two flows and fails when one does. flow-tests' other end-to-end tests (campus services, an event's Party, Friends from an Invite Link, and the Dev Server's deploy check, `deploy-stack.e2e.test.ts`) also passed; they are not among the journeys.
+
+#### Breakdown worth noting
+
+- **main-server, by module** (`src/<module>/`): 11 of 21 modules are at 100 % statements, and every one is at 95.38 % or more (the lowest is `auth`). Four modules are below the 80 % branch target, although the server as a whole meets it: `lobby` 50.00 %, `menus` 66.66 %, `demo` 74.46 %, `shuttle` 77.77 %. The root folder (`src/`'s own 6 files: `app.module.ts`, `demo-seed.ts`, `demo-walk.ts`, `load-seed.ts`, `main.ts`, `seed.ts`) is at 5.00 % statements: these are the entry and seed scripts, which no test starts.
+- **mobile, by folder** (the files directly in each folder, leaving out the reported-only `src/app`, `src/api/mock` and `src/catalogue`): the lowest statements are `src/`'s own 5 files 75.00 %, `storage` 83.06 %, `screens` 86.68 %, `position` 86.99 % and `screens/me` 88.00 %. `src/api` as a whole is at 86.21 %; the in-app mock (`src/api/mock/**`, 72.69 %) pulls it down. The timetable OCR parser (`src/features/timetable-ocr`, 15 files) is at 98.13 %.
+
+#### Supporting evidence
+
+The reports below are from the run at [`3cc027d4`](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/3cc027d4709b24f1ddb63e4d80c777c5931a00cf): for each package, the test runner's summary of `pnpm test:cov`, as text, a screenshot of the HTML coverage report it wrote (the All files page with covered/total for the package and each of its folders; the footer gives the time it was generated, in UTC). Each package's file-set figures are in [File-set goals](#file-set-goals) above. The device, end-to-end and admin-UI runs are screenshots of their console output, and CI's infra run a screenshot of its job logs. The unit-only runs, the full JUnit and TAP reports, the manifest checks' output and the adb check are on [Testing Documentation – Iteration 2 Coverage Details](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-2-Coverage-Details), with coverage per file. CI at the same commit: run [39917404454](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/39917404454).
+
+##### main-server
+
+`pnpm test:cov` in `main-server/`: its test summary and coverage report.
+
+```
+ Test Files  130 passed (130)
+      Tests  1771 passed (1771)
+   Start at  17:11:50
+   Duration  88.37s (transform 7.61s, setup 0ms, import 91.57s, tests 407.72s, environment 10ms)
+```
+
+<img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-main-server-1.png" alt="main-server coverage report, All files, part 1" width="92%">
+
+<img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-main-server-2.png" alt="main-server coverage report, All files, part 2" width="92%">
+
+The 1771 tests include main-server's AI benchmark tests (`test/eval-*`, 173 in 10 files), tooling that [Test counts](#test-counts) (above) counts apart from the product tests.
+
+##### match-server
+
+`pnpm test:cov` in `match-server/`: its test summary and coverage report.
+
+```
+ Test Files  14 passed (14)
+      Tests  99 passed (99)
+   Start at  17:16:02
+   Duration  10.16s (transform 657ms, setup 0ms, import 6.50s, tests 16.50s, environment 1ms)
+```
+
+<img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-match-server.png" alt="match-server coverage report, All files" width="100%">
+
+##### socket-server
+
+`pnpm test:cov` in `socket-server/`: its test summary and coverage report.
+
+```
+ Test Files  8 passed (8)
+      Tests  56 passed (56)
+   Start at  17:16:15
+   Duration  3.08s (transform 344ms, setup 0ms, import 3.05s, tests 3.52s, environment 1ms)
+```
+
+<img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-socket-server.png" alt="socket-server coverage report, All files" width="100%">
+
+##### worker-server
+
+`pnpm test:cov` in `worker-server/`: its test summary and coverage report.
+
+```
+ Test Files  13 passed (13)
+      Tests  148 passed (148)
+   Start at  17:16:37
+   Duration  6.52s (transform 862ms, setup 0ms, import 3.46s, tests 16.82s, environment 1ms)
+```
+
+<img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-worker-server.png" alt="worker-server coverage report, All files" width="100%">
+
+##### admin
+
+`pnpm test:cov` in `admin/`: its test summary and coverage report.
+
+```
+ Test Files  18 passed (18)
+      Tests  150 passed (150)
+   Start at  17:16:56
+   Duration  11.61s (transform 1.12s, setup 2.32s, import 2.82s, tests 7.36s, environment 8.93s)
+```
+
+<img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-admin.png" alt="admin coverage report, All files" width="100%">
+
+##### mobile (Jest)
+
+`pnpm test:cov` in `mobile/`: its test summary and coverage report.
+
+```
+Test Suites: 161 passed, 161 total
+Tests:       4 skipped, 1 todo, 1883 passed, 1888 total
+Snapshots:   0 total
+Time:        407.108 s
+Ran all test suites in 2 projects.
+
+```
+
+<img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-mobile-1.png" alt="mobile coverage report, All files, part 1" width="100%">
+
+<img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/coverage-mobile-2.png" alt="mobile coverage report, All files, part 2" width="100%">
+
+##### mobile: device runs
+
+`pnpm test:device` in `mobile/`: Maestro 2.11.0 runs the device flows on the Android emulator (API 36, `arm64-v8a`) against the mock APK, which answers from the app's own mock data.
+
+A screenshot of the whole console output: pnpm's line naming the script it runs, `mobile/scripts/test-device.sh`, then the APK's install, then Maestro's line for each flow and its count of failed flows:
+
+<img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/results-device.png" alt="Console output of pnpm test:device" width="100%">
+
+<img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/device-m1-m2-warm.png" alt="Device runs: M1 after the relaunch, and M2 on a warm start" width="100%">
+
+##### flow-tests
+
+`pnpm test` in `flow-tests/`: the end-to-end tests, run against the whole system started with Docker Compose.
+
+Vitest's console output, each test with its time, then the summary:
+
+<img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/results-flow-tests.png" alt="Console output of pnpm test in flow-tests" width="100%">
+
+The 13 tests in 7 files include the harness self-test (`test/stack.integration.test.ts`, 2 tests in 1 file), tooling that [Test counts](#test-counts) (above) counts apart from the 11 end-to-end tests in 6 files. Duration includes the global setup, which builds the images and starts the stack.
+
+##### flow-tests: admin UI
+
+`pnpm test:admin-ui` in `flow-tests/`: the admin site in a browser, Chromium through Playwright 1.64.1, against the same stack.
+
+Vitest's console output, each test with its time, then the summary:
+
+<img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/results-admin-ui.png" alt="Console output of pnpm test:admin-ui in flow-tests" width="100%">
+
+##### infra
+
+On the Mac, `bats --recursive infra/deploy .github/release` printed 32 ok and 8 not ok of 40, and `infra/production/k8s/test/targets.sh` printed ok for all 45 manifest checks; [Known environment failure](#known-environment-failure-releasebats-on-macos-infra) above gives the reason for the 8, and both outputs are on the [Coverage Details page](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-2-Coverage-Details). CI run [39917404454](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/39917404454) at the same commit, on Ubuntu with bats 1.13.0, passed every test; its two jobs' logs:
+
+<img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/testing/results-infra-ci.png" alt="CI run 39917404454: the release-script and deploy-scripts jobs' logs" width="100%">
+
+#### Next steps for Iteration 3
+
+- Fix the cold-start Invite Link defect, then run `pnpm test:device` again on the same emulator and report the result under Iteration 3.
+- Raise main-server's branch coverage in the modules below 80 %: `lobby`, `menus`, `demo` and `shuttle`.
+- Add a coverage job to CI, so these figures are produced on every push instead of by hand at the end of an iteration; CI's `pnpm test` runs without coverage today.
+- Turn on required status checks for the main line, so that the merge rule in [section 1](#1-test-responsibility--schedule) is enforced by GitHub, not only by the team.
 
 ## 3. AI Module Testing
 
 *To be completed in Iteration 3.*
 
-The evaluation set and its runner already exist: 62 frozen cases in 13 categories for the AI Assistant, scored by fixed rules (no model as a judge) — `main-server/eval/cases/*.yaml`, run with `pnpm eval` ([P19 spec](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/2.0/Main/.scratch/iteration-2/P19-ai-metric/spec.md)). Thresholds will be declared and committed here before the first scored run.
+The AI Assistant's evaluation cases are in [`main-server/eval/cases/`](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/3cc027d4709b24f1ddb63e4d80c777c5931a00cf/main-server/eval/cases), and `pnpm eval` in `main-server/` runs them.
 
 ## 4. Acceptance Testing
 
