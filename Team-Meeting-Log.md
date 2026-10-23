@@ -188,10 +188,10 @@ To settle by the mid-iteration check-in.
 | Owner | Action | Due |
 |---|---|---|
 | 안진영 | Write the Iteration 2 specs (P2) | 10-11 |
-| 김태현 | Build and test workflow, and deploy to the Dev server (P3, P5) | 10-15 |
-| 윤유상 | Connect the backend to the server (P4) | 10-14 |
+| 윤유상 | Build and test workflow (P3), and connect the backend to the server (P4) | 10-14 |
+| 김태현 | Deploy to the Dev server (P5) | 10-15 |
 | 안진영 | Party and Quest UI (P6) | 10-17 |
-| 안진영, 함재현 | Timetable OCR (P13) | 10-18 |
+| 안진영 | Timetable OCR (P13) | 10-18 |
 | 함재현 | AI activity chat (P7), personal events (P8) | 10-17 |
 | 안진영, 윤유상, 김태현 | Unit, integration and end-to-end tests (P9–P11) | 10-17 |
 | 윤유상, 김태현 | Cache updates and notifications (P12) | 10-18 |
@@ -215,7 +215,7 @@ To settle by the mid-iteration check-in.
 
 #### 🗣️ Discussion
 
-- **Progress:** P6, P7, P8 and P13 are implemented, and the AI assistant was confirmed to work.
+- **Progress:** P6, P7 and P13 are implemented, and the AI assistant was confirmed to work.
 - **Timetable OCR:** it fails on a fair number of screenshots.
 - **Server:** the school server blocks connections from outside the campus network, which is the biggest bottleneck in development.
 - **Builds:** every build takes long, so checking a merged feature on a phone is slow. Moving the server to AWS and adding OTA updates came up as the answer.
