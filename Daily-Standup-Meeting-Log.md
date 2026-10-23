@@ -799,7 +799,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **함재현**
 - ✅ Today:
   - Re-reviewed and merged the AI metric spec ([#107](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/107)), then reviewed and merged the benchmark PRs ([#108](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/108), [#110](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/110), [#111](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/111)) and the timetable fixes ([#113](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/113), [#115](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/115)).
-  - Set the scope of the usability fixes (P20) instead: checked each problem found while using the app against the code, then wrote a plan and split it into 6 tickets ([#116](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/116)).
+  - Set the scope of the usability fixes (P20): checked each problem found while using the app against the code, then wrote a plan and split it into 6 tickets ([#116](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/116)).
   - Implemented P20-01 to 05 and opened their PRs ([#118](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/118)–[#122](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/122)).
   - Started P20-06.
 - 🔧 Tomorrow: Finish P20-06 and check every P20 ticket on a phone.
