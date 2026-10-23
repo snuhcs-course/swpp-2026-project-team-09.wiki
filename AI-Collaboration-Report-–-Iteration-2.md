@@ -12,12 +12,7 @@
 
 ## 1. Where AI Was Used
 
-Claude Code (Opus 5.5) wrote the code, tests, specs and tickets in `.scratch/iteration-2/`, PR descriptions and reviews. All 39 commits on `2.0/Main` this iteration carry a `Co-Authored-By: Claude` trailer, and `git grep -l "AI-generated with Claude"` lists the files it changed. The work followed the same skill flow as Iteration 1 (`/grill-me` → `/to-spec` → `/to-tickets` → `/implement` with `/tdd` and `/code-review`; see [Iteration 1, §1](AI-Collaboration-Report-–-Iteration-1#1-where-ai-was-used)). What changed:
-
-- **`/implement-spec`**: one run built every ticket of a spec as a task graph (P04-05, [#82](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/82); P09–P11's 16 tickets, [#124](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/124)).
-- **Plans for quick fixes**: a short plan checked against the code went straight to tickets, with no spec (P20, [#116](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/116)).
-- **Prompts by `/ask-matt`**: each ticket's `/implement` prompt was written from the earlier tickets' Results (P07, P20).
-- **Agent review of teammates' PRs**: a fresh subagent reviewed each PR before a person did, and a `/loop` commented each round and approved and merged only under the rules a member set.
+Claude Code (Opus 5.5) wrote the code, tests, specs and tickets in `.scratch/iteration-2/`, PR descriptions and reviews. All 39 commits on `2.0/Main` this iteration carry a `Co-Authored-By: Claude` trailer, and `git grep -l "AI-generated with Claude"` lists the files it changed. The work followed the same skill flow as Iteration 1 (`/grill-me` → `/to-spec` → `/to-tickets` → `/implement` with `/tdd` and `/code-review`; see [Iteration 1, §1](AI-Collaboration-Report-–-Iteration-1#1-where-ai-was-used)). What changed: quick fixes skipped the spec, and a short plan checked against the code went straight to tickets (P20, [#116](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/116)).
 
 Outside this flow, AI also runs inside the product: the P07 Assistant calls Claude Haiku 5.5 through OpenRouter ([#87](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/87)–[#106](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/106)), and P19 measures it with a benchmark ([#108](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/108)–[#111](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/111)). Claude Design kept the wireframes, and wiki pages were drafted by the agent and checked against the code.
 
