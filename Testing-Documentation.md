@@ -36,6 +36,8 @@ SNU Now is a client–server system: one mobile app, an admin site and four serv
 
 - The author of a change writes its tests and submits them **in the same pull request**. A feature PR without tests for its new behaviour is sent back in review.
 - A bug fix comes with a test that fails before the fix and passes after it.
+- A test's expected values come from a source independent of the code, such as a user story, a ticket's criteria, or recorded real data, never from what the code returns.
+- No test is deleted, skipped, or weakened to make a change pass. A PR that skips or removes a test says why.
 - Every PR to the main line (`2.0/Main` in Iteration 2) gets a review by another member before it is merged. The reviewer checks the tests as well as the code.
 - Code written with an AI agent follows the same rules; the PR says how it was tested.
 
@@ -130,6 +132,13 @@ Why the targets differ: main-server holds the rules every client relies on, so i
 - **Isolation:** databases and Redis are fresh containers per test run (Testcontainers), and each test file creates its own data. Outside services are stubs or saved pages. The clock is fixed where times matter. The AI model is a scripted stand-in, so no test calls OpenRouter, the model service the AI Assistant uses outside tests.
 - **Isolation of the device runs:** the device runs install the mock APK. The app answers from its own mock data and reaches no server.
 
+#### Test strength beyond coverage
+
+Coverage shows which code the tests run, not whether they would notice it going wrong. Two rules address this.
+
+- **Break checks.** A test that guards a rule is checked by removing the rule in a working copy: the test must fail on its own assertion. This is mutation testing by hand, on the rules where a fault would go unnoticed, such as token checks and matching rounds. A break no test catches gets a new test, unless it changes no behaviour. Each check is recorded in its ticket.
+- **Waiting on state.** A test that waits for the system polls for the state it needs within a bound; it never sleeps for a guessed time. A test that passes and fails on the same code is fixed, not re-run until green.
+
 #### Reproducible commands
 
 The figures in 2.2 come from the commands below, each run once, in this order. Another developer can copy-paste them and get the same reports, apart from timings and one line in match-server: `src/matching/round.service.ts` line 72, the round timer's error handler, runs only when a round the timer started fails during the tests, so match-server's figures can differ by that line between runs. Every target is met either way.
@@ -215,6 +224,7 @@ infra/production/k8s/test/targets.sh
 - **Machine:** MacBook Air, Apple M2, macOS 26.6.2; Node 24.14.0, pnpm 12.6.0
 - **Commands:** those in 2.1, [Reproducible commands](#reproducible-commands), each run once
 - **CI at the same commit:** run [39917404454](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/39917404454) passed.
+- **After the run:** six pull requests that change only `mobile/` were merged into `2.0/Main`: [#118](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/118), [#119](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/119), [#120](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/120), [#121](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/121), [#122](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/122), and [#125](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/125). The figures on this page do not include them. CI run [39965986490](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/39965986490) passed at `2.0/Main`'s final commit, [`6d1f6a2f`](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/6d1f6a2fa24f96efa706963f71a1709e205d9a5e).
 
 **Outcome:** every coverage target is met on the whole suite, and flow-tests and the end-to-end journeys pass. One goal is not met: device run M2 on a cold start (a product defect). Infra's tests, CI jobs with no coverage goal, pass 40 of 40 in CI at the same commit; on the Mac 8 of the 40 bats tests fail because macOS's bash and `date` lack features they use. Coverage per file and per test file: [Testing Documentation – Iteration 2 Coverage Details](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-2-Coverage-Details).
 
@@ -317,6 +327,25 @@ Iteration 2 added four end-to-end journeys and two device runs that check user s
 | M2, cold start | An Invite Link that starts the stopped app shows the accept screen | US-FRIEND-01, 2 | integration (device run) | `pnpm test:device` (`mobile/`) | ❌ failed | 74.85 s |
 
 Times are the JUnit reports' times for each test. The device runs are not among mobile's Jest counts; the device suite took 176.64 s by its report. Device run M2 is two flows and fails when one does. flow-tests' other end-to-end tests (campus services, an event's Party, Friends from an Invite Link, and the Dev Server's deploy check, `deploy-stack.e2e.test.ts`) also passed; they are not among the journeys.
+
+#### Test strength checks
+
+Break checks made on 2026-10-22 and 2026-10-23:
+
+| Tests | Checks removed | Caught |
+|---|---|---|
+| socket-server, `test/users.integration.test.ts` | expiry, signature, and audience | 3 of 3 |
+| socket-server, `test/access-token.unit.test.ts` | audience, Session, User, expiry, allowed algorithms, and string type | 4 of 6 |
+| match-server, `test/rounds.integration.test.ts` | re-check of requests still waiting | 1 of 1 |
+| match-server, `test/rounds.unit.test.ts` | filter of requests still waiting, Global Event in the key, and expiry | 3 of 3 |
+| match-server, `test/placements.unit.test.ts` | tie on age, Holder filter, and size | 3 of 3 |
+| **Total** | **16** | **14 of 16** |
+
+The two not caught change no behaviour, because jsonwebtoken already refuses those tokens; both checks stay as guards.
+
+Break checks on the earlier tests found two gaps that coverage did not show: three socket refusal tests still passed with their check removed, and a round's re-check had no test. Both were fixed before the run.
+
+**Flaky test fixed.** The event journey (`flow-tests/test/event.e2e.test.ts`) once failed in CI with nothing wrong ([run 39769113351](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/39769113351)), because it read the request before match-server had written its Shared Quest. It now waits for the Shared Quest within a bound.
 
 #### Breakdown worth noting
 
@@ -457,7 +486,7 @@ On the Mac, `bats --recursive infra/deploy .github/release` printed 32 ok and 8 
 
 *To be completed in Iteration 3.*
 
-The AI Assistant's evaluation cases are in [`main-server/eval/cases/`](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/3cc027d4709b24f1ddb63e4d80c777c5931a00cf/main-server/eval/cases), and `pnpm eval` in `main-server/` runs them.
+The AI Assistant's evaluation cases are being drafted in [`main-server/eval/cases/`](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/2.0/Main/main-server/eval/cases). They are not frozen yet: the evaluation set and its pass thresholds will be committed together in Iteration 3, before the first official run.
 
 ## 4. Acceptance Testing
 
