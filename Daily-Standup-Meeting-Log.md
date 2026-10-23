@@ -730,8 +730,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-10-20 (Tue)</b></summary>
 
 **김태현**
-- ✅ Today: None
-- 🔧 Tomorrow:
+- ✅ Today: Reviewed the midterm presentation materials.
+- 🔧 Tomorrow: Review and prepare the materials for the TA session.
 - 💬 Issues:
 
 **안진영 (PM)**
@@ -756,8 +756,12 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **김태현**
 - ✅ Today:
-- 🔧 Tomorrow:
+  - Wrote up the results of the TA meeting.
+  - Approved [#109](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/109), the spec for running Production on EKS (A01).
+- 🔧 Tomorrow: Write the specs and tickets for the tests (P09–P11) and start implementing them.
 - 💬 Issues:
+  - The direction for Iteration 3 needs to be set based on the TA meeting results.
+  - The migration of the servers to AWS needs to be researched.
 
 **안진영 (PM)**
 - ✅ Today: Wrote the P19 AI metric spec and its three tickets ([#107](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/107)) and applied 함재현's two reviews.
@@ -783,7 +787,11 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **김태현**
 - ✅ Today:
-- 🔧 Tomorrow:
+  - Approved [#112](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/112) (Production on EKS) and [#114](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/114) (splitting the mobile tests in CI).
+  - Opened [#123](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/123) with the specs and tickets for the tests (P09–P11).
+  - Opened [#124](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/124), which implements them.
+  - Built an APK that connects to the AWS servers and released it.
+- 🔧 Tomorrow: Apply the review of [#124](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/124).
 - 💬 Issues:
 
 **안진영 (PM)**
@@ -812,8 +820,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-10-23 (Fri)</b></summary>
 
 **김태현**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Applied the review of [#124](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/124) and resolved its conflicts with [#123](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/123).
+- 🔧 Tomorrow: Attend the Iteration 3 kickoff meeting.
 - 💬 Issues:
 
 **안진영 (PM)**
