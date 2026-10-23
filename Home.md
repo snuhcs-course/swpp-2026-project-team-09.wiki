@@ -9,7 +9,7 @@ SNU Now is an AI-powered social map for SNU's Gwanak campus. Students use the ma
 | Document | Status |
 |---|---|
 | [Project Proposal](Project-Proposal) | Published (final proposal, 2026-09-25) |
-| [Requirements and Specifications](Requirements-and-Specifications) | Version 2.0 (2026-10-23) |
+| [Requirements and Specifications](Requirements-and-Specifications) | Version 2.0 (2026-10-22) |
 | [Design Documentation](Design-Documentation) | Version 2.0 (2026-10-23) |
 | [Testing Documentation](Testing-Documentation) | Version 2.0 (2026-10-23) |
 | [Testing Documentation – Iteration 2 Coverage Details](Testing-Documentation-–-Iteration-2-Coverage-Details) | Iteration 2 coverage per folder and file (2026-10-23) |
