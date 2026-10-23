@@ -863,3 +863,355 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 
 </details>
+
+## Iteration 3: Advanced Testing and Evaluation (2026-10-24 – 2026-11-06, PM: 김태현)
+
+<details>
+<summary><b>2026-10-24 (Sat)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-10-25 (Sun)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-10-26 (Mon)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-10-27 (Tue)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-10-28 (Wed)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-10-29 (Thu)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-10-30 (Fri)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-10-31 (Sat)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-11-01 (Sun)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-11-02 (Mon)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-11-03 (Tue)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-11-04 (Wed)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-11-05 (Thu)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-11-06 (Fri)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>

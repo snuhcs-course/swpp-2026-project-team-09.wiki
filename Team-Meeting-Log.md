@@ -261,3 +261,83 @@ To settle by the mid-iteration check-in.
 2. **Technical depth:** A user scenario that needs the AI Assistant and shows technical depth.
 
 </details>
+
+## Iteration 3: Advanced Testing and Evaluation (2026-10-24 – 2026-11-06, PM: 김태현)
+
+<details>
+<summary><b>🚀 Kickoff meeting (2026-10-24)</b></summary>
+
+**Agenda:**
+
+**Attendees:**
+
+#### 📌 Decisions
+
+1. **Topic:**
+
+#### 🗣️ Discussion
+
+- **Topic:**
+
+#### ❓ Open questions
+
+1. **Topic:**
+
+#### 📋 Action items
+
+| Owner | Action | Due |
+|---|---|---|
+
+</details>
+
+<details>
+<summary><b>🔍 Mid-iteration check-in (2026-11-01)</b></summary>
+
+**Agenda:**
+
+**Attendees:**
+
+#### 📌 Decisions
+
+1. **Topic:**
+
+#### 🗣️ Discussion
+
+- **Topic:**
+
+#### ❓ Open questions
+
+1. **Topic:**
+
+#### 📋 Action items
+
+| Owner | Action | Due |
+|---|---|---|
+
+</details>
+
+<details>
+<summary><b>🏁 Iteration review (2026-11-06)</b></summary>
+
+**Agenda:**
+
+**Attendees:**
+
+#### 📌 Decisions
+
+1. **Topic:**
+
+#### 🗣️ Discussion
+
+- **Topic:**
+
+#### ❓ Open questions
+
+1. **Topic:**
+
+#### 📋 Action items
+
+| Owner | Action | Due |
+|---|---|---|
+
+</details>
