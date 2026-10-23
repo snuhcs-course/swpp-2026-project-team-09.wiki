@@ -68,7 +68,6 @@ Prompts sent to Claude Code during Iteration 2 (2026-10-10 ~ 2026-10-23), quoted
 - [함재현, 10-17, [#80](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/80)]
   "/ask-matt 지금 이 상황에서 바로 프롬프트에 별도 추가 말 없이 '/'to-spec만 치면됨?"
   "/to-spec"
-  "1. 그렇게 하면 충분함? 그리고 테스트를 생성하고, 검사하고, 수정하는 과정의 시간 overhead가 구현에 비해 너무 크지 않았으면 좋겠는데. 구현을 할 게 많아서 시간적으로 부족함. 2. '경계'가 무슨 뜻임?"
   "/to-tickets"
   "일단 pr을 올려줘. p07 스펙 올렸으니까. pr 템플릿은 아마 프로젝트 디렉토리 또는 깃허브에 있을 거야."
 - [함재현, 10-17, [#80](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/80)] (decisions on 안진영's review of the spec) "그대로 받아들일 것, 일부만 동의까진 오케이 그대로 진행시켜. 결정이 필요한 것 관련해서 1. p07-05, 06, 08은 그 뒤에 두도록 할게. 2. 그래 제한 두도록 하자. 미루지 않을게. 3. 동의함. 4. ㅇㅇ 하면서 그렇게 할 수 있게 클로드가 인지만 할 수 있게 티켓에 적어놔. 이 부분들 반영해서 티켓 수정하고, pr#80에 새로운 커밋으로 올려봐"
@@ -90,7 +89,6 @@ Prompts sent to Claude Code during Iteration 2 (2026-10-10 ~ 2026-10-23), quoted
 - [함재현, 10-21] (an AI chat improvement plan, later moved to Iteration 3)
   "p07의 구현 내용을 바탕으로 현재 ai-chat 실행 흐름 구조를 파악해. 그리고 주어진 파일은 수정할 방향이야. 파일 내용을 바탕으로 소수의 티켓을 만들어서 각각 구현하게 할 거야. 파일을 읽어보고, 3개 이하의 티켓으로 쪼갤 만한지 검토해봐. 또한 파일 내용에서 제안하고 싶은 수정 사항이 있다면 제시해."
   "프롬프트 입력하기 전에 3-5 방식과 이전 방식 비교해서 나한테 설명해주고, arxiv 인용은 안 해도 되게 plan을 바꿔."
-  "LLM은 현재 시간을 모름? 3주뒤 같은 걸 알 수가 없다고?"
   "난 2) 바꾼 3-5 (구조화 입력): 해석은 LLM, 계산은 서버가 나눠 맡습니다. 이거로 가고 싶은데? 그리고 '다음주'의 표현은 월이 시작, 일이 마지막인 기준으로 계산하고 (즉 일요일에 다음주 화요일이라 하면 모레), 대신 네가 말한 대로 대답에 대답을 명시해서 사람이 확인할 수 있게 할 거야. 이거 바탕으로 plan 고쳐줘"
 - [김태현, 10-22, P09–P11] (started the P09–P11 grilling with the three testing lectures and the Testing Documentation guideline) "@"Week6/Week 6-2. Testing (Part 1) v1.1.pdf" @"Week7/Week 7-1. Testing (Part II).pdf" @"Week8/Week 8-1. Testing (Part III).pdf" @"Week7/4 - Testing Documentation Guidelines.pdf"
   /grill-with-docs  P9, P10, P11 task인 unit, integration, end-to-end test 작업을 시작할거야. 첨부한 Testing 1,2,3 pdf 파일은 교수님이 강의하신 수업 자료이고, testing document guideline pdf는 이번 iteration2가 끝날때 Wiki에 작성해야 하는 testing document에 대한 가이드라인이야.
@@ -204,13 +202,11 @@ Prompts sent to Claude Code during Iteration 2 (2026-10-10 ~ 2026-10-23), quoted
 - [함재현, 10-22, [#121](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/121)] (P20-04)
   "/ask-matt 이번에도 티켓 4에 대해 브랜치 설정, 구현 후 pr 타겟 2.0/Main 타겟 올리기까지 포함해서 프롬프트 짜줘"
   "/implement .scratch/iteration-2/P20-usage-fixes/issues/04-one-marker-per-place.md ## Setup (do this first) … ## Resource limits … ## No phone during this ticket - I'll check every P20 ticket on the Android phone o…"
-  "근데 aws로 서버 옮기고서 Mock 데이터가 없지 않음? 서버를 건드린다는 얘기는 아닌 건가?"
   "1번 mock 그대로 두고 폰 확인은 실제 데이터로 할게. 그리고 1~4는 앱 쓰는 입장에서 어떻게 바뀐다는 건지 좀 더 간단하게 설명해줄 수 있나"
 - [함재현, 10-22, [#122](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/122)] (P20-05: the prompt for 04 ran about 6,500 characters; this one was cut down after the second message)
   "/ask-matt 동일한 방식으로 티켓 05도 프롬프트 짜줘"
   "근데 프롬프트 너무 긴 거 아니냐? 다 필요한 내용인가? 검토해봐 이전 1~4 티켓에서 필요했던 내용을 그대로 쓰고 있는 건 아닌지"
   "/implement .scratch/iteration-2/P20-usage-fixes/issues/05-my-parties-screen.md … ## Before building Plan item 6 already decides the screen. Tell me in a few lines, in Korean, how you'll reuse the 내 파티 list from `mine-tab.tsx` without a second copy, and which existing tests change. Wait for my OK. ## Phone I'll check on the Android phone after ticket 06, against the Dev Server's real data. Don't change mock data. … ## Ship PR against `2.0/Main`. … Don't merge or touch other PRs. Give me the link, in Korean."
-  "사용자 입장에서 어떻게 달라지는 건지 설명해줘"
 - [함재현, 10-22, [#125](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/125)] (P20-06, stacked on 05)
   "/ask-matt 비슷하게 6번 티켓도 프롬프트 짜줘. 브랜치 파는 것부터 pr 올리는 것까지."
   "/implement .scratch/iteration-2/P20-usage-fixes/issues/06-swipe-back-and-party-tab-swipe.md ## Setup - `git fetch origin`, then branch `2.0/P20-06` from `origin/2.0/P20-05` (PR #122). It stacks on 05 because both edit `app/(signed-in)/_layout.tsx` … - `@react-navigation/stack` is not installed. Don't add it or any other dependency, and don't change `mobile/app.json`, without asking me first. … ## Ship Record agent usage under `## Comments`, counted from this session's transcript … Sum `usage` per message id. …"
@@ -234,14 +230,13 @@ Prompts sent to Claude Code during Iteration 2 (2026-10-10 ~ 2026-10-23), quoted
   "깃허브에 올라온 pr#81 리뷰해줘. 변경 사항이 뭔지, 유의깊게 봐야 하는 지점, 반드시 테스트해봐야 할 것 등등 있으면 ㄱㄱ"
   "머지 전에 고쳐야 할 것, 논의할 점만 해서 영어로 적어 리뷰 코멘트로 올려줘"
   "pr#81 수정 커밋이 올라왔는데 비슷한 방식으로 리뷰해봐"
-  "아 그러면 나중에 mock을 실제 데이터로 이어붙이는 작업 하면 괜찮다는 얘기임?"
 - [함재현, 10-18, [#83](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/83)]
   "Pr #83 리뷰해줘"
   "meetup을 파티-비공개로 생성하는 탭으로 연결할 건데 그러면 괜찮음?"
   "아 그건 상관없어 이전에 깔은 거는. 아직 테스트 단계라 신경 안 써도 됨"
   "그럼 friendid 이거랑 agent usage, 서버 쪽 리뷰, 반드시 테스트해볼 것(그 중에 테스트 단계라 이전꺼가 어떻게 되는지 이런 거는 제외하고) 정도 영어로 정리해서 짧게 코멘트 달아줘"
 - [함재현, 10-18, [#85](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/85)] "85 리뷰좀" → "남겨줘 논의할 점은 suggestion으로 해서 남겨주고" → "85 리뷰에 대한 수정사항 올라왔는데 리뷰해보고 머지할만한지 판단해줘"
-- [함재현, 10-18, [#86](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/86)] "#86은 혹시 왜 test가 실패한지 알 수 있을까" → "ㅇㅇ 그러고 테스트 통과되면 그냥 머지 시키면 되는 거임?"
+- [함재현, 10-18, [#86](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/86)] "#86은 혹시 왜 test가 실패한지 알 수 있을까"
 - [함재현, 10-18, [#88](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/88)] "pr #88 리뷰해줘. 요약하고, 수정사항 짚어줘" → "수정사항 2번에서 두 폰에서 동시에 로그인이 안 돼도 그렇다는 거임?" → "수정사항 및 논의할 점 (suggestion) 다 반영해서 영어로 코멘트 올려줘"
 - [함재현, 10-18, [#89](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/89)] "pr #89 리뷰해줘. 요약해주고, 수정사항 위주로 정리해봐" → "mock data를 나중에 리얼 데이터로 연결해주는 작업 따로 한다고 생각하면 빼도 괜찮은 코멘트들 있음? 문제 안 될 것들" → "그럼 그거만 남겨줘 영어로"
 - [함재현, 10-18] (the `/loop` that the agent started from the two rule messages in "Spec, scoping and working rules"; cut here) "/loop Watch AhnJinYoung's open PRs on snuhcs-course/swpp-2026-project-team-09 (base 2.0/Main), review them, and approve+merge them once mergeable. … Follow memory pr-review-style: never raise anything that goes away once a mocked part is replaced by real backend data, and do not flag old-APK or old-data compatibility (testing stage). … Never approve, comment on or merge PRs by anyone else. …"
@@ -266,7 +261,6 @@ Prompts sent to Claude Code during Iteration 2 (2026-10-10 ~ 2026-10-23), quoted
 - [함재현, 10-22, [#113](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/113)] (the OCR fix plan)
   "Pr#113 안진영이 올린 거 리뷰해봐. 내용 요약하고 유의사항 검토해. 그리고 내가 결정해야 하는 부분 있으면 말해줘"
   "결정사항 1. b 2. 괜찮음 3. 그건 개발하는 쪽에 맡길게. 이 결정사항이랑 네가 남긴 유의사항 가지고 코멘트 올려줘"
-  "113에 새로운 코멘트는 올라오고 커밋은 안 올라온 거임?"
 - [함재현, 10-22, [#115](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/115)] "pr 115 확인, 리뷰, 괜찮으면 코멘트 달고 머지하고 유의사항 있으면 코멘트로 달아. 그리고 나한테 내용 요약좀."
 - [함재현, 10-22] (the review loop reworked into rounds)
   "지금 열려 있는 안진영의 pr 최신화된 부분들 각각 리뷰하고 각각 코멘트 남겨."
@@ -309,7 +303,6 @@ Prompts sent to Claude Code during Iteration 2 (2026-10-10 ~ 2026-10-23), quoted
 - [함재현, 10-17, P07] "모델 뭘로 하는 거 추천함? 오픈라우터에서 지원하는 것 중에 검색을 통해 어떤 모델이 왜 좋을지 웹 탐색을 통해 근거를 찾아보고 알려줘. 그리고 라우터 free key 있는데 이거 .env에 넣는 란 아직 안 만들어진 거 아님? 그렇다면 만들어줘." → "ㅇㅋ haiku 오케이. 다른 모델 쓰려면 그때그때 env 파일 바꿔야함?"
 - [김태현, 10-18, P04-05] (a read-only check: nothing may change or be left behind) "1단계를 해달라 하면 너 그냥 혼자 확인해볼 수 있어? 대신 작업이 끝났을때 지금 상태에서 아무것도 바뀌면 안되고, 아무것도 생겨있으면 안돼. PR같은게 올라가는건 당연히 아니겠고 ㅇㅇ"
 - [함재현, 10-18, P07] (first build on an iPhone)
-  "지금 p06, 07, 13 모두 완료된 상태가 2.0/Main인 거지?"
   "이거 빌드해서 써보고 싶은데 2.0/Main에서 dev 브랜치 새로 따가지고 거기서 빌드해보자. ios로 써볼 건데 필요한 거 뭐 있음? 케이블 연결이라든가 도커 키는 거라든가 알려주셈"
   "브랜치를 새로 파고 1, 2, 3, 4 다 시도해봐. 직접 해야하는 것 중에 xcode에서 해야하는 저건 뭐임?"
   "ㅇㅇ 됐음 서버 띄우고 설치해줘"
@@ -325,11 +318,6 @@ Prompts sent to Claude Code during Iteration 2 (2026-10-10 ~ 2026-10-23), quoted
   "지금은 저번 대화때 한 improvement 파일과는 무관하게 그냥 지금 당장 필요한 거라 딱 저정도만 해서 서버 터미널 로그에 찍히게 해줘"
   "dev server에서 볼 거고 development에 피알없이 푸쉬해줘"
 - [함재현, 10-21] "배포된지 확인할 수 있음? 확인 가능하면 백그라운드 돌다가 완료되면 말해주셈"
-- [함재현, 10-22] (the Dev Server after the move to AWS)
-  "aws로 서버를 옮겼는데, development를 위한, 즉 수정사항 pr 머지 전에 빠르게 써보고 고쳐졌는지 판단해보기 위한 짬통이 필요한데 서버 구축한 쪽에서는 태그 올려서 해야한다는데 무슨 말인지 아예 모르겠음. 어떻게 해야함?"
-  "이렇다는데 그러면 dev를 현재 2.0/main으로 최신화한다 -> 그리고 내가 구현한 거 dev에만 적용되도록 태그를 단다 -> 그러면 앱에서 써볼 수 있음(?) 이런 식인 거임?"
-  "그럼 프론트 수정 사항은 반영이 안 된다는 거임?"
-  "p20의 티켓 6개 다 프론트 관련 아님?"
 
 ## Documentation and communication
 
