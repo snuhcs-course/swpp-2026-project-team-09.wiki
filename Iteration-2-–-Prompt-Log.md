@@ -452,13 +452,6 @@ Prompts sent to Claude Code during Iteration 2 (2026-10-10 ~ 2026-10-23), quoted
   "브랜치를 새로 파고 1, 2, 3, 4 다 시도해봐. 직접 해야하는 것 중에 xcode에서 해야하는 저건 뭐임?"
   "ㅇㅇ 됐음 서버 띄우고 설치해줘"
   "어 그러면 꺼줘 근데 다른 ip로 하면 이 30분짜리 빌드를 다시 해야한다고?"
-- [윤유상, 10-18, [#82](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/82)] (reviewing 김태현's Dev Server deployment PR)
-  "먼저 82에 대해 다시 리뷰해줄래? 내가 추가 코멘트를 깃헙에 달아놨어."
-  "deploy 관련인데 ci에 넣는 것이 올바른게 맞는거지? 나는 cd라고 생각을 했는데. 그리고 수정해야 할 사항들에 대해서는 간단히 브리핑해줘."
-  "각각의 변경사항에 대해서도 간단히 코드 스니펫으로 보여줘. 글만으로는 잘 이해가 안가."
-  "주석을 추가하는 것 뿐인데 왜 고치는게 좋다는거야? 주석이 하는 일은 없잖아."
-  "있으면 좋긴 하지만, 오버 엔지니어링 스러운 것들은 제거 해줘. 그러면 1, 2번 사항만 남나?"
-  "리뷰 반영된 것 같은데 체크하고 내가 approve 해도 될지 알려줄래?"
 - [김태현, 10-19, P04-05] (rebuilt the apps once the server was ready) "서버는 준비 다 끝났고 앱 빌드만 다시 해줘. ios 내 핸드폰 연결해놨으니까 이거 먼저 빌드해주고, 그다음에 apk도 빌드해서 폴더, github release 해줘"
 - [함재현, 10-19, [#106](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/106)] "ai chat 인터페이스 관련해서 수정한 거 있는데 다시 빌드해야하는지 확인해보고, 도커 켜서 앱 쓸 수 있게 띄워줘"
 - [김태현, 10-21, AWS] (the start of the move to AWS) "우리 서버를 AWS free tier 로 옮기려고 하거든? 일단 뭐 고쳐야하는건 제외하고 AWS 서비스를 써본적이 없어서 뭘 골라야 할지 모르는데 우리 스펙에 맞게 뭘 해야하는지 조사해서 알려줘."
@@ -470,12 +463,6 @@ Prompts sent to Claude Code during Iteration 2 (2026-10-10 ~ 2026-10-23), quoted
   "지금은 저번 대화때 한 improvement 파일과는 무관하게 그냥 지금 당장 필요한 거라 딱 저정도만 해서 서버 터미널 로그에 찍히게 해줘"
   "dev server에서 볼 거고 development에 피알없이 푸쉬해줘"
 - [함재현, 10-21] "배포된지 확인할 수 있음? 확인 가능하면 백그라운드 돌다가 완료되면 말해주셈"
-- [윤유상, 10-21, P04-05] (whether the Dev Server should pull CI-built images; ended with keeping builds on the server, because the images would have had to be public)
-  "/grill-me 서버 배포와 관련하여 리뷰 과정에서 이미지를 사용하면 더 적절하다고 생각이 들었는데, 관련해서 너도 한번 리뷰 해볼래?"
-  "Q3는 (b), flow-tests가 테스트한 이미지를 development에서만 올리는 방식으로 할게요."
-  "결국 하려는게 해당 이미지를 공개화하는거지? 그러면 아무나 우리 이미지를 가져다가 쓸 수 있게 되는거야?"
-  "애매하네. 딱히 공개하고 싶은 마음은 없기는 해. 그러면 어떻게 해야하지?"
-  "그냥 현재 방식을 유지하자 그러면. 해당 서버 배포 작업은 언제 작업이 끝났고, 언제 머지되었지?"
 - [윤유상, 10-22, [#112](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/112)] (the implementation run for A01) "/implement-spec .scratch/iteration-2/A01-aws-production/spec.md ultracode
 
   - 통합 브랜치는 2.0/A01-aws-production으로 하고, 2.0/aws-production-spec(57925e5)에서 만들어줘.
