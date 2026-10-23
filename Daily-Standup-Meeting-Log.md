@@ -787,7 +787,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **안진영 (PM)**
 - ✅ Today: Merged P19's runner, scorer and 62 cases ([#108](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/108), [#110](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/110), [#111](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/111)), fixed the timetable OCR and the timetable grid ([#113](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/113), [#115](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/115)), and drafted the Testing Documentation (P21).
 - 🔧 Tomorrow: Update the requirements and design documents (P22) and the AI Collaboration Report (P23).
-- 💬 Issues: P19's runs against the real model are still waiting on the team's OpenRouter budget.
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
