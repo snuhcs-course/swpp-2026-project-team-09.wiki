@@ -19,6 +19,7 @@ SNU Now is an AI-powered social map for SNU's Gwanak campus. Students use the ma
 |---|---|---|
 | 1 | [AI Collaboration Report – Iteration 1](AI-Collaboration-Report-–-Iteration-1) | [Iteration 1 – Prompt Log](Iteration-1-–-Prompt-Log) |
 | 2 | [AI Collaboration Report – Iteration 2](AI-Collaboration-Report-–-Iteration-2) | [Iteration 2 – Prompt Log](Iteration-2-–-Prompt-Log) |
+| 3 | [AI Collaboration Report – Iteration 3](AI-Collaboration-Report-–-Iteration-3) | [Iteration 3 – Prompt Log](Iteration-3-–-Prompt-Log) |
 
 ## Logs
 
