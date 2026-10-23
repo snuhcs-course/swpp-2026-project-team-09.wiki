@@ -12,16 +12,14 @@
 
 ## 1. Where AI Was Used
 
-Every task below went through the same skill flow as in Iteration 1: `/grill-me` → spec → `/to-tickets` → `/implement` (with `/tdd` and `/code-review`). A fresh subagent reviewed each PR before a person did.
+Claude Code (Opus 5.5) wrote the code, tests, specs and tickets in `.scratch/iteration-2/`, PR descriptions and reviews. All 39 commits on `2.0/Main` this iteration carry a `Co-Authored-By: Claude` trailer, and `git grep -l "AI-generated with Claude"` lists the files it changed. The work followed Iteration 1's skill flow; each step notes what changed:
 
-- **P06 party UI** (안진영): the party tab, form, room and quest list against the wireframes, with phone-side mock parts and an API spec for the server ([#89](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/89), [#93](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/93), [#95](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/95), [#100](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/100)).
-- **P07 AI Assistant chat** (함재현): a spec and 9 tickets: an `assistant` module in main-server calling tools through the Vercel AI SDK and OpenRouter, the chat sheet, result cards and a Proposal card that opens the party form ([#80](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/80), [#87](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/87)–[#106](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/106)).
-- **P13 timetable OCR** (안진영): on-device ML Kit reading of a timetable screenshot, accuracy measured on four reference screenshots ([#94](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/94), [#98](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/98), [#99](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/99)). The follow-up fix covers dark mode and drops ML Kit's confidence ([#113](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/113)).
-- **P19 AI benchmark** (안진영): a spec and 3 tickets, then a runner, a scorer and 62 cases for the AI assistant ([#107](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/107), [#108](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/108), [#110](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/110), [#111](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/111)).
-- **P20 usage fixes** (함재현): problems found while using the app on a phone, turned into a plan, 6 tickets and 6 PRs ([#116](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/116), [#118](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/118)–[#122](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/122), [#125](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/125)).
-- **Timetable grid to 22:00** ([#115](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/115)).
-- **Reviews of 함재현's P20 PRs** (#116, #118–#122, #125).
-- **Wiki pages:** Testing Documentation, and Requirements and Specifications 2.0 and Design Documentation 2.0, both checked against the code.
+1. **`/grill-me`, `/grill-with-docs`**: grill the member on a task, against the glossary and the code ([#80](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/80), [#107](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/107)).
+2. **`/to-spec`, then `/to-tickets`**: one spec per task. Quick fixes skipped the spec: a short plan checked against the code went straight to tickets (P20, [#116](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/116)).
+3. **`/implement`**, with `/tdd` and `/code-review`: one PR per ticket. `/ask-matt` wrote each ticket's prompt from the earlier tickets' Results (P07, P20).
+4. **Review**: a fresh subagent reviewed each PR before a person did. Teammates' PRs were reviewed by an agent, partly through `/loop`, which commented each round and approved and merged only under the rules a member set.
+
+Outside this flow, AI also runs inside the product: the P07 Assistant calls Claude Haiku 5.5 through OpenRouter ([#87](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/87)–[#106](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/106)), and P19 measures it with a benchmark ([#108](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/108)–[#111](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/111)). Claude Design kept the wireframes, and wiki pages were drafted by the agent and checked against the code.
 
 **Not used:**
 
