@@ -750,3 +750,78 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 </details>
+
+<details>
+<summary><b>2026-10-21 (Wed)</b></summary>
+
+**김태현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영 (PM)**
+- ✅ Today: Wrote the P19 AI metric spec and its three tickets ([#107](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/107)) and applied 함재현's two reviews.
+- 🔧 Tomorrow: Build P19's runner, scorer and dataset.
+- 💬 Issues: None
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-10-22 (Thu)</b></summary>
+
+**김태현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영 (PM)**
+- ✅ Today: Merged P19's runner, scorer and 62 cases ([#108](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/108), [#110](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/110), [#111](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/111)), fixed the timetable OCR and the timetable grid ([#113](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/113), [#115](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/115)), and drafted the Testing Documentation (P21).
+- 🔧 Tomorrow: Update the requirements and design documents (P22) and the AI Collaboration Report (P23).
+- 💬 Issues: P19's runs against the real model are still waiting on the team's OpenRouter budget.
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-10-23 (Fri)</b></summary>
+
+**김태현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영 (PM)**
+- ✅ Today: Published Requirements and Specifications 2.0 and Design Documentation 2.0 (P22), drafted the AI Collaboration Report and Prompt Log (P23), opened the removal of AI matching ([#126](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/126)), and reviewed 함재현's P20 PRs.
+- 🔧 Tomorrow: Iteration 3 kickoff meeting (P1).
+- 💬 Issues: Dropping `quests.match_id` in #126 needs the team's decision.
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
