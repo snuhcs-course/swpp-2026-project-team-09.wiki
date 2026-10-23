@@ -467,8 +467,10 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **윤유상**
 - ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues: None
+  - Attended the Iteration 2 kickoff meeting (P1).
+  - Researched the app's direction and AI features after the TA feedback.
+- 🔧 Tomorrow: None
+- 💬 Issues: Hard to find an AI feature that clearly shows technical depth.
 
 **함재현**
 - ✅ Today:
@@ -493,8 +495,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: None
+- 🔧 Tomorrow: Research a fast input for the AI chat.
 - 💬 Issues: None
 
 **함재현**
@@ -518,8 +520,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Researched a fast input for the AI chat and surveyed AI-heavy mobile apps for ideas.
+- 🔧 Tomorrow: None
 - 💬 Issues: None
 
 **함재현**
@@ -546,8 +548,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: None
+- 🔧 Tomorrow: None
 - 💬 Issues: None
 
 **함재현**
@@ -571,8 +573,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: None
+- 🔧 Tomorrow: None
 - 💬 Issues: None
 
 **함재현**
@@ -596,8 +598,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: None
+- 🔧 Tomorrow: None
 - 💬 Issues: None
 
 **함재현**
@@ -621,8 +623,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: None
+- 🔧 Tomorrow: Review the team's pull requests.
 - 💬 Issues: None
 
 **함재현**
@@ -651,7 +653,10 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **윤유상**
 - ✅ Today:
-- 🔧 Tomorrow:
+  - Reviewed, fixed, and merged [#79](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/79).
+  - Found a race around `matching-changed` in a flow test and put a fix on a branch.
+  - Started reviewing [#78](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/78) and [#82](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/82) (P04-05).
+- 🔧 Tomorrow: Finish reviewing #78 and #82 (P04-05).
 - 💬 Issues: None
 
 **함재현**
@@ -682,7 +687,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **윤유상**
 - ✅ Today:
-- 🔧 Tomorrow:
+  - Attended the mid-iteration check-in (P14).
+  - Approved [#78](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/78) and reviewed [#82](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/82) (P04-05).
+- 🔧 Tomorrow: Review the midterm slides (P15).
 - 💬 Issues: None
 
 **함재현**
@@ -713,7 +720,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **윤유상**
 - ✅ Today:
-- 🔧 Tomorrow:
+  - Reviewed the midterm slides (P15).
+  - Looked into a vector database for the AI chat.
+- 🔧 Tomorrow: Assess the current tests (P09–P11).
 - 💬 Issues: None
 
 **함재현**
@@ -740,8 +749,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Assessed the tests against the testing lectures and guidelines, and chose Maestro for end-to-end tests on an emulator (P09–P11).
+- 🔧 Tomorrow: Merge #82 (P04-05).
 - 💬 Issues: None
 
 **함재현**
@@ -770,7 +779,11 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **윤유상**
 - ✅ Today:
-- 🔧 Tomorrow:
+  - Merged [#82](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/82) (P04-05).
+  - Decided to keep building the Dev Server's images on the server instead of pulling them from GHCR.
+  - Designed Production on AWS EKS and wrote its spec and tickets ([#109](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/109)) (A01).
+  - Looked into booking library rooms through the AI chat.
+- 🔧 Tomorrow: Build Production on AWS (A01).
 - 💬 Issues: None
 
 **함재현**
@@ -801,7 +814,10 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **윤유상**
 - ✅ Today:
-- 🔧 Tomorrow:
+  - Built Production on AWS EKS and released the first version ([#109](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/109), [#112](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/112)) (A01).
+  - Cut CI from about 12 to about 4 minutes by splitting the mobile tests ([#114](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/114)) (P3).
+  - Reviewed [#123](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/123) (P09–P11).
+- 🔧 Tomorrow: Finish reviewing #123 and #124 (P09–P11).
 - 💬 Issues: None
 
 **함재현**
@@ -831,7 +847,10 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **윤유상**
 - ✅ Today:
-- 🔧 Tomorrow:
+  - Reviewed and merged [#123](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/123) and [#124](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/124) (P09–P11).
+  - Added test guards to CI and lint on a branch.
+  - Started preparing the Iteration 2 submission.
+- 🔧 Tomorrow: Attend the Iteration 3 kickoff meeting (P1).
 - 💬 Issues: None
 
 **함재현**
