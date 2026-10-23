@@ -20,17 +20,17 @@ This page is for the development team: how the system is built, why, and what co
 |---|---|---|
 | 0.1 | 2026-09-28 | Initial draft, written from the specs before implementation. |
 | 1.0 | 2026-10-09 | Rewritten to match the Iteration 1 prototype. Servers call each other over HTTP, and only fan-out uses Redis events. The Quest carries recruiting and the Party is the group together now. Places come from open data with ids computed from their source. Sessions, Administrators and Friend IDs added. Data model, API and messages replaced by the implemented ones. Section 4 (findings, design changes, next iteration) written. |
-| 2.0 | 2026-10-23 | **Retired:** the Meetup (a plan with a Friend is now a 비공개 파티); AI matching and the match server. **Implemented:** the SNU Now AI assistant in the main server, calling a model through OpenRouter, with Proposals the User confirms; a timetable read from a screenshot on the phone; timetable versions; the 파티 tab, party form and room rebuilt after the wireframes; the week grid to 22:00; a benchmark of the assistant for developers. **DevOps:** the real servers run end to end; the Dev Server deploys `development` by itself once its server checks pass; Production runs on Amazon EKS in AWS and is deployed by per-server Release tags. **Document:** only what works end to end; gatherings called parties, the sharing group the active party and the to-do list Quests; architecture, flows, data model, API, messages and algorithms updated; a deployment section; every figure redrawn with larger text; Iteration 2 findings added, with Iteration 1's kept as history. |
+| 2.0 | 2026-10-23 | **Retired:** the Meetup (a plan with a Friend is now a 비공개 파티). **Frozen:** AI matching and the match server, which keep running and are no longer developed. **Implemented:** the SNU Now AI assistant in the main server, calling a model through OpenRouter, with Proposals the User confirms; a timetable read from a screenshot on the phone; timetable versions; the 파티 tab, party form and room rebuilt after the wireframes; the week grid to 22:00; a benchmark of the assistant for developers. **DevOps:** the real servers run end to end; the Dev Server deploys `development` by itself once its server checks pass; Production runs on Amazon EKS in AWS and is deployed by per-server Release tags. **Document:** only what works end to end; gatherings called parties, the sharing group the active party and the to-do list Quests; architecture, flows, data model, API, messages and algorithms updated; a deployment section; every figure redrawn with larger text; Iteration 2 findings added, with Iteration 1's kept as history. |
 
 ## 2. System Architecture
 
 ### 2.1 High-level architecture
 
-Two clients, three servers, two data stores and an AI model service. The mobile app talks to one API, the main server, and keeps one socket connection to the socket server. A call with one receiver goes over HTTP with a shared secret; a signal that every socket server must deliver goes over Redis as an event. The main server calls the Assistant's model through OpenRouter. The database belongs to the main server.
+Two clients, four servers, two data stores and an AI model service. The mobile app talks to one API, the main server, and keeps one socket connection to the socket server. A call with one receiver goes over HTTP with a shared secret; a signal that every socket server must deliver goes over Redis as an event. The main server calls the Assistant's model through OpenRouter. The `main` database belongs to the main server. The match server serves only AI 매칭, which is frozen (section 4.2): it has its own `match` database and talks only to the main server, over HTTP.
 
 ![High-level architecture: the mobile app and the admin site call the main server; the socket server pushes to the app; the worker server posts collected data to the main server; the main server uses Redis, PostgreSQL, the Kakao walking route API and OpenRouter](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/design/arch-system.png)
 
-Thick arrows are the clients' connections, thin arrows are calls between servers and to stores and services, and the dashed arrow is the one Redis channel. The system runs in three places, a laptop, the Dev Server and Production (section 2.7).
+Thick arrows are the clients' connections, thin arrows are calls between servers and to stores and services, and the dashed arrow is the one Redis channel. The figure leaves out the match server. The system runs in three places, a laptop, the Dev Server and Production (section 2.7).
 
 | **Component** | **Responsibility** | **Owns** |
 |---|---|---|
@@ -39,6 +39,7 @@ Thick arrows are the clients' connections, thin arrows are calls between servers
 | **main-server** | The only API: sign-in and sessions, Friends, parties with their steps, join requests and invitations, active parties, Location Sharing and the visibility rule, timetable, Global Events, Places, menus, shuttle, walking route, and the Assistant. Receives collected data and publishes signals. | The `main` database; positions, vehicles, idempotency records and the Assistant's daily message counts in Redis; the token signing key; the OpenRouter key. |
 | **socket-server** | Verifies the token on connect, keeps a room per User and per session, and delivers positions, signals, session endings and shuttle vehicles. | Nothing. |
 | **worker-server** | Collects menus, events, shuttle stops and vehicles on a schedule and hands them to the main server; reports failures. | Nothing. |
+| **match-server** | AI 매칭, frozen (section 4.2). In rounds, it places waiting requests into open parties of the same size, groups the rest by shared interests, and asks the main server to make each party. | The `match` database: matching requests and matches. |
 
 ### 2.2 Inside the mobile app
 
@@ -49,7 +50,7 @@ No screen calls the native map, the text recognizer, the socket or the network d
 ### 2.3 Architectural patterns
 
 - **Client-server.** The app and the admin site are clients of the main server, so who may see whom is enforced in one place that a phone cannot change.
-- **Microservices with one database per service.** main-server owns `main`; the other servers own no data. Ids are copied without foreign keys between servers, so a change in one server's tables cannot break another.
+- **Microservices with one database per service.** main-server owns `main` and match-server owns `match`; the socket and worker servers own no data. Ids are copied without foreign keys between servers, so a change in one server's tables cannot break another.
 - **HTTP for one receiver, publish and subscribe for fan-out.** A call that needs an answer is simplest over HTTP; an event that every socket server must see is simplest over a channel.
 - **Signal and fetch.** A change signal carries no content and the app fetches the item again, so authorisation stays in the API and a lost signal only delays a screen update. Only positions and shuttle vehicles are pushed with coordinates.
 - **Adapter in front of a provider.** The map component hides the map SDK, the OCR module hides ML Kit, and the Assistant's model port hides the model library and the provider: one file, `assistant/adapter.ts`, imports the AI SDK. Each can be replaced by changing one module.
@@ -116,19 +117,19 @@ Pressing 만들기 on the Proposal card runs the party form's own requests, as i
 
 ### 2.7 Deployment
 
-The same servers run in three places. On a laptop, `compose.yaml` starts every server, PostgreSQL and Redis with Docker Compose, for development and the flow tests. The **Dev Server** always runs the newest development work, and **Production** is what user testing, the beta test and the final demo reach.
+The same servers run in three places. On a laptop, `compose.yaml` starts every server, PostgreSQL and Redis with Docker Compose, for development and the flow tests. The **Dev Server** always runs the newest development work, and **Production** is what user testing, the beta test and the final demo reach. The figure leaves out the match server, which runs in all three.
 
 ![Deployment: GitHub, the Dev Server pulling development and running Docker Compose behind a Caddy proxy, and Production on Amazon EKS in AWS behind a load balancer, with RDS, ECR and Parameter Store, deployed by the Release workflow](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/design/arch-deploy.png)
 
 - **Dev Server.** Server B of the two course servers, an unprivileged Incus container, reached at `http://swpp26t09.147-46-242-174.sslip.io`. A systemd timer runs `infra/deploy/deploy.sh` a minute after each run. When the tip of `development` has moved and the CI checks of its servers and the flow tests have passed, it dumps the databases, resets the checkout, builds the images and restarts what changed with Docker Compose, then checks `/health/ready` and the socket handshake through the proxy. A failed commit is tried twice more and then held. Caddy on port 80 sends `/socket.io/` to the socket server and everything else to the main server. The Demo Data is rewritten around today every night at 04:00 in Seoul. The admin site is not deployed there.
-- **Production.** Amazon EKS in AWS's Seoul Region, built with Terraform: two `t4g.small` nodes run two main servers, two socket servers, the worker, the admin site and Redis; the database is RDS for PostgreSQL 18; one Application Load Balancer with an ACM certificate answers `https://api.snunow.com` (the app) and `https://admin.snunow.com` (the admin site). Network policies start every pod with no traffic in either direction and allow only the listed connections. Production starts with only the seed data and never carries Demo Data.
+- **Production.** Amazon EKS in AWS's Seoul Region, built with Terraform: two `t4g.small` nodes run two main servers, two socket servers, the worker, the match server, the admin site and Redis; the `main` and `match` databases are on RDS for PostgreSQL 18; one Application Load Balancer with an ACM certificate answers `https://api.snunow.com` (the app) and `https://admin.snunow.com` (the admin site). Network policies start every pod with no traffic in either direction and allow only the listed connections. Production starts with only the seed data and never carries Demo Data.
 - **Releases.** A tag `snunow/<target>/YY.MM.DD-N`, whose target is one server, the admin site or `all`, starts the Release workflow. It waits until every CI job has passed on the tagged commit, builds the target's images, pushes them to ECR, reads the secret values from Parameter Store and applies the shared manifests and the target's own. It reaches AWS through GitHub's OpenID Connect provider and a role that trusts only this repository's `snunow/` tags, so GitHub holds no AWS key. Different servers may run different Releases.
 
 ## 3. Design Details
 
 ### 3.1 Data model
 
-Every identifier is a UUID generated by the database, except a Place's id (decision 8). The `main` database has 26 tables after 17 migrations. The `meetups` table stays from Iteration 1 and nothing reads or writes it since the Meetup was retired; the figure leaves it out.
+Every identifier is a UUID generated by the database, except a Place's id (decision 8). The `main` database has 26 tables after 17 migrations. The `meetups` table stays from Iteration 1 and nothing reads or writes it since the Meetup was retired; the figure leaves it out. The match server's `match` database has two tables, `matching_requests` and `matches`, for the frozen AI 매칭.
 
 ![Data model: users with sessions, friendships and invite links; parties (quests) with their holders and steps (sub_quests) and their active party (parties) with its members; timetable classes and class times; places and global events](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-2/design/data-model.png)
 
@@ -176,7 +177,7 @@ Rules the database enforces, so that they hold when two requests arrive at the s
 
 ### 3.3 API
 
-Every route is served by the main server as JSON over HTTP, with the access token in the `Authorization` header. A creating request without a rule of its own requires an `Idempotency-Key`. Access: **U** a signed-in User, **A** an Administrator, **W** the worker's token, **P** public. In the routes a party is a Quest and an active party is a Party (see the top of this page).
+Every route is served by the main server as JSON over HTTP, with the access token in the `Authorization` header. A creating request without a rule of its own requires an `Idempotency-Key`. Access: **U** a signed-in User, **A** an Administrator, **W** the worker's token, **M** the match server's token, **P** public. In the routes a party is a Quest and an active party is a Party (see the top of this page).
 
 | **Area (access)** | **Main routes** |
 |---|---|
@@ -189,6 +190,7 @@ Every route is served by the main server as JSON over HTTP, with the access toke
 | Assistant (U) | `POST /assistant/messages`: the latest messages in, the reply (text, map buttons, cards, at most one Proposal) out. 429 over the daily limit, 503 whenever the Assistant cannot answer. |
 | Campus data (U) | `GET /timetable/classes` (also `POST`, `PUT`, `DELETE` one class, and `DELETE` of the whole timetable, which a version switch uses), `GET /places`, `GET /places/search`, `GET /places/at`, `GET /global-events`, `GET /menus`, `GET /shuttle`, `GET /shuttle/vehicles`, `GET /walking-route` |
 | Administrative (A) | `POST /admin/auth/google`, `GET /admin/global-events` (also `POST` to enter one), `PATCH /admin/global-events/{id}`, `POST /admin/global-events/{id}/publish` (also `discard`, `cancel`), `GET /admin/places`, `GET /admin/collection-statuses`, `GET /admin/users`, `POST /admin/friendships` (also `DELETE`), `GET /admin/administrators` |
+| AI 매칭, frozen (U, M) | `POST /matching-requests`, `GET /matching-requests`, `GET /matching-requests/{globalEventId}`, `POST /matching-requests/{globalEventId}/withdraw`; for the match server, `POST /matching-requests/standing`, `/eligible-quests` and `/placements`, and `POST /matches/{matchId}/quest` |
 | Collection (W) | `POST /menus/collected`, `POST /global-events/collected`, `POST /shuttle/stops/collected`, `POST /shuttle/vehicles/collected`, `POST /collections/failed` |
 
 A refusal carries a code such as `QUEST_FULL`, `PARTY_EXISTS_FOR_QUEST`, `MASTER_SWITCH_OFF` or `INVITE_LINK_USED`. The app keeps one table that turns each code into Korean. Routes kept from Iteration 1 that no client calls now, the active party's own join requests and invitations, are left out of the table.
@@ -198,7 +200,7 @@ A refusal carries a code such as `QUEST_FULL`, `PARTY_EXISTS_FOR_QUEST`, `MASTER
 | **Socket event** | **Carries** | **Sent to** | **The app** |
 |---|---|---|---|
 | `position`, `position-removed` | User id, coordinates and time; User id | The viewer's room | Glides the Avatar; removes it at once |
-| `quests-changed`, `party-changed`, `friends-changed` | Nothing | The User's room | Fetches the named list again: parties and the to-do list, the active party, Friends |
+| `quests-changed`, `party-changed`, `friends-changed`, `matching-changed` | Nothing | The User's room | Fetches the named list again: parties and the to-do list, the active party, Friends, the User's AI 매칭 requests |
 | `global-events-changed`, `shuttle-vehicles-updated` | Nothing; the vehicles | Everyone | Fetches events again; replaces the vehicles while the layer is on |
 | `session-ended` | The reason | The session's room | Signs out, with "다른 기기에서 로그인했어요" when replaced |
 
@@ -260,9 +262,10 @@ Modules follow the features, which is also how the work is divided:
 
 | **Project** | **Modules** |
 |---|---|
-| main-server | `auth`, `users`, `administrators`, `friends`, `invite-links`, `quests`, `parties`, `location-sharing`, `timetable`, `global-events`, `places`, `menus`, `shuttle`, `walking-route`, `collection`, `assistant`, `lobby`, `health`, `common`, `demo`; the benchmark in `eval/`. |
+| main-server | `auth`, `users`, `administrators`, `friends`, `invite-links`, `quests`, `parties`, `location-sharing`, `timetable`, `global-events`, `places`, `menus`, `shuttle`, `walking-route`, `collection`, `assistant`, `matching` (frozen), `lobby`, `health`, `common`, `demo`; the benchmark in `eval/`. |
 | socket-server | `users`, `signals`, `shuttle` |
 | worker-server | `menu`, `event`, `shuttle` |
+| match-server (frozen) | `matching`, `health`, `common` |
 | Mobile app | `screens`, `features`, `api`, `live`, `position`, `map`, `session`, `auth`, `storage`, `design-system`; the native modules `snu-now-map` and `snu-now-ocr` |
 
 ## 4. Findings, Design Changes and the Next Iteration
@@ -288,7 +291,7 @@ The goal was to answer the Iteration 1 review: one main feature with real techni
 
 | **Earlier plan (1.0)** | **Now** | **Why** |
 |---|---|---|
-| Matching in rounds on the match server, shown as AI 매칭 | Deleted, with the match server | The review found AI-based Matching a weak key metric, and Friends come first. |
+| Matching in rounds on the match server, shown as AI 매칭 | Frozen: AI 매칭 and the match server stay in the app and keep running, but are no longer developed and no story describes them | The review found AI-based Matching a weak key metric, and Friends come first. Removing it (PR #126) was put off at the team's request. |
 | A Meetup between Friends, beside Quests | A 비공개 파티 with the Friend invited | One way to plan, with the same room, steps and active party as any party. |
 | Screen words 약속 and 파티 for the Quest and the Party | 파티 for every gathering, 활성 파티 for the group sharing now, 퀘스트 for the to-do list | The team's wording; the code keeps its names (top of this page). |
 | The Campus Reader: a vision model reading notices and timetable screenshots on a server | Timetable screenshots read on the phone with ML Kit and a structural pipeline; notices later | The image never leaves the phone and costs no model call; the recognizer's confidence, which iOS does not report, dropped real classes, so structure decides. |
@@ -299,11 +302,11 @@ The goal was to answer the Iteration 1 review: one main feature with real techni
 
 ### 4.3 Known limitations
 
-- **Assistant.** Its answers depend on the model, and how often it picks the right tools is measured only when a developer runs the benchmark. At the mid-iteration check-in runs fairly often stopped at the step limit, with no number yet. Replies are not streamed, a conversation is lost when the app restarts, and the Assistant cannot manage an existing party or start an active party.
+- **Assistant.** Its answers depend on the model, and how often it picks the right tools is measured only when a developer runs the benchmark. At the mid-iteration check-in runs fairly often stopped at the step limit; the benchmark (section 4.1) can now count it, and no run is reported here yet. Replies are not streamed, a conversation is lost when the app restarts, and the Assistant cannot manage an existing party or start an active party.
 - **Timetable reading.** Photos of a screen, a professor's name printed inside a block (it joins the name) and two overlapping classes drawn side by side at half width are not read; the last are reported as left out. A real dark-mode screenshot is not yet among the test screenshots. Versions belong to one phone, and while a switch runs the server's timetable is empty or partial for a few seconds.
-- **Servers.** The active party's own request and invitation routes and the `meetups` table remain in the code, unused. A socket opened with the token of an ended session stays until the token expires, at most an hour. Redis runs without a password. Collected posts are never read again, so a change at the source is missed. Vehicles are placed at stops only, and 14 Places have no outline.
+- **Servers.** The active party's own request and invitation routes and the `meetups` table remain in the code, unused. AI 매칭 and the match server remain, frozen: they run in every deployment and are still tested, but get no new work. A socket opened with the token of an ended session stays until the token expires, at most an hour. Redis runs without a password. Collected posts are never read again, so a change at the source is missed. Vehicles are placed at stops only, and 14 Places have no outline.
 - **Production.** Logs last only as long as their pod, so a tester's report is looked into the same day. Each server runs the Release that last deployed it, so servers may run different commits. Production costs about $144 per 30 days, from the team members' credits.
-- **App.** Background sharing is Android-only. The + button (올리기) answers "준비 중이에요", and the legal texts are being written.
+- **App.** Background sharing is Android-only. The + button (올리기) answers "준비 중이에요", and the legal texts are being written. The party form's 사진 and 태그 and the room's 파티 채팅 are kept on the phone only: the main server stores none of them yet, so other members do not see them.
 
 ### 4.4 The next iteration
 
@@ -319,6 +322,7 @@ The goal was to answer the Iteration 1 review: one main feature with real techni
 Open decisions:
 
 - Which model runs the Assistant for the demo, within the course's OpenRouter credit.
+- Whether AI 매칭 and the match server are removed (PR #126, closed for now) or kept frozen.
 - The provisional numbers (the Assistant's limits, the 5 and 30 second uploads, the upload limits, the Collection times), each measured when its feature is tested on phones.
 
 ### 4.5 Iteration 1 (Version 1.0, kept as history)

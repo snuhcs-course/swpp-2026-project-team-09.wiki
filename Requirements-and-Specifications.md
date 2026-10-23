@@ -2,7 +2,7 @@
 
 **Team 9, Bonnie and Claude** · Software Development Principles and Practice, Fall 2026 · Version 2.0 (Iteration 2, 2026-10-22)
 
-This page describes what SNU Now does and how it looks to its users, as built at the end of Iteration 2. From Iteration 2 it describes only what works end to end, in the app and on the servers. Features planned for later iterations are listed in [section 5.3](#53-planned-for-later-iterations).
+This page describes what SNU Now does and how it looks to its users, as built at the end of Iteration 2. From Iteration 2 it describes only what works end to end, in the app and on the servers. Features planned for later iterations are listed in [section 5.3](#53-planned-for-later-iterations). AI 매칭, frozen in Iteration 2, still shows in the 행사 tab (UI-05) and is described by no story.
 
 **Contents**
 
@@ -20,11 +20,11 @@ This page describes what SNU Now does and how it looks to its users, as built at
 |---|---|---|
 | 0.1 | 2026-09-28 | Initial draft, written from the specs before implementation. |
 | 1.0 | 2026-10-09 | Rewritten to match the Iteration 1 prototype. A Quest now carries recruiting (capacity, Join Policy, Boards) and a Party is the group sharing location now. Friends connect by Friend ID or Invite Link. One session per User, Onboarding and consent added. Competitive landscape checked again. Non-functional requirements carry the implemented values. UI requirements follow the wireframes, with screen flows and the built screens. |
-| 2.0 | 2026-10-22 | **Retired:** the Meetup (a plan with a Friend is now a 비공개 파티), AI 매칭. **Implemented:** the SNU Now AI assistant, a timetable read from a screenshot on the phone, timetable versions, a party's steps (일정) and waiting invitations, the 파티 tab, form and room redrawn after the wireframes, 내 정보 with the week grid. **DevOps:** the real servers run end to end, the Dev Server deploys `development` by itself once its server checks pass, Production runs on Amazon EKS in AWS and is deployed by per-server Release tags. **Document:** only what works end to end, gatherings called parties and the to-do list Quests, Iteration 2 values in the non-functional requirements with unmeasured targets kept for Iteration 3, requirements for the assistant and the on-device timetable reading, screens as built in Iteration 2. |
+| 2.0 | 2026-10-22 | **Retired:** the Meetup (a plan with a Friend is now a 비공개 파티). **Frozen:** AI 매칭, which stays in the app but is no longer developed and has no story. **Implemented:** the SNU Now AI assistant, a timetable read from a screenshot on the phone, timetable versions, a party's steps (일정) and waiting invitations, the 파티 tab, form and room redrawn after the wireframes, 내 정보 with the week grid. **DevOps:** the real servers run end to end, the Dev Server deploys `development` by itself once its server checks pass, Production runs on Amazon EKS in AWS and is deployed by per-server Release tags. **Document:** only what works end to end, gatherings called parties and the to-do list Quests, Iteration 2 values in the non-functional requirements with unmeasured targets kept for Iteration 3, requirements for the assistant and the on-device timetable reading, screens as built in Iteration 2. |
 
 ## 2. Project Abstract
 
-SNU Now is a social map of Seoul National University's Gwanak campus for its students. A student signs in with an SNU Google account and sees the campus as a map with their friends' locations, events checked by an Administrator, the places of today's classes, cafeteria menus and the shuttle on its route. A student who wants company for an event joins or opens a party for it (a "파티" on screen), recruited on a Board or among invited Friends. When the members are about to meet, any member activates the party (활성 파티), and the members who accept see each other move on the map until they part. Friends connect by a Friend ID or a one-time Invite Link and plan together in a private party (비공개 파티) with a place and a time. Location Sharing is off until the User turns it on, stops the moment it is switched off, never shows anyone outside the campus and keeps no history. An AI assistant, "SNU Now AI", answers about menus, the shuttle, events and recruiting parties and sets up a party from one sentence, and a screenshot of a timetable becomes classes, read on the phone. SNU Now is a mobile app for Android and iOS with a web admin site.
+SNU Now is a social map of Seoul National University's Gwanak campus for its students. A student signs in with an SNU Google account and sees the campus as a map with their friends' locations, events checked by an Administrator, the places of today's classes, cafeteria menus and the shuttle on its route. A student who wants company for an event joins or opens a party (파티) for it, on a Board or among invited Friends. About to meet, any member activates the party (활성 파티), and those who accept see each other on the map until they part. Friends connect by a Friend ID or a one-time Invite Link and plan together in a private party (비공개 파티) with a place and a time. Location Sharing is off until the User turns it on, stops the moment it is switched off, never shows anyone outside the campus and keeps no history. An AI assistant, "SNU Now AI", answers about menus, the shuttle, events and recruiting parties and sets up a party from one sentence, and a screenshot of a timetable becomes classes, read on the phone. SNU Now is an Android and iOS app with a web admin site.
 
 ## 3. Customer
 
@@ -429,6 +429,7 @@ As an **Administrator**, I want to check each collected Draft against its source
    - **Given** Users are in parties for a published event
    - **When** the Administrator changes its time, or cancels it
    - **Then** the Users' lists and parties show the new time. A cancelled event disappears from the map.
+
 #### Epic 10. AI Assistant
 
 ##### US-AI-01 · Ask about campus services
@@ -499,7 +500,7 @@ Values without a mark are implemented. *Target* marks a value that is stated and
 | **NFR-09** Reliability | After a lost connection the app shows the current state within 5 seconds of reconnecting (*target*). *Revised design: when its connection to the server returns, the app fetches everything on screen again, and every change on the server (parties, active parties, Friends, Global Events) tells the connected apps to fetch again. The 5 seconds are not promised, because the time depends on the phone's network; the refetch is what makes the state current, and its time is to be measured in Iteration 3.* A failed Collection keeps the data collected before. | Flight mode for 1 minute, timed; the admin site's Collection page. |
 | **NFR-10** Data freshness | Menus are collected at 05:00 and 10:00, events at 00:00, 06:00, 12:00 and 18:00, shuttle stops daily at 07:00, and shuttle vehicles every 15 seconds on weekdays from 08:00 to 21:00. | The admin site's Collection page over one day. |
 | **NFR-11** Usability and platform | The app runs on Android and iOS. Every label and message of the app is in Korean, and every refusal says why. The admin site is in English, since only team members operate it, except "친구 맺기" and "친구 끊기". | Screens read through against section 7. |
-| **NFR-12** Assistant: cost and privacy | A User sends at most 50 messages a day, counted again from midnight in Korea. Per message the model takes at most 8 steps and 30 seconds, and writes at most 1000 tokens per call. Only the latest 20 messages are sent. Messages go to the model through OpenRouter, which the empty chat says ("대화 내용은 AI 제공자에게 전송돼요"); conversations are not stored on the server, and Friends' locations are never sent. The accuracy thresholds are in the [Testing Documentation](Testing-Documentation). | Automated tests of the limits with a scripted model; the AI metric in the Testing Documentation. |
+| **NFR-12** Assistant: cost and privacy | A User sends at most 50 messages a day, counted again from midnight in Korea. Per message the model takes at most 8 steps and 30 seconds, and writes at most 1000 tokens per call. Only the latest 20 messages are sent. Messages go to the model through OpenRouter, which the empty chat says ("대화 내용은 AI 제공자에게 전송돼요"); conversations are not stored on the server, and Friends' locations are never sent. The accuracy thresholds are to be set in the [Testing Documentation](Testing-Documentation) in Iteration 3, with the AI metric. | Automated tests of the limits with a scripted model; the AI metric (Iteration 3). |
 | **NFR-13** Timetable reading on the phone | A timetable image is read on the phone and never leaves it. On the four reference screenshots, 48 of 50 class times are read and no building is linked wrongly. One import adds at most 15 classes. | Automated test over the saved readings of the four screenshots. |
 
 ## 7. User Interface Requirements
@@ -595,9 +596,9 @@ A card opens over the map when an Avatar or a pin is tapped.
 | :-: | :-: | :-: |
 | ![](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-1/wf-events.png) | ![](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-1/app-events.png) | ![](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-1/app-event-recruiting-sheet.png) |
 
-- **Shows.** Published events as cards (title, time, place, "같이 갈 파티 N개", "내 파티" when the User is in a party for it), the filters 전체 · 오늘 · 이번 주 · 파티 모집 중 and a search.
-- **The User can** tap "파티 찾기/모집" for a sheet, "모집 중인 파티 N", whose rows open the post (or the room of a party the User is in), with "파티 모집" at the foot; tap "자세히" to read the notice at its source.
-- **Failure cases.** "예정된 행사가 없어요". "아직 모집 중인 파티가 없어요".
+- **Shows.** Published events as cards (title, time, place, "같이 갈 파티 N개", "내 파티" when the User is in a party for it), the filters 전체 · 오늘 · 이번 주 · 파티 모집 중 and a search. Each card also carries "✦ AI 매칭", or "매칭 중" while the User's request waits; AI 매칭 is frozen and no story describes it.
+- **The User can** tap "파티 찾기/모집" for a sheet, "모집 중인 파티 N", whose rows open the post (or the room of a party the User is in), with "파티 모집" at the foot; tap "자세히" to read the notice at its source; tap "AI 매칭" to ask to be matched with a group size, and "매칭 중" to open "AI 매칭 신청", where a waiting request can be withdrawn ("신청 취소").
+- **Failure cases.** "예정된 행사가 없어요". "아직 모집 중인 파티가 없어요". "신청한 매칭이 없어요".
 - **Differs from the wireframe.** There are no category tabs and no ☆ 관심 행사.
 
 #### UI-06 The 파티 tab: 찾기, Boards, 내 파티, 초대
@@ -609,6 +610,7 @@ A card opens over the map when an Avatar or a pin is tapped.
 - **Shows.** 찾기: "파티 검색", the recruiting parties ("모집 중인 파티") with "전체 보기 ›" to 전체 파티, whose four Boards each list their posts newest first; a post card shows its Leader, places taken, description, time and place. 내 파티: the chips 전체 · 비공개 · 공개, and each party with its kind ("공개 파티" or "비공개 파티") and its state ("모집 중 · n/m명 · 초대 k명 대기", "멤버 n명", "활성화 중 · n명 위치 공유" or "활성화 중 · 응답 대기"), grouped as 활성화 중, 활성화 알림, then by day (오늘 to 그 이후) and 시간 미정. 초대: received invitations, "받은 초대 · n", each "{leader}님이 비공개 파티에 초대했어요" with "거절" and "수락".
 - **The User can** tap "참여하기" or "참여 신청" and confirm the sheet, which says "멤버가 파티를 활성화하면, 수락한 멤버끼리 위치를 공유해요."; tap a card to open the room or the post; join an activation from its card; edit or remove their own post; make a party with "만들기".
 - **Failure cases.** A full or ended party is refused with the reason. "아직 모집글이 없어요". "이미 참여 중인 파티예요". "이미 끝난 초대예요".
+
 #### UI-07 파티 만들기
 
 | Wireframe | Built | Wireframe: private | Built: Meetup form *(Iteration 1)* |
@@ -618,6 +620,8 @@ A card opens over the map when an Avatar or a pin is tapped.
 - **Shows.** 관련 행사 (optional; a picker of the published events), 제목, 본문, 언제, 인원 (a stepper from 1 to 8, 4 at first, never below the members and the invited Friends), 어디서 (a search over the Places, or a pin on the map), 공개 범위 (공개, "찾기에 올라가요", or 비공개, "초대한 친구만 볼 수 있어요"), for 공개 바로 참여 or 승인 후 참여 and 게시판, and 친구 초대. Opened from a Friend it is set to 비공개 with the Friend invited; opened from an event, the title "{event} 같이 가요", the place and the time are filled; opened from a Proposal's "수정" (UI-12) every field is filled.
 - **The User can** fill in the form and submit it with "파티 올리기" (공개), "파티 만들기" (비공개) or "수정 완료". A message confirms, such as "파티를 올렸어요 · n명에게 초대 요청" or "비공개 파티를 만들었어요".
 - **Failure cases.** The button stays disabled until there is a title and, for an open or approval party, a description and a Board, or for a private one at least one Friend. Friends the server refused: "· m명은 초대하지 못했어요". "저장하지 못했어요. 다시 시도해 주세요".
+- **Differs from the wireframe.** The form also has 사진 (camera or album) and 태그. They are kept on the phone only, because the server does not store them yet, so other Users do not see them.
+
 #### UI-08 The party's room
 
 | Wireframe | Built: not activated | Built: activated | Wireframe: leaving |
@@ -628,7 +632,7 @@ A card opens over the map when an Avatar or a pin is tapped.
 - **The activation box has four states:** not activated ("아직 활성화하지 않았어요", "파티 활성화"); activated with the User ("활성화 중 · N명이 서로 위치를 공유하고 있어요", the "내 위치 공유" switch, and "활성화에서 나가기" or, for the active party's Leader, "활성화 끄기"); activated without the User ("{name}님이 파티를 활성화했어요" with "거절" and "참여"); declined.
 - **The User can** press any button above and confirm in a sheet, add, edit, delete or mark done a step of 일정, hand the Leader's role over ("파티장 넘기기"), and tap a visible member to move the map to them. Ending sheet: "파티가 사라지고 모집글도 내려가요." for an open or approval party, "파티가 사라져요." for a private one, with "활성화 중이라 위치 공유도 바로 멈춰요." while it is activated.
 - **Failure cases.** Two members activate at once: one active party runs and the second member enters it ("이미 활성화된 파티에 참여했어요"). Already in another active party: "나가고 참여". A member who is not sharing is marked "위치 꺼짐", "공유 일시정지" or "응답 대기". The party was ended meanwhile: "파티에서 빠졌어요".
-- **Differs from the wireframe.** Any member can activate the party.
+- **Differs from the wireframe.** Any member can activate the party. The room ends with 파티 채팅, whose messages are kept on the phone that sent them until the server carries the conversation, so the other members do not see them yet.
 
 #### UI-09 내 정보 and Friends
 
@@ -668,9 +672,14 @@ A web page for Administrators, without a wireframe. It is in English, except "�
 - **Shows.** The event list: Drafts with what publishing still needs ("Still needs"), and published events. An event page with title, description, start and end, place name, a position picker on a map, the original text and the source link. The pages Places (a map with a search), Collection status (each Source's last success and failure), Users (with each User's Friends, "친구 맺기" and "친구 끊기") and Administrators.
 - **The Administrator can** sign in with Google, enter a new event by hand, and save, publish, discard a Draft or cancel an event, make two Users Friends or end their friendship, and register or remove Administrators.
 - **Failure cases.** A person who is not an Administrator is refused at sign-in ("This Google account is not a registered Administrator."). Publishing without a start time or a position names what is missing. Saving over someone else's change asks to load the current version. The last Administrator cannot be removed.
+
 #### UI-12 SNU Now AI
 
-Rendered from the app (Iteration 2, mock data, web build at phone size); the former planned "AI chat" wireframe is under Planned screens.
+The wireframe was drawn before implementation, when the AI chat was planned. The built screens are rendered from the app (Iteration 2, mock data, web build at phone size).
+
+| Wireframe |
+|:-:|
+| ![](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-1/wf-ai-chat.png) |
 
 | Built: empty chat | Built: cards | Built: Proposal | Built: failure |
 |:-:|:-:|:-:|:-:|

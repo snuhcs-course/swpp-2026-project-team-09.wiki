@@ -1,6 +1,6 @@
 # SNU Now
 
-SNU Now is an AI-powered social map for SNU's Gwanak campus. Students use the map and chatbot to find event companions, arrange meetups with friends, and access campus services.
+SNU Now is an AI-powered social map for SNU's Gwanak campus. Students use the map and chatbot to find event companions, plan private parties with friends, and access campus services.
 
 **Team 9, Bonnie and Claude:** 김태현 · 안진영 · 윤유상 · 함재현
 
@@ -9,15 +9,16 @@ SNU Now is an AI-powered social map for SNU's Gwanak campus. Students use the ma
 | Document | Status |
 |---|---|
 | [Project Proposal](Project-Proposal) | Published (final proposal, 2026-09-25) |
-| [Requirements and Specifications](Requirements-and-Specifications) | Version 1.0 (2026-10-09) |
-| [Design Documentation](Design-Documentation) | Version 1.0 (2026-10-09) |
-| Testing Documentation | Planned for Iteration 2 |
+| [Requirements and Specifications](Requirements-and-Specifications) | Version 2.0 (2026-10-22) |
+| [Design Documentation](Design-Documentation) | Version 2.0 (2026-10-23) |
+| [Testing Documentation](Testing-Documentation) | Version 2.0, draft (2026-10-22) |
 
 ## AI Collaboration Reports
 
 | Iteration | Report | Prompt Log |
 |---|---|---|
 | 1 | [AI Collaboration Report – Iteration 1](AI-Collaboration-Report-–-Iteration-1) | [Iteration 1 – Prompt Log](Iteration-1-–-Prompt-Log) |
+| 2 | [AI Collaboration Report – Iteration 2](AI-Collaboration-Report-–-Iteration-2) | [Iteration 2 – Prompt Log](Iteration-2-–-Prompt-Log) |
 
 ## Logs
 
