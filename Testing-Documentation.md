@@ -43,15 +43,15 @@ SNU Now is a client–server system: one mobile app, an admin site and four serv
 
 | When | What runs | Where |
 |---|---|---|
-| Every push to any branch, so every PR | per component: `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test` (main-server, match-server, socket-server, worker-server, admin, mobile, flow-tests); `deploy-scripts` and `release-script` (shellcheck and bats); `terraform` (fmt, validate); `manifests` | GitHub Actions, [`.github/workflows/ci.yml`](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/2.0/Main/.github/workflows/ci.yml) |
-| Before a merge to the main line | every CI job of the PR's head commit green, and an approving review | team rule (see below) |
+| Every push to any branch, so every PR | per component: `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test` (main-server, match-server, socket-server, worker-server, admin, mobile, flow-tests; mobile's tests run in a separate job, `mobile-tests`, split across four runners); `deploy-scripts` and `release-script` (shellcheck and bats); `terraform` (fmt, validate); `manifests` | GitHub Actions, [`.github/workflows/ci.yml`](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/2.0/Main/.github/workflows/ci.yml) |
+| Before a merge to the main line | every CI job of the PR's head commit green, and an approving review | GitHub ruleset (see below) |
 | Before a deploy | the Dev Server deploys the `development` branch only after the CI jobs of main-server, match-server, socket-server, worker-server and flow-tests pass on its latest commit; a Production Release waits for every CI job of its commit | `infra/deploy`, `.github/workflows/release.yml` |
 | End of each iteration | the full measurement: each component's coverage (`pnpm test:cov`), flow-tests' `pnpm test` and `pnpm test:admin-ui`, and mobile's device runs (`pnpm build:mock-apk`, then `pnpm test:device` on the Android emulator); recorded in 2.2 | by hand, with the commands under "[Reproducible commands](#reproducible-commands)" in 2.1 |
 | Manually, from Iteration 3 | the AI Assistant's benchmark (`pnpm eval`), which calls the real model and costs credit | `main-server/eval/` |
 
 The admin-site browser run (`pnpm test:admin-ui`) and the device runs need a browser or an Android emulator and are not part of CI. They run at the end of each iteration, with the coverage measurement.
 
-**Tests that must pass before a merge:** all CI jobs in the first row above. This is a team rule; GitHub does not enforce it yet (`2.0/Main` has no branch protection or required checks). A job that fails for a reason outside the code (for example a runner timing out while downloading pnpm) is re-run, and the PR is merged only once it is green.
+**Tests that must pass before a merge:** all CI jobs in the first row above. A ruleset on `2.0/Main` enforces this, with an approving review. A job that fails for a reason outside the code (for example a runner timing out while downloading pnpm) is re-run, and the PR is merged only once it is green.
 
 ## 2. Unit & Integration Testing
 
@@ -75,7 +75,7 @@ The servers are tested mostly at the integration level on purpose. Their rules l
 
 | Component | Test framework | Mocks, fakes and test data | Coverage tool |
 |---|---|---|---|
-| main-server | Vitest 4.1.11 | Testcontainers 12 (PostgreSQL built from `test/`'s Dockerfile, `redis:8`); supertest; `ScriptedModel` on the AI SDK's `MockLanguageModelV4` in place of the model; `MatchServerStub`, `KakaoStub`; `vi.spyOn` on the clock | @vitest/coverage-v8 |
+| main-server | Vitest 4.1.11 | Testcontainers 12 (PostgreSQL built from `infra/postgres/Dockerfile`, `redis:8`); supertest; `ScriptedModel` on the AI SDK's `MockLanguageModelV4` in place of the model; `MatchServerStub`, `KakaoStub`; `vi.spyOn` on the clock | @vitest/coverage-v8 |
 | match-server | Vitest 4.1.11 | Testcontainers (PostgreSQL); supertest; `MainServerStub` | @vitest/coverage-v8 |
 | socket-server | Vitest 4.1.11 | Testcontainers (Redis); socket.io-client; supertest | @vitest/coverage-v8 |
 | worker-server | Vitest 4.1.11 | saved HTML/JSON pages of the sources (`test/pages/`); supertest; `MainServerStub`; fake timers | @vitest/coverage-v8 |
@@ -452,7 +452,6 @@ On the Mac, `bats --recursive infra/deploy .github/release` printed 32 ok and 8 
 - Fix the cold-start Invite Link defect, then run `pnpm test:device` again on the same emulator and report the result under Iteration 3.
 - Raise main-server's branch coverage in the modules below 80 %: `lobby`, `menus`, `demo` and `shuttle`.
 - Add a coverage job to CI, so these figures are produced on every push instead of by hand at the end of an iteration; CI's `pnpm test` runs without coverage today.
-- Turn on required status checks for the main line, so that the merge rule in [section 1](#1-test-responsibility--schedule) is enforced by GitHub, not only by the team.
 
 ## 3. AI Module Testing
 
