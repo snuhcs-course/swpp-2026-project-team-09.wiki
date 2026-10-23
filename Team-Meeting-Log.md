@@ -260,12 +260,4 @@ To settle by the mid-iteration check-in.
 1. **STT and autocomplete for the AI chat:** Thinking through the user scenarios, neither seems likely to be used. STT is dropped. Autocomplete is checked against its scenarios again at the Iteration 3 kickoff, which decides whether to add it.
 2. **Technical depth:** A user scenario that needs the AI Assistant and shows technical depth.
 
-#### 📋 Action items
-
-| Owner | Action | Due |
-|---|---|---|
-| Team | Ask the IT center whether SNU's SSO can be used | Iteration 3 |
-| Team | Re-check the autocomplete scenarios and decide | Iteration 3 kickoff (2026-10-24) |
-| Team | Draft an AI Assistant user scenario with technical depth | Iteration 3 kickoff (2026-10-24) |
-
 </details>
