@@ -18,7 +18,7 @@ This page is the team's testing strategy and its results. It is kept separate fr
 
 ### Who
 
-SNU Now is a client–server system: one mobile app, an admin site and three servers ([Design Documentation](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Design-Documentation), section 2). A fourth, match-server, is still in the code at the measured commit `3cc027d4` and its tests still run in CI, although its feature, AI matching, was retired in Iteration 2; it keeps its owner and targets until it is removed from the code. Each component has an owner who keeps its tests healthy and reviews test changes in it.
+SNU Now is a client–server system: one mobile app, an admin site and four servers ([Design Documentation](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Design-Documentation), section 2). One of them, match-server, serves only AI matching, which is frozen in Iteration 2: it keeps running in every deployment and its tests still run in CI, but it gets no new work. It keeps its owner and targets while it is kept frozen. Each component has an owner who keeps its tests healthy and reviews test changes in it.
 
 | Component | What its tests cover | Owner |
 |---|---|---|
