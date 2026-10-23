@@ -457,7 +457,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - ✅ Today:
   - Attended the Iteration 2 kickoff meeting (P1).
   - Received the access details for the CPU and GPU servers.
-- 🔧 Tomorrow:
+- 🔧 Tomorrow: None
 - 💬 Issues: It is still unclear how we will build enough technical depth into the project.
 
 **안진영 (PM)**
