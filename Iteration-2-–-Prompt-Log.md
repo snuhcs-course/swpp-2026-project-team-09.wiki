@@ -146,6 +146,35 @@ Prompts sent to Claude Code during Iteration 2 (2026-10-10 ~ 2026-10-23), quoted
   "7번은 우리가 알아서 실험해볼테니까 다만 우리가 run eval 커맨드할때 temperature같은 hyperparmeter 다르게 넣어서 실험편하게 할수있도록만 구현해야함만 명시해. 2번도 빼 일단. 근데 생각해보니까 실행기, 채점기, 채점 데이터셋 이런식으로 티켓 나누는게 낫지않아?"
   "응 pr 올려"
 - [안진영, 10-21, [#107](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/107)] (agreeing to split the P19 tickets into runner, scorer and dataset, and to keep temperature as an option of the harness only) "그렇게 해보자"
+- [윤유상, 10-21, A01] (the `/grill-with-docs` that started the A01 spec, and the answers to its first six questions)
+  "/grill-with-docs 현재 서비스를 AWS kubernetes로 올리려고 생각중이야. 4명이서 할거고, 두명만 200달러만치의 자금이 존재해. Terraform을 이용해서 관리를 할거야. 그 외에도 lens라던가 kubectx, kubectl 등 해야 할 작업이 있을 것이라고 생각이 들어. 함께 정리를 해서 AWS 배포 CI/CD를 구축해보자. AWS ECR을 포함한 CI/CD 파이프라인 구축이 목표야."
+  "Q1. AWS는 하나의 서버만 올리고 싶어.(Dev/Prod 구분 없이). 학교 서버는 그대로 두어도 돼. AWS에 올리는 것을 PROD처럼 생각하자. commit tag 기반으로 할거야.
+
+  Q2.  AWS 신규 계정 크레딧(가입 시 $100, 활동 보상으로 최대 $100 추가)이 맞아. 그 뒤에는 카드로 결제할 생각은 하고 있어.
+
+  Q3. 나중에 깃헙 레포 어드민 권한을 받을 서야. (a)로 하자.
+
+  Q4. (a)
+
+  Q5. (a)
+
+  Q6. 우선은 초대 링크 기능은 drop할거야. 그러면 어떻게 해야하지?"
+- [윤유상, 10-21, A01] (answers on availability zones, the database and the load balancer)
+  "Q7 (a) 그런데 AZ를 세곳까지 나눠야 하나 고민이 되기는 해."
+  "1번으로 하면 될 것 같아. 그러면 우리는 subnet 두 개를 사용하는 것으로 생각하면 되나? Q8부터 순차적으로 질의하고 답변을 진행하자."
+  "(a) RDS를 사용할건데, 배포 때 스냅샷을 찍는 등 오버 엔지니어링 및 대학교 수업 수준에서 과도한 것은 넣고 싶지 않아."
+  "ALB가 최신 아닌가? 쓰고 싶어. 그리고 AWS를 사용하면 Caddy는 제거할 것으로 기대하고 있어."
+- [윤유상, 10-21, A01] (answers on Release tags, cost, and access to the admin site; then the ADR and the spec)
+  "tag 형식은 snunow 랑 날짜랑 해당 날짜에서 몇번째 배포인지 등을 적절히 조합하는 식으로 하고 싶어."
+  "snunow-26.11.10-1 이런식으로 할까? 일반적으로 회사에서 어떤식으로 하지?"
+  "근데 redis 비용은 고려하고 있니?"
+  "아예 사이트 접근 자체를 특정 사람만으로 한정하고 싶어. 가능해?"
+  "(b)를 하고 싶어. 너무 번거롭지 않았으면 좋겠어. 그런데 어떤 계정만 통과시킬지는 어떻게 알지? CloudFlare 같은 것을 도입해야 하나?"
+  "Q15. 나랑 김태현이 같이 하는 것으로 할거야. 김태현의 계정이 A 계정이 될거야.
+
+  그런데 Cognito 관문을 세워도 어떻게 api.snunow.com으로 admin API를 호출할 수 있다는거지? 이거는 못 막아?"
+  "노드는 t4g.small로 바꾸고, 궁금한 것은 현재는 AZ를 1개만 하고 나중에 2개로 확장하는 것이 간단한 작업인지 알고 싶어."
+  "t4g.small을 반영한 정리로 확정할게. ADR 0006과 spec을 작성해줘."
 - [김태현, 10-22, P09–P11] (started the P09–P11 grilling with the three testing lectures and the Testing Documentation guideline) "@"Week6/Week 6-2. Testing (Part 1) v1.1.pdf" @"Week7/Week 7-1. Testing (Part II).pdf" @"Week8/Week 8-1. Testing (Part III).pdf" @"Week7/4 - Testing Documentation Guidelines.pdf"
   /grill-with-docs  P9, P10, P11 task인 unit, integration, end-to-end test 작업을 시작할거야. 첨부한 Testing 1,2,3 pdf 파일은 교수님이 강의하신 수업 자료이고, testing document guideline pdf는 이번 iteration2가 끝날때 Wiki에 작성해야 하는 testing document에 대한 가이드라인이야.
   우리 코드베이스에 어느정도 testing 코드들이 이미 구현이 되어있는데, 이것들은 사실 .md 파일에 써 있는대로 AI가 알아서 만들어준거고, 이 자료들을 통해서 이번 task들을 통해 제대로 testing 파트를 구축하려고 해. 첨부한 자료들의 평가 기준에 부합하도록 작업을 하는게 목표야. grill을 하기전에 먼저 지금 로컬의 git 상태를 origin과 동일하게 맞춰놓고, 현 상태를 파악한 다음 시작해줘. 세개의 task들이 다른 task지만 큰 틀을 맞추기 위해서 같이 grill하는거고 작업 자체는 task 하나씩, 제일 먼저 unit test부터 시작할 예정이야."
@@ -181,6 +210,13 @@ Prompts sent to Claude Code during Iteration 2 (2026-10-10 ~ 2026-10-23), quoted
   "첫 티켓 구현 브랜치에 같이 넣자."
 - [함재현, 10-22, P20] "/ask-matt 앞으로 티켓 6까지 할 동안 아마 이전 내용이 머지되는 일은 없을 거임. 그거 감안해서 브랜치를 어떻게 파면 좋을지(dependency가 있다면 머지 안 된 브랜치 기준으로 따서 수정 있으면 리베이스 하는 그런 느낌으로) 지정해주고, 티켓 3 프롬프트 짜줘. 그리고 이번에는 다 끝내면 pr 템플릿 맞춰서 2.0/Main 타겟으로 올리는 것까지 하라해."
 - [안진영, 10-22, [#107](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/107)] (after 함재현's review of the P19 spec) "둘 다 추천대로 가자. 그럼 수정한뒤에 pr수정해"
+- [윤유상, 10-22, [#109](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/109)] (the spec PR; the agent had opened it without the repository's PR template, and then started the implementation session by itself)
+  "admin site에 health랑 ready를 따로 만들어야 하지 않나? sign-in을 대체로 사용한다는 것은 이상하고 정확한 목정성에 맞게 사용하고 싶어. 그리고 궁금한게 lens 등은 무료야? 앞으로 어떻게 관리를 해야해?"
+  "어차피 한번에 구현되었으면 하는데, 그냥 하나의 티켓으로 가능하려나? 아니면 일단 쪼개고 결정해?"
+  "승인되었어. 내가 직접 머지할게. 그런데 PR template이 왜 우리의 레포지토리 template을 안따르지? 왜 그랬어?"
+  "PR 109 본문을 레포지토리 템플릿을 따른 초안으로 바꿔줘."
+  "CI가 오래걸리고 있어. approve를 받았으니 미리 구현을 시작하고 추후 리베이스 하자. 어떻게 새 세션에서 시작하면 돼?"
+  "마음대로 시작하면 어떡해. Ultracode 쓰고 싶은데"
 - [함재현, 10-23, P20] (merging stacked PRs)
   "이거 어떤 티켓은 한 티켓 위에서 브랜치 따서 했잖아, 그런 경우 pr 머지하게 되면 그냥 별 다른 할 거 없이 머지만 시켜도 괜찮음?"
   "브랜치가 관리가 깔끔해서 스쿼시 머지를 택한 거면, force push를 해야함?"
@@ -324,6 +360,14 @@ Prompts sent to Claude Code during Iteration 2 (2026-10-10 ~ 2026-10-23), quoted
   "근데 ml kit가 안드로이드랑 ios랑 한번에 구현이 됨? 어쨌든 에뮬이면 안드로이드일거고 안드로이드는 내일 확인해볼거긴한데"
   "아니 빌드는 된거같은데 재현이형말로는 ios에서 안된다고 해서"
   "시간표를 찾지 못했어요가 뜬데. 근데 ios는 왜 신뢰도값이없어"
+- [윤유상, 10-20] (the state of testing against the course's testing lecture and guideline)
+  "Lecture의 testing 관련 lecture와 4 - Testing Documentation Guidelines 를 바탕으로 현재까지 구현된 testing에 대해서 현황을 평가해주고, 무엇을 더 해야 하는지 브리핑해줘. 표로 브리핑하면 좋을듯"
+  "그래서 우리도 실제 에뮬레이터 기반의 integration test와 e2e test가 존재하는거지?"
+  "에뮬레이터 단계를 좀 만들어야 하지 않을까 싶긴 한데 안그래?"
+  "왜 iteration 3에서 해야해? 2에서 해야 할 거 같은데?"
+  "일정표보다는 강의자료가 더 중요해. 남은 시간은 너무 걱정하지 않아도 돼"
+  "Tutorial 07 Testing을 보면은 CI에 UI test도 넣어두었나?"
+  "그래서 우리 앱에서는 어떤 툴을 써야해?"
 - [함재현, 10-21, [#107](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/107)] (reviewing 안진영's P19 benchmark spec)
   "pr#107은 ai metric 평가 하네스 스펙을 적은 pr이야. 내용 읽어보고, 어떤 내용인지 요약해주고, 어떤 문제점 및 유의사항이 있을지 내게 알려줘. 특히 벤치마크 케이스에 대한 이야기가 있다면 내게 반드시 말하고 의견을 물어야 할 부분을 나에게 물어봐."
   "유의사항 모두 타당함. 전부 코멘트로 남기자. 특히 3, 4, 5번은 중요해보이니 강조해줘. 벤치마크 케이스 결정이 필요한 부분 1. (a)로 가고, 나중에 개선하면 좋을 듯. 2. 의도 모호 케이스는 tool+ask로. 즉 모호하다면, llm이 한 가지 선택지를 일단 대답으로 내놓고, 되물으며 다른 선택지에 대한 것도 되묻는 식으로 하는 걸 케이스 정답으로 애초에 설정하길 원함. 3. 알려진 실패라면 실패가 테스트 성공인 거지? … 4. 2번이랑 비슷한 맥락. 모호 케이스는 tool + ask를 정답으로 처리하고자 함. 즉 이 맥락에서는 19시를 내놓되 되묻기쪽을 하고 싶은데? 5. 어 추가하자. 여러 개 요청해서 툴 콜을 각 케이스에 필요하게 다양하게 하는 케이스도 반드시 필요할 듯. … 6. 답변 길이, 문구같은 건 로그 파일로 남겨서 참고할 수만 있게 하면 좋을 것 같은데? 키 분리나 상한은 그냥 그거 pr 올린 쪽에서 알아서 하라 하고, 논문을 근거로 넣자. 그리고 또한 p20의 plan.md를 첨부해주고, 읽으라 해. … 이 내용들 코멘트로 영어로 올려줘"
@@ -349,6 +393,10 @@ Prompts sent to Claude Code during Iteration 2 (2026-10-10 ~ 2026-10-23), quoted
 - [함재현, 10-22] (the review loop reworked into rounds)
   "지금 열려 있는 안진영의 pr 최신화된 부분들 각각 리뷰하고 각각 코멘트 남겨."
   "다시 백그라운드로 작업을 돌리자. 백그라운드로 기다리고 있다가 안진영의 pr이 올라옴 - 읽고 코멘트 영어로 남김 - 거기서 다시 코멘트 수정해서 커밋함 - 다시 리뷰 이런 식. suggestion과 fix before merge를 구분하고, suggestion만 있는 경우에도 상대방의 검토를 부탁한다고 적고 아직 머지는 하지 마. suggestion 중에서 해결이 됐거나, 상대방이 어떻게 하겠다 논의를 해서 납득이 된 경우엔 패스. 마이너한 이슈만 남았다 생각되면 그때 approve, merge 후 해당 브랜치 delete 하면됨."
+- [윤유상, 10-22, [#123](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/123)] (reviewing 김태현's spec and tickets for P09–P11)
+  "2.0/P09-11-spec PR을 리뷰해줄래?"
+  "꼭 고칠 것에 대한 설명을 해줘"
+  "그리고 해당 PR은 그냥 티켓화일 뿐인데, 티켓 문서 작성이 잘못된거야?"
 - [김태현, 10-23, P09–P11] (the official measurement; the results stayed out of the repo and went to the Testing Documentation writer) "응 공식측정을 티켓대로 전부 돌리고, 결과는 어디 다른 곳에 쓰지 말고 내가 직접 testing doc을 쓰는 사람에게 전달해줄 수 있도록 가이드라인에 그대로 사용할 수 있는 데이터들을 .md로 정리해서 이 세션에 파일로 보내줘."
 - [함재현, 10-23, P20] (checking all six P20 tickets on the phone at once)
   "이제 p20 구현은 다 되었으니 폰으로 확인할 일만 남았음. 이거 빌드 다시 해야됨? 티켓이랑 구현된 것들 파악해서 알려줘. 아마 다시 해야할 건데, 뭐하면 되는지 알려주셈"
@@ -359,6 +407,19 @@ Prompts sent to Claude Code during Iteration 2 (2026-10-10 ~ 2026-10-23), quoted
   (answer to the agent's question on ticket 03) "사실 그 부분은 ios 다른 팀원 폰에서만 일어났던 거라, 추후에 다시 판단할 수 있을 것 같음. 이건 보류로 남겨놔"
   "싹다 잘 됨. 티켓에 정리해줘. 도커랑 메트로 다 끄고, env도 다시 정리해"
 - [함재현, 10-23, P20] "지금 수정 작업도 다 token usage, agent hour에 반영해. 그리고 ci 실패한 거 하나 있는데 확인해봐." → "p20 모든 코드들 머지해도 되는 수준임? 머지하진 말고 대답만."
+- [윤유상, 10-23, [#124](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/124)] (reviewing 김태현's test PR)
+  "2.0/P09-11-tests PR 리뷰를 해줘."
+  "major 2개와 minor 4개로 PR #124 Request changes 리뷰 초안을 써서 먼저 보여줘. 올리는 건 확인 후에."
+  "초안 그대로 PR #124에 Request changes 리뷰로 올려줘."
+- [윤유상, 10-23, [#123](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/123), [#124](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/124)] (merging the spec first and asking for the rest on the test PR)
+  "2.0/P09-11-spec PR은 미리 머지를 해도 될 것 같아?"
+  "아 PR 본문이라 너가 이해한 PR 본문 + 변경된 파일 내용을 함께 말한거였어. 머지를 하고 124에서 다듬으면 될까 아니면 123에서 수정할 부분이 있을까?"
+  "#124에 남길 코멘트 초안을 먼저 보여줘. 충돌 해결 방법과 다듬을 4가지를 넣어줘."
+  "초안 그대로 #124에 코멘트로 올려줘."
+- [윤유상, 10-23, [#124](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/124)] (the last check before the merge)
+  "작업자가 다 반영했다고 하는데, 체크해서 이제 머지 준비를 해볼래?"
+  "너가 직접 수정해줘."
+- [윤유상, 10-23, 2.0/Main] "머지 완료했어. 이제 2.0/Main이 우리 강의자료의 Testing 파트랑 Tutorial 7 Testing, 그리고 test document guideline에 부합하는지 리뷰해주고 부족한 부분이 있다면 간략하게 요약해줘."
 
 ## Build, deployment and infrastructure
 
@@ -391,6 +452,13 @@ Prompts sent to Claude Code during Iteration 2 (2026-10-10 ~ 2026-10-23), quoted
   "브랜치를 새로 파고 1, 2, 3, 4 다 시도해봐. 직접 해야하는 것 중에 xcode에서 해야하는 저건 뭐임?"
   "ㅇㅇ 됐음 서버 띄우고 설치해줘"
   "어 그러면 꺼줘 근데 다른 ip로 하면 이 30분짜리 빌드를 다시 해야한다고?"
+- [윤유상, 10-18, [#82](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/82)] (reviewing 김태현's Dev Server deployment PR)
+  "먼저 82에 대해 다시 리뷰해줄래? 내가 추가 코멘트를 깃헙에 달아놨어."
+  "deploy 관련인데 ci에 넣는 것이 올바른게 맞는거지? 나는 cd라고 생각을 했는데. 그리고 수정해야 할 사항들에 대해서는 간단히 브리핑해줘."
+  "각각의 변경사항에 대해서도 간단히 코드 스니펫으로 보여줘. 글만으로는 잘 이해가 안가."
+  "주석을 추가하는 것 뿐인데 왜 고치는게 좋다는거야? 주석이 하는 일은 없잖아."
+  "있으면 좋긴 하지만, 오버 엔지니어링 스러운 것들은 제거 해줘. 그러면 1, 2번 사항만 남나?"
+  "리뷰 반영된 것 같은데 체크하고 내가 approve 해도 될지 알려줄래?"
 - [김태현, 10-19, P04-05] (rebuilt the apps once the server was ready) "서버는 준비 다 끝났고 앱 빌드만 다시 해줘. ios 내 핸드폰 연결해놨으니까 이거 먼저 빌드해주고, 그다음에 apk도 빌드해서 폴더, github release 해줘"
 - [함재현, 10-19, [#106](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/106)] "ai chat 인터페이스 관련해서 수정한 거 있는데 다시 빌드해야하는지 확인해보고, 도커 켜서 앱 쓸 수 있게 띄워줘"
 - [김태현, 10-21, AWS] (the start of the move to AWS) "우리 서버를 AWS free tier 로 옮기려고 하거든? 일단 뭐 고쳐야하는건 제외하고 AWS 서비스를 써본적이 없어서 뭘 골라야 할지 모르는데 우리 스펙에 맞게 뭘 해야하는지 조사해서 알려줘."
@@ -402,6 +470,49 @@ Prompts sent to Claude Code during Iteration 2 (2026-10-10 ~ 2026-10-23), quoted
   "지금은 저번 대화때 한 improvement 파일과는 무관하게 그냥 지금 당장 필요한 거라 딱 저정도만 해서 서버 터미널 로그에 찍히게 해줘"
   "dev server에서 볼 거고 development에 피알없이 푸쉬해줘"
 - [함재현, 10-21] "배포된지 확인할 수 있음? 확인 가능하면 백그라운드 돌다가 완료되면 말해주셈"
+- [윤유상, 10-21, P04-05] (whether the Dev Server should pull CI-built images; ended with keeping builds on the server, because the images would have had to be public)
+  "/grill-me 서버 배포와 관련하여 리뷰 과정에서 이미지를 사용하면 더 적절하다고 생각이 들었는데, 관련해서 너도 한번 리뷰 해볼래?"
+  "Q3는 (b), flow-tests가 테스트한 이미지를 development에서만 올리는 방식으로 할게요."
+  "결국 하려는게 해당 이미지를 공개화하는거지? 그러면 아무나 우리 이미지를 가져다가 쓸 수 있게 되는거야?"
+  "애매하네. 딱히 공개하고 싶은 마음은 없기는 해. 그러면 어떻게 해야하지?"
+  "그냥 현재 방식을 유지하자 그러면. 해당 서버 배포 작업은 언제 작업이 끝났고, 언제 머지되었지?"
+- [윤유상, 10-22, [#112](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/112)] (the implementation run for A01) "/implement-spec .scratch/iteration-2/A01-aws-production/spec.md ultracode
+
+  - 통합 브랜치는 2.0/A01-aws-production으로 하고, 2.0/aws-production-spec(57925e5)에서 만들어줘.
+  - 문서 PR #109는 승인됐지만 아직 머지 전이야. 내가 머지했다고 말하면 git fetch origin && git rebase --onto origin/2.0/Main 57925e5 2.0/A01-aws-production으로 리베이스하고, 그 브랜치만 --force-with-lease로 push해줘.
+  - 구현 PR은 내가 요청할 때만 열어줘. 본문은 .github/pull_request_template.md의 제목들을 채우고, PR 제목 끝에 (A01)을 붙여줘.
+  - 이 환경에는 AWS 자격증명이 없어. 실제 계정을 대상으로 aws, terraform plan/apply, kubectl 명령은 절대 실행하지 마. 티켓 03의 사람 단계와 티켓 08에 이르면 멈추고, 사람이 해야 할 일을 알려줘.
+  - terraform fmt와 validate는 로컬에 설치된 Terraform(1.16.6)으로 돌려줘.
+  - 커밋 제목 끝에는 (A01)을 붙여줘."
+- [윤유상, 10-22, A01] "한가지 궁금한게 있는데, main db랑 match db를 반드시 분리하는 것이 좋은가? 한 db에 테이블만 다르게 쓰면 안되나?"
+- [윤유상, 10-22, [#112](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/112)] (the agent had no AWS credentials, so the account, Terraform and cluster steps were run by hand, one command at a time)
+  "IAM은 AdministratorAccess로 다 받았어. 뭐부터 해야 하는지 설명해줘."
+  "너가 자동으로 해줄 수 없어?"
+  "그냥 내가 할게. 뭐해야 하는지 차근차근 알려줘."
+- [윤유상, 10-22, [#112](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/112)] (Release tags per server)
+  "우선 내가 잊은게 있는데, 우리 태그도 snunow/YY.MM.DD-N으로 하고 싶어. 우리도 같은 ref면 진행중인 배포를 취소하자. 추가적으로 우리는 MSA 패턴의 서버라서 우리도 서버별로 배포를 하고 싶어. 태그를 snunow-main, snunow-worker 이런식으로 구분해야 하나 싶어."
+  "작업을 빠르게 할 수는 없을까? 어려운 일을 시킨 것 같지는 않아서"
+- [윤유상, 10-22, [#112](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/112)] (how the servers reach the database)
+  "그런데 DB 연결을 할 때, 그냥 main-server만 다 되게 하거나 그러면 안되나? ACL이나 security group 같은 것으로 . 현재 세팅이 정성적이고 권장되는건가?"
+  "NetworkPolicy 까지는 과하다고 생각해 아니면 넣어야 한다고 생각해? 우리는 가장 정성적인 방법으로 서버를 세팅하고 싶어."
+  "그냥 처음부터 제대로 하고 끝내고 싶은 마음이 있는데?"
+- [윤유상, 10-22, [#112](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/112)] (which values belong in SSM Parameter Store)
+  "그런데 현재 이미 DB에 등록했다매. 그런데 왜 SSM parameter로 넣어야 하는 것이고, 이게 ssm parameter의 성격에 맞는 값이야?"
+  "그런데 worker token 이런게 필요한가? 그냥 각각의 pod들끼리 ACL security group을 강제하면 되는 것 아닌가."
+- [윤유상, 10-22, [#112](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/112)] (reviewing the 88-file PR before asking for a review)
+  "88개의 파일 변경으로 조금 많은게 파일 변경에 대한 구성이 어떻게 되는지 좀 알아볼래?"
+  "release.sh는 필요한거야? test들은?"
+  "우리도 helm 차트에 환경별 values를 사용하면 안되는거야?"
+- [윤유상, 10-22, [#114](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/114)] (mobile CI time)
+  "현재 mobile CI가 너무 오래걸리는데 한번 체크해줄래? 시간을 줄일 수 있는 방법이 있나?"
+  "1, 2번은 좋아 보이는데, 3번은 서버가 변경되더라도 문제가 될 수 있는 부분이 있을 것 같아."
+  "테스트 해본거야?"
+- [윤유상, 10-22, [#112](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/112)] (checking the first Release on a phone, and the PR's Test Results)
+  "혹시 최신 빌드가 이미 해당 서버 주소를 패티한 APK인지 체크해줄래?"
+  "다 잘 됐네. do today에 적혀있는 것은 이미 다 했어. 그리고 PR test results를 내가 보내준 사진을(lens, 모바일 화면) 추가해줘"
+- [윤유상, 10-22, [#112](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/112)] (whether the cluster's nodes are big enough)
+  "그리고 현재 node의 메모리 상태를 좀 점검해줄래? 확실히 좀 작은 것을 쓰니까 빠듯 한 것 같긴 한데 좀 계산을 해주고, 당분간 4명이서는 이것을 계속 활용할 수 있을지 알려줘"
+  "학교에서 제공한 CPU랑 비교를 한번 해줘. 너가 직접 명령어를 날려도 돼. 그리고 간단하게 답변해줘"
 
 ## Documentation and communication
 
