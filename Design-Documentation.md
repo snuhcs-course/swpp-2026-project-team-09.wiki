@@ -274,7 +274,7 @@ Sections 4.1 to 4.4 are Iteration 2's. Section 4.5 keeps Iteration 1's findings 
 
 ### 4.1 What was attempted in Iteration 2, and what worked
 
-The goal was to answer the Iteration 1 review: one main feature with real technical depth, solved with AI, and a clearer story about Friends and parties. Its work was merged into `2.0/Main` between 2026-10-17 and 2026-10-22.
+The goal was to answer the Iteration 1 review: one main feature with real technical depth, solved with AI, and a clearer story about Friends and parties. Its work was merged into `2.0/Main` between 2026-10-17 and 2026-10-23.
 
 | **Attempted** | **Result** |
 |---|---|
@@ -327,7 +327,7 @@ Open decisions:
 
 ### 4.5 Iteration 1 (Version 1.0, kept as history)
 
-*Written for Version 1.0 on 2026-10-09 and not updated: it uses Iteration 1's terms (a Quest was a 파티 on screen, a Party the 활성 파티) and describes the Meetup, retired in Iteration 2, and Matching, deleted in Iteration 2 with the match server.*
+*Written for Version 1.0 on 2026-10-09 and not updated: it uses Iteration 1's terms (a Quest was a 파티 on screen, a Party the 활성 파티) and describes the Meetup, retired in Iteration 2, and Matching, frozen in Iteration 2: it and the match server keep running but get no new work (section 4.2).*
 
 #### 4.5.1 What was attempted, and what worked
 
