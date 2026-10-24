@@ -870,8 +870,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-10-24 (Sat)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Completed the Iteration 3 schedule and ran the kickoff meeting.
+- 🔧 Tomorrow: Brainstorm user stories and AI Assistant ideas, and prepare the midterm presentation.
 - 💬 Issues:
 
 **안진영**
