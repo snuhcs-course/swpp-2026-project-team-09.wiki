@@ -267,26 +267,103 @@ To settle by the mid-iteration check-in.
 <details>
 <summary><b>🚀 Kickoff meeting (2026-10-24)</b></summary>
 
-**Agenda:**
+**Agenda:** Confirm the tasks Iteration 3 must cover, discuss additional features, and set the team's direction (user scenarios and technical depth).
 
-**Attendees:**
+**Attendees:** 김태현, 안진영, 윤유상, 함재현
 
 #### 📌 Decisions
 
-1. **Topic:**
+1. **Tasks Iteration 3 must cover:** the midterm presentation, freezing the AI evaluation criteria, improving the AI chat, the heuristic evaluation (HE), evaluating AI performance, updating the testing document, and the design process and DevOps documentation.
+2. **Midterm presentation:** over the weekend, the team decides what to say on each slide, short of a full script. A review then checks the keywords and anything left out.
+3. **Freezing the AI evaluation criteria:**
+   - The criteria go into section 3, AI module testing, of the testing document, and the thresholds are committed to the wiki before the first official measurement.
+   - The metrics also cover the direction of the chat improvements and the new features.
+4. **HE:** other teams test our app (to be announced). The team sorts the results by severity and decides what to fix. The fixes themselves are made in Iteration 4.
+5. **Testing document:** two sections are new.
+   - **3. AI module testing:** the evaluation criteria and the measured results.
+   - **4. Acceptance testing:** the plan for the UAT in Iteration 4.
+6. **Design process and DevOps documentation:** written so that the project's technical depth is recognized.
+7. **Usage fixes:** if there is time, or a major bug appears, they get a task of their own.
+8. **Additional features:**
+   - In (+): OTA updates, location privacy, and autocomplete in the AI chat (depending on the direction).
+   - Out for now (−):
+     - **Timetable OCR:** already improved, and low priority.
+     - **Notifications (push and in-app):** they work the same way on the server side and would serve friend requests, Party requests and so on.
+     - **User data collection and admin site improvements:** a required item of Iteration 5.
+9. **Direction:** the basic AI chat built so far keeps improving in performance, and the design process document is written alongside it.
+10. **Final conclusion: make the user scenarios concrete through the AI Assistant.**
+    - Add more events and Parties, and check whether the Assistant handles them well as it is.
+    - Over the weekend, list what the AI Assistant can do and attach user scenarios to its main features.
+    - Implement until the meeting, and fix things after it.
+    - **Judging performance:**
+      - Performance is judged by the *results* of the quests that come out of a scenario.
+      - The team tries to draw objective metrics (final results, tool use) even from subjective aspects, including at the midterm presentation.
+      - Figures such as token usage are intermediate metrics.
 
 #### 🗣️ Discussion
 
-- **Topic:**
+- **How user data is collected:** companies record events through analytics, event servers and clients, and test by user story and flow. Doing the same would need a separate server.
+- **User scenarios and technical depth:** how to define the user scenarios, whether AI can reach them more efficiently, and where the technical depth lies in that process.
+- **윤유상**
+  1. **Quest packages by student type:**
+     - Freshmen, senior students and exchange students each want different scenarios. Individual quests, such as getting a student ID, finding study spaces or registering a card, are offered as a package.
+     - Since the point is asking about what you do not know, it belongs inside the AI Assistant, which tells users what it can do.
+     - The AI does not go online. The team prepares the information in advance and serves fixed lines as packages, depending on the request.
+     - Questions the Assistant cannot answer are recorded and patched.
+     - The Assistant learns abbreviations such as 학관, 공간 and 윗공, through personalization or an evolving agent. Where 함재현's idea centers on profiles, this task centers on geographic information.
+  2. **Using poster photos:**
+     - Information is extracted from a photo of a poster the user is interested in, and a quest and a recruitment post are made from it.
+     - A Gmail integration pulls in more detailed information.
+     - Duplicate events are detected, and recruitment posts for the same event are grouped. Judging well whether two posts are about the same event is the technical depth. The board exists, but it does not group posts.
+- **함재현: matching people**
+  - Looking into the problems freshmen, third- and fourth-year students and exchange students actually face, the core is human interaction.
+  - 밥약 (a senior treating a junior to a meal) works, but the relationship often ends after one meeting, the purpose fades, or only the senior pays. It is also hard to know whom to ask.
+  - **Goal:** fix one-off relationships. Users are matched by the similarity of the preferences in their profiles, so that a match is more likely to last from the start.
+  - **What the AI does:**
+    - Each match is managed by a shared agent assigned to it. It passes on the junior's questions or suggests icebreakers.
+    - Before they meet, it suggests to the senior what the junior is curious about and topics to break the ice.
+  - **Advantage over just using Claude:** matching is based on the users' information, and that information is known in advance and applied automatically. Matching starts within the same department, with strangers as an option.
+  - **Technical depth:** whether matching similarity leads to real satisfaction remains a weakness. A user survey could justify it.
+  - **What sets it apart:** compared with older matching platforms without AI, it has to stand out in the icebreaking and the matching itself.
+- **안진영: focusing on one feature**
+  - It is doubtful whether human interaction would be rated well. It is strong as a user story, but the measure of whether it works is heuristic.
+  - As an alternative, the team could focus on one feature, the Gwanjeong Library seat reservation. If the app opens the login page and the user logs in, it can fetch the token and look up the seats.
+  - It would likely be done as a script. It is a hard task and so adds technical depth, but the legal issues need to be considered.
+- **Privacy:** some people are sensitive about what information the AI can reach.
+  - It is unknown how well the app protects privacy now, and there is reportedly no metric for it.
+  - Building technical depth here could let the app serve these people too.
 
 #### ❓ Open questions
 
-1. **Topic:**
+1. **Evaluating matching:** how to show that similarity leads to real satisfaction.
+2. **Gwanjeong Library reservation:** whether it raises legal issues.
+3. **Privacy metric:** how to measure privacy protection.
 
 #### 📋 Action items
 
 | Owner | Action | Due |
 |---|---|---|
+| 김태현 | Midterm presentation (P2) | 10-26 |
+| 김태현 | Add OTA updates (P3) | 10-27 |
+| 안진영 | Improve the AI metric (P4) | 10-29 |
+| 함재현 | Add AI chat capabilities for user scenarios (P5) | 10-29 |
+| 안진영, 함재현 | Freeze the AI evaluation criteria (eval set, thresholds) (P6) | 10-30 |
+| 윤유상 | Add autocomplete to the AI chat (P7) | 10-30 |
+| 김태현 | Run the mid-iteration check-in (P8) | 11-01 |
+| 윤유상, 김태현 | Improve location privacy (auto-off zones) (P9) | 11-03 |
+| 안진영, 함재현 | Improve the AI chat from the evaluation results (P10) | 11-03 |
+| 김태현 | Prepare the heuristic evaluation (APK, core features and UI flows) (P11) | 11-03 |
+| 김태현 | TA meeting (P12) | 11-04 |
+| 안진영 | Evaluate AI performance (P13) | 11-04 |
+| 김태현 | Heuristic evaluation (P14) | 11-04 |
+| 윤유상 | Review the HE feedback (P15) | 11-05 |
+| 윤유상, 함재현 | Write the AI Assistant design documentation (P18) | 11-05 |
+| 윤유상 | Write the DevOps documentation (P19) | 11-05 |
+| 김태현 | Update the test document (AI evaluation results, UAT stories) (P16) | 11-06 |
+| 김태현 | Update requirements and design (P17) | 11-06 |
+| 안진영 | Update the AI Collaboration Report (P20) | 11-06 |
+| 김태현 | Update the schedule and review progress (P21) | 11-06 |
+| 김태현 | Run the Iteration 3 review (P22) | 11-06 |
 
 </details>
 
