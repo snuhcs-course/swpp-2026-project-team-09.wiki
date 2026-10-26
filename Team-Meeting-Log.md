@@ -344,26 +344,30 @@ To settle by the mid-iteration check-in.
 | Owner | Action | Due |
 |---|---|---|
 | 김태현 | Midterm presentation (P2) | 10-26 |
-| 김태현 | Add OTA updates (P3) | 10-27 |
-| 안진영 | Improve the AI metric (P4) | 10-29 |
-| 함재현 | Add AI chat capabilities for user scenarios (P5) | 10-29 |
-| 안진영, 함재현 | Freeze the AI evaluation criteria (eval set, thresholds) (P6) | 10-30 |
-| 윤유상 | Add autocomplete to the AI chat (P7) | 10-30 |
-| 김태현 | Run the mid-iteration check-in (P8) | 11-01 |
-| 윤유상, 김태현 | Improve location privacy (auto-off zones) (P9) | 11-03 |
-| 안진영, 함재현 | Improve the AI chat from the evaluation results (P10) | 11-03 |
-| 김태현 | Prepare the heuristic evaluation (APK, core features and UI flows) (P11) | 11-03 |
-| 김태현 | TA meeting (P12) | 11-04 |
-| 안진영 | Evaluate AI performance (P13) | 11-04 |
-| 김태현 | Heuristic evaluation (P14) | 11-04 |
-| 윤유상 | Review the HE feedback (P15) | 11-05 |
-| 윤유상, 함재현 | Write the AI Assistant design documentation (P18) | 11-05 |
-| 윤유상 | Write the DevOps documentation (P19) | 11-05 |
-| 김태현 | Update the test document (AI evaluation results, UAT stories) (P16) | 11-06 |
-| 김태현 | Update requirements and design (P17) | 11-06 |
-| 안진영 | Update the AI Collaboration Report (P20) | 11-06 |
-| 김태현 | Update the schedule and review progress (P21) | 11-06 |
-| 김태현 | Run the Iteration 3 review (P22) | 11-06 |
+| 안진영 | Add OTA updates (P3) | 10-27 |
+| 김태현 | Add an AI Assistant feature: meals and Parties in free time (implementation and metric) (P4) | 11-01 |
+| 함재현 | Add an AI Assistant feature: join or recruit (implementation and metric) (P5) | 11-01 |
+| 안진영 | Add an AI Assistant feature: freshman package and Gwanjeong Library (implementation and metric) (P6) | 11-01 |
+| 윤유상 | Add an AI Assistant feature: chat input that learns from use (implementation and metric) (P7) | 11-01 |
+| 윤유상, 김태현, 안진영, 함재현 | Freeze the AI evaluation criteria (eval set, thresholds) (P8) | 11-01 |
+| 김태현 | Run the mid-iteration check-in (P9) | 11-01 |
+| 윤유상, 김태현 | Improve location privacy (auto-off zones) (P10) | 11-03 |
+| 김태현 | Prepare the heuristic evaluation (APK, core features and UI flows) (P15) | 11-03 |
+| 김태현 | Improve the AI Assistant feature from the evaluation results: meals and Parties in free time (P11) | 11-04 |
+| 함재현 | Improve the AI Assistant feature from the evaluation results: join or recruit (P12) | 11-04 |
+| 안진영 | Improve the AI Assistant feature from the evaluation results: freshman package and Gwanjeong Library (P13) | 11-04 |
+| 윤유상 | Improve the AI Assistant feature from the evaluation results: chat input that learns from use (P14) | 11-04 |
+| 김태현 | TA meeting (P16) | 11-04 |
+| 안진영 | Evaluate AI performance (P17) | 11-04 |
+| 김태현 | Heuristic evaluation (P18) | 11-04 |
+| 윤유상 | Review the HE feedback (P19) | 11-05 |
+| 윤유상, 김태현, 안진영, 함재현 | Write the AI Assistant design documentation (P22) | 11-05 |
+| 윤유상 | Write the DevOps documentation (P23) | 11-05 |
+| 김태현 | Update the test document (AI evaluation results, UAT stories) (P20) | 11-06 |
+| 김태현 | Update requirements and design (P21) | 11-06 |
+| 안진영 | Update the AI Collaboration Report (P24) | 11-06 |
+| 김태현 | Update the schedule and review progress (P25) | 11-06 |
+| 김태현 | Run the Iteration 3 review (P26) | 11-06 |
 
 </details>
 
