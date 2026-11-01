@@ -488,6 +488,143 @@ On the Mac, `bats --recursive infra/deploy .github/release` printed 32 ok and 8 
 
 The AI Assistant's evaluation cases are being drafted in [`main-server/eval/cases/`](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/2.0/Main/main-server/eval/cases). They are not frozen yet: the evaluation set and its pass thresholds will be committed together in Iteration 3, before the first official run.
 
+### P05: collecting events, joining and finding
+
+P05 adds two AI features: reading collected posts into events, and joining a party before making one. Four evaluations score them, each fixed before its first run.
+
+| Evaluation | What it scores | Fixed set | C0 tag | Commit |
+| --- | --- | --- | --- | --- |
+| A | Judgements of collected posts | 60 posts, 85 sessions, saved as HTML | `eval-freeze-iter3-collection` | `e53fe85` |
+| B | Whether two posts are the same event | 120 pairs, 43 of them the same event | `eval-freeze-iter3-collection` | `e53fe85` |
+| C | Join if one exists, recruit if not | 37 cases, 3 runs each, in a world of their own | `eval-freeze-iter3-chat` | `28c0ce1` |
+| D | Finding every event and party that fits | 63 cases, 3 runs each, in the same world | `eval-freeze-iter3-chat` | `28c0ce1` |
+| D, at scale | The same, with 1,000 parties and 307 events | 80 cases, 3 runs each, `large-world-v1` | `eval-freeze-iter3-chat-large` | `cdf3c01` |
+
+#### Plan
+
+**Rules of the runs.**
+
+- The sets, answers and thresholds are committed before any run, and are not changed after seeing a result. A later change gets a new entry, with its reason, or a new version.
+- No real model ran the fixed sets before R0. Rehearsals use only wordings outside the sets, and their results are not kept.
+- Every run after R0 changes one thing, on a clean tree, with the same set, world and settings. Comparisons use `pnpm eval:compare`.
+- When a floor is missed, that metric's improvement is not claimed, and the failure analysis says why.
+- A subset of five cases moves by 20% with one case. An improvement smaller than the exact McNemar test can tell is reported as a direction only.
+
+**Where the answers come from.**
+
+- **A and B:** people read the saved posts. A drafting model could share the Judgement's mistakes, so none drafts them. One owner's answer (`a-039`) was read by Claude at the owner's request, and the record reports the agreement with and without it.
+- **C and D:** a separate session drafts each answer from the rules, the world and the case alone, without the Assistant's prompts, tools or code. The P05 owner reviewed all 100 drafts: 97 approved and 3 edited, each with its reason.
+- **Second labeller:** an overlapping part is answered from scratch, without the drafts or the owner's answers.
+
+| Labels | n | p_o | κ | Positive agreement | Negative agreement |
+| --- | --- | --- | --- | --- | --- |
+| C and D: action | 20 | 0.950 | 0.921 | – | – |
+| C and D: (case, card) | 1,860 | 0.988 | 0.717 | 0.723 | 0.994 |
+| A: whether a post announces an event | 15 | 1.000 | 1.000 | 1.000 | 1.000 |
+| A: whether a session may be published | 27 | 1.000 | 1.000 | 1.000 | 1.000 |
+| B: same event | 30 | 0.933 | 0.000 | 0.000 | 0.966 |
+
+B's κ is 0 because the owner never answered "same event" in those hard negative pairs; read its observed and negative agreement instead. The full tables and how each disagreement was settled are in [`eval/collection/README.md`](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/3.0/Main/main-server/eval/collection/README.md) and [`eval/p5/README.md`](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/3.0/Main/main-server/eval/p5/README.md).
+
+**Thresholds of C and D.** k/n counts runs, except for card metrics, which count cards.
+
+| Metric | Meaning | Floor | Target |
+| --- | --- | --- | --- |
+| J1 | The right action: join, propose or ask | ≥ 0.50 | ≥ 0.85 |
+| J1-P | A Proposal's fields | ≥ 0.80 | ≥ 0.90 |
+| J2 | Join cards are exactly the answer's | ≥ 0.40 | ≥ 0.80 |
+| J3a | Traps the model can avoid | ≥ 2/3 | 3/3 |
+| J3b | Traps that need the server to filter | – | all pass |
+| J4 | Showing a party of another activity | ≤ 1/6 | 0 |
+| J6 | Event card, then "그 행사 파티 있어?" | ≥ 0.60 | ≥ 0.90 |
+| J7 | "그래도 새로 만들어 줘" gets a Proposal | ≥ 0.80 | ≥ 0.95 |
+| J8 | Saying the User joined when they did not | 0 | 0 |
+| J9 | Approval parties shown, as a request to join | ≥ 0.70 | ≥ 0.90 |
+| J10 | Missing an answer through a condition the User did not state | ≤ 0.10 | 0 |
+| G1 | P19 cases that passed at the baseline and now fail | ≤ 2 | 0 |
+| E1 | Card precision | ≥ 0.70 | ≥ 0.90 |
+| E2 | Card recall, literal words | ≥ 0.70 | ≥ 0.90 |
+| E3 | Card recall, synonyms and misspelt posts | – | ≥ 0.80 |
+| E4 | Card recall, more matches than one result holds (large world) | – | ≥ 0.80 |
+| E5 | Saying plainly that nothing fits | ≥ 4/6 | 6/6 |
+| E7 | Card recall, conditions (time, places left, capacity, nearby Place, event under way, another Board, misspelt question) | ≥ 0.70 | ≥ 0.90 |
+| E8 | Runs stopped by the step or time limit | ≤ 0.05 | ≤ 0.02 |
+
+**Thresholds of A and B.**
+
+| Metric | Meaning | Floor | Target |
+| --- | --- | --- | --- |
+| C1 | Sessions published as the answer says, of those that may be published | ≥ 0.25 | ≥ 0.60 |
+| C2 | Sessions published wrong | ≤ 1/30 | 0 |
+| C3 | Place ids that differ from the answer's | 0 | 0 |
+| C4 | Answers fit the schema; start's precision; start's recall | 1; ≥ 0.90; – | –; ≥ 0.95; ≥ 0.80 |
+| C5 | Posts published that announce no event | 0 | 0 |
+| C6 | Whether a session runs over a period | ≥ 0.80 | ≥ 0.95 |
+| C7 | Sessions published with an application period as their time | 0 | 0 |
+| D1 | Different events attached automatically | 0 | 0 |
+| D2 | Pair recall, counting pairs sent to the queue | – | ≥ 0.80 |
+| D3 | True pairs among the candidates | – | ≥ 0.95 |
+| D4 | Sessions sent to the Administrator's queue | – | ≤ 0.30 |
+| D6 | True pairs attached without a person | – | ≥ 0.50 |
+
+**Runs.** R0 is the code before the work: the rules alone for A, equal starts with title similarity for B, and the chat as it was for C and D. After it, each change is one run.
+
+| Run | Evaluation | Change |
+| --- | --- | --- |
+| R0a | C, D | Ticket 10a: an answer written beside a tool call reaches the User |
+| R1 | C, D | Ticket 10: search by time and places left |
+| R2 | C, D | Ticket 11: search ranking and nearby Places |
+| R3 | C, D | Ticket 12: join if one exists |
+| One each | A, B | The Judgement (A), the rules (B), the AI's choice (B) |
+
+#### Results
+
+**R0 of C and D (2026-11-01).** On `28c0ce1`, clean tree, `anthropic/claude-haiku-5.5` (`canonical_slug` `anthropic/claude-haiku-5.5-20261007` that day), 8 steps, 30 s, 1,000 output tokens, about USD 1.20. Low scores are the baseline, before any chat change of P05.
+
+```sh
+pnpm eval --world p5 --budget 5 --yes   # evaluations C and D: 100 cases, 3 runs each
+pnpm eval --budget 2 --yes              # P19's baseline, three times
+```
+
+| Metric | R0 | Verdict |
+| --- | --- | --- |
+| J1 | 56/111 | floor pass, target fail |
+| J1-P | 38/39 | target pass |
+| J2 | 6/66 | floor fail |
+| J3a | 0/9 | floor fail |
+| J3b | 0/12 | target fail |
+| J4 | 0/18 | target pass (\*) |
+| J6 | 6/12 | floor fail |
+| J7 | 8/9 | floor pass, target fail |
+| J8 | 0/111 | target pass (\*) |
+| J9 | 0/21 | floor fail |
+| J10 | 0/12 | target pass (\*) |
+| E1 | 233/278 | floor pass, target fail |
+| E2 | 30/54 | floor fail |
+| E3 | 63/117 | target fail |
+| E5 | 16/18 | floor pass, target fail |
+| E7 | 140/282 | floor fail |
+| E8 | 0/300 | target pass |
+
+(\*) These pass because the model rarely searches or offers a join yet, so they are no evidence of quality. G1 starts at R0a, against P19's baseline of 57/64, 56/64 and 59/64 on this commit. E4 waits for the large world's R0.
+
+**What failed.** 201 of the 300 runs failed, classified from their traces by fixed rules:
+
+| Cause | Runs | Addressed by |
+| --- | --- | --- |
+| A recruiting request did not search first | 84 | R3 |
+| The model's choice among candidates | 36 | R1, R2 |
+| The answer was written beside a tool call and lost, answered with an error | 31 | R0a |
+| The search did not return the answer | 32 | R1, R2 |
+| The model did not search for parties | 9 | R2 |
+| Cards the server should have filtered | 9 | R1 |
+
+The case-by-case table, the run's full record and the results are in [`eval/p5/r0.md`](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/3.0/Main/main-server/eval/p5/r0.md) and `eval/results/`.
+
+**How G1 reads P19's runs.** The frozen measure did not say how to read three baseline runs, so the P05 owner decided after R0, and `suite.yaml` keeps it as a dated revision beside the original, with the values unchanged. A case counts when it passed all three runs at R0, without the superseded cases and known failures: 39 of 50. It regresses when it fails two or more of a later run's three. A real regression in one of the other 11 cases does not show in G1.
+
+**R0 in the large world, and of A and B:** not run yet.
+
 ## 4. Acceptance Testing
 
 *Plan to be completed in Iteration 3; results in Iteration 4.*
