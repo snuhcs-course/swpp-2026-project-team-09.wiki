@@ -571,6 +571,7 @@ B's κ is 0 because the owner never answered "same event" in those hard negative
 
 | Run | Evaluation | Change |
 | --- | --- | --- |
+| R0p | C, D | Nothing of P05. P04's chat PRs merged after R0, so the suite ran again and R0a is compared with this |
 | R0a | C, D | Ticket 10a: an answer written beside a tool call reaches the User |
 | R1 | C, D | Ticket 10: search by time and places left |
 | R2 | C, D | Ticket 11: search ranking and nearby Places |
@@ -606,7 +607,7 @@ pnpm eval --budget 2 --yes              # P19's baseline, three times
 | E7 | 140/282 | floor fail |
 | E8 | 0/300 | target pass |
 
-(\*) These pass because the model rarely searches or offers a join yet, so they are no evidence of quality. G1 starts at R0a, against P19's baseline of 57/64, 56/64 and 59/64 on this commit. E4 waits for the large world's R0.
+(\*) These pass because the model rarely searches or offers a join yet, so they are no evidence of quality. G1 starts at R0p, against P19's baseline of 57/64, 56/64 and 59/64 on this commit. E4 is measured in the large world, below.
 
 **What failed.** 201 of the 300 runs failed, classified from their traces by fixed rules:
 
@@ -623,7 +624,48 @@ The case-by-case table, the run's full record and the results are in [`eval/p5/r
 
 **How G1 reads P19's runs.** The frozen measure did not say how to read three baseline runs, so the P05 owner decided after R0, and `suite.yaml` keeps it as a dated revision beside the original, with the values unchanged. A case counts when it passed all three runs at R0, without the superseded cases and known failures: 39 of 50. It regresses when it fails two or more of a later run's three. A real regression in one of the other 11 cases does not show in G1.
 
-**R0 in the large world, and of A and B:** not run yet.
+**R0 of D in the large world (2026-11-01).** On `cdf3c01`, the C0 tag, clean tree, same model and limits: 80 cases, 240 runs, USD 0.81. 47 runs passed, and 11 of 80 cases passed all three.
+
+| Metric | R0, large world | Verdict |
+| --- | --- | --- |
+| E1 | 197/279 | floor pass, target fail |
+| E2 | 67/93 | floor pass, target fail |
+| E3 | 45/129 | target fail |
+| E4 | 6/177 | target fail |
+| E5 | 18/18 | target pass |
+| E7 | 79/432 | floor fail |
+| E8 | 0/240 | target pass |
+| E9 | 25/141 | target fail |
+
+**What failed.** 193 of the 240 runs failed, classified by the same rules:
+
+| Cause | Runs | Addressed by |
+| --- | --- | --- |
+| The search did not return the answer | 131 | R1, R2, or search stage 1 |
+| The answer was written beside a tool call and lost, answered with an error | 33 | R0a |
+| Cards the server should have filtered | 15 | R1 |
+| The model's choice among candidates | 10 | R1, R2 |
+| The last step was cut at 1,000 output tokens with no text and no card, answered with an error | 4 | no P05 ticket |
+
+In 115 of the 131 runs whose search did not return the answer, a result said `more: true` and the model answered without looking further. The full record is [`eval/p5/r0-large.md`](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/3.0/Main/main-server/eval/p5/r0-large.md).
+
+**R0p (2026-11-01).** On `871886a`, the merge of P04's #142, clean tree, same model and limits, both worlds and P19 three times, USD 3.21. It measures no P05 work.
+
+| Measure | R0 | R0p |
+| --- | --- | --- |
+| Small world, runs passed | 99/300 | 103/300 |
+| Large world, runs passed | 47/240 | 50/240 |
+| P19, passed in each of three runs | 57, 56, 59 of 64 | 59, 54, 56 of 64 |
+| Large world, E1 | 197/279 (floor pass) | 201/296 (floor fail) |
+| Large world, E7 | 79/432 | 87/432 |
+| Answer lost beside a tool call, small / large / P19 | 31 / 33 / 10 | 24 / 28 / 6 |
+| Cut at 1,000 tokens with no text, large | 4 | 10 |
+
+These differences are too small to claim a change, and the sample cannot tell why E1 moved. Input tokens per run rose by 58% to 81% with P04's prompt and tools.
+
+G1 is 1, within the floor and short of the target: `follow-up-yes-after-menus` failed all three runs, as the model now calls P04's `findMealRestaurants` and not the `proposeQuest` the case expects. It stays counted against R0's baseline in later runs. The full record is [`eval/p5/r0p.md`](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/3.0/Main/main-server/eval/p5/r0p.md).
+
+**R0 of A and B:** not run yet.
 
 ## 4. Acceptance Testing
 
