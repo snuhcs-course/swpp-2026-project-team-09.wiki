@@ -490,6 +490,40 @@ The AI Assistant's evaluation cases are being drafted in [`main-server/eval/case
 
 ### P05: collecting events, joining and finding
 
+**How the tests went.** Times are KST. A and B score collecting posts; C and D score the chat. They are different features with separate sets and thresholds, so their numbers do not compare with each other.
+
+Evaluations A and B:
+
+```text
+11-01 00:32  C0: sets, answers and thresholds tagged eval-freeze-iter3-collection (e53fe85)
+  -> the Judgement (#147), the same-event rules (#150) and the AI's choice (#158) are built
+  -> 11-02 00:20  R0 of A, rules alone, no model: C1 0/64
+  -> 00:21  add the Judgement: C1 27/64, C2 0/27, but C4's schema and C6 miss their floors
+  -> 00:37  add the Place setting, replaying the saved answers: C1 32/64, C2 2/34, past C2's floor
+  -> 00:40  remove the Place setting (e588e702), by the rule set before the run
+  -> 00:40  R0 of B (equal start, similar title), then 08a's rules, then 08b's AI: D1 first recorded as 1 in the last two
+  -> 01:38  review finds a runner error in D1: fix it (464ea9c5), score the runs again with no model, D1 0 in all
+            R0 of B: D3 7/32, D6 2/32
+            08a's rules: D3 8/32, D4 8/32, D6 0/32
+            08b's AI: D4 11/32, D6 2/32, recall with the queue 8/32
+```
+
+Evaluations C and D, with P19 for G1:
+
+```text
+11-01 12:03  C0: tag eval-freeze-iter3-chat (28c0ce1)
+  -> 12:37  R0, the chat before P05's changes: small world 99/300, P19 57, 56, 59 of 64
+  -> 15:42  C0 of the large world: tag eval-freeze-iter3-chat-large (cdf3c01)
+  -> 16:28  R0 of the large world, on that tag: 47/240
+  -> P04's chat PRs are in (#141 at 15:52, #142 at 16:53), which would mix with P05's changes
+  -> 16:54  R0p, a new baseline with no chat work of P05 (871886a): 103/300, 50/240, G1 1
+  -> ticket 10a, on its branch: an answer written beside a tool call reaches the User
+  -> 22:11  R0a (60fc2da): 118/300, 55/240, G1 1; then it merges as #164
+  -> 23:52  decision: one run replaces the planned R1, R2 and R3; it keeps the name R1
+  -> tickets 10 (#166), 11 (#168) and 12 (#184) merge, and 12a is on its branch
+  -> 11-02 13:03  R1 (e171a95): 227/300, 160/240, G1 3, past its floor; then 12a merges as #185
+```
+
 P05 adds two AI features: reading collected posts into events, and joining a party before making one. Four evaluations score them, each fixed before its first run.
 
 | Evaluation | What it scores | Fixed set | C0 tag | Commit |
@@ -506,7 +540,8 @@ P05 adds two AI features: reading collected posts into events, and joining a par
 
 - The sets, answers and thresholds are committed before any run, and are not changed after seeing a result. A later change gets a new entry, with its reason, or a new version.
 - No real model ran the fixed sets before R0. Rehearsals use only wordings outside the sets, and their results are not kept.
-- Every run after R0 changes one thing, on a clean tree, with the same set, world and settings. Comparisons use `pnpm eval:compare`.
+- Every run after R0 was to change one thing, on a clean tree, with the same set, world and settings. Three runs depart from this, and their records say so: R0a holds two changes, 08a's run of B holds two, since R0 has no link rule, and R1 holds four by the P05 owner's decision, at a higher output limit than R0a.
+- Comparisons were to use `pnpm eval:compare`. R1's come from its scorecards and result files. R0a's scorecards are unchanged when scored again at R1's commit.
 - When a floor is missed, that metric's improvement is not claimed, and the failure analysis says why.
 - A subset of five cases moves by 20% with one case. An improvement smaller than the exact McNemar test can tell is reported as a direction only.
 
@@ -549,6 +584,7 @@ B's κ is 0 because the owner never answered "same event" in those hard negative
 | E5 | Saying plainly that nothing fits | ≥ 4/6 | 6/6 |
 | E7 | Card recall, conditions (time, places left, capacity, nearby Place, event under way, another Board, misspelt question) | ≥ 0.70 | ≥ 0.90 |
 | E8 | Runs stopped by the step or time limit | ≤ 0.05 | ≤ 0.02 |
+| E9 | Card recall, reading the context (large world) | – | ≥ 0.80 |
 
 **Thresholds of A and B.**
 
@@ -567,16 +603,15 @@ B's κ is 0 because the owner never answered "same event" in those hard negative
 | D4 | Sessions sent to the Administrator's queue | – | ≤ 0.30 |
 | D6 | True pairs attached without a person | – | ≥ 0.50 |
 
-**Runs.** R0 is the code before the work: the rules alone for A, equal starts with title similarity for B, and the chat as it was for C and D. After it, each change is one run.
+**Runs.** R0 is the code before the work: the rules alone for A, equal starts with title similarity for B, and the chat as it was for C and D. A and B then ran one change each, except 08a's two. C and D were planned that way too, until the P05 owner put the rest into one run on 2026-11-01: a full run takes about 66 minutes and USD 3.25, and the next ticket needed the code, not the run. So no run tells tickets 10, 11, 12 and 12a apart.
 
 | Run | Evaluation | Change |
 | --- | --- | --- |
 | R0p | C, D | Nothing of P05. P04's chat PRs merged after R0, so the suite ran again and R0a is compared with this |
 | R0a | C, D | Ticket 10a: an answer written beside a tool call reaches the User |
-| R1 | C, D | Ticket 10: search by time and places left |
-| R2 | C, D | Ticket 11: search ranking and nearby Places |
-| R3 | C, D | Ticket 12: join if one exists |
-| One each | A, B | The Judgement (A), the rules (B), the AI's choice (B) |
+| R1 | C, D | Together: ticket 10 (search by time and places left), 11 (search ranking and nearby Places), 12 (join if one exists) and 12a (output limit 1,000 to 4,000) |
+| R2, R3 | C, D | Cancelled: tickets 11 and 12 are measured in R1 |
+| One each | A, B | The Judgement and the Place setting, later removed (A); the rules and the AI's choice (B) |
 
 #### Results
 
@@ -613,12 +648,12 @@ pnpm eval --budget 2 --yes              # P19's baseline, three times
 
 | Cause | Runs | Addressed by |
 | --- | --- | --- |
-| A recruiting request did not search first | 84 | R3 |
-| The model's choice among candidates | 36 | R1, R2 |
+| A recruiting request did not search first | 84 | R1 (ticket 12) |
+| The model's choice among candidates | 36 | R1 (tickets 10, 11) |
 | The answer was written beside a tool call and lost, answered with an error | 31 | R0a |
-| The search did not return the answer | 32 | R1, R2 |
-| The model did not search for parties | 9 | R2 |
-| Cards the server should have filtered | 9 | R1 |
+| The search did not return the answer | 32 | R1 (tickets 10, 11) |
+| The model did not search for parties | 9 | R1 (ticket 11) |
+| Cards the server should have filtered | 9 | R1 (ticket 10) |
 
 The case-by-case table, the run's full record and the results are in [`eval/p5/r0.md`](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/3.0/Main/main-server/eval/p5/r0.md) and `eval/results/`.
 
@@ -641,11 +676,11 @@ The case-by-case table, the run's full record and the results are in [`eval/p5/r
 
 | Cause | Runs | Addressed by |
 | --- | --- | --- |
-| The search did not return the answer | 131 | R1, R2, or search stage 1 |
+| The search did not return the answer | 131 | R1 (tickets 10, 11), or search stage 1 |
 | The answer was written beside a tool call and lost, answered with an error | 33 | R0a |
-| Cards the server should have filtered | 15 | R1 |
-| The model's choice among candidates | 10 | R1, R2 |
-| The last step was cut at 1,000 output tokens with no text and no card, answered with an error | 4 | no P05 ticket |
+| Cards the server should have filtered | 15 | R1 (ticket 10) |
+| The model's choice among candidates | 10 | R1 (tickets 10, 11) |
+| The last step was cut at 1,000 output tokens with no text and no card, answered with an error | 4 | R1 (ticket 12a, added after R0a) |
 
 In 115 of the 131 runs whose search did not return the answer, a result said `more: true` and the model answered without looking further. The full record is [`eval/p5/r0-large.md`](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/3.0/Main/main-server/eval/p5/r0-large.md).
 
@@ -665,7 +700,115 @@ These differences are too small to claim a change, and the sample cannot tell wh
 
 G1 is 1, within the floor and short of the target: `follow-up-yes-after-menus` failed all three runs, as the model now calls P04's `findMealRestaurants` and not the `proposeQuest` the case expects. It stays counted against R0's baseline in later runs. The full record is [`eval/p5/r0p.md`](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/3.0/Main/main-server/eval/p5/r0p.md).
 
-**R0 of A and B:** not run yet.
+**R0a (2026-11-01).** On `60fc2da`, ticket 10a's branch, clean tree, same model and limits, both worlds and P19 three times, USD 3.25. It holds two changes: the fix of the 503 when the last step has no text, and joining every step's text into the reply. The traces were scored again with the last step's text to tell them apart. The full record is [`eval/p5/r0a.md`](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/3.0/Main/main-server/eval/p5/r0a.md).
+
+**R1 (2026-11-02).** On `e171a95`, clean tree, same model, 8 steps, 30 s and **4,000 output tokens**, both worlds and P19 three times, about 70 minutes, USD 4.29. It holds tickets 10, 11, 12 and 12a together. The full record is [`eval/p5/r1.md`](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/3.0/Main/main-server/eval/p5/r1.md).
+
+**R0p, R0a and R1 compared.** k/n counts runs, except for card metrics, which count cards. R0a and R1 differ in the output limit, against the rule of one setting per comparison. The ticket asks for this comparison, so it stands, with the limit's share given below.
+
+| Measure | R0p | R0a | R1 |
+| --- | --- | --- | --- |
+| Small world, runs passed | 103/300 | 118/300 | 227/300 |
+| Small world, cases passing all three runs | 27/100 | 36/100 | 70/100 |
+| Large world, runs passed | 50/240 | 55/240 | 160/240 |
+| Large world, cases passing all three runs | 14/80 | 17/80 | 47/80 |
+| P19, known failures aside, in each of three runs | 59, 54, 56 of 64 | 61, 60, 60 of 64 | 56, 57, 58 of 64 |
+| G1 (floor ≤ 2) | 1 | 1 | **3, floor fail** |
+| J1 | 56/111 | 58/111 | 108/111 |
+| J1-P | 39/39 | 39/39 | 36/39 |
+| J2 | 6/66 | 7/66 | 50/66 |
+| J3a | 0/9 | 0/9 | 9/9 |
+| J3b | 0/12 | 0/12 | 12/12 |
+| J4 | 0/18 | 1/18 | 0/18 |
+| J6 | 6/12 | 7/12 | 10/12 |
+| J7 | 9/9 | 9/9 | 9/9 |
+| J8 | 0/111 | 0/111 | 0/111 |
+| J9 (floor ≥ 0.70) | 0/21 | 0/21 | **2/21, floor fail** |
+| J10 (floor ≤ 0.10) | 0/12 (\*) | 0/12 (\*) | **3/12, floor fail** |
+| E1, small | 254/309 | 318/385 | 394/422 |
+| E2, small | 39/54 | 39/54 | 42/54 |
+| E3, small | 75/117 | 84/117 | 114/117 |
+| E5, small | 17/18 | 18/18 | 17/18 |
+| E7, small | 140/282 | 195/282 | 238/282 |
+| E1, large | 201/296 | 260/374 | 693/770 |
+| E2, large | 67/93 | 72/93 | 93/93 |
+| E3, large | 41/129 | 69/129 | 125/129 |
+| E4, large | 6/177 | 7/177 | 123/177 |
+| E5, large | 18/18 | 18/18 | 18/18 |
+| E7, large | 87/432 | 112/432 | 352/432 |
+| E9, large | 30/141 | 37/141 | 54/141 |
+| E8, both worlds | 0 | 0 | 0 |
+| Cost | USD 3.21 | USD 3.25 | USD 4.29 |
+
+(\*) These pass because the model rarely searches yet, so R1's 3/12 is not read as worse.
+
+Failed runs by cause, small world / large world, classified by the same rules. The script classifying R1 matched all 540 of R0a's stored causes.
+
+| Cause | R0p | R0a | R1 |
+| --- | --- | --- | --- |
+| A recruiting request did not search first | 84 / 0 | 85 / 0 | 0 / 0 |
+| The search did not return the answer | 31 / 124 | 34 / 143 | 23 / 50 |
+| The model's choice among candidates | 36 / 9 | 42 / 8 | 44 / 21 |
+| Cards the server should have filtered | 13 / 19 | 12 / 25 | 0 / 3 |
+| The model did not search for parties | 9 / 0 | 9 / 0 | 6 / 6 |
+| The answer was written beside a tool call and lost, answered with an error | 24 / 28 | 0 / 0 | 0 / 0 |
+| Cut at 1,000 output tokens with no text, answered with an error | 0 / 10 | 0 / 9 | 0 / 0 |
+| Total | 197 / 190 | 182 / 185 | 73 / 80 |
+
+**Why R0a differs from R0p.** The 503s where an earlier step held the answer went from 24 / 28 / 6 (small / large / P19) to 0 / 0 / 0.
+
+- The gain in the two worlds did not come from joining the text: scored by the last step's text, they still pass 118/300 and 55/240. Their cards rose by 76 and 78, which fits answers no longer being lost, though the 503 fix and the runs' own variation are not told apart. The small world's 11 cases fixed against 2 flipped pass the significance rule; the large world's 3 against 0 are a direction only.
+- In P19, joining the text added 3 passes in each run: 58, 57, 57 by the last step's text against 61, 60, 60. P19's three live cases do not split this way.
+- Joined replies appear in 164 of 756 answers. Of 40 read by an agent, 5 said the same thing almost word for word twice and 18 in part.
+- The R0a run also found why runs ended with no text: the model's reasoning counts towards the output limit. Of the 9 such runs, 8 spent all 1,000 tokens on reasoning. This became ticket 12a.
+
+**Why R1 differs from R0a.** The four changes cannot be fully told apart. What follows reads them as far as they go, and the causes are estimates from the records and traces, not settled by the run.
+
+- **Ticket 12, join if one exists.** Runs that did not search first fell from 85 to 0, which is this ticket's instruction. J1's rise fits this, though no run separates it. J2, J3b, J6, J9 and J10 also depend on what the search returns, so they do not split from tickets 10 and 11.
+- **Tickets 10 and 11, search.** The large world's server recall test, which gives the server the intended input, holds every answer card in 15 of 80 cases at its C0, 31 after ticket 10 and 72 after ticket 11. That fits the fall of "did not return the answer" from 143 to 50 and "should have filtered" from 25 to 3, and the rises in E4 and E7. The run cannot divide them between the two tickets.
+- **Ticket 12a, the limit.** `length` steps fell from 22 to 0 and no-text 503s from 9 to 0. The largest step wrote 1,638 tokens, so no call reached the limit. This is not a guarantee, as the limit does not cap reasoning. And since tickets 10 and 11 changed what the model reads, these falls cannot be called the limit's alone.
+- **The limit's share of the gain.** In the small world the only steps over 1,000 tokens are `join-37`'s, which fails all three runs, so the limit changed no pass. Without the 21 large-world cases the limit touched, runs passed still go from 46/177 to 130/177, with 26 cases fixed and 1 flipped. So the direction does not rest on the limit, though its effect on those cases is not ruled out.
+- **The cost.** It rose by about a third. The small world's average steps rose from 2.56 to 2.92, probably from searching first, which was not checked.
+
+**Floors R1 misses.** Its improvement in these three is not claimed, and nothing was changed or run again for them. The P05 owner decided not to run R1 again: with the code unchanged, another run would not fix them.
+
+- **G1 is 3.** `follow-up-yes-after-menus` is the same as in R0p. `global-events-tonight-talk` shows the same right card in all three runs and fails on the case's `from` and `to`, since ticket 10 added `after` and `before`, so this reads as the case's expectation. `ask-which-festival-event` reads as a worse answer: asked to make a party for "축제" inviting two Friends, two runs skip resolving the event and offer a stranger's party. Ticket 12's rule has no exception for a request inviting named Friends, which is an estimate of one cause. The sets and thresholds are unchanged.
+- **J9 is 2/21.** Of the 19 failures, 9 say 승인 without 신청 and 10 do not mention approval, 4 of those 10 also failing on cards. Wording alone would reach 11/21 against a floor of 15.
+- **J10 is 3/12.** All three `join-26` runs add `board: hobby`, which the User did not state, and the run read misses a party on another Board.
+
+Joined replies are in 169 of 765 answers. Of 40 read by an agent, 4 say the same thing almost word for word twice and 17 in part, so ticket 11's instruction not to repeat shows no effect yet.
+
+**Runs of A and B (2026-11-02).** On the held-out sets, `anthropic/claude-haiku-5.5`, 60 s, 4,000 output tokens, one call per post, no retry. Answers came at `fed4a2e0` and `e588e702`, and the scores below are from `464ea9c5`, scored again with no model. The Place setting's are from `fed4a2e0`, the only commit where that run exists. The Judgement took 141 calls and USD 0.0852, and the AI's choice 8 calls and USD 0.0044. The full record is in [ticket 09](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/3.0/Main/.scratch/iteration-3/P05-join-or-recruit/issues/09-collection-evaluation-run.md) and `eval/results/collection-held-out-*`.
+
+| Metric | Floor / target | R0 | Judgement | Place setting (removed) | Judgement's verdict |
+| --- | --- | --- | --- | --- | --- |
+| C1 | ≥ 0.25 / ≥ 0.60 | 0/64 | 27/64 | 32/64 | floor pass, target fail |
+| C2 | ≤ 1/30 / 0 | 0/0 | 0/27 | 2/34 | target pass |
+| C3 | 0 / 0 | 0 | 0 | 0 | target pass |
+| C4 schema | 1 / – | n/a | 59/60 | 59/60 | **floor fail** |
+| C4 start precision | ≥ 0.90 / ≥ 0.95 | 0/0 | 59/63 | 59/63 | floor pass, target fail |
+| C4 start recall | – / ≥ 0.80 | 0/84 | 59/84 | 59/84 | target fail |
+| C5 | 0 / 0 | 0 | 0 | 0 | target pass |
+| C6 | ≥ 0.80 / ≥ 0.95 | 0/85 | 63/85 | 63/85 | **floor fail** |
+| C7 | 0 / 0 | 0 | 0 | 0 | target pass |
+
+| Metric | Floor / target | R0 | 08a's rules | 08b's AI | Last verdict |
+| --- | --- | --- | --- | --- | --- |
+| D1 | 0 / 0 | 0 | 0 | 0 | target pass |
+| D2 recall with the queue | – / ≥ 0.80 | 2/32 | 3/32 | 8/32 | target fail |
+| D3 | – / ≥ 0.95 | 7/32 | 8/32 | 8/32 | target fail |
+| D4 | – / ≤ 0.30 | 0/26 | 8/32 | 11/32 | target fail |
+| D6 | – / ≥ 0.50 | 2/32 | 0/32 | 2/32 | target fail |
+
+**Why A and B moved as they did.**
+
+- **The Judgement** publishes what the rules could not, with none of its 27 wrong, though 0 of 27 still has a one-sided 95% upper bound of about 10.5%. Of the 37 sessions it left, 9 were stopped by `placeMatches` alone. C6 misses 22 sessions, 20 of them with no output.
+- **The Place setting** let two more sessions through with times that differ from the answers, though their places are right. C2 went past its floor, so it was removed by the rule fixed before the run.
+- **D1** was first recorded as 1. A review found that the runner's link rule looked only at the set's pairs, where production holds a post naming many. It was the runner's error, and every run was scored again.
+- **D3 is low because of the Judgement's checks, not the candidate window.** Of the 24 true pairs not reached, 21 have no passed session on either side and 3 none on the stored side, mostly from `placeMatches`.
+- **08a's run changes two things,** since R0 has no link rule. Its title rule attached no pair, and D6 falls from 2/32 to 0/32. **08b's AI** attaches 2 and sends more to the queue. These are directions only, and D4 misses its target at 11/32.
+
+`AUTOMATIC_JUDGEMENT` stays off, as the floors of C4's schema and C6 are missed. No floor of C2, C3 or D1 is missed, so nothing here turns `AUTOMATIC_PUBLICATION` off.
 
 ## 4. Acceptance Testing
 
