@@ -875,8 +875,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Joined the Iteration 3 kickoff and took P3 (OTA updates) and P6 (freshman package and 관정 booking).
+- 🔧 Tomorrow: Plan P3 and write its spec.
 - 💬 Issues:
 
 **윤유상**
@@ -925,8 +925,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Wrote the P3 spec and tickets (#127).
+- 🔧 Tomorrow: Start P3-01, taking the app's JavaScript from EAS Update.
 - 💬 Issues:
 
 **윤유상**
@@ -950,8 +950,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Merged the P3 spec (#127) and released the 1.0.0 APK as the native base for OTA updates.
+- 🔧 Tomorrow: Build P3-01 to 05 and test an update on a phone.
 - 💬 Issues:
 
 **윤유상**
@@ -975,9 +975,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Merged P3-01 to 05 (#128–#133): EAS Update, publishing from a Release tag, the update-needed screen, iOS docs and the APK build in CI; checked updates and a rollback on a phone.
+- 🔧 Tomorrow: Start grilling P6.
+- 💬 Issues: The iOS build needs a Mac, so 함재현 checks it.
 
 **윤유상**
 - ✅ Today:
@@ -1050,8 +1050,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Grilled P6 and finalized its spec (freshman tutorial and 관정 booking).
+- 🔧 Tomorrow: Split P6 into tickets and start building them.
 - 💬 Issues:
 
 **윤유상**
@@ -1075,8 +1075,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Merged the P6 spec and tickets (#156) and opened P6-01 to 04 (#161–#165); reviewed 함재현's P5 PRs (#157, #158, #164).
+- 🔧 Tomorrow: Finish P6-05 to 10 and freeze the P6 eval set.
 - 💬 Issues:
 
 **윤유상**
@@ -1100,9 +1100,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Merged all ten P6 tickets (#161–#183), froze the P6 eval set at C0 and ran R0 and R1 (4/192 → 140/192); wrote the A1 spec (#186); reviewed 함재현's P5 and 윤유상's P7 PRs (#166–#176, #184, #185).
+- 🔧 Tomorrow: Release 1.0.1 and fix the release pipeline.
+- 💬 Issues: P6 R1 misses four thresholds, two partly from scorer bugs; P13 fixes them.
 
 **윤유상**
 - ✅ Today:
@@ -1125,9 +1125,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Deployed the P6 servers, fixed the APK build twice (Gradle Metaspace #190, apksigner format #191) and released the 1.0.1 APK; re-reviewed and approved 윤유상's P7 PRs (#169–#176).
+- 🔧 Tomorrow: Write the P13 spec, and start A1 once P7 merges.
+- 💬 Issues: The P6 chat change raised input from 44k to 70k tokens per turn.
 
 **윤유상**
 - ✅ Today:
@@ -1150,8 +1150,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Diagnosed P6 R1 and grilled the P13 spec (new freshman quests, a 공부공간 map layer, seat numbers, facility booking links).
+- 🔧 Tomorrow: Finish the P13 spec and tickets.
 - 💬 Issues:
 
 **윤유상**
