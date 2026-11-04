@@ -895,8 +895,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-10-25 (Sun)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Prepared the midterm presentation.
+- 🔧 Tomorrow: Give the midterm presentation.
 - 💬 Issues:
 
 **안진영**
@@ -920,8 +920,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-10-26 (Mon)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Gave the midterm presentation and held a short team meeting.
+- 🔧 Tomorrow: Start on P4.
 - 💬 Issues:
 
 **안진영**
@@ -945,8 +945,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-10-27 (Tue)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Started grilling the P4 spec: designed the travel-time table and the evaluation metrics, and added the 공강에 밥 and 공강 파티 cards to the wireframe.
+- 🔧 Tomorrow: Keep grilling the P4 spec.
 - 💬 Issues:
 
 **안진영**
@@ -970,8 +970,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-10-28 (Wed)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Kept grilling P4: revised the card UI and added a 파티 만들기 button.
+- 🔧 Tomorrow: Write the P4 spec.
 - 💬 Issues:
 
 **안진영**
@@ -995,8 +995,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-10-29 (Thu)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Drafted the P4 spec.
+- 🔧 Tomorrow: Start on P4.
 - 💬 Issues:
 
 **안진영**
@@ -1020,8 +1020,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-10-30 (Fri)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Did the preliminary research for P4.
+- 🔧 Tomorrow: Finalize the P4 spec and tickets, and start building.
 - 💬 Issues:
 
 **안진영**
@@ -1045,8 +1045,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-10-31 (Sat)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Merged the P4 spec and tickets (#135), opened P4-01 to 05 (#137–#142), and reviewed 함재현's P5 spec (#134).
+- 🔧 Tomorrow: Merge the P4 PRs and review the P5 PRs.
 - 💬 Issues:
 
 **안진영**
@@ -1070,8 +1070,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-11-01 (Sun)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Merged P4-01 to 05 (#137–#142), opened and merged the P4-06 evaluation report (#159, #160), and reviewed 함재현's P5 PRs (#136–#158).
+- 🔧 Tomorrow: Review the remaining P5 PRs.
 - 💬 Issues:
 
 **안진영**
@@ -1095,8 +1095,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-11-02 (Mon)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Reviewed 함재현's P5 PRs (#166–#168, #185).
+- 🔧 Tomorrow: Prepare the HE.
 - 💬 Issues:
 
 **안진영**
@@ -1120,8 +1120,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-11-03 (Tue)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Prepared the HE, submitted the APK, and drafted the TA meeting slides.
+- 🔧 Tomorrow: Run the HE and the TA meeting.
 - 💬 Issues:
 
 **안진영**
@@ -1145,8 +1145,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-11-04 (Wed)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Ran the HE and the TA meeting.
+- 🔧 Tomorrow: Improve P4 from the evaluation results, and write the AI Assistant design document and the test document.
 - 💬 Issues:
 
 **안진영**
