@@ -9,6 +9,7 @@
 - [Design Documentation](Design-Documentation)
 - [Testing Documentation](Testing-Documentation)
   - [Iteration 2 Coverage Details](Testing-Documentation-–-Iteration-2-Coverage-Details)
+  - [Iteration 3 Coverage Details](Testing-Documentation-–-Iteration-3-Coverage-Details)
 
 **AI Collaboration Reports**
 
