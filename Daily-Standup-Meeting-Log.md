@@ -880,9 +880,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Drafted ideas on user scenarios and AI depth, and attended the kickoff meeting (P1).
+- 🔧 Tomorrow: Refine the user scenarios.
+- 💬 Issues: None
 
 **함재현**
 - ✅ Today:
@@ -909,9 +909,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Wrote the user scenarios and key features for the new direction.
+- 🔧 Tomorrow: Plan scenario 4, chat input that learns from use (P7).
+- 💬 Issues: None
 
 **함재현**
 - ✅ Today: Asked the TA about the matching's scope and evaluation, and made the metric note mutual (both sides' fit).
@@ -934,9 +934,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Researched self-improving assistants for P7, attended the midterm presentation (P2), and built P07-01.
+- 🔧 Tomorrow: Write the P7 spec and tickets.
+- 💬 Issues: None
 
 **함재현**
 - ✅ Today:
@@ -961,9 +961,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: None
+- 🔧 Tomorrow: Write the P7 spec and build tickets 02–05.
+- 💬 Issues: None
 
 **함재현**
 - ✅ Today: Re-reviewed the new commits on #127.
@@ -986,9 +986,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: The iOS build needs a Mac, so 함재현 checks it.
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Wrote the P7 spec and built tickets 02–05; reviewed 안진영's P3 PRs ([#131](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/131), [#132](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/132)).
+- 🔧 Tomorrow: Run P7 on the real server and model.
+- 💬 Issues: None
 
 **함재현**
 - ✅ Today:
@@ -1014,9 +1014,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Ran P7 live on the real server and model, and recorded the gaps it found.
+- 🔧 Tomorrow: None
+- 💬 Issues: None
 
 **함재현**
 - ✅ Today:
@@ -1041,9 +1041,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Added a clock offset for testing the server on a laptop.
+- 🔧 Tomorrow: Write P7 ticket 06.
+- 💬 Issues: None
 
 **함재현**
 - ✅ Today:
@@ -1068,9 +1068,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Wrote P7 ticket 06.
+- 🔧 Tomorrow: Build P7 tickets 06, 07 and 09.
+- 💬 Issues: None
 
 **함재현**
 - ✅ Today:
@@ -1096,9 +1096,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Built P7 tickets 06, 07 and 09, and attended the mid-iteration check-in (P9).
+- 🔧 Tomorrow: Open the P7 PRs.
+- 💬 Issues: None
 
 **함재현**
 - ✅ Today:
@@ -1125,9 +1125,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: P6 R1 misses four thresholds, two partly from scorer bugs; P13 fixes them.
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Opened the P7 PRs ([#169](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/169)–[#176](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/176)), and prepared questions for the professor meeting.
+- 🔧 Tomorrow: Fix the P7 PRs after review.
+- 💬 Issues: None
 
 **함재현**
 - ✅ Today:
@@ -1153,9 +1153,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: The P6 chat change raised input from 44k to 70k tokens per turn.
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Fixed the P7 PRs after review ([#169](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/169)–[#176](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/176)).
+- 🔧 Tomorrow: Attend the HE and the professor meeting (P16, P18).
+- 💬 Issues: None
 
 **함재현**
 - ✅ Today:
@@ -1180,9 +1180,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Attended the HE and the professor meeting (P16, P18), reworked the app's direction from the feedback, and put P7 on hold.
+- 🔧 Tomorrow: Keep the on-hold P7 PRs mergeable.
+- 💬 Issues: None
 
 **함재현**
 - ✅ Today:
@@ -1208,9 +1208,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: A01 merges only after P07 ([#169](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/169)–[#176](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/176)).
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Merged 3.0/Main into the on-hold P7 PRs ([#169](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/169)–[#176](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/176)), and aligned its Board choice with P12.
+- 🔧 Tomorrow: Review the HE feedback (P19).
+- 💬 Issues: None
 
 **함재현**
 - ✅ Today:
@@ -1237,9 +1237,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: A01 still waits for P07 to merge.
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Reviewed the HE feedback and added section 6 to the Testing Documentation (P19).
+- 🔧 Tomorrow: Attend the Iteration 4 kickoff meeting.
+- 💬 Issues: P7 ([#169](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/169)–[#176](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/176)) is on hold.
 
 **함재현**
 - ✅ Today:
