@@ -1147,7 +1147,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **김태현 (PM)**
 - ✅ Today: Ran the HE and the TA meeting.
 - 🔧 Tomorrow: Improve P4 from the evaluation results, and write the AI Assistant design document and the test document.
-- 💬 Issues:
+- 💬 Issues: The feedback HTML file, and a revision of the direction.
 
 **안진영**
 - ✅ Today: Diagnosed P6 R1 and grilled the P13 spec (new freshman quests, a 공부공간 map layer, seat numbers, facility booking links).
