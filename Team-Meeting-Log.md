@@ -374,26 +374,68 @@ To settle by the mid-iteration check-in.
 <details>
 <summary><b>🔍 Mid-iteration check-in (2026-11-01)</b></summary>
 
-**Agenda:**
+**Agenda:** Each member shares the progress of their task, the plan from here, and what the others need to know.
 
-**Attendees:**
+**Attendees:** 김태현, 안진영, 윤유상, 함재현
 
 #### 📌 Decisions
 
-1. **Topic:**
+1. **No development merges during the shuttle collection:** from 11-02 08:00 to 11-03 21:00, nothing is merged into `development`, because a restart from a deploy drops that stretch from the shuttle data. Merges into `3.0/Main` are fine.
+2. **Frozen evaluation sets stay frozen:** a frozen set is never edited. A fix goes in as a new version.
+3. **Changes to the chat prompt or tools are announced first:** they move the baseline, as when R0p had to be run again after the P04 PRs ($3.21). Ticket 07 changes the chat prompt and tools, so 안진영 times its merge with 함재현 to stay clear of the P05 measurement.
+4. **P05's AI stays off in production:** `AUTOMATIC_JUDGEMENT`, `EXTRA_SNU_COLLECTION`, `SAME_EVENT_TITLE_RULE` and `SAME_EVENT_AI_CHOICE` are all off, and a person turns them on after the evaluation.
+5. **Deploy order for P05:** the collection message format changed, so the server and the worker go out in the same Release, with the main server first.
+6. **Native changes need a version bump:** a change to `app.json`, a config plugin or a native package, even a one-line comment, is a native change and breaks OTA updates. The version must go up, or CI fails (CLAUDE.md, "The app's native files").
+7. **1.0.1 native release:** it adds a webview module and ships soon. After it, everyone installs the new APK once to keep receiving updates, and the app shows an update notice.
+8. **Gwanjeong booking behind a switch:** it can be turned off with `LIBRARY_BOOKING_ENABLED` until the school's rules are checked.
 
 #### 🗣️ Discussion
 
-- **Topic:**
+- **P03 OTA updates (안진영):** all five tickets are merged into `3.0/Main`.
+  - When only JavaScript changes, a tag is enough, and the app updates itself on its next launch (EAS Update; rollback checked).
+  - An app below the required version shows "업데이트가 필요합니다", checked on real Android and iOS phones.
+  - When native code changes, CI builds the Android APK and attaches it to the Release. This is merged, and the real build is checked with the 1.0.1 release.
+- **P04 공강 파티 and 공강에 밥 (김태현):** all six tickets are merged into `3.0/Main`. The chat now finds Parties to go to in free time, and friends and restaurants to eat with.
+  - The criteria are frozen: 40 Assistant cases (80% overall, 70% per category), 30 walking pairs, and the shuttle times.
+  - The shuttle collector is installed and collects automatically from 11-02 08:00.
+  - Left: the first official Assistant run (only a one-case smoke run so far), and the walking and shuttle measurements.
+- **P05 join if one exists, recruit if not (함재현):**
+  - Done: tickets 01 to 10a, with the evaluation sets, answers and thresholds frozen (as promised for 11-01), the extra.snu collector as a new source, AI Judgement and publishing of events, same-event detection, and the admin screen.
+  - In progress: the collection evaluation (ticket 09). There is no official score yet.
+  - Left, about three tickets: better chat search (time, seats, ranking, place), "join if one exists, recruit if not", one full evaluation, a phone check of the period cards, and a check of the extra.snu collector on the real site.
+- **P06 freshman package and Gwanjeong (안진영):** the spec and ten tickets are merged, and four phase-1 PRs are in review.
+  - Done: the freshman package except its backend integration, and Gwanjeong sign-in and booking.
+  - In progress: the metric, the package's backend integration, and the Gwanjeong GUI and features beyond booking.
+- **P07 input that learns from use (윤유상):** the server and app are built but not merged.
+  - Abbreviations such as 학관 and ㅎㄱ are read by rules.
+  - When there are several candidate places or friends, the user picks one from chips.
+  - A chosen word becomes the user's own alias at once, and an alias agreed by three or more accounts becomes global.
+  - Opening the chat shows a one-line gray suggestion without calling the model.
+  - Of the rules the model proposes, only those verified by replay run without the model.
+  - The measurement tool is done. On the dev set, top-1 is 33/38 with rules alone and 35–36/38 after alias learning (tuning figures). The test set and thresholds are not frozen yet (P8).
+- **Repeated text after #164:** once #164 is merged, every chat reply shows the text of all its steps, not only the last one, so parts of an answer can repeat (of 40 samples, 5 were almost doubled and 18 partly overlapped). This is the same change 윤유상 committed. 함재현 tries to fix the overlap with a prompt rule in ticket 11.
 
 #### ❓ Open questions
 
-1. **Topic:**
+1. **P04 regressions:** `follow-up-yes-after-menus` fails since #142 (G1 = 1), and `live-lunch-then-seven` went from 3/3 to 0/3 in R0a. Is this a regression or noise?
+2. **More event sources:** is adding more event sites to P05 worth the effort?
+3. **Gwanjeong booking rules:** does the school allow booking from the app? This is checked at the TA meeting.
 
 #### 📋 Action items
 
 | Owner | Action | Due |
 |---|---|---|
+| 김태현 | Run the first official P04 Assistant evaluation, walk the 30 pairs, ride the shuttle five times, and collect the shuttle location logs (P11) | 11-04 |
+| 김태현 | Check the `follow-up-yes-after-menus` failure and the `live-lunch-then-seven` drop | — |
+| 함재현 | Finish P05: chat search, join or recruit, one full evaluation, the phone check and the real-site check of the extra.snu collector | — |
+| 함재현 | Tune the prompt rules and tools from the AI test results, including the repeated text after #164 (P12) | 11-04 |
+| 함재현 | Look into whether more event sources are worth adding | — |
+| 안진영 | Finish P06: the metric, the package's backend integration, and the Gwanjeong GUI and extra features | — |
+| 안진영 | Ship the 1.0.1 native release | — |
+| 안진영 | Look into booking and lookup for other campus facilities, and more freshman package scenarios | — |
+| 안진영 | Check the Gwanjeong booking rules at the TA meeting | 11-04 |
+| 윤유상 | Freeze the P07 test set and thresholds (P8) | — |
+| 윤유상 | Show the gray suggestion after every reply too, then try inline completion while typing | — |
 
 </details>
 
