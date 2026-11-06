@@ -6,6 +6,19 @@ Prompts sent to Claude Code during Iteration 3 (2026-10-24 ~ 2026-11-06), quoted
 
 ## Spec, scoping and working rules
 
+- [윤유상, 10-25, Ideation] (the key features restarted from scratch before the user scenarios, then whether a Quest needs a time and a place)
+  "그러면 처음부터 차근차근 생각해보자. 답변은 짧게 하도록 해줘.
+
+  우리 앱의 key feature는 무엇이지?
+
+  * 학교에 대한 정보, 특히나 map과 연계된 정보들을 시각적으로 제시 ex. 학식, 셔틀, 행사
+     * 위에다가 추가하여 새내기 전용 패키지, 고인물 전용 패키지 등을 제공
+  * 친한 친구와 위치를 공유하여 서로 시간이 빌 때, 같이 점심, 저녁을 먹는 등의 interaction
+  * 학교에서 하고 있는 행사에 같이 갈 사람을 모집하거나 행사가 아니더라도 직접 모집글을 올려서 모르는 사람과도 파티를 형성하여 퀘스트를 하기
+  * 이것을 전부 AI assistant로 integrate
+
+  이렇게 정리하면 될까?"
+  "퀘스트라고 해서 반드시 장소와 시간이 필수적으로 정해져야 하나? 학생증 찾아가기 처럼 시간이 없는 퀘스트(todo 느낌)도 있을 수 있고, 또 뭐가 있을 수 있지? 아무튼 우리 코드에서는 어떻게 되어 있지?"
 - [김태현, 10-26, P04] (the ultracode run of the P4 and P5 prestudy) "@"p04-p05-prestudy/brief.md"
   ultracode
   첨부한 brief.md를 끝까지 읽고, 그 브리프가 정의한 P4·P5 사전조사를 해 줘. 브리프 폴더는 저장소 밖에 있고 `.scratch/research/friend-state-inference.md`는 git에 없으니, 이 세션은 저장소 `swpp-2026-project-team-09`의 메인 체크아웃(`2.0/Main`)에서 돌리고 워크트리를 만들지 않는다.
@@ -22,6 +35,9 @@ Prompts sent to Claude Code during Iteration 3 (2026-10-24 ~ 2026-11-06), quoted
 - [안진영, 10-26, [#127](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/127)] (the `/grill-me` that started the P03 spec) "… 이거에 따르면 iter3의 P3이야. 이제 /grill-me P3의 spec을 만들어 보자."
 - [안진영, 10-26, [#127](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/127)] (during the P03 grilling: a JavaScript-only change needs no new build; lightly edited) "우리가 JS만 바꿀 때는 새로운 release가 안 나와도 되는 거 아냐? 빌드는 오래 걸리니 굳이 할 필요 없고, iOS는 불가능하기도 하고. 그러면 원래 convention은 JS 코드만 바뀔 때 버전을 올리지 않는 거야?"
 - [안진영, 10-26, P06] (the 관정 booking as a user scenario, in the form of the team's other scenarios; the two pasted examples are cut here; lightly edited) "관정도서관 예약 관련한 거 기억나지? 이걸 우리 앱에 넣는다면(유저가 웹뷰에서 로그인해 주면 그 뒤엔 agent가 알아서 관정 자리를 예약해 주는 거. token 같은 건 tool로만 접근하게 해서 권한을 엄격하게 막아 보안 이슈는 없앨 예정) 유저 시나리오가 어떻게 나올까? 주어진 예시를 보고 내 것도 써 줘. …"
+- [윤유상, 10-26, P07] (the origin of scenario 4: an Assistant that learns campus short forms and 초성, then the research behind it; cut here)
+  "… 그리고 점점 똑똑해지는 agent를 설계하고 싶어. 얘를 들면 학관(학생회관)같은 줄임말을 더 잘 알아듣게 되고, 초성 같은 것도 더 잘 알아듣게 되는 등 …"
+  "평가 실행 자체는 기능에 직접적이지는 않고 기능을 평가하는 거구나. 구조화 시간 입력은 기록만 해두고 추후 좀 고민을 해보자. 이제 시나리오 4에서 스스로 똑똑해지는 방법에 대해서 조사해줄래? 어떤식으로 하면 깔끔하고 멋진 앱이 돼?"
 - [김태현, 10-27, P04] (the `/grilling` that started the P04 spec) "/grilling iteration3의 P4 스펙을 정하려고 해. 너는 나를 grill해서 스펙을 정하고, 마지막에 spec.md를 써. 아래는 내 의도와 지금 상태야.
 
   \## 나와 이 작업
@@ -132,6 +148,9 @@ Prompts sent to Claude Code during Iteration 3 (2026-10-24 ~ 2026-11-06), quoted
   "그럼 Expo에서 말고 GitHub Actions로 빌드하고 release에 남겨 두는 방식은 안 되나?"
   "좋은 것 같아. 그럼 그거 그릴링해서 티켓 추가하고, 바로 implement까지 하고 PR 올려 보자."
   "6. 그런데 네이티브가 바뀌었는데 version을 안 올리면 CI에서 fail하도록 걸어 두지 않음?"
+- [윤유상, 10-28, P07] (every P07 ticket implemented with Opus subagents, on branches with no PRs yet)
+  "전체를 다 구현 진행해줘. Subagent는 Opus 5.5를 사용해줘."
+  "PR은 아직은 생성하지 말고 브랜치만 나눠둬."
 - [함재현, 10-29, P05] (what P05 has to do, then its scope for Iteration 3, set before the grilling)
   "흠... 일단 ㅇㅋ p5에서 pm 또는 저거 구현하는 개발자가 결정해야 할 것들 정리해줄래? 그 전에 p5에서 해야 하는 태스크들도 한 번에 정리 좀 해주고."
   "일단 이번 이터3에서 할 일을 정리해보자.
@@ -282,6 +301,10 @@ Prompts sent to Claude Code during Iteration 3 (2026-10-24 ~ 2026-11-06), quoted
 
 - [김태현, 10-28, P04] (many matching parties: show five, and narrow the rest by asking) "이건 추가적인 내용인데, 파티나 행사의 경우 소스가 늘어나면 시간이 되는 가짓수는 정말 많이 늘어날 거잖아, 이 경우에 대해 생각해놓은게 있나? 예를들어 5가지 정도는 그냥 보여주지만, 그보다 많을 경우 카드 제안이 아니라 카드 안에서도 스크롤할 수 있게 한다든가, 기본적으로 다섯개를 보여주지만 사용자에게 전체 가능한 개수를 알려준 후 원하는 조건을 말해주면 좀더 줄여주겠다는 문구를 안내한다던지 같은 것들, 이 경우라면 줄여줄땐 일단 다른 알고리즘이나 규칙 없이 그냥 AI가 받은 것들 안에서 스스로 걸러내서 대답하게 하고싶긴 한데."
 - [김태현, 10-28, P04] (a 파티 만들기 button on the 공강에 밥 card, passed on to the spec session) "응 위 내용을 전달해줘. 그리고 추가로 공강에 밥 보드에 파티 만들기 버튼이 생겼으면 좋겠네, 누르면 바로 파티를 만드는 보드로 넘어가고, 기본 값들은 전부 채워지고(제목은 알아서, 장소는 당연히 식당 있는 장소, 초대할 친구도 채워져 있고, 시간은 그냥 셋다 비는 시간이 있으니 추천대로 채워지도록 할게, 필요하면 사용자가 수정할테니까) 필요하면 사용자가 수정해서 바로 만들기버튼만 누르면 그것들로 친구들에게도 자동으로 초대가 가도록. 이것도 본 세션에 전달해줘"
+- [윤유상, 10-28 – 11-01, P07] (asking for recent papers behind scenario 4 until the bar was a 2025–26 paper, which led to the reflector-induced rules and the ghost-text research)
+  "2024, 2025, 2026년 논문은 좋은 것이 없나? AI는 트렌드가 중요한데."
+  "내가 기본적으로 기대하는 것은 최소 25, 26년도 논문의 응용이기는 해. 왜냐하면 적어도 이정도는 최신 논문이어야 최신 agentic llm을 잘 반영할 수 있을 것 같다는 생각이 들어. 결과물은 논문을 기반으로 technical depth가 훌륭한 시나리오 4 기능이어야해."
+  "1안으로 해줘. 그리고 내 생각에 ghost text 관련해서 최근 논문 잘 찾아보면 좀 있을 것 같은데. 왜냐하면 클로드에서도 지원하고 최근에는 codex에서도 지원하는 걸로 보면 좀 트렌드인 것 같아. 잘 조사해줘봐."
 - [김태현, 10-31, P04] (the `/implement-spec` for the five P04 tickets, one branch and one PR per ticket) "/implement-spec .scratch/iteration-3/P04-free-time-meals-parties/spec.md
 
   Iteration 3 P4(공강 파티, 공강에 밥)의 티켓 5개를 이 세션 하나로 구현해 줘. 티켓은 `.scratch/iteration-3/P04-free-time-meals-parties/issues/`에 있어. 대화는 한국어로 하고, 코드, 커밋, PR은 영어로 GLOSSARY 용어를 써서 써.
@@ -359,6 +382,8 @@ Prompts sent to Claude Code during Iteration 3 (2026-10-24 ~ 2026-11-06), quoted
 - [함재현, 11-01, [#164](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/164)] (the empty-answer fix, done 윤유상's way instead of the ticket's)
   "윤유상 쪽 구현으로 하게 되면, 티켓의 어떤 부분을 고쳐야 하고 r0a의 결과 분석에는 어떤 영향이 있는지 설명해봐"
   "어 나도 윤유상쪽 방식이 나은 듯. 티켓 고치고 구현 및 테스트 부탁해"
+- [윤유상, 11-01, P07] (grey text inside the input rather than three candidate chips)
+  "그러면 인터페이스를 입력창을 위에 두는게 좋으려나 고민이네. 그런데 후보 3개를 보여주는 것보다는 그냥 claude code와 codex가 쓰는 방식 입력창 안 회색 글자가 더 마음에 드는데. 아니면 그냥 구글처럼 하는 것도 좋은데 후보를 보여주는 것은 좀 유저 experience가 안좋을듯?"
 - [함재현, 11-02, [#184](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/184)] (P05-12, and holding back #179 until the bundled run)
   "/ask-matt ㅇㅋ 제안 받아들인다는 가정 하에 티켓 12 프롬프트 짜보자. 브랜치 - 유의사항 - pr 올리기 및 리뷰 대기. 프롬프트 짜줘"
   "… 프롬프트 규칙 바뀌는 거면 r0a 기준과 비교 축이 달라져서 안돼. …"
@@ -368,6 +393,9 @@ Prompts sent to Claude Code during Iteration 3 (2026-10-24 ~ 2026-11-06), quoted
   1. AI assistant의 답변에 markdown이 적용되지 않아서, 예를 들면 **bold**에서 '*'가 그대로 노출되고 굵게 되지 않음. 이거 수정해야 하고,
   2. 새내기 패키지에서 위치 보기를 하면 지도가 확대되기만 하고 정확히 어딘지 안 찍어 주는데, 레퍼런스처럼 위치를 찍어 주고, 해당 시설의 정보가 확인되는 곳이라면(대부분의 건물. 확인이 안 되는 예: 행정관 셔틀 정류장) 누르면 정보도 볼 수 있게 해 줘.
   3. AI에게 모호하게 관정 예약을 부탁했을 때 텍스트로 구구절절 추가 정보를 요청하지 말고, 원하는 시간과 가능한 옵션(구역, 자리 종류 등)을 버튼으로 띄워서 눌러 선택할 수 있게 하자. …"
+- [윤유상, 11-04, Ideation] (after the professor meeting: no guessing about strangers, and map plus Assistant as the core)
+  "다만 불특정 사람으로 추측은 안돼. 한 사람이 친구이지도 않은 사람들의 정보를 사용하게 되는 느낌이고 이 앱을 모두가 사용하지는 않을거 아니야."
+  "결국 우리가 내세우려고 하는 것은 지도 + AI assistant인 것에 대해서는 교수님과 더불어 모두가 동의하는 것 같은데, 더 좋은 것이 있을까? 테크니컬 뎁스도 조금 같이 고려하면 좋을 것 같아."
 - [김태현, 11-05, P11] (the `/implement` for the seven P11 tickets) "/implement .scratch/iteration-3/P11-free-time-meals-parties-improve/spec.md 의 티켓 01–07 (issues/)
 
   먼저 Skill tool로 `karpathy-guidelines`를 불러서 작업 내내 따라. 대화는 한국어, 파일·커밋·PR은 영어로.
@@ -481,6 +509,9 @@ Prompts sent to Claude Code during Iteration 3 (2026-10-24 ~ 2026-11-06), quoted
 - [안진영, 11-04, P13] (the WSL VM crashed twice when five agents resumed at once; an audit first, then limits on agents and tests; two messages; lightly edited)
   "재개하기 전에 각 에이전트가 하려고 하는 일이 뭔지, 문제될 게 없는지 조사해 봐. 재개하라고 하자마자 WSL 자체가 죽어 버린 게 지금 두 번째야. 이걸 해결한 다음 재개하자."
   "3개씩 돌리자. 테스트도 제한하고 재시작해."
+- [윤유상, 11-06, P23] (the DevOps documentation with an AWS architecture diagram, then its own Wiki page)
+  "이제 DevOps Documentation을 만들어줘. AWS로 우리가 작업한 내역들을 정리해주면 돼. availability를 위해 어떤 structure를 선택하고, 각 구성요소가 어떻고 등등. 서버 아키텍처를 그림으로 그릴 때는 aws component 이미지로 깔끔하게 만들어줘."
+  "WIKI에도 별도 페이지를 만들어서 올려줘. Wiki home 표에는 Supplementary 라고 적어도 돼."
 
 ## Documentation and communication
 
@@ -504,6 +535,9 @@ Prompts sent to Claude Code during Iteration 3 (2026-10-24 ~ 2026-11-06), quoted
 - [함재현, 11-06, Docs] (the Requirements and Specifications and the Design Documentation checked against the code, edits left to people)
   "(Google Docs 링크) 이거 이번 iter3 req & spec인데, 첨부한 req & spec guideline을 참고해서 다시 검토해봐. 수정은 네 자의로 하지 말고. 그리고 내용 중에 굵직한 '기능 별 아키텍처'나 어떤 구조 설계와 관련된 부분은 깃허브의 3.0/Main 최신 기준으로 코드를 읽어보고 해당되는 부분을 찾아서 그 구조랑 사실 관계가 맞는지 진위까지 판정해. 즉 네가 할 일은 내용이 잘 적혀 있는지, 그리고 글의 구성 자체가 주어진 spec guideline에 잘 맞는지 판단하는 거야."
   "네가 짚어준 내용을 카테고리화해서 '뭐가 누락되거나 잘못됐다' 하고 그 아래에 어떻게 고칠지 before -> after 형식으로 md파일로 ~/desktop/SNUNOW에 정리해봐. 당연히 네가 말한 근거도 같이 정리해야함. 구글 독스는 바로 건들지 말고. …"
+- [윤유상, 11-06, P19] (the HE summary in the team's Google Doc before the Wiki, then a shorter issues table; the Doc link is left out)
+  "Wiki에 반영하기 전에 먼저 … 여기에 포맷에 맞춰서 작업을 해줘."
+  "근데 표가 너무 가독성이 안좋기는 해서 개선을 하긴 해야 할 것 같아. 현재 코드를 제거해도 괜찮지 않을까?"
 
 ## Planning, meetings and presentations
 
@@ -519,6 +553,8 @@ Prompts sent to Claude Code during Iteration 3 (2026-10-24 ~ 2026-11-06), quoted
   "음 이번에는 ta에게 질문을 남겨야하거든? iteration 1 미팅 때 매칭은 메트릭이 모호하고 뭐가 잘 되는 건지 파악하기 어려워서 피하는 걸 추천한다고는 했어. 근데 내가 물어보고 싶은 건 '매칭 쪽을 뺄까 하다가 좋은 유저 스토리/시나리오가 있어 스코프를 줄여 진행해볼 생각이 있다. … 이걸 ta에게 보낼 수 있도록 내용 및 문장 정리해봐"
   "근데 조금 수정할 거 있는데, 우리는 단순히 후배의 니즈에 맞는 선배를 매칭해주기보다는 그냥 서로 윈윈인 관계가 되었으면 하거든? … 검토해보고 알려줘. 그 후 내가 대답 듣고 저 글에 대해 수정도 지시할게"
   "아 그 다른 기능의 평가를 네가 조금 잘못 알아들은 것 같은데, 매칭 시스템 말고 ai assistant 이런 거에서 유틸기능 제공하고 그런 기능들에 대해서는 메트릭도 객관적이고 성능도 숫자로 표현하기 괜찮은 상황이다. 매칭은 근데 좀 애매하긴 한데 이렇게 시도해볼 생각이다 이런 맥락이었음"
+- [윤유상, 10-24, Ideation] (the night before the kickoff: user scenarios and the Assistant's depth; cut here)
+  "내일 Iteration 3 미팅을 하게 될 것이고, 가장 주요하게 user scenario 구체화와 technical depth - agent 쪽으로 좀더 아이디에이션을 해당 세션에서 진행하려고 해. … 첫 번째는 AI assistant 관련 scenario 및 technical depth이고, 두 번째는 행사나 모집글 관련 scenario 및 technical depth야."
 - [함재현, 10-25, Slides] (a 1:30 script for a teammate presenting the Assistant's structure) "이거 슬라이드 6,7번이 우리 ai chat assistant의 구조 다이어그램 관련된 내용이야. 나는 구조 (vercel ai sdk, tool 주고 시스템 프롬프트에 대충 어떤 내용 있고 그런 거)를 대략적으로는 알고 있는데 나 말고 구현하지 않은 다른 팀원이 발표 때 말을 해야하니 저 두 슬라이드에 대한 내용을 **1분 30초** 분량 정도로 설명할 수 있도록 대본을 짜줘봐."
 - [김태현, 10-26, Schedule] (split P4 and P5 into one Assistant task per user scenario) "우리 스케줄에 좀 변경을 줄거야, 어떻게 할건지 말해줄게.
   P4와 P5를 합친다음에 더 세분화할거야, user scenario별로 구현할 AI feature를 구체화했거든, 그 단위로 task를 나눌거야.
