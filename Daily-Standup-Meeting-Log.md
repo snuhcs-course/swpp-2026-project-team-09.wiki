@@ -1170,8 +1170,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-11-05 (Thu)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Merged the P11 spec and tickets (#198, #199), and opened and merged P11-01 to 07 (#200–#204).
+- 🔧 Tomorrow: Update the Requirements and Specifications, Design and Testing documents, and run the Iteration 3 review meeting.
 - 💬 Issues:
 
 **안진영**
@@ -1195,8 +1195,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-11-06 (Fri)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Updated the Requirements and Specifications and Design documents, re-measured the Testing Documentation and wrote the Iteration 3 Coverage Details page, wrote the Iteration 3 Prompt Log, and ran the Iteration 3 review meeting.
+- 🔧 Tomorrow: Run the Iteration 4 kickoff meeting.
 - 💬 Issues:
 
 **안진영**
