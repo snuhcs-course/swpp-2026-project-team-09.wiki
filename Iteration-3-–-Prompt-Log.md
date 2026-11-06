@@ -132,6 +132,25 @@ Prompts sent to Claude Code during Iteration 3 (2026-10-24 ~ 2026-11-06), quoted
   "그럼 Expo에서 말고 GitHub Actions로 빌드하고 release에 남겨 두는 방식은 안 되나?"
   "좋은 것 같아. 그럼 그거 그릴링해서 티켓 추가하고, 바로 implement까지 하고 PR 올려 보자."
   "6. 그런데 네이티브가 바뀌었는데 version을 안 올리면 CI에서 fail하도록 걸어 두지 않음?"
+- [함재현, 10-29, P05] (what P05 has to do, then its scope for Iteration 3, set before the grilling)
+  "흠... 일단 ㅇㅋ p5에서 pm 또는 저거 구현하는 개발자가 결정해야 할 것들 정리해줄래? 그 전에 p5에서 해야 하는 태스크들도 한 번에 정리 좀 해주고."
+  "일단 이번 이터3에서 할 일을 정리해보자.
+
+  - 행사 소스 크롤링 1곳 더 늘리기 (서울대학교 비교과 사이트)
+  - 크롤링된 행사에서 실제 서버로 앱에서 안 띄우고 draft로만 남는 것들(ex 시간이 애매함) ai로 판정하고 통과시킬 수 있는 기능 만들기 (그 과정에서 서버에는 '이건 ai로 판정해서 넣은 것'이라는 걸 따로 볼 수 있었으면 좋겠음. 당연히 앱에는 그 정보는 안 들어가고)
+  - 크롤링된 행사들 중 중복되어 게시된 행사가 있는지까지 ai가 판정하고 중복 없애기.
+  - 메트릭 마련
+
+  정도가 될 것 같은데, 더 있는지 확인해봐. …"
+  "우선 '있으면 합류, 없으면 만들기' 이거 이번 이터레이션때 할거임. 내가 깜빡한 거야. 그리고 도구 입력에 서버가 시각으로도 거르게 하도록 만드는 걸로 하면 좋을 듯. …"
+  "… 아 그리고 크롤링할 소스 중에 '서울대학교 경력개발센터'의 채용정보 이쪽이나 '서울대학교 학생처'의 행사 글들은 크롤링 할만한지 조사해봐. 우리 행사 db 양식과 맞는가? sso 로그인 없이 가능한가? 크롤링이 막혀있진 않은가? 는 반드시 검토해보고 그 외에도 찜찜한 유의사항까지 같이 말해봐"
+- [함재현, 10-30, [#134](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/134)] (the `/grill-with-docs` on P05, then answers to its rounds; cut here)
+  "/ask-matt 이 파일들이랑 이 세션에서 나눈 이번 iteration 3에서 할 일에 대한 대화를 바탕으로 스펙을 작성하고자 함. 어떻게 하면 좋을지 알려줘. 그릴 윗 독스 이거 하면 되려나"
+  "/grill-with-docs"
+  "1. (a) ㄱㄱ … 4. 구현에 시간이 오래걸리는 그런 거 아미녀 b로 ㄱㄱ 그리고 막 잘못해서 날짜 포맷을 착각해서 정규식으로 보내는 그런 오류 가능성이 있으면 b는 곤란할 것 같은데? … 7. i 그렇게 ㄱㄱ / ii  저녁은 17-22로. 점심은 11-16으로, 아침은 7-11로. … 덧붙일 요소 답변하자면 4명 모집해줘 하면 나 포함 4명이면 되니까 남은 자리가 아니고 총 인원수가 나 포함 4명인 파티여야겠지? …"
+  "… 4. 근데 ~~한 파티 찾아줘 또는 모집해줘-이미 있는지 확인하고 찾아줌 단계라 하면 이미 시작하지 않은 파티를 찾아줘야 할 것 같은데. 즉 sub-quest는 검색 조건에서 비교할 일 없이 그냥 맨 처음 sub-quest? 즉 quest의 시작 일정 시간으로만 비교해서 보여주는 게 맞을 듯함. …"
+  "… 4. 떼어 내기라 하면 '동일하지 않은데 ai가 중복으로 고려해서 하나로 합쳐버린 경우'를 얘기하는 건가? 그럼 되돌릴 수 있도록 만들어. …"
+  "아니, 다시 시도는 1회만. 즉 collection 때 한 번 시도하고, 그 다음에 한 번 시도. 1. draft에서 한 번 실패해서 다시 시도할 때에도 원래 있었다면 거기에 붙여야지. 나머지는 그렇게 해 …"
 - [김태현, 10-31, P04] (the `/to-tickets` for P04, with the five tickets laid out in advance) "/to-tickets .scratch/iteration-3/P04-free-time-meals-parties/spec.md
 
   Iteration 3 P4(공강 파티, 공강에 밥)의 spec을 티켓으로 나눠 줘. 이 spec은 다른 세션에서 grill과 `/to-spec`으로 만들었고, 그 뒤 내가 고쳐서 확정했어. 그 세션의 맥락은 아래 파일에 남겨 뒀으니, 같은 세션에서 이어서 하는 것처럼 해 줘. 대화는 한국어로 하고, 티켓은 영어로 GLOSSARY 용어를 써서 써.
@@ -188,6 +207,20 @@ Prompts sent to Claude Code during Iteration 3 (2026-10-24 ~ 2026-11-06), quoted
 
 
   ticket들 작성이 끝나면 스펙과 티켓까지 작업을 묶어서 target은 3.0/Main으로 PR을 열어줘. 머지는 하지 말고"
+- [함재현, 10-31, [#134](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/134)] (two specs, the tickets, and the spec PR without the reference notes; the `/to-tickets` prompt was written by the agent from "프롬프트 짜줘봐 그냥 투티켓만 달랑 해도됨?")
+  "/to-spec 스펙 두 개: A 수집(비교과·Judgement·같은 행사 판별·관리자 화면), B 채팅(검색 조건·있으면 합류). 메트릭은 각 스펙 첫 티켓. 참고 문서는 .scratch/iteration-3/P05-join-or-recruit/references/. grill에서 정한 결정이 계획 md와 다르면 grill을 따름"
+  "/to-tickets spec-collection.md와 spec-chat.md 둘 다. 티켓은 .scratch/iteration-3/P05-join-or-recruit/issues/ 하나에 번호 이어서.
+  - 01, 02는 메트릭(C0): 수집 A·B, 채팅 C·D의 고정 세트와 threshold 커밋. 다른 티켓을 막지 않음. 기한 11-01.
+  - 채팅 R0 실행은 채팅 기능 티켓보다 먼저(blocking). …
+  - 티켓 하나는 에이전트 한 세션에 끝날 크기로."
+  "야 티켓이 너무 많은데? 12개 이하로는 힘든가"
+  "아니다 그냥 12개인 채로 파일 쓰자. ㄱㄱ"
+  "일단 지금 스펙/티켓 상태로 pr을 하나 올리고 싶어. 타겟은 3.0/Main이고, 프로젝트 .github 디렉토리의 pr 템플릿을 참고하도록 해. 그리고 지금 p05-join-or-recruit폴더의 References 폴더 저거는 안 올리고 싶은데. 그렇다고 gitignore를 또 수정하는 건 더 싫음. 꼭 같이 올려야 할 이유가 있나? …"
+- [함재현, 10-31] (rules for reviewing teammates' PRs: 김태현's only and comments only, then on 11-01 안진영's too, with approval allowed and merging never; the agent wrote the `/loop` prompt from these messages)
+  "pr loop 돌리자. 이번에는 '김태현'이 올리는 pr만. 백그라운드에서 대기하다가 새로 올라오거나 기존 pr에 커밋 올라와서 리뷰해야 하면 코멘트로 fix before merge, suggestion으로 코멘트 올려. 지금 올라온 것부터 포함."
+  "/loop TaeHyun79(김태현)가 올린 열린 PR만 감시한다. 지금 열려 있는 PR(#135 포함)부터 대상이다. … 구성은 "Fix before merge" 먼저, 그다음 "Suggestions (non-blocking)"이고 짧게 쓴다. approve와 merge는 하지 않는다. 새 커밋이나 새 PR이 없으면 코멘트하지 않는다. …"
+  "안진영의 pr도 같이 감시하고 동일하게 리뷰 올려. suggestion과 fix before merge 작성하고, suggestion에 대한 의견이 합의가 되거나 진짜 사소한거다 싶으면 그냥 어프루브해. 머지는 하지 말고. 이 변경사항은 김태현의 pr에도 적용."
+  "pr 코멘트는 싹 다 영어로 달아. 그리고 한글로 단 거 있던데 영어로 수정해"
 - [안진영, 11-01, [#156](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/156)] (answers to the P06 grilling: who sees the tutorial, and how the library session is kept away from the model; cut here; lightly edited) "언급하지 않은 건 추천대로 진행.
   …
   4. 새내기 패키지는 새내기, 교환학생 등 우리 학교의 구체적인 생활에 대해 모르는 사람들을 위한 튜토리얼이야. 그래서 가장 최근 학번(올해로 따지면 26학번)이면 메인 화면 하단에 작게 '새내기 튜토리얼 시작하기' 버튼이 있고, … 최신 학번이 아니면 마이페이지에 '새내기 튜토리얼 진행하기' 버튼이 있어서 그걸 누르면 메인 화면에 그 버튼이 활성화되는 식. …
@@ -213,6 +246,12 @@ Prompts sent to Claude Code during Iteration 3 (2026-10-24 ~ 2026-11-06), quoted
   - 원격에 영향을 주는 단계(origin push, swpp-b에서 키 복사, swpp-a 서버 작업)는 해당 티켓 안에 내 확인을 받고 하는 단계로 적어 줘.
   - 스펙에 없는 변경, 3.0/Main에 없는 기능, P07을 대신하는 것은 넣지 마.
   - 형식: 기존 티켓처럼 영어로, 각 티켓에 Status: ready-for-agent. 다 쓰면 커밋하지 말고 먼저 보여 줘."
+- [함재현, 11-03, P12] (an AI redesign from P05's results, read from the code first) "이거랑 p05 안 references 폴더의 검색 개선 단계 md 파일 참고해서
+  1. ai chat의 동작에 관한 테스트 c, d와
+  2. ai 이용해서 행사 발행한 거 draft 발행하고 (장소나 시간 달아서) 중복 해소하는 테스트 a, b 성능 올리기 위해서
+  두 기능의 구조 및 ai chat assistant의 시스템 프롬프트나 툴 및 툴 참조 구조(c,d에 해당)를 어떻게 바꿔야 할지 검토 및 고안하고 제시해봐.
+
+  새 로컬 브랜치 파가지고 3.0/Main을 원격 저장소에서 최신으로 업데이트 한 후 현재 두 기능에서 사용된 아키텍처를 코드를 읽고 정리한 다음에 방향성을 고안해봐."
 - [안진영, 11-04, [#192](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/192)] (the scope of P13 beyond fixing the failed eval cases; cut here; lightly edited) "metric에서 틀리는 케이스를 보고 그걸 고치는 건 일부분이야. P13에서 할 건
   0. 새내기 패키지 시나리오 추가,
   1. metric 결과를 보고 관정 예약 기능 관련 정확도 올리기,
@@ -225,6 +264,19 @@ Prompts sent to Claude Code during Iteration 3 (2026-10-24 ~ 2026-11-06), quoted
 - [안진영, 11-04, [#192](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/192)] (rules for the 공부공간 layer after the research; lightly edited) "실시간 좌석은 관정관만 넣고, 기숙사와 카페는 빼고(이건 식당으로 들어가야 함. 나중에 개선할 때 넣을 예정). 특정 학생 전용인 경우 마이페이지에서 정보를 읽고, 해당 사항이 없어서 제한되는 경우에도 공부공간에 띄우긴 하는데 투명도가 있는 회색으로 띄워서 존재 여부만 확인할 수 있도록 해 줘. 마이페이지에 정보가 없으면 전부 제한되는 거고. 클릭하면 '??만 사용할 수 있어요'라고 띄우고, 핀 하나로 묶고."
 - [안진영, 11-04, [#192](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/192)] (the spec and tickets in one PR, with the tickets built to run in parallel) "spec 써서 티켓까지 만들고 PR 올려. 티켓은 되도록 병렬화해서 구현하기 좋게 만들고, 되도록 6개 이내로 만들도록."
 - [김태현, 11-05, P11] (started the P11 grilling with a stricter walking criterion, before any improvement run) "작업 자체는 grilling을 통해서 할거야, 일단 30쌍 도보 데이터, 13쌍 도보데이터, 셔틀 실측 데이터는 너가 확인할 수 있는거고, 프로젝트 평가 기준에 맞게 일단 eval을 한번 돌린 결과를 저장해놓고 개선 후에 다시 보여줄 수 있도록 계획을 짜야 할거야. 하나 고민중인건 도보 MAE를 계산할때 지금 30쌍 실측 데이터를 보면 5분 이내의 값이 많아서 +-2분으로 하면 이런 것들이 대부분 통과되거든? 그래서 기준을 좀더 strict 하게 min(+-25%오차, +-2분) 이 기준으로 바꿀 생각을 하고 있어,아직 평가 전이니 바꿔서 커밋하고 돌려도 될것 같고, 평가를 했다면(기록이 남아버렸다면) 그냥 이런 이유때문에 기준을 더 strict하게 바꾸고 재측정했다. 이런식으로 이어나가도 될 것 같아. 일단 내가 전달해줄 건 여기까지고, 기반으로 /grilling 을 시작하자. 목표는 그릴링 후 to-spec으로 스펙을 작성할 수 있게 하는거야"
+- [함재현, 11-05, P12] (P12's scope chosen from work units, set to the middle size)
+  "음 할 거를 작업 단위로 나눠보자. 구현은 아니고, 계획 단계에서 작업 단위를 해서 뭐 뭐 뭐 하겠습니다 이렇게 제시해봐. 제시한 거 가지고 내가 이번 이터레이션에서 끝낼 수 있을 것 같은 범위만큼만 작업 잡게."
+  "… 2. 시흥이나 연건이면 보통 연건캠퍼스라 붙어 있음. 또는 서울대학교병원이면 연건임. 나머지 안 붙어있으면 다 관악으로 보면 될 듯. 물론 외부 체육관 이런 걸 71동 체육관으로 읽으면 곤란. 4. 예시로? 얼마나 다르면? 한 쪽엔 시작시간만 있고 한 쪽엔 시작-끝이 다 있는 그런 정도면 발행하고 싶은데. …"
+  "(가') 중간으로 가자"
+- [함재현, 11-05, [#206](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/206)] (the P12 grilling; measure once, after every ticket)
+  "/grill-with-docs 현재 세션에서 대화 나눈 p05의 improve task인 p12의 범위를 '중간' (이전 대화 참고)으로 하려고 함. 남은 질문 및 추가 질문 해줘봐 나한테"
+  "1. (가) 2. (가) 3. (가)를 하되, 이번에는 '모든 개선'을 마친 후, 즉 모든 티켓 마무리하고 마지막 결과만 다시 재서 비교하는 걸로. 그리고 p11이 중간에 머지되는 것도 문제지? 4. 3에서 대답한 대로, 모든 개선을 마친 후 테스트. 그러고서 '각 개선 요소가 미치는 영향'을 되는 대로 에이전트가 분석하는 걸로. 애초에 개선 방향을 잡을 때 이 테케가 통과할 것이라 생각하고 잡는 그런 것들 있잖아? … 7. 새용어 안 만들기 …"
+  "요약 세부 빠지지 않게 파일로 남기고, 압축, adr 및 내용 읽고 스펙 만들기까지 다 승인. 진행해 한 번에"
+- [함재현, 11-05, [#206](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/206)] (at most six tickets, cut for parallel sessions; the `/to-tickets` prompt was written by `/ask-matt`)
+  "/ask-matt 구현 우선순위를 지키되, 티켓은 최소화해서 약 5~6개 이하로, 그리고 티켓 별 디펜던시가 많지 않게 병렬로 돌리고 싶음. 그거 감안해서 프롬프트 짜ㅜ저봐"
+  "/to-tickets .scratch/iteration-3/P12-improve-ai-join-or-recruit/spec.md 조건: - 티켓은 6개 이하. 스펙의 우선순위(AB-1 → CD-1 → CD-2 → AB-3 → AB-4 → CD-3 → CD-4 → AB-2)를 티켓 번호 순서로 지킨다. - 병렬 실행이 목표라 blocking edge는 최소로. … - 06은 HITL이다. … run마다 비용 승인을 받는다. - 티켓마다 구현 전에 "겨냥한 케이스와 예상 결과"를 적는다 …"
+  "답글 영어로 달아. 그리고 통합 브랜치... 말고 pr 하나씩 올릴 거임. 내가 말한 병렬 실행은 각 티켓을 다른 세션에서 동시에 돌린다는 말이었음. 그거까지 반영해서 pr 수정해줘. …"
+  "… 그리고 #170에 아까 그 내용 왜 내가 그렇게 하려는지 이유 포함해서 코멘트 남겨놔. 활동이 네 게시판(식사·진로·취미·공연) 중 하나에 분명히 맞으면 AI가 고릅니다. 애매하면 묻습니다. 시각은 #170대로 항상 묻습니다. 이대로 ㄱㄱ"
 
 ## Implementation and design
 
@@ -294,7 +346,24 @@ Prompts sent to Claude Code during Iteration 3 (2026-10-24 ~ 2026-11-06), quoted
   \## 끝나면
 
   worktree를 정리하고 표 하나로 보고해 줘. 티켓마다 PR 링크, draft 여부, CI 결과, 남은 Person 항목, 네가 정한 것을 적어."
+- [함재현, 10-31, [#136](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/136)] (P05-01; from here on each ticket's `/implement` prompt was written by `/ask-matt` from the request on the first line, then pasted; cut here)
+  "/ask-matt 이제 t01부터 구현하고자 하는데 프롬프트 짜줘. 로컬에 새로 브랜치를 따서 3.0/Main 꺼 받아와야함. 서브 에이전트를 둬서 작업의 효율성을 올리되 3개 이하로 쓰도록 제한하고, 백그라운드 작업도 무거운 거(테스트 돌리거나, 빌드를 진행하는 등)는 3개 이하로 두도록. 그리고 완료 후 3.0/Main 타겟으로 .github에 있는 pr 양식 참고해서 pr 올리도록 해줘."
+  "/implement .scratch/iteration-3/P05-join-or-recruit/issues/01-collection-metrics-c0.md … - 평가 A·B의 정답은 사람이 직접 달아. 네가 정답을 채우지 마. … - 사람이 해야 하는 일(내 라벨, 두 번째 라벨러 15건·30쌍, TA 메시지)에 닿으면 멈추고 무엇을 어떤 파일에 하면 되는지 알려 줘. … - 세트 크기, threshold처럼 메트릭 문서에 값이 없거나 스펙과 어긋나는 게 있으면 추측하지 말고 물어봐. …"
+  "ta 문의가 왜 필요한지 모르겠는데 그냥 빼버려"
 - [안진영, 11-01, [#179](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/179)] (a line the Assistant adds after a 관정 booking; lightly edited) "관정 예약에서는 '사용을 다 했으면 꼭 반납 처리를 해 주세요! 저한테 말해 주셔도 되고 키오스크를 이용해 반납하셔도 돼요!'라고 설명해 줘. 반납 처리를 안 하면 안 됐던 것 같거든."
+- [함재현, 11-01, [#144](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/144)–[#147](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/147)] (P05-04 and P05-05 run side by side; every PR assigned to 함재현 from here on)
+  "/ask-matt 04티켓을 위한 프롬프트 짜줘. 08a보다 프로덕션 먼저 내보내면 안 된다는 유의사항이랑 내 프롬프트 요구사항들 참고해서 새로 써줘. 브랜치 따는 것부터 pr까지. 프롬프트 너무 길어지지 않게 적당히 잘라낼 거랑 압축할 거 압축해. 05 티켓을 위한 프롬프트도 짜줘. 마찬가지로 브랜치 따기, 유의사항, pr 요청까지. 아 그리고 둘 다 pr 올릴 때 assignees 나(jaehyun0320)로 지정해야됨 이제부터 쭉. 동시에 돌릴 건데 병렬로 진행해도 문제 없지?"
+  "comment 참고해서 수정해야 할 사항 있으면 수정해. 그런 후 백그라운드로 대기하다가 다시 코멘트 들어오면 다시 코멘트 보고 검토/수정반영. 오케이? 그러고 어프루브 뜨면 멈춰."
+  "음 그럼 네 추천의 '비율부터 재고, 설정 추가를 한다'라는 내용을 이후 티켓 내용에 반영해줘. 걔가 나중에 읽고 아 설정 추가를 해야겠구나 생각할 수 있게."
+- [함재현, 11-01, [#148](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/148)–[#150](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/150)] (three tickets at once) "/ask-matt 동시에 3개 돌릴 거야. 06, 07, 08a에 대한 프롬프트를 각각 짜줘. 모두 '브랜치 파기 - 유의사항들 - pr 올리기 (본문 및 추후 코멘트 모두 영어) - 백그라운드로 돌며 코멘트 달리면 검토 및 수정반영 반복, 어프루브 나오거나 30분동안 코멘트 없으면 백그라운드 멈추기.' 할거임. 동시에 3개 돌린다는 거 염두에 두고 그랬을 경우 서로 충돌하거나 추가로 생각해야 할 사항 잇으면 그것도 프롬프트에 적어줘"
+- [함재현, 11-01, [#164](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/164)] (the empty-answer fix, done 윤유상's way instead of the ticket's)
+  "윤유상 쪽 구현으로 하게 되면, 티켓의 어떤 부분을 고쳐야 하고 r0a의 결과 분석에는 어떤 영향이 있는지 설명해봐"
+  "어 나도 윤유상쪽 방식이 나은 듯. 티켓 고치고 구현 및 테스트 부탁해"
+- [함재현, 11-02, [#184](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/184)] (P05-12, and holding back #179 until the bundled run)
+  "/ask-matt ㅇㅋ 제안 받아들인다는 가정 하에 티켓 12 프롬프트 짜보자. 브랜치 - 유의사항 - pr 올리기 및 리뷰 대기. 프롬프트 짜줘"
+  "… 프롬프트 규칙 바뀌는 거면 r0a 기준과 비교 축이 달라져서 안돼. …"
+  "ㅇㅇ 179는 머지하지 말라고 하고, 이유를 코멘트에 적어. 그리고 문구 넣자. 바로 proposal로 넘어갈 수 있도록 저 경우엔."
+  "우선 저 위험한 pr에 대해 resolve conversation? 이거 merge 막는 요소 아닌가 그걸로 내꺼 테스트 돌릴 때까지 머지하면 안 된다고 올려줘. …"
 - [안진영, 11-04, [#195](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/195), [#196](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/196), [#193](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/193)] (three changes found by using the app, added to P13; lightly edited) "P13에 추가로 수정 사항.
   1. AI assistant의 답변에 markdown이 적용되지 않아서, 예를 들면 **bold**에서 '*'가 그대로 노출되고 굵게 되지 않음. 이거 수정해야 하고,
   2. 새내기 패키지에서 위치 보기를 하면 지도가 확대되기만 하고 정확히 어딘지 안 찍어 주는데, 레퍼런스처럼 위치를 찍어 주고, 해당 시설의 정보가 확인되는 곳이라면(대부분의 건물. 확인이 안 되는 예: 행정관 셔틀 정류장) 누르면 정보도 볼 수 있게 해 줘.
@@ -345,25 +414,57 @@ Prompts sent to Claude Code during Iteration 3 (2026-10-24 ~ 2026-11-06), quoted
   - 멈췄거나 못 한 것"
 - [안진영, 11-05, [#205](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/205)] (the tutorial's place pin removed by a tap on the map, kept while panning; lightly edited) "P13 수정 사항. 빨간 핀은 확대되고 해당 지점을 강조해 주는 역할이야. 맵을 이리저리 둘러보는 건 괜찮지만, 지도를 터치해서 새내기 튜토리얼의 정보 보기 상태에서 벗어나면 빨간 핀을 없애 줘야 함."
 - [안진영, 11-05, [#210](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/210), [#207](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/207)] (A01 built ahead of P07 on its own branches; lightly edited) "일단 A1을 브랜치를 파서 구현해 놓고, 나중에 P07이 머지되면 rebase한 다음 merge하면 안 되나? 기다리는 것보다 먼저 구현해 두는 게 나을 것 같아서."
+- [함재현, 11-05, [#211](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/211)–[#213](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/213)] (P12-01 to 03 in three sessions; the prompts were cut to half and checked again before they ran)
+  "/ask-matt 이제 저거 ci 다 돌면 머지하고 티켓 작업 시작할건데, 티켓 01~06을 각각의 세션에서 돌릴 거임. 근데 병렬로 돌릴 수 있는 티켓들은 동시에 여러 세션으로 돌리고자 함. 병렬로 돌릴 수 있는 것들 알려줘. 3개 동시 - 3개 동시 이정도로 2번 나눌 수 있으면 좋을 듯?"
+  "/ask-matt 일단 1, 2, 3번 프롬프트 각각 짜줘. '각각 브랜치 따기' - 유의사항 - pr 올리기(영어로, 3.0/Main 타겟) - 리뷰 대기 형식으로. 유의사항에는 단순히 백그라운드 무거운 작업 덜하기 이런 것뿐 아니라 각각의 티켓에서 참조해야 하는 파일 순서나 중복으로 읽으면 안 되는 것들 뭐 그런 거 포함이야. p05 티켓들 구현한 세션의 첫 프롬프트 확인해보고 양식 대충 파악해서 1,2,3번 티켓에 대한 프롬프트도 꼼꼼하게 짜줘."
+  "음 꼼꼼히 적으라고는 했지만 너무 과해. 절반 수준으로 줄여봐 다. 그리고 x 태그 달고 테스트는 언제 돌리는 거지?"
+  "근데 네가 적어놓은 티켓 프롬프트에 12-x가 있으니 수정해야 하지 않을까 그러면? … 그리고 2,3 프롬프트에 '세션 1과 같다'는 알아서 클로드가 다른 세션 중 세션 1이 뭔지 알 수가 있음? 그리고 티켓 3 프롬프트에 통합 테스트나 컨테이너 얘기가 나오는데 테스트 돌릴 게 없는데 도커가 필요함? 꼼꼼히 검토하고 다 네가 다시 읽어보고 생각해봐"
 
 ## Testing and verification
 
+- [함재현, 10-30, P05] (what the metrics measure, and what each run must record)
+  "메트릭 뭐에 대한 거 평가해야 하는지 검토해보고, 각각의 기능에 대해서 어떤 요소를 어떻게 평가해야하는지 작성해봐. 그리고 그게 새로운 test나 ci 추가에도 연결되는지 알려줘"
+  "음 근데 조건에 맞는 행사/파티를 찾아주는지에 대한 test도 필요하지 않나 예를 들면 '공연'가는 파티 찾아줘라 했을 때 오타 난 건 잡는지, 콘서트라 적힌 것도 잡는지, 전부 다 찾는지 등등 뭐 그런거? p19의 ai metric에 어느 정도 되어 있나? 한 번 찾아보고 알려줘"
+  "방금 네 답변이랑 직전 답변, 즉 메트릭에 관한 내용을 새롭게 md로 작성해줘. 그리고 결과와 성능에 대한 테스트인 만큼, '어느 시점에, 어떤 커밋 버전으로 돌린 건가?' 등 '이걸 이렇게 바꿨더니, 이렇게 좋아졌다'로 연결하기 위해 기록해야 할 유의사항들까지 정리해서 아까랑 같은 디렉토리 (snunow)에 넣어주고 말해"
+- [함재현, 10-31, [#134](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/134)] (the large world of ticket 02b)
+  "그리고 우리 프로젝트 조한테 메트릭이 굉장히 중요하거든? 특히 '우리 앱의 ai chat assistant가 ~~한 조건의 파티 찾아줘 했을 때 올바르게, 조건에 해당하는 모든 파티를 다 찾아내는가' 등의 성능 테스트는 매우 중요함. 그래서 말인데 02번 티켓에서는 어느 정도 검증을 목표로 두고 잇는 건지 말해줘봐"
+  "근데 성능을 제대로 판별하려면 우리가 실제로 서버에 수백~천단위의 파티를 만들어놓고 돌려서 확인해봐야 하는 거 아님? 테스트로 확인해볼 수가 있나"
+  "일단 '부담을 줄이는 방법'을 우리도 적용하도록 티켓이나 스펙 수정이 이 필요하다면 수정해봐. 그거까지 하고서 리뷰어 코멘트 답글 남겨봐"
+- [함재현, 10-31, [#136](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/136)] (the human labels as an artifact instead of YAML)
+  "이거 아티팩트로 문제로 만들어서 어떻게 못하냐? 일일이 yaml 파일 수정하기 빡센데 링크 두 개 주고 주관식+객관식으로 답 채우면 너가 아티팩트 읽고 파일 채우는 방식으로 어려움?"
+  "됐음. 나머지는 다 수정했어. 그리고 second 라벨러 꺼도 동일한 양식으로 아티팩트로 만들어서 주면 완성해서 얘기해줄게. …"
+  "합의 결과 다 추천대로 ㄱㄱ. 두번째 라벨러는 '김태현'인데 깃허브 프로젝트에 있으니 아이디 찾아봐. 내가 알기론 TaeHyun79임."
 - [김태현, 11-01, P04] (asked whether the metric could show improvement and technical depth at all) "이거 metric 자체를 좀 평가리뷰해봐, 이것들로 개선과 technical depth를 보여줄만 한지. 기록을 남기고 하는과정에서 실제로 의미가 있는 과정일지"
 - [김태현, 11-01, P04] (an artifact with start and stop buttons for the 30 test walks) "도보 측정하는거, 아티팩트로 만들어서 뭐 출발할때랑 도착할때 버튼 눌러주면 알아서 기록 남도록 해줄 수 있나? 30쌍, 내가 일일이 보고 타이핑해서 기록 남기지 않고"
 - [김태현, 11-01, P04] (the label review as an artifact, with the world's parties shown)
   "응 수정한다는건 전부 반영해주고, 라벨 검토는 총 40개인가? 7개 포함해서 전부다 아티팩트로 만들어서 보내줘봐, 너가 매긴 결과까지 포함해서 검토할게, 그게 더 정확하지?"
   "지금 아티팩트에 내가 판단하기에 정보가 부족하지 않아? 일단 이 세계에서 각 파티들에 대한 정보도 필요한걱 ㅏㅌ은데, 어떻게 생각해. 그래야 내가 이게 정답인지 틀린지를 알지"
 - [김태현, 11-01, P04] (a review of #160 that checked whether the scoring code changed) "이제 #160 동일하게 PR 설명하고 리뷰해줘. 베이스 맞춰야 되면 맞추고, 그리고 특별히 혹시 160 구현 내용이 채점코드를 바꾸는지 알려줘. 메트릭 비교때문에."
+- [함재현, 11-01, [#152](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/152)] (words people really post: food, games, and answers past the 20-card cap)
+  "단순 오타 말고 약간 인간이 사용하는 맥락을 이용하는 예시는 없나? 예를 들어 에그타르트 먹으러 가실 분, 두쫀쿠 사러 가실 분 이라 하면 '디저트'라는 키워드에 잡히는 것처럼"
+  "응 음식 상위어랑 취미도 몇 개 넣었으면 좋겠는데, 예를 들면 '롤 5대5하실 분 구함' 또는 '증바람 5인 너만 오면 고' 등등? 이건 게임 검색했을 때 나와야겠지? 더 많은 좋은 예시를 웹 검색을 통해 생각해보고 나에게 제시해봐. 바로 넣지 말고. …"
+  "1. 전부 2. 커피 마시는 모임도 그냥 디저트에 넣어. 커피만 먹으러갈지 가서 뭘 더 살지 모르니까. 그리고 정답이 20장을 넘겨서 다 못 고르는 그런 예시도 내가 grilling할 때 원했던 건데, 이런 것도 테스트 하고 잇는 건가? 즉 운동 파티 구해줘 하면 하위어까지 해서 20개 넘기는데 20개 제한 때문에 20개만 내놓으면 누락되는 거니 그만큼 감점이 있어야 하니까. …"
+- [함재현, 11-01, [#185](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/185)] (one bundled run after 10, 11 and 12 instead of one run each, held on 11-02 until the network was stable)
+  "ㅇㅇ 합친 글의 반복 문제 프롬프트 고치자 티켓 11이나 12에서. 그리고 reasoning 한도 문제 저거... 지금 테스트 돌리는 게 구현 늦어지는 것의 레전드 병목이거든? 솔직히 지금 10, 11, 12 한 번씩 테스트 갈기는 것도 못마땅해. 10, 11, 12랑 reasoning한도나 프롬프트 고치는 거 등등 적당히 묶어서 안되냐? 테스트 돈도 문제고 시간도 문제인데"
+  "ㅇㅇ 전부 묶음으로 가자. …"
+  "일단 도커 restart했음. 뒤에 --case 저거도 승인. 실행 전에 질문 있는데, 추론을 4000한도까지 올리면 openrouter key를 얼마나 더 쓰게 되는 거지? …"
+  "음 그러면 이따 도착해서 네트워크 안정된 상태에서 내가 승인할 테니 지금은 아무것도 하지 마."
 - [안진영, 11-02, [#177](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/177)] (the P6 eval set: one right answer per case, and an ask when a request is ambiguous; lightly edited) "'둘 다 정답'은 지양해야 해. 혹시 남은 49개 중에도 둘 다 정답인 케이스가 있니? 되도록 에이전트 자체가 deterministic해야 해. 물론 그건 나중에 P11 이후 improve 파트에서 할 거지만. 그리고 웬만한 애매한 건 되묻기를 하는 게 정석이야."
 - [안진영, 11-02, [#177](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/177)] (labels that stay right as the date moves, and tutorial answers that look beyond the tutorial; cut here; lightly edited) "거절에서 '일요일 2시 4층 6인실' 같은 metric은 날짜가 지나면서 일요일이 3일 안으로 들어올 수도 있으니, 이렇게 하지 말고 '4일 뒤' 같은 식으로 바꿔. 그리고 그룹스터디룸은 먼저 파티 초대를 보내고 승인이 나야 예약하는 거 아니야? 그리고 튜토리얼 관련 라벨은 그런 식으로 하는 게 아니야. 이건 정보 제공이 목적이므로 '튜토리얼에 없다'가 아니라 뭐든 다 찾아서 알려 줘야 해. … 학교 시설을 물어볼 때는 일단 앱 내 정보를 찾아보고 답변하고, 그래도 없으면 확인되지 않는다고 하면 돼."
 - [안진영, 11-02, [#177](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/177)] (two more cases for 관정 seat booking; lightly edited) "그리고 '관정 열람실 아무 자리나 예약해 줘'라는 요청에 시간을 물어보는 케이스 하나, '아무 자리나 지금부터 두 시간 예약해 줘'라고 했을 때 예약해 주는 케이스 하나, 이렇게 두 개 넣자."
+- [함재현, 11-02, P05] (the failures of A–D read from the runs' own records, not from the session) "다시, 실험 a, b와 c, d에서 ai가 못한 점을 요약하고, 원인을 분석해서 어떤 방향으로 수정하면 좋을지 md파일로 정리해봐. ~/desktop/snunow 폴더에 넣어줘. 그냥 추측 및 이 대화 세션에서 찾아 넣지 말고, 다시 각 실험을 돌린 pr들로 들어가서 결과 분석 파일을 읽고 분석해서 꼼꼼히 남겨."
 - [김태현, 11-04, P04] (the ±2-minute walking criterion passed almost every short walk)
   "근데 +- 2분안이라고 하는데, 이거 실측값중에 애초에 걸리는 시간이 5분 이내인것도 많지 않아? 기억상 2~3분 데이터도 많은걸로 아는데, 그럼 걔네는 합격 범주가 15분 걸리고 이런 쌍에 비교해서 거의 무조건 합격하는 쪽 아니야?"
   "상대오차로 수정하고 싶은데, 아직 평가를 돌리진 않았잖아, 그니까 개선 테스트를 돌리진 않았잖아? 실측하고 그걸로 비교하기만 한거지, 이거 적용해도 문제 없지 않나?"
 - [김태현, 11-05, P11] (measured at the branch point and after the change, apart from other AI work) "그 다른 ai를 건드리는 것들이랑 섞여서 평가 기준이 달라지지 않도록 평가는 브랜치를 판 시점, 그리고 개선을 한 시점 이렇게 하는거 맞지?"
+- [함재현, 11-05, [#216](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/216)] (P12-06, the before and after sets, written by `/ask-matt` and cut here; on 11-06 a failed case turned out to be a wrong human label)
+  ".scratch/iteration-3/P12-improve-ai-join-or-recruit/issues/06-before-and-after-measurement.md 이 티켓은 구현이 아니라 측정이야. … 바뀐 계획 (스펙보다 이게 우선이야) - 티켓 PR은 개선 후 측정을 기다리지 않고 승인되는 대로 머지돼. - 개선 후 측정은 3.0/Main이 아니라, p12-x 위에 아래 고정 커밋만 merge한 브랜치에서 해: …"
+  "미술관이 맞는듯. 휴먼(나)이 라벨링을 잘못한 것 같아."
 
 ## Build, deployment and infrastructure
 
+- [함재현, 10-28, P03] (an iOS Production build for 안진영's OTA check, after 안진영's request) "일단 지금 3.0/Main 기준으로 업데이트 하고 내 로컬에 새 브랜치 임시로 파봐. 그렇게 해서 최신 코드 받아오고 1번, 2번, 3번 사항 네가 다 확인해보고 수정할 수 있는 거 수정한 다음에야 내가 반드시 해야할 수밖에 없는 것만 남겨서 알려줘" → "빌드 중이면 컴퓨터 사용에 무리 안 가게 백그라운드 동작을 3개 이하로 돌려"
+- [함재현, 11-01, [#144](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/144)] (switches that keep the new collector and Judgements off in Production until 08a) "ㅇㅇ 스위치 넣자. 05는 지금 없다했나? 없으면 넣고 그것까지 티켓이랑 프롬프트에 반영해야 하면 반영하고."
 - [김태현, 11-03, P15] (a separate HE branch that touches no other branch or server) "지금 열린 PR이 P07 내용이거든? 이건 일단 제외하고 지금 3.0/Main에서 HE용 브랜치 따서 작업 시작하자, HE 브랜치에서만 작업할거고, 기존에 사용하고 있는 브랜치들이나 서버에는 아무 영향도 안줄거야 이번 작업으로, 나중에 P07이 리뷰 후에 머지되면 추후에 Main에서 HE로 한번더 머지해서 기능들 구현한거 가져올 수도 있고, 아니면 그냥  이상태로 HE 진행할거야, HE에는 P07 없어도 평가에 무리가 없을거라고 생각돼서.
   그럼 이제 계획 브리핑해봐"
 - [김태현, 11-03, P15] (the `/implement-spec` for the HE branch, with no PRs) "/implement-spec .scratch/iteration-3/P15-he-preparation/spec.md 과 같은 폴더의 issues/01~07
@@ -383,6 +484,14 @@ Prompts sent to Claude Code during Iteration 3 (2026-10-24 ~ 2026-11-06), quoted
 
 ## Documentation and communication
 
+- [함재현, 11-01, P05] (every PR body and comment in English, closed PRs included)
+  "아 그 전에, Pr 및 comment 다 영어로 수정해."
+  "나 (함재현)가 올린 p05 관련 closed된 pr들 및 그 pr들의 코멘트에서 한글로 작성된 부분들 다 영어로 수정해줘. 닫힌 pr도 수정 가능하지? 본문 및 코멘트는."
+  "최근 3일간 '김태현'이 올린 pr에 내가 단 코멘트들 closed까지 다 조사해가지고 한글로 된 부분 영어로 수정해줘"
+- [함재현, 11-02, Wiki] (P05's runs written into the wiki's Testing Documentation from the PRs' own records; on 11-06 the Google Docs copy brought up to the wiki and updated with P12)
+  "내가 깃허브에 올린 p05 관련 pr을 다 검토하고, 그 중에 테스트가 진행된 pr을 참고해서 테스트가 어느 시점에서 어떤 변화를 준 다음에 테스트를 진행했는지 너 혼자 정리해봐. a, b랑 c, d에서 어떤 식으로 진전에 대한 테스트가 이루어졌는지 p05에 대해서 요약한 걸 p05 : 아래에 적어. … 그리고 지금 본문도 r0p 돌리고 정리한 걸로 알고 있는데, r2, r3은 위에서 pr을 검토해보면 알겠지만 취소되었으니 그것도 수정하고 r0p, r0a, r1가 어떻게 결과가 달라졌는지, 그 이유는 어떤 것 때문에 생긴 것으로 추정되는지 pr과 pr에서 기록한 문서들을 참고해서 적어봐. …"
+  "(Google Docs 링크) 이거 우리 조 google docs iter3 testing documentation인데 wiki에 있는 버전이 ahead거든? 위키에 있는 test doc의 내용을 google docs에 써줘."
+  "이제 testing doc 내용을 p12에서 이루어진 발전 기록을 바탕으로 수정해야해. - p12의 01~06 티켓에 대한 pr 및 변경된 파일들을 읽어. - 특히 p06에서 수정 전-후에 대한 테스트를 진행했고 이를 기록한 파일들이 있을 거야. - 읽고 난 후 기존의 p05에서 정리한 양식이나 흐름을 참고해가지고 정합성 있게 문서를 수정해줘. 위키의 testing doc은 수정하지 마. google docs만 수정해. …"
 - [김태현, 11-06, Docs] (the update rules for the Requirements and Specifications) "일단 지금 문서의 상태를 확인했어, 지금 문서는 iteration2 종료 시점에 업데이트한 상태 그대로고, 내가 하려는건 이 문서를 업데이트 하는거야. 업데이트 조건은 다음과 같아.
 
   1. 현재 시점 기준으로 업데이트함 (기능 추가, 이후 계획, 현재 구현 상태 등등), 새롭게 생긴 유저시나리오가 있을 수도 있고, iter2땐 안되지만 지금은 되는 것 등등이 반영이 되어야 함
@@ -392,9 +501,25 @@ Prompts sent to Claude Code during Iteration 3 (2026-10-24 ~ 2026-11-06), quoted
 
   이 조건에 맞게 업데이트를 해줘. wireframe 이미지를 넣는 부분은 할 수 있으면 이미지도 넣는데 그게 불가능하면 빈 자리로 놔둬도 돼, 대신 내가 채울 수 있도록 자리는 만들어놔야 해. 하다가 헷갈리거나 내 판단/허락이 필요하다고 생각되는 부분은 우선적으로 나한테 물어보고 작업해."
 - [안진영, 11-06, Docs] (the Iteration 3 AI Collaboration Report, drafted from the repository; lightly edited) "이 문서가 지금 iteration 2에 맞춰져 있는데 iteration 3의 내용으로 써 줘. 문체와 글의 형식을 iter2 때의 글과 맞추고, 읽기 좋고 간결하게 작성해 보자. prompt log는 동료들이 작성할 테니 남겨 두되, 우리 GitHub repo의 모든 정보(PR, 이전 commit의 수정 내용 등)를 수합해서 문서를 채워 봐."
+- [함재현, 11-06, Docs] (the Requirements and Specifications and the Design Documentation checked against the code, edits left to people)
+  "(Google Docs 링크) 이거 이번 iter3 req & spec인데, 첨부한 req & spec guideline을 참고해서 다시 검토해봐. 수정은 네 자의로 하지 말고. 그리고 내용 중에 굵직한 '기능 별 아키텍처'나 어떤 구조 설계와 관련된 부분은 깃허브의 3.0/Main 최신 기준으로 코드를 읽어보고 해당되는 부분을 찾아서 그 구조랑 사실 관계가 맞는지 진위까지 판정해. 즉 네가 할 일은 내용이 잘 적혀 있는지, 그리고 글의 구성 자체가 주어진 spec guideline에 잘 맞는지 판단하는 거야."
+  "네가 짚어준 내용을 카테고리화해서 '뭐가 누락되거나 잘못됐다' 하고 그 아래에 어떻게 고칠지 before -> after 형식으로 md파일로 ~/desktop/SNUNOW에 정리해봐. 당연히 네가 말한 근거도 같이 정리해야함. 구글 독스는 바로 건들지 말고. …"
 
 ## Planning, meetings and presentations
 
+- [함재현, 10-24, Ideation] (Iteration 3's AI direction beyond the campus-tips idea already on the table, then user stories first, then 밥약; cut here)
+  "우리 프로젝트의 ai 기능의 방향성에 대해 어떻게 확장해야 할지 고민 중이야. … 하지만 이것은 하나의 예시일 뿐이야. 이 스토리 및 기능은 이미 이야기가 나온 것이니 더 발전시키거나 생각해볼 필요는 없어. 나는 저 기능을 제외하고 다른 쪽으로 우리 ai 기능이 어떤 역할을 할 수 있을지 의견을 찾아보고 싶어. … 그래서, 네가 해야할 일은 1. 웹 검색을 통해 ai chat assistant를 둔 앱들이 많이들 지원하는 기능들을 카테고리로 묶는다. … 2. 탐색을 바탕으로 정리된 기능들을 검토하고, 우리 앱에서는 어떤 방향으로 ai를 발전시킬 만한지 아이디어를 적용해서 나에게 제시한다. 정도야."
+  "다시 ideation을 해보자. 이번에는 기능에서부터 시작하기보단 user story를 먼저 생각해보자. 웹 서칭을 통해 새내기 대학생, 3~4학년 대학생, 교환학생 등이 겪는 문제점이나 질문사항 등을 정리해봐. 2020년 이후 정보로만 탐색해서 수집하고, 그걸 바탕으로 각각의 집단에 대해 어떤 기능이나 역할이 필요한지 생각해서 연장시켜봐"
+  "밥약 관련된 거 좋은 것 같은데, 가볍게 과 선후배끼리 이어주고 질문도 ai가 어느 정도 제안/요약/전달하는 역할로 두면 좋을 듯함. … 그리고 밥약을 촉진하는 앱이 시중에 있는지도 검토해보고 그 결과까지 md파일에 작성해봐"
+  "음 ㅇㅋ '선우밥', '스꾸친', '이화여대 밥약' 등의 대학생 밥약 서비스 플랫폼을 검토해보고, … 기능-앱 가로 세로 그래프 그려서 ox로 지원 기능 표시해."
+- [함재현, 10-24, Ideation] (a number that shows a 밥약 match works, a short intro for the team, and on 10-25 a question to the TA about keeping a narrowed matching feature; cut here)
+  "음 일단 팀원들의 좋은 평가를 받은 의견이야 밥약 쪽을 발전시켜보면 좋을 듯. 근데 이게 Testing 및 evaluation 과정이 있어야 하거든? 즉 '어떤 기준이 이 기능의 잘 되는 조건인가'에 대한 테스트가 수치적으로 들어가야함. … 즉 밥약을 매칭해준다고 했을 때 얘네가 정말 케미가 좋은 조합이라는 걸 숫자로 증명할 수 있는 메트릭이 있을까 이게"
+  "ㅇㅋ 일단 그러면 '매칭의 유사성 성능 척도를 수치로 측정하는 방법'에 대한 논의를 지금껏 했잖아, 그 내용을 전부 정리해서 desktop/snunow 폴더 아래 '매칭 메트릭 정리.md' 생성해서 정리해줘. …"
+  "그 다음에 팀원에게 이 방식을 소개해주기 위한 10문장 내외의 방식 소개를 쉽고 친절하게 (모두가 알 수 있게) 적어줘봐. 그리고 한계점도 적어봐. …"
+  "음 이번에는 ta에게 질문을 남겨야하거든? iteration 1 미팅 때 매칭은 메트릭이 모호하고 뭐가 잘 되는 건지 파악하기 어려워서 피하는 걸 추천한다고는 했어. 근데 내가 물어보고 싶은 건 '매칭 쪽을 뺄까 하다가 좋은 유저 스토리/시나리오가 있어 스코프를 줄여 진행해볼 생각이 있다. … 이걸 ta에게 보낼 수 있도록 내용 및 문장 정리해봐"
+  "근데 조금 수정할 거 있는데, 우리는 단순히 후배의 니즈에 맞는 선배를 매칭해주기보다는 그냥 서로 윈윈인 관계가 되었으면 하거든? … 검토해보고 알려줘. 그 후 내가 대답 듣고 저 글에 대해 수정도 지시할게"
+  "아 그 다른 기능의 평가를 네가 조금 잘못 알아들은 것 같은데, 매칭 시스템 말고 ai assistant 이런 거에서 유틸기능 제공하고 그런 기능들에 대해서는 메트릭도 객관적이고 성능도 숫자로 표현하기 괜찮은 상황이다. 매칭은 근데 좀 애매하긴 한데 이렇게 시도해볼 생각이다 이런 맥락이었음"
+- [함재현, 10-25, Slides] (a 1:30 script for a teammate presenting the Assistant's structure) "이거 슬라이드 6,7번이 우리 ai chat assistant의 구조 다이어그램 관련된 내용이야. 나는 구조 (vercel ai sdk, tool 주고 시스템 프롬프트에 대충 어떤 내용 있고 그런 거)를 대략적으로는 알고 있는데 나 말고 구현하지 않은 다른 팀원이 발표 때 말을 해야하니 저 두 슬라이드에 대한 내용을 **1분 30초** 분량 정도로 설명할 수 있도록 대본을 짜줘봐."
 - [김태현, 10-26, Schedule] (split P4 and P5 into one Assistant task per user scenario) "우리 스케줄에 좀 변경을 줄거야, 어떻게 할건지 말해줄게.
   P4와 P5를 합친다음에 더 세분화할거야, user scenario별로 구현할 AI feature를 구체화했거든, 그 단위로 task를 나눌거야.
   A. 공강에 밥 + 공강에 파티
@@ -423,3 +548,4 @@ Prompts sent to Claude Code during Iteration 3 (2026-10-24 ~ 2026-11-06), quoted
 
 
   여기까지 내용 기반으로 /grill-with-docs 해줘. 목표는 작업을 시작하기 위해 나와 너의 이해관계를 맞추고 스펙을 구체화, 확정하는거야."
+- [함재현, 11-04, Slides] (the TA meeting slides checked against the PRs and the sessions) "이거 ta meeting에서 발표할 자료인데, 전체 읽어보고 확인이 필요한 부분 검토해서 확인해봐. 즉 깃허브에 직접 pr이나 코드 구조 필요하면 확인해서 매 슬라이드마다 잘못된 부분 없는지 확인해. 그리고 특히 p05 파트의 경우 내가 구현한 만큼 내 대화 세션에도 관련 내용이 많이 남아있을 수 있으니 참고할 수 있다면 참고해도 좋음. 특히 테스트 관련해서 뭐가 실패했고, 몇 개 통과했고 그런 수치 맞는지 꼼꼼히 확인해봐."
