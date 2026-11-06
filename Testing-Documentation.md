@@ -13,6 +13,7 @@ This page is the team's testing strategy and its results. It is kept separate fr
 | [3. AI Module Testing](#3-ai-module-testing) | Iteration 3 | To be completed in Iteration 3 |
 | [4. Acceptance Testing](#4-acceptance-testing) | Iteration 3 (plan), Iteration 4 (results) | Plan in Iteration 3, results in Iteration 4 |
 | [5. Alpha & Beta Testing](#5-alpha--beta-testing) | Iteration 5 | To be completed in Iteration 5 |
+| [6. Heuristic Evaluation](#6-heuristic-evaluation) | Iteration 3 | Iteration 3 results; fixes in Iteration 4 |
 
 ## 1. Test Responsibility & Schedule
 
@@ -817,3 +818,78 @@ Joined replies are in 169 of 765 answers. Of 40 read by an agent, 4 say the same
 ## 5. Alpha & Beta Testing
 
 *To be completed in Iteration 5.*
+
+## 6. Heuristic Evaluation
+
+Iteration 3 adds a heuristic evaluation of the current app. Evaluators from other teams and a TA rated SNU Now against the ten usability heuristics on the course's HE sheet, each with a severity from 0 to 4: 0 not a problem, 1 cosmetic, 2 minor, 3 major, and 4 catastrophe. Every evaluator's ratings and reasons are in `team9-iter3-he.xlsx`.
+
+### 6.1 Setting
+
+- **When:** 2026-11-04, in the Week 10 class. Two rounds of 30 minutes each: 10 minutes of free use, then 20 minutes filling in the sheet.
+- **Build:** the HE APK built from `bfbf85b` on `3.0/P15-he`, a branch cut from `3.0/Main` for the evaluation. It took no over-the-air update, so every evaluator used the same build. It ran on a server of its own, with evaluator accounts that already had a Timetable, Friends, and recruiting Quests on the Boards (P15).
+
+**Evaluators.** One evaluator per tab of the sheet:
+
+| Round | Evaluator | Sheet tab |
+|---|---|---|
+| 1 | Team 4 student | R1 - Evaluator 1 |
+| 1 | TA | R1 - Evaluator 2 |
+| 2 | Team 17 student | R2 - Evaluator 1 |
+| 2 | Team 18 student | R2 - Evaluator 3 |
+
+The tab R2 - Evaluator 2 holds two ratings, both 0, with no name or reason, and is left out of the numbers below. R1 - Evaluator 3 and Additional Evaluators are empty.
+
+### 6.2 Results
+
+#### Ratings by heuristic
+
+Evaluators left some heuristics blank, so the count differs per row. There are 31 ratings: 14 of 0, 10 of 1, 5 of 2, 2 of 3, and none of 4.
+
+| # | Heuristic | Team 4 | TA | Team 17 | Team 18 | Rated by | Mean | Max |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Visibility of system status | 1 | **3** | 1 | 1 | 4 | 1.50 | 3 |
+| 2 | Match between system and the real world | 1 | 0 | 0 | 0 | 4 | 0.25 | 1 |
+| 3 | User control and freedom | 0 | **3** | 0 | 1 | 4 | 1.00 | 3 |
+| 4 | Consistency and standards | 0 | 2 | – | – | 2 | 1.00 | 2 |
+| 5 | Error prevention | 0 | 0 | – | – | 2 | 0.00 | 0 |
+| 6 | Recognition rather than recall | 0 | 1 | – | – | 2 | 0.50 | 1 |
+| 7 | Flexibility and efficiency of use | 2 | 2 | – | 2 | 3 | **2.00** | 2 |
+| 8 | Aesthetic and minimalist design | 1 | 0 | 1 | 1 | 4 | 0.75 | 1 |
+| 9 | Help users recognize, diagnose, and recover from errors | 0 | 1 | – | 0 | 3 | 0.33 | 1 |
+| 10 | Help and documentation | 0 | 0 | – | 2 | 3 | 0.67 | 2 |
+
+Flexibility and efficiency of use has the highest mean: every evaluator who rated it gave 2. Both major problems came from the TA.
+
+#### Issues
+
+A rating belongs to a heuristic, so an issue takes the rating of the row its evaluator wrote it in.
+
+| ID | Sev. | Heuristic | Issue | Raised by | Fix (Iteration 4) |
+|---|---|---|---|---|---|
+| H1 | 3 | Visibility | After asking to join an Approval Quest, the User cannot see which 파티 they asked to join. | TA | P7: a 보낸 신청 list next to 받은 초대 in the 파티 tab, each request with its state; cards say 신청함; an 알림 row when the Leader answers. |
+| H2 | 3 | User control | The evaluator found no way to withdraw a join request. | TA | P7: 신청 취소 on each row of the 보낸 신청 list from H1, a confirmation before it, and 신청을 취소했어요 after. |
+| H3 | 2 | Consistency | The location sharing switch in 내 정보 and the switch on each Friend overlap, and it is unclear which wins. Turning the first off should turn the others off. | TA | P7: while the Master Switch is off, show the Friend and 파티 switches off and disabled, with one line saying why. Each relationship keeps its stored value, so turning the Master Switch back on restores them. Rename the Master Switch 위치 공유. |
+| H4 | 2 | Flexibility | A User cannot send a Friend Request to another member of the same 파티. | TA | P7: 친구 신청 on a member row, through a server endpoint that takes a fellow member's user id. |
+| H5 | 2 | Flexibility | Using a feature takes a lot of reading. The Assistant was meant to make features easy but ends up needing more taps. | Team 4 | P8: shorter replies that lead with the action, and buttons in the reply for the next step (make, join, or change the time). |
+| H6 | 2 | Flexibility | Every plan is made from the start, which tires a User who makes the same plan often. | Team 18 | P7: 다시 만들기 on a past Quest, which opens the 파티 form filled in from it. |
+| H7 | 2 | Help | After signing up it is hard to tell what the app does. The evaluator suggests a guide at first sign-in that explains each screen, as the old mySNU app did. | Team 18 | P7: a short tour of the main screen (map, 파티 tab, Assistant input, and 내 정보) once after Onboarding, which 내 정보 can replay. |
+| H8 | 1 | Visibility, Aesthetic | There are many features, and a new User can get lost among them. | Team 17 | H7's tour. |
+| H9 | 1 | Aesthetic | There is too much to read before using a feature. | Team 18 | H5, and shorter text on screens in P7. |
+| H10 | 1 | Recognition | The User cannot see at a glance whom they share their location with in each 파티. | TA | P7: the 위치 공유 card lists the active 파티 and the Friends sharing, and counts only those. |
+| H11 | 1 | User control | It is hard to tell where a tap or a decision shows up. | Team 18 | P7: each such message names where to find the result, for example the 보낸 신청 list. |
+| H12 | – | Match | Does the Assistant work in English or other languages? (a question, rated 0) | Team 18 | P8: add English questions to the evaluation set and measure them. The screens stay Korean in Iteration 4. |
+
+Four ratings came without a reason: Team 4's 1 for visibility, match, and aesthetics, and the TA's 1 for error messages. They name no issue to fix.
+
+#### What worked
+
+Nobody gave a 4, and both evaluators who rated error prevention gave 0. Team 18 found that buttons respond at once with no waiting and met no errors. Team 4 liked that a problem can be solved by asking the Assistant.
+
+### 6.3 Areas for improvement
+
+- **A join request from start to end (H1, H2, H11).** The two major problems. A request is made on one screen and shown on only one other, so the User loses track of it. A list of sent requests, with withdraw on each row, fixes both.
+- **Learning the app (H5, H7, H8, H9).** Three of the four evaluators said there is a lot to read or learn. A first-run tour explains the screens, and shorter Assistant replies with buttons cut the reading.
+- **Location sharing settings (H3, H10).** The server's rule is right, but the screens do not show it.
+- **Shortcuts for repeat use (H4, H6).** Flexibility had the highest mean.
+
+The fixes go into rows already on the Iteration 4 schedule: P7 “Fix UI issues from HE” takes H1 to H4, H6, H7, H10, and H11; P8 “Fix AI issues from HE” takes H5 and H12; P9 “Write HE revision log” records each fix against these IDs. H1 and H2 come first, then the severity-2 issues, then the severity-1 issues if time allows.
