@@ -16,14 +16,14 @@ Prompts sent to Claude Code during Iteration 3 (2026-10-24 ~ 2026-11-06), quoted
   * 사실과 판단을 구분하고 출처를 `[S#]`로 단다. 확인한 날짜를 적는다. 모르면 모른다고 쓴다."
 - [김태현, 10-27, P04] (the `/grilling` that started the P04 spec; cut here) "/grilling iteration3의 P4 스펙을 정하려고 해. 너는 나를 grill해서 스펙을 정하고, 마지막에 spec.md를 써. 아래는 내 의도와 지금 상태야.
 
-  ## 나와 이 작업
+  \## 나와 이 작업
   …
   - 11-01까지의 범위
     - 두 기능의 구현.
     - base metric: 두 시나리오마다 무엇을 잴지, 그걸 잴 고정 데이터, threshold, 재는 방법을 정해서 P8 freeze 전에 커밋한다.
     - 측정 run과 개선은 11-01 뒤의 일이야(P11 개선, P22 설계 문서로 이어진다).
   …
-  ## 정보
+  \## 정보
   - 코드베이스는 자유롭게 읽고, 필요하면 새로 조사해도 돼. 코드에서 찾을 수 있는 사실은 나에게 묻지 말고 직접 찾아.
   - `p04-p05-prestudy/` 폴더(안의 파일 전부)와 메모리 `p04-p05-prestudy-brief.md`는 열지 마. … 아직 읽지 않은 문서대로 스펙이 정해지는 걸 막고 맥락을 가볍게 두려고, 일부러 너에게 넘기지 않는 거야.
   …
@@ -56,7 +56,7 @@ Prompts sent to Claude Code during Iteration 3 (2026-10-24 ~ 2026-11-06), quoted
 
   … spec은 최종이야. 정해진 내용을 다시 묻거나 고치지 마. spec에서 모순을 찾으면 고치지 말고 나에게 알려 줘.
   …
-  ## 지켜야 할 것
+  \## 지켜야 할 것
 
   - **공강은 chat에 합친다.** 라우터도 별도 Feature도 없어. 새 도구 5개는 자기 모듈에 두고 chat의 도구 목록에 이름만 올려. …
   - **셔틀 수집은 Dev Server에서만** 해. AWS Production에는 영향이 없어야 해.
@@ -65,7 +65,7 @@ Prompts sent to Claude Code during Iteration 3 (2026-10-24 ~ 2026-11-06), quoted
   …
   - **누락 확인.** 다 쓰고 나서 spec의 Implementation Decisions, Testing Decisions, Evaluation plan, Documentation의 항목 하나하나가 어느 티켓의 acceptance criteria에 들어갔는지 대조해. 빠진 게 있으면 알려 줘."
 - [김태현, 11-03, P15] (the `/to-tickets` for HE preparation, with the APK deadline first) "/to-tickets .scratch/iteration-3/P15-he-preparation/spec.md
-  - HE 워크트리 .claude/worktrees/he (브랜치 3.0/P15-he)에서 작업하고, 티켓은 같은 폴더의 issues/NN-<slug>.md로 써 줘. 메인 체크아웃에는 아무것도 쓰지 마.
+  - HE 워크트리 .claude/worktrees/he (브랜치 3.0/P15-he)에서 작업하고, 티켓은 같은 폴더의 issues/NN-&lt;slug&gt;.md로 써 줘. 메인 체크아웃에는 아무것도 쓰지 마.
   - 순서: APK에 들어가는 앱 변경 티켓이 APK 빌드 티켓보다 먼저 오게 해 줘. APK 제출 마감은 오늘 23:59이고, 서버 쪽은 HE 전까지 고칠 수 있어.
   - 원격에 영향을 주는 단계(origin push, swpp-b에서 키 복사, swpp-a 서버 작업)는 해당 티켓 안에 내 확인을 받고 하는 단계로 적어 줘.
   - 스펙에 없는 변경, 3.0/Main에 없는 기능, P07을 대신하는 것은 넣지 마.
@@ -86,7 +86,7 @@ Prompts sent to Claude Code during Iteration 3 (2026-10-24 ~ 2026-11-06), quoted
   …
   티켓 03의 라벨 초안은 네가 따로 띄운 새 서브에이전트가 써. 규칙 문서, 세계, fixture, 케이스의 질문만 읽게 하고, 초안을 쓴 모델과 날짜를 기록해.
 
-  ## 하지 않는 것
+  \## 하지 않는 것
   …
   - 실제 모델을 부르는 실행은 하지 마. baseline, 회귀 3번, P4 suite 3번은 사람이 비용을 확인한 뒤에 돌려.
   - Dev Server와 AWS Production에는 접속하지 마. 수집기 설치는 사람이 해. …"
@@ -122,7 +122,7 @@ Prompts sent to Claude Code during Iteration 3 (2026-10-24 ~ 2026-11-06), quoted
 
 - [김태현, 11-03, P15] (the `/implement-spec` for the HE branch, with no PRs; cut here) "/implement-spec .scratch/iteration-3/P15-he-preparation/spec.md 과 같은 폴더의 issues/01~07
   - … 통합 브랜치는 이미 있는 3.0/P15-he야. 새로 만들지 말고, 메인 체크아웃과 다른 브랜치는 건드리지 마.
-  - PR 없음: 티켓마다 subagent가 .claude/worktrees/he-<NN> 워크트리의 자기 브랜치에서 구현하고, 3.0/P15-he에 머지해서 커밋을 쌓아. rebase와 force push는 하지 마.
+  - PR 없음: 티켓마다 subagent가 .claude/worktrees/he-&lt;NN&gt; 워크트리의 자기 브랜치에서 구현하고, 3.0/P15-he에 머지해서 커밋을 쌓아. rebase와 force push는 하지 마.
   - 순서: APK 마감이 오늘 23:59라서 01과 02를 먼저 동시에 진행하고, … APK가 마감에 늦을 것 같으면 바로 알려 줘.
   - 내 확인: 04와 06의 'Steps that wait for the PM's word'(origin push, swpp-a bootstrap, swpp-b 키 복사, 첫 배포와 수집, he-seed 실행)는 subagent에게 맡기지 말고 메인 세션에서 하나씩 나한테 묻고 진행해. 키 값은 절대 출력하지 마. …"
 - [김태현, 11-03, P04] (stopped the shuttle collector and pulled its logs before leaving the campus network) "@"SWPP/"
