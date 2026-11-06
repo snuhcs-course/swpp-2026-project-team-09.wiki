@@ -442,25 +442,29 @@ To settle by the mid-iteration check-in.
 <details>
 <summary><b>🏁 Iteration review (2026-11-06)</b></summary>
 
-**Agenda:**
+**Agenda:** Review Iteration 3 and set the direction for Iteration 4 from the professor's feedback.
 
-**Attendees:**
+**Attendees:** 김태현, 안진영, 윤유상, 함재현
 
 #### 📌 Decisions
 
-1. **Topic:**
+1. **Iteration 4 direction:** the Assistant's work is shown on the map and in the UI, interactively and visually, instead of only in the chat. The Assistant's goals, its current work and its features stay the same.
+2. **How, not what:** Iteration 4 changes how the existing behavior is shown, rather than adding new ideas as new features.
 
 #### 🗣️ Discussion
 
-- **Topic:**
+- **Iteration 3:** the team added several Assistant features and evaluated them.
+- **Professor's feedback:** late in the iteration, the professor's feedback shifted the direction slightly. The app's core is the map and the Assistant working on it, but the Assistant now leads the user to actions through chat and cards. Put simply, the feedback asked why the app does not use the map it has.
 
 #### ❓ Open questions
 
-1. **Topic:**
+1. **Held items:** which of the held items go into Iteration 4, once their priority is ranked again against the new direction.
 
 #### 📋 Action items
 
 | Owner | Action | Due |
 |---|---|---|
+| 함재현 | Run the Iteration 4 kickoff (P1) | 11-07 |
+| All | Rank the held items again and settle the Iteration 4 tasks | — |
 
 </details>
