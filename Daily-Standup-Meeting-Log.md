@@ -886,8 +886,12 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **함재현**
 - ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+  - Attended the Iteration 3 kickoff meeting.
+  - Brainstormed Iteration 3's AI direction from user stories: researched what freshmen, seniors and exchange students struggle with, and wrote up the ideas.
+  - Developed the 밥약 idea, where the AI connects 선후배 and suggests, summarizes and passes on questions. Compared existing 밥약 services in a feature table, and looked through 2025–2026 hackathons for technical depth.
+  - Designed a numeric metric for the matching: a synthetic benchmark with a hidden compatibility formula, against which we tune what goes into the embeddings' cosine similarity. Wrote it up with references and limits.
+- 🔧 Tomorrow: Ask the TA about the matching metric.
+- 💬 Issues: None
 
 </details>
 
@@ -910,9 +914,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **함재현**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Asked the TA about the matching's scope and evaluation, and made the metric note mutual (both sides' fit).
+- 🔧 Tomorrow: None
+- 💬 Issues: None
 
 </details>
 
@@ -936,8 +940,10 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **함재현**
 - ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+  - Prepared Q&A for the midterm presentation.
+  - Reviewed 안진영's P3 spec PR (#127).
+- 🔧 Tomorrow: None
+- 💬 Issues: None
 
 </details>
 
@@ -960,9 +966,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **함재현**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Re-reviewed the new commits on #127.
+- 🔧 Tomorrow: Review the P3 PRs and read the P5 preliminary research.
+- 💬 Issues: None
 
 </details>
 
@@ -986,8 +992,11 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **함재현**
 - ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+  - Summarized the P5 preliminary research, and looked into 행샤's crawling and AI filling.
+  - Reviewed 안진영's P3 PRs (#128–#133).
+  - Built the Production iOS app from the OTA release tag to check P3.
+- 🔧 Tomorrow: Work out what P5 should cover.
+- 💬 Issues: None
 
 </details>
 
@@ -1011,8 +1020,10 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **함재현**
 - ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+  - Looked for campus-wide event sources, and listed P5's tasks and the decisions it needs.
+  - Researched Onyx-style hybrid search.
+- 🔧 Tomorrow: Settle P5's scope.
+- 💬 Issues: None
 
 </details>
 
@@ -1036,8 +1047,10 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **함재현**
 - ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+  - Set P5's scope for Iteration 3, and wrote its plan, metrics note and search improvement steps.
+  - Started grilling the P5 spec.
+- 🔧 Tomorrow: Write the P5 spec and tickets.
+- 💬 Issues: None
 
 </details>
 
@@ -1061,8 +1074,11 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **함재현**
 - ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+  - Wrote the P5 spec and 12 tickets (#134).
+  - Built evaluation sets P05-01 and 02 (#136, #140), with 김태현 as the second labeler, and P05-03 (#143).
+  - Reviewed 김태현's P4 spec (#135) and his P4 PRs.
+- 🔧 Tomorrow: Merge the evaluation sets and build the remaining P5 tickets.
+- 💬 Issues: None
 
 </details>
 
@@ -1086,8 +1102,12 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **함재현**
 - ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+  - Merged P05-01 to 03, with the C0 tags and R0 baselines.
+  - Built and merged P05-04 to 08b (#145–#158).
+  - Reviewed 김태현's P4 PRs and 안진영's P6 PRs.
+  - Started P05-09 and 10a.
+- 🔧 Tomorrow: Finish P05-09 to 12 and run R1.
+- 💬 Issues: Each evaluation run takes a long time, which slows down P5.
 
 </details>
 
@@ -1111,8 +1131,11 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **함재현**
 - ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+  - Built and merged P05-09 to 12a (#164–#185).
+  - Analyzed the failures in evaluations A to D.
+  - Reviewed 안진영's P6 PRs, and shared P5's progress with the team.
+- 🔧 Tomorrow: Plan how to restructure P5's AI to raise its scores.
+- 💬 Issues: None
 
 </details>
 
@@ -1136,8 +1159,10 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **함재현**
 - ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+  - Planned a redesign of the collection's Judgements and the chat's tools and prompt to raise the A to D scores.
+  - Reviewed 안진영's P3 fix PR (#191).
+- 🔧 Tomorrow: Prepare for the TA meeting.
+- 💬 Issues: None
 
 </details>
 
@@ -1161,8 +1186,11 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **함재현**
 - ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+  - Checked the TA meeting slides against the code and PRs (test counts, evaluation sets).
+  - Attended the TA meeting.
+  - Reviewed 안진영's P13 spec and PRs (#192, #194–#197).
+- 🔧 Tomorrow: Set the scope of the P5 AI improvements (P12) and write its spec.
+- 💬 Issues: None
 
 </details>
 
@@ -1186,8 +1214,12 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **함재현**
 - ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+  - Split the P5 improvements into work units, set P12's scope, and settled its open questions.
+  - Wrote P12's spec and six tickets (#206), and built tickets 01–05 in parallel sessions (#211–#215).
+  - Ran P12's before set.
+  - Reviewed 김태현's P4 and P11 PRs (#198–#204) and 안진영's P13 and A01 PRs (#205, #207, #209, #210).
+- 🔧 Tomorrow: Run P12's after set and compare it with the before set.
+- 💬 Issues: CI failed because the Judgement tests' event dates had passed. Moved them ahead so they no longer expire (#208).
 
 </details>
 
@@ -1211,7 +1243,10 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **함재현**
 - ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+  - Ran P12's after set, and wrote the before/after table and each ticket's reading (#216). The one wrong-place publication came from a labeling error.
+  - Updated the Iteration 3 testing documentation with P12's results.
+  - Reviewed the team's Iteration 3 requirements & specification and design documents against the guidelines, and wrote up what to fix.
+- 🔧 Tomorrow: Sort out what Iteration 4 needs and prepare for it.
+- 💬 Issues: P12's two evaluation sets cost USD 13.79, more than the USD 9 estimate.
 
 </details>
