@@ -1175,9 +1175,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Made a tap on the map remove the freshman tutorial's place pin while panning keeps it (P13, [#205](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/205)), and built A01 tickets 01 and 02, the Assistant and the Judgement on the Anthropic API ([#210](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/210), [#207](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/207)).
+- 🔧 Tomorrow: Measure A01's caching modes and run the Anthropic baseline of every eval suite.
+- 💬 Issues: A01 merges only after P07 ([#169](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/169)–[#176](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/176)).
 
 **윤유상**
 - ✅ Today:
@@ -1200,9 +1200,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Measured A01's caching modes: breakpoints cuts a chat turn's cost by 85% with no change in pass rates ([#217](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/217)). Drafted the Iteration 3 AI Collaboration Report and my part of the Prompt Log.
+- 🔧 Tomorrow: Finish A01's Anthropic baseline (A01-03) and compare it with the last OpenRouter runs.
+- 💬 Issues: A01 still waits for P07 to merge.
 
 **윤유상**
 - ✅ Today:
