@@ -872,12 +872,12 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **김태현 (PM)**
 - ✅ Today: Completed the Iteration 3 schedule and ran the kickoff meeting.
 - 🔧 Tomorrow: Brainstorm user stories and AI Assistant ideas, and prepare the midterm presentation.
-- 💬 Issues:
+- 💬 Issues: None
 
 **안진영**
 - ✅ Today: Joined the Iteration 3 kickoff and took P3 (OTA updates) and P6 (freshman package and 관정 booking).
 - 🔧 Tomorrow: Plan P3 and write its spec.
-- 💬 Issues:
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today: Drafted ideas on user scenarios and AI depth, and attended the kickoff meeting (P1).
@@ -901,12 +901,12 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **김태현 (PM)**
 - ✅ Today: Prepared the midterm presentation.
 - 🔧 Tomorrow: Give the midterm presentation.
-- 💬 Issues:
+- 💬 Issues: None
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: None
+- 🔧 Tomorrow: None
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today: Wrote the user scenarios and key features for the new direction.
@@ -926,12 +926,12 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **김태현 (PM)**
 - ✅ Today: Gave the midterm presentation and held a short team meeting.
 - 🔧 Tomorrow: Start on P4.
-- 💬 Issues:
+- 💬 Issues: None
 
 **안진영**
 - ✅ Today: Wrote the P3 spec and tickets (#127).
 - 🔧 Tomorrow: Start P3-01, taking the app's JavaScript from EAS Update.
-- 💬 Issues:
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today: Researched self-improving assistants for P7, attended the midterm presentation (P2), and built P07-01.
@@ -953,12 +953,12 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **김태현 (PM)**
 - ✅ Today: Started grilling the P4 spec: designed the travel-time table and the evaluation metrics, and added the 공강에 밥 and 공강 파티 cards to the wireframe.
 - 🔧 Tomorrow: Keep grilling the P4 spec.
-- 💬 Issues:
+- 💬 Issues: None
 
 **안진영**
 - ✅ Today: Merged the P3 spec (#127) and released the 1.0.0 APK as the native base for OTA updates.
 - 🔧 Tomorrow: Build P3-01 to 05 and test an update on a phone.
-- 💬 Issues:
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today: None
@@ -978,7 +978,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **김태현 (PM)**
 - ✅ Today: Kept grilling P4: revised the card UI and added a 파티 만들기 button.
 - 🔧 Tomorrow: Write the P4 spec.
-- 💬 Issues:
+- 💬 Issues: None
 
 **안진영**
 - ✅ Today: Merged P3-01 to 05 (#128–#133): EAS Update, publishing from a Release tag, the update-needed screen, iOS docs and the APK build in CI; checked updates and a rollback on a phone.
@@ -1006,12 +1006,12 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **김태현 (PM)**
 - ✅ Today: Drafted the P4 spec.
 - 🔧 Tomorrow: Start on P4.
-- 💬 Issues:
+- 💬 Issues: None
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: None
+- 🔧 Tomorrow: None
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today: Ran P7 live on the real server and model, and recorded the gaps it found.
@@ -1033,12 +1033,12 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **김태현 (PM)**
 - ✅ Today: Did the preliminary research for P4.
 - 🔧 Tomorrow: Finalize the P4 spec and tickets, and start building.
-- 💬 Issues:
+- 💬 Issues: None
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: None
+- 🔧 Tomorrow: None
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today: Added a clock offset for testing the server on a laptop.
@@ -1060,12 +1060,12 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **김태현 (PM)**
 - ✅ Today: Merged the P4 spec and tickets (#135), opened P4-01 to 05 (#137–#142), and reviewed 함재현's P5 spec (#134).
 - 🔧 Tomorrow: Merge the P4 PRs and review the P5 PRs.
-- 💬 Issues:
+- 💬 Issues: None
 
 **안진영**
 - ✅ Today: Grilled P6 and finalized its spec (freshman tutorial and 관정 booking).
 - 🔧 Tomorrow: Split P6 into tickets and start building them.
-- 💬 Issues:
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today: Wrote P7 ticket 06.
@@ -1088,12 +1088,12 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **김태현 (PM)**
 - ✅ Today: Merged P4-01 to 05 (#137–#142), opened and merged the P4-06 evaluation report (#159, #160), and reviewed 함재현's P5 PRs (#136–#158).
 - 🔧 Tomorrow: Review the remaining P5 PRs.
-- 💬 Issues:
+- 💬 Issues: None
 
 **안진영**
 - ✅ Today: Merged the P6 spec and tickets (#156) and opened P6-01 to 04 (#161–#165); reviewed 함재현's P5 PRs (#157, #158, #164).
 - 🔧 Tomorrow: Finish P6-05 to 10 and freeze the P6 eval set.
-- 💬 Issues:
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today: Built P7 tickets 06, 07 and 09, and attended the mid-iteration check-in (P9).
@@ -1117,7 +1117,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **김태현 (PM)**
 - ✅ Today: Reviewed 함재현's P5 PRs (#166–#168, #185).
 - 🔧 Tomorrow: Prepare the HE.
-- 💬 Issues:
+- 💬 Issues: None
 
 **안진영**
 - ✅ Today: Merged all ten P6 tickets (#161–#183), froze the P6 eval set at C0 and ran R0 and R1 (4/192 → 140/192); wrote the A1 spec (#186); reviewed 함재현's P5 and 윤유상's P7 PRs (#166–#176, #184, #185).
@@ -1145,7 +1145,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **김태현 (PM)**
 - ✅ Today: Prepared the HE, submitted the APK, and drafted the TA meeting slides.
 - 🔧 Tomorrow: Run the HE and the TA meeting.
-- 💬 Issues:
+- 💬 Issues: None
 
 **안진영**
 - ✅ Today: Deployed the P6 servers, fixed the APK build twice (Gradle Metaspace #190, apksigner format #191) and released the 1.0.1 APK; re-reviewed and approved 윤유상's P7 PRs (#169–#176).
@@ -1177,7 +1177,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **안진영**
 - ✅ Today: Diagnosed P6 R1 and grilled the P13 spec (new freshman quests, a 공부공간 map layer, seat numbers, facility booking links).
 - 🔧 Tomorrow: Finish the P13 spec and tickets.
-- 💬 Issues:
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today: Attended the HE and the professor meeting (P16, P18), reworked the app's direction from the feedback, and put P7 on hold.
@@ -1200,7 +1200,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **김태현 (PM)**
 - ✅ Today: Merged the P11 spec and tickets (#198, #199), and opened and merged P11-01 to 07 (#200–#204).
 - 🔧 Tomorrow: Update the Requirements and Specifications, Design and Testing documents, and run the Iteration 3 review meeting.
-- 💬 Issues:
+- 💬 Issues: None
 
 **안진영**
 - ✅ Today: Made a tap on the map remove the freshman tutorial's place pin while panning keeps it (P13, [#205](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/205)), and built A01 tickets 01 and 02, the Assistant and the Judgement on the Anthropic API ([#210](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/210), [#207](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/207)).
@@ -1229,7 +1229,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **김태현 (PM)**
 - ✅ Today: Updated the Requirements and Specifications and Design documents, re-measured the Testing Documentation and wrote the Iteration 3 Coverage Details page, wrote the Iteration 3 Prompt Log, and ran the Iteration 3 review meeting.
 - 🔧 Tomorrow: Run the Iteration 4 kickoff meeting.
-- 💬 Issues:
+- 💬 Issues: None
 
 **안진영**
 - ✅ Today: Measured A01's caching modes: breakpoints cuts a chat turn's cost by 85% with no change in pass rates ([#217](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/217)). Drafted the Iteration 3 AI Collaboration Report and my part of the Prompt Log.
