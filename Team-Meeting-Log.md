@@ -468,3 +468,83 @@ To settle by the mid-iteration check-in.
 | All | Rank the held items again and settle the Iteration 4 tasks | — |
 
 </details>
+
+## Iteration 4: Hardening and User Acceptance Testing (UAT) (2026-11-07 – 2026-11-20, PM: 함재현)
+
+<details>
+<summary><b>🚀 Kickoff meeting (2026-11-07)</b></summary>
+
+**Agenda:**
+
+**Attendees:**
+
+#### 📌 Decisions
+
+1. **Topic:**
+
+#### 🗣️ Discussion
+
+- **Topic:**
+
+#### ❓ Open questions
+
+1. **Topic:**
+
+#### 📋 Action items
+
+| Owner | Action | Due |
+|---|---|---|
+
+</details>
+
+<details>
+<summary><b>🔍 Mid-iteration check-in (YYYY-MM-DD)</b></summary>
+
+**Agenda:**
+
+**Attendees:**
+
+#### 📌 Decisions
+
+1. **Topic:**
+
+#### 🗣️ Discussion
+
+- **Topic:**
+
+#### ❓ Open questions
+
+1. **Topic:**
+
+#### 📋 Action items
+
+| Owner | Action | Due |
+|---|---|---|
+
+</details>
+
+<details>
+<summary><b>🏁 Iteration review (2026-11-20)</b></summary>
+
+**Agenda:**
+
+**Attendees:**
+
+#### 📌 Decisions
+
+1. **Topic:**
+
+#### 🗣️ Discussion
+
+- **Topic:**
+
+#### ❓ Open questions
+
+1. **Topic:**
+
+#### 📋 Action items
+
+| Owner | Action | Due |
+|---|---|---|
+
+</details>
