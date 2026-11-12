@@ -472,28 +472,74 @@ To settle by the mid-iteration check-in.
 ## Iteration 4: Hardening and User Acceptance Testing (UAT) (2026-11-07 – 2026-11-20, PM: 함재현)
 
 <details>
-<summary><b>🚀 Kickoff meeting (2026-11-07)</b></summary>
+<summary><b>🚀 Kickoff meeting (2026-11-09)</b></summary>
 
-**Agenda:**
+**Agenda:** Confirm the tasks Iteration 4 must cover, settle the items held from Iteration 3, and share ideas for the AI-map integrated feature.
 
-**Attendees:**
+**Attendees:** 김태현, 안진영, 윤유상, 함재현
 
 #### 📌 Decisions
 
-1. **Topic:**
+1. **Tasks Iteration 4 must cover:** developing the AI-map integrated feature, fixing the issues found in the HE, and preparing, running and reviewing the UAT. If needed, the code and documentation for measuring the software in production are prepared too.
+2. **UAT:** the team likely turns its user stories into positive, negative and boundary test cases and gives them to the testers as the acceptance criteria.
+3. **Items held from Iteration 3:** chat autocomplete, the move from OpenRouter to the Claude Console, and whether to write the AI design documentation.
+   - **Chat autocomplete:** it is ready. It goes in once the main work of Iteration 4, the AI-map integrated feature, is done, if it is still worth adding.
+   - **OpenRouter to the Claude Console:** it is ready too. The TAs can provide more OpenRouter keys, so the move happens only if the keys look like running short.
+   - **AI design documentation:** still held.
 
 #### 🗣️ Discussion
 
-- **Topic:**
+- **AI-map integrated feature:** each member shared an idea.
+- **윤유상: a planning system for everyday questions**
+  - Even for everyday lines such as "심심해" (I'm bored) or "배고파" (I'm hungry), the agent plans its answer around the user's timetable and location.
+  - The timetable and the locations on the map shape the answer, and the result is shown on the map. The team agreed on this shape.
+- **함재현**
+  1. **Asking with gestures on the map:**
+     - The other members' ideas show the results of a conversation on the map. This idea turns that around: the question itself is a gesture on the map.
+     - For example, circling an area leads to questions about what can be done there or the nearest shuttle, so the AI works on the map.
+  2. **Smart routing:**
+     - Users often move around while looking for events and Parties.
+     - From the OSM data on the campus's slopes, stairs, walking paths and forest trails, the app offers several routes, and the AI recommends one.
+- **김태현: answers drawn on the map**
+  - The agent's chat answers happen on the map, and it does not call a separate feature for each question.
+  - Instead, it picks and combines, as the situation needs, the seven tools of a "map vocabulary": reach, route, what is here, people, time fit, meeting and order.
+  - Answers are drawn only in fixed forms, such as result cards and lists, a timeline and chips for the next question.
+  - **Answering on the map before being asked:** above a certain zoom, answers to frequent questions appear on the map as cards without the user asking.
+- **안진영: choices gathered on the map**
+  - Once the agent gets the first instruction in the chat, it gathers the user's choices interactively on the map, shows the information along the way, and goes as far as the action.
+  - This would show visually how the map-based service and the AI features come together. 안진영 is thinking about a feature that draws the results of the existing chat answers graphically on the map.
 
 #### ❓ Open questions
 
-1. **Topic:**
+1. **AI-map integrated feature:** the ideas are out, but they need more elaboration. The team meets again on 11-10 for this.
 
 #### 📋 Action items
 
 | Owner | Action | Due |
 |---|---|---|
+| 함재현 | Write the Iteration 4 specs (P2) | 11-08 |
+| All | AI-map integration ideation meeting (A1) | 11-10 |
+| 함재현 | Write the UAT sheet draft (scenarios and acceptance criteria) (P3) | 11-12 |
+| 안진영 | Write the HE revision log (P4) | 11-13 |
+| 윤유상 | Design the map-integrated AI Assistant (artifacts, system prompt and input handling) (P5) | 11-13 |
+| 함재현 | Fix the HE issues and clean up the features outside the main UI (P6) | 11-14 |
+| 김태현, 안진영 | Improve the AI Assistant into the map-integrated version (P7) | 11-15 |
+| 함재현 | Run the mid-iteration check-in (P8) | 11-15 |
+| 윤유상, 김태현 | Prepare the UAT (APK, accounts and test data) (P9) | 11-15 |
+| 함재현 | User acceptance testing, session 1 (P10) | 11-16 |
+| 함재현 | User acceptance testing, session 2 (P11) | 11-18 |
+| 함재현 | TA meeting (P12) | 11-18 |
+| 함재현 | Review the UAT feedback (P13) | 11-19 |
+| 김태현, 안진영 | Fix the critical issues from the UAT (P14) | 11-19 |
+| 윤유상 | Clean up the features outside the main UI (P15) | 11-19 |
+| 함재현 | Add the AI Assistant metric (P16) | 11-19 |
+| 김태현 | Update the test document (P17) | 11-20 |
+| 함재현 | Update requirements and design (P18) | 11-20 |
+| 윤유상 | Update the AI Collaboration Report (P19) | 11-20 |
+| 함재현 | Update the schedule and review progress (P20) | 11-20 |
+| 함재현 | Run the Iteration 4 review (P21) | 11-20 |
+
+The schedule was confirmed on 11-10.
 
 </details>
 
