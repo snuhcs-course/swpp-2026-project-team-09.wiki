@@ -544,6 +544,36 @@ The schedule was confirmed on 11-10.
 </details>
 
 <details>
+<summary><b>💡 AI-map integration ideation meeting (2026-11-10)</b></summary>
+
+**Agenda:** Make the direction of the AI-map integrated feature from the kickoff concrete, and settle the Iteration 4 tasks and schedule.
+
+**Attendees:** 김태현, 안진영, 윤유상, 함재현
+
+#### 📌 Decisions
+
+1. **Smart routing dropped:** 함재현's smart routing is not built, so that the team's time and effort go to the main feature.
+2. **Two steps, design first:** the artifacts and the system design of the map-integrated Assistant are settled first, and the implementation starts after them.
+3. **New AI metric:** the Assistant's behavior changes in the new scenarios, so its metric is revised. This is added as a new task (P16).
+4. **Clean-up beyond the HE fixes:** besides the HE fixes, the team reworks parts from early development that drifted away from the main feature.
+   - **Events on the map:** a newly posted event shows on the map with an exclamation mark, which goes away once the user reads it. An event the user is interested in stays marked.
+   - **Matching:** it is taken out of the main UI.
+5. **Fewer, larger tasks:** the HE-fix and UAT-fix tasks were split by area, such as UI, AI and backend, and some tasks did not fit the schedule. They are cut down or merged.
+6. **Owners and schedule:** the tasks are assigned and the schedule is confirmed. See the action items of the kickoff meeting (2026-11-09).
+
+#### 🗣️ Discussion
+
+- **Wireframes:** 김태현, 안진영, 윤유상 and 함재현 each brought a wireframe.
+  - **What they share:** the Assistant's answer is shown on the map, using the elements already on it.
+  - **Where they overlap:** several wireframes cover the same features but answer them with different UIs.
+  - 윤유상's wireframe covers one scenario: for "배고파" (I'm hungry), the Assistant reads the user's situation, lets the user choose in the UI whether to include friends, and recommends restaurants using the friends' locations.
+- **Why design comes first:** the Assistant can do many things. Fixing the UI that each of those features returns as its result, before building, keeps the overlapping wireframes from conflicting in the implementation.
+- **Smart routing:** it is useful while moving between events and Parties, but it is far from the core of the AI-map integration.
+- **Metric:** the Iteration 3 metric measured answers in the chat. Once the Assistant answers on the map, the same cases no longer measure what it does.
+
+</details>
+
+<details>
 <summary><b>🔍 Mid-iteration check-in (YYYY-MM-DD)</b></summary>
 
 **Agenda:**
