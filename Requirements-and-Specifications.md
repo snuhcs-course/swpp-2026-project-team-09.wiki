@@ -216,7 +216,7 @@ As an **SNU student**, I want the app to update itself and to tell me when I mus
 
 ##### US-LOC-01 · Sharing is off until I turn it on
 
-As an **SNU student**, I want "친구와 위치 공유" (내 정보 › 위치 공유) off until I turn it on, so that my location is never shared without my decision.
+As an **SNU student**, I want "위치 공유" (내 정보 › 위치 공유) off until I turn it on, so that my location is never shared without my decision.
 
 1. **A new User shares nothing** (Negative)
    - **Given** a new User who has not touched the switch
@@ -408,7 +408,7 @@ Tags, the tag order of 찾기 and the reason "관심사" are sample data and not
 As a **member of a party**, I want to activate it when we are about to meet, or accept or decline another member's activation, so that the members who accept see each other on the map.
 
 1. **Activating and joining** (Positive)
-   - **Given** a party of A, B and C with no active party running, and "친구와 위치 공유" on for A and B
+   - **Given** a party of A, B and C with no active party running, and "위치 공유" on for A and B
    - **When** A taps "파티 활성화" and confirms with "활성화", and B taps "참여" on "{name}님이 파티를 활성화했어요"
    - **Then** A and B see each other's Avatars whether or not they are Friends, and A's map shows "활성 파티" with "1명 공유 중". C shares nothing; after "거절", C can still tap "참여" later.
 1. **Already in another active party** (Negative)
@@ -1042,7 +1042,7 @@ Each flow is a row of wireframes. An arrow carries the User's input that leads t
 - **Shows.** The campus map with the User's Avatar, the Friends and active-party members who can be seen, and pins of events and of the User's parties; things at one place share one pin (UI-03). Top left, "친구" with the count and the Friends in a scrolling window of three rows. Top right, "퀘스트" with the count: first the started 새내기 튜토리얼 quests ("새내기 튜토리얼 · {category} · n/N"), then classes ("다음 강의 · N분 후", "강의 · 수업 중") and parties ("공개 파티 · n명", "비공개 파티 · {name}") that have a time. At the bottom: "새내기 튜토리얼 시작하기" while it can be started (UI-13), "오늘의 발자국", "활성 파티" with "{n}명 공유 중", the 편의기능 button (UI-04), "내 위치로 이동" and "무엇이든 부탁해 보세요", which opens SNU Now AI (UI-12). The credit "© OpenStreetMap · 국토지리정보원" opens "지도 데이터 출처". The Friend panel has a search, a calendar icon for each Friend that opens UI-07 as 비공개 (read aloud as "{name}님과 파티 만들기"), and "친구 N명과 위치 공유 중" with "공유 설정" and "친구 추가".
 - **The User can** move and zoom the map and tap an Avatar or a pin (a card opens). A Friend row moves the map to them, a class row to its building, a party row opens the room and a tutorial quest row its sheet (UI-13). The red pin of a tutorial quest's "지도에서 보기" opens the card at that place, if any. Either list can be folded, and 퀘스트 expands to a screen of its own.
 - **Failure cases.** Location not yet allowed: "내 위치를 지도에 표시할까요?" with "나중에" and "계속". "캠퍼스 밖에 있어요" off campus. A Friend who cannot be seen is "위치 꺼짐". An Avatar older than 2 minutes is dimmed with "{name} · N분 전"; a position older than 10 minutes is not shown. Without Quests: "오늘 일정 없음".
-- **Differs from the wireframe.** 올리기 and "오늘의 발자국" answer "준비 중이에요", and 오늘의 발자국's faces and the Friend panel's statuses (공강, 수업 중, 이동 중) are sample data (section 5.3); in the live app every Friend who can be seen is 공강 and every other 위치 꺼짐. The 친구와 위치 공유 switch is in 내 정보.
+- **Differs from the wireframe.** 올리기 and "오늘의 발자국" answer "준비 중이에요", and 오늘의 발자국's faces and the Friend panel's statuses (공강, 수업 중, 이동 중) are sample data (section 5.3); in the live app every Friend who can be seen is 공강 and every other 위치 꺼짐. The 위치 공유 switch is in 내 정보.
 
 #### UI-03 Cards and the route
 
@@ -1169,7 +1169,8 @@ When the map opens on campus, the route to the User's next Quest of today with a
 </tr>
 </table>
 
-- **Shows.** 내 정보: a bell for 알림 with the number of waiting rows; the profile card ("컴퓨터공학부 · 22학번", "SNU 계정 인증됨", "프로필 편집"); the 새내기 튜토리얼 row (UI-13); the 시간표 card (UI-10); 위치 공유 with "친구와 위치 공유" and, on Android, "백그라운드에서도 공유"; 친구 관리, 참여 중인 파티 and 내 퀘스트; "관정도서관 로그인" with "로그인됨" or "로그인하지 않음" (UI-14); "로그아웃"; and the version line "앱 {version} · 업데이트 {tag} ({commit})".
+- **Shows.** 내 정보: a bell for 알림 with the number of waiting rows; the profile card ("컴퓨터공학부 · 22학번", "SNU 계정 인증됨", "프로필 편집"); the 새내기 튜토리얼 row (UI-13); the 시간표 card (UI-10); 위치 공유 with "위치 공유", under it "위치 공유를 허용한 친구 N명" and, while a 파티 is on and the User's own switch for it is on, "○○ 파티에서 위치 공유를 허용한 멤버 M명" (both only while the switch is on), and, on Android, "백그라운드에서도 공유"; 친구 관리, 참여 중인 파티 and 내 퀘스트; "관정도서관 로그인" with "로그인됨" or "로그인하지 않음" (UI-14); "로그아웃"; and the version line "앱 {version} · 업데이트 {tag} ({commit})".
+- **While 위치 공유 is off,** each Friend's level shows 시간표만 and the room's "내 위치 공유" shows off, all disabled under "전체 위치 공유가 꺼져 있어요 · 켜기"; their stored values come back once it is on.
 - **알림** lists what waits for the User now (US-QUEST-05); a declined activation stays until the activation ends.
 - **프로필 편집:** 이름, 학과, 학번 (the admission year), 관심사, and 도서관 예약 정보 (학번, 학적상 이름, 소속), shown to no one else (US-AUTH-04); 소속 also decides which reading rooms the User may book.
 - **Friends.** 친구 관리: "친구 검색", 친구 추가, 친구 요청 (with "요청 취소" for sent ones), every Friend with a switch "{name}님과 위치 공유", and "친구 끊기". 친구 추가: "내 친구 ID", "친구 ID로 추가" with "찾기" and "추가", and "초대 링크 보내기" (one person, 24 hours).
