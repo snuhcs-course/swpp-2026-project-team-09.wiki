@@ -1250,3 +1250,381 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: P12's two evaluation sets cost USD 13.79, more than the USD 9 estimate.
 
 </details>
+
+## Iteration 4: Hardening and User Acceptance Testing (UAT) (2026-11-07 – 2026-11-20, PM: 함재현)
+
+<details>
+<summary><b>2026-11-07 (Sat)</b></summary>
+
+**함재현 (PM)**
+- ✅ Today: None
+- 🔧 Tomorrow: None
+- 💬 Issues: None
+
+**김태현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-11-08 (Sun)</b></summary>
+
+**함재현 (PM)**
+- ✅ Today: Brainstormed ideas for integrating the AI agent with the map, such as a freshman tutorial quest whose next stop is lit up on the map with the route to it.
+- 🔧 Tomorrow: Hold the Iteration 4 kickoff meeting.
+- 💬 Issues: None
+
+**김태현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-11-09 (Mon)</b></summary>
+
+**함재현 (PM)**
+- ✅ Today:
+  - Held the Iteration 4 kickoff meeting.
+  - Set up Iteration 4's tasks in the project schedule: merged the requirements and design updates into one task, added the UAT tasks, and moved beta test preparation to Iteration 5.
+  - Created the `4.0/Main` branch from the Iteration 3 demo.
+  - Developed the AI–map idea of asking from the map: press a place, pick two points or circle an area, and suggested questions show up on the map. Researched existing services where an AI agent works on a map, and checked whether our walking data can offer several routes with their elevation.
+- 🔧 Tomorrow: Refine the AI–map feature with the team.
+- 💬 Issues: None
+
+**김태현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-11-10 (Tue)</b></summary>
+
+**함재현 (PM)**
+- ✅ Today:
+  - Held a team meeting to refine the AI–map integrated feature. We dropped my route-suggestion idea so the effort goes elsewhere.
+  - Rebalanced Iteration 4's tasks in the schedule: split P6, added UAT preparation, and checked each member's hours.
+  - Set up the Iteration 4 section of the team meeting log.
+- 🔧 Tomorrow: Prepare the UAT documents.
+- 💬 Issues: None
+
+**김태현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-11-11 (Wed)</b></summary>
+
+**함재현 (PM)**
+- ✅ Today: None
+- 🔧 Tomorrow: None
+- 💬 Issues: None
+
+**김태현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-11-12 (Thu)</b></summary>
+
+**함재현 (PM)**
+- ✅ Today:
+  - Read the UAT exercise in the Week 11-1 slides, and drafted the UAT scenarios from our requirements, design documentation and code.
+  - Wrote the 11-09 kickoff and 11-10 meeting logs on the wiki.
+  - Collected the fixes from the heuristic evaluation sheet, and added my own: in-app notifications for 파티 events such as being removed or a 파티 closing.
+- 🔧 Tomorrow: Finish the UAT scenarios and the list of heuristic evaluation fixes.
+- 💬 Issues: None
+
+**김태현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-11-13 (Fri)</b></summary>
+
+**함재현 (PM)**
+- ✅ Today:
+  - Revised the UAT scenarios: fixed cases that don't match the code, added the missing ones, and translated the sheet into English for the team's copy.
+  - Added more fixes to the heuristic evaluation list: newly crawled events marked on the map until checked, and starred favorite events.
+  - Checked which parts of the app's UI belong to matching.
+- 🔧 Tomorrow: Sort the heuristic evaluation fixes into what to do and what to hold, and write the P6 spec.
+- 💬 Issues: None
+
+**김태현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-11-14 (Sat)</b></summary>
+
+**함재현 (PM)**
+- ✅ Today:
+  - Sorted the heuristic evaluation results into fixes and holds. Held the AI Assistant items until the rework of its replies lands.
+  - Wrote the HE revision spec, eight tickets and the revision log (#232), and addressed its review comments.
+- 🔧 Tomorrow: Build the P6 tickets.
+- 💬 Issues: None
+
+**김태현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-11-15 (Sun)</b></summary>
+
+**함재현 (PM)**
+- ✅ Today:
+  - Held the mid-iteration meeting.
+  - Built P06-01, 03 and 04 in parallel sessions (#261, #260, #264), then P06-02, 05 and 06 (#279, #280, #285).
+  - Addressed review comments, and added screenshots to the PRs.
+  - Checked what the UAT needs from us before the 11-16 and 11-18 sessions.
+- 🔧 Tomorrow: Fix the remaining review comments, merge P06-01 to 06, and build 07 and 08.
+- 💬 Issues: None
+
+**김태현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-11-16 (Mon)</b></summary>
+
+**함재현 (PM)**
+- ✅ Today:
+  - Fixed the must-fix comments and merged P06-01 to 06.
+  - Built and merged P06-08 (#326), and started P06-07.
+  - Commented on #261 about the migrations the tickets overlap on.
+- 🔧 Tomorrow: Finish P06-07 and try the merged changes in the app.
+- 💬 Issues: None
+
+**김태현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-11-17 (Tue)</b></summary>
+
+**함재현 (PM)**
+- ✅ Today: Reviewed 김태현's P15 spec PR (#346).
+- 🔧 Tomorrow: Review the P15 PRs and open P06-07's PR.
+- 💬 Issues: None
+
+**김태현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-11-18 (Wed)</b></summary>
+
+**함재현 (PM)**
+- ✅ Today:
+  - Reviewed 김태현's P15-01 PR (#347).
+  - Opened P06-07's PR (#348).
+  - Checked that the merged changes reached Production, and tried building the app for iPhone with Xcode.
+  - Wrote the 11-15 mid-iteration meeting log on the wiki.
+- 🔧 Tomorrow: Address the review comments on #348.
+- 💬 Issues: The iPhone build fails on signing, since the bundle ID is registered to another member's account.
+
+**김태현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-11-19 (Thu)</b></summary>
+
+**함재현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**김태현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
+
+<details>
+<summary><b>2026-11-20 (Fri)</b></summary>
+
+**함재현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**김태현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
