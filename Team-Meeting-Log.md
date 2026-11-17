@@ -574,28 +574,43 @@ The schedule was confirmed on 11-10.
 </details>
 
 <details>
-<summary><b>🔍 Mid-iteration check-in (YYYY-MM-DD)</b></summary>
+<summary><b>🔍 Mid-iteration check-in (2026-11-15)</b></summary>
 
-**Agenda:**
+**Agenda:** Share the progress of each task, and decide which version and scenarios the UAT runs with.
 
-**Attendees:**
+**Attendees:** 김태현, 안진영, 윤유상, 함재현
 
 #### 📌 Decisions
 
-1. **Topic:**
+1. **UAT runs on the previous version:** other teams take part in both UAT sessions and give feedback, so the UAT runs on the version released before the recent merges, with the scenarios the team already prepared.
+2. **UAT on the school server, AWS Prod for the new release:** the UAT runs on the school server with the previous version, even though invite links do not work there, because the school server serves only HTTP. The AWS Production server is used to merge the open PRs and try deploying them.
+3. **New features between the two UAT sessions are fine:** the plan was to fix only the defects the UAT finds from 11-16. New features merged between session 1 and session 2 do not affect this.
 
 #### 🗣️ Discussion
 
-- **Topic:**
+- **Progress:**
+  - Most of what the design artifacts list is done.
+  - 윤유상 has nearly finished the AI-map integrated system. What is left is merging the open PRs and checking the result.
+  - 함재현 has two P06 tickets left.
+- **Releasing the recent merges:** 윤유상 clears the open PRs, releases a new version overnight, and tries it on the AWS Production server, apart from the UAT.
+- **Which version to test:** 윤유상 wanted to update the scenarios and run the UAT on the new version once everything is merged. 함재현 agreed in principle, but preparing the sheet and the data server again for a new version is a burden. The team planned to decide on the morning of 11-16, and in the end chose the previous version because other teams take part.
+- **Remaining work:** reviewing the UAT feedback (P13), fixing the critical issues from the UAT (P14), cleaning up the features outside the main UI (P15), adding the AI Assistant metric (P16), and the documentation.
 
 #### ❓ Open questions
 
-1. **Topic:**
+1. **TA feedback on the UAT sheet:** how to prepare session 1 depends on the TA's reply. The team continues on Slack once it arrives.
 
 #### 📋 Action items
 
 | Owner | Action | Due |
 |---|---|---|
+| 윤유상 | Merge the open PRs of the AI-map integrated system, release a new version and try it on the AWS Production server | 11-16 |
+| 함재현 | Finish the two remaining P06 tickets | — |
+| All | Settle the UAT preparation on Slack once the TA replies on the UAT sheet | 11-16 |
+| 함재현 | Review the UAT feedback (P13) | 11-19 |
+| 김태현, 안진영 | Fix the critical issues from the UAT (P14) | 11-19 |
+| 윤유상 | Clean up the features outside the main UI (P15) | 11-19 |
+| 함재현 | Add the AI Assistant metric (P16) | 11-19 |
 
 </details>
 
