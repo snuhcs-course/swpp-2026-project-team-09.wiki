@@ -1262,8 +1262,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **김태현**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: None
+- 🔧 Tomorrow: Brainstorm ideas for integrating the AI Assistant with the map.
 - 💬 Issues:
 
 **안진영**
@@ -1287,8 +1287,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **김태현**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Brainstormed ideas for integrating the AI Assistant with the map.
+- 🔧 Tomorrow: Attend the Iteration 4 kickoff meeting.
 - 💬 Issues:
 
 **안진영**
@@ -1316,8 +1316,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **김태현**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Attended the Iteration 4 kickoff meeting and summed up the direction of a map-based Assistant.
+- 🔧 Tomorrow: Attend the AI–map integration ideation meeting.
 - 💬 Issues:
 
 **안진영**
@@ -1344,8 +1344,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **김태현**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Attended the AI–map integration ideation meeting, and added and revised wireframe screens where the Assistant interacts with the map.
+- 🔧 Tomorrow: None
 - 💬 Issues:
 
 **안진영**
@@ -1369,8 +1369,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **김태현**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: None
+- 🔧 Tomorrow: Write the UAT plan.
 - 💬 Issues:
 
 **안진영**
@@ -1396,8 +1396,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **김태현**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Started writing the UAT plan from the Acceptance Testing lecture and the UAT sheet.
+- 🔧 Tomorrow: None
 - 💬 Issues:
 
 **안진영**
@@ -1424,8 +1424,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **김태현**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: None
+- 🔧 Tomorrow: Start on the AI–map integration.
 - 💬 Issues:
 
 **안진영**
@@ -1451,8 +1451,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **김태현**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Set up Firebase and FCM, built and merged push notifications P04-01 to 04 (#227–#230), and reviewed the AI–map integration's implementation.
+- 🔧 Tomorrow: Attend the mid-iteration check-in, prepare the UAT, and keep reviewing the AI–map integration.
 - 💬 Issues:
 
 **안진영**
@@ -1480,8 +1480,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **김태현**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Attended the mid-iteration check-in, prepared the UAT (scenarios, guide PDF and the choice of server), and reviewed the AI–map integration's implementation.
+- 🔧 Tomorrow: Run the UAT.
 - 💬 Issues:
 
 **안진영**
@@ -1508,8 +1508,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **김태현**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Prepared the UAT environment again on the swpp-a server, and ran the UAT.
+- 🔧 Tomorrow: Fix the issues found in the UAT.
 - 💬 Issues:
 
 **안진영**
@@ -1533,8 +1533,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **김태현**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Merged the app clean-up (P15) spec (#346), drew before and after wireframes for each item, and wrote the tickets.
+- 🔧 Tomorrow: Build the P15 tickets.
 - 💬 Issues:
 
 **안진영**
@@ -1562,8 +1562,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: The iPhone build fails on signing, since the bundle ID is registered to another member's account.
 
 **김태현**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Built and merged P15-01 to 08 (#347, #349–#352, #355–#357), including the new app icon, splash and wordmark, and released the app to AWS (snunow/app/26.11.18-2).
+- 🔧 Tomorrow: Fix the issues found in the UAT, and update the test document.
 - 💬 Issues:
 
 **안진영**
