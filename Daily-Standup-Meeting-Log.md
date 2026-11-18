@@ -1272,9 +1272,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: None
+- 🔧 Tomorrow: None
+- 💬 Issues: None
 
 </details>
 
@@ -1297,9 +1297,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: None
+- 🔧 Tomorrow: Attend the Iteration 4 kickoff meeting.
+- 💬 Issues: None
 
 </details>
 
@@ -1326,9 +1326,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Attended the Iteration 4 kickoff meeting and proposed a planning system for everyday questions.
+- 🔧 Tomorrow: Work out the AI–map storylines and attend the ideation meeting.
+- 💬 Issues: None
 
 </details>
 
@@ -1354,9 +1354,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Worked out the AI–map storylines from the 11-04 professor meeting, made the 배고파 wireframe, and attended the AI–map ideation meeting.
+- 🔧 Tomorrow: Go over the wireframe changes from the meeting.
+- 💬 Issues: None
 
 </details>
 
@@ -1379,9 +1379,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Went over the wireframe changes from the meeting.
+- 🔧 Tomorrow: Work out the study seat storyline.
+- 💬 Issues: None
 
 </details>
 
@@ -1406,9 +1406,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Worked out the study seat storyline at Kwanjeong Library.
+- 🔧 Tomorrow: Work out the event storyline.
+- 💬 Issues: None
 
 </details>
 
@@ -1434,9 +1434,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Reviewed the UAT sheet before its submission, and worked out the event storyline and the answers only a map can give.
+- 🔧 Tomorrow: Finish the agentic map design and start building it.
+- 💬 Issues: None
 
 </details>
 
@@ -1461,9 +1461,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: A2 replaces the A01 pull requests ([#207](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/207), [#210](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/210), [#217](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/217)), which are closed.
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Wrote the agentic map design and split it into four packages. Built its first steps: a meal's Plan computed on the server and changed from words, the answer drawn on the map, a Plan turned into a Quest with invitations, and kept Notifications in 알림. Reviewed the teammates' push, HE revision, and admin settings work.
+- 🔧 Tomorrow: Build the rest of the four packages.
+- 💬 Issues: None
 
 </details>
 
@@ -1490,9 +1490,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Built most of the agentic map: corrections on the map (chips, Friends, time band, words), invitations answered on the map, answers about places, walks, shuttles, menus, Friends, and Classes, 만나고 싶다 and 여기면 어때?, Notifications of watched interests, and each Friend's sharing level. Made CI run only what a change reaches. Attended the mid-iteration check-in. Reviewed the teammates' admin settings and HE revision work.
+- 🔧 Tomorrow: Finish the agentic map, make a Release, and try it on the AWS Production server.
+- 💬 Issues: CI runs take too long.
 
 </details>
 
@@ -1518,9 +1518,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: The P5 run on OpenRouter was cut off when my laptop slept, so that one comparison is against the last OpenRouter record.
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Built the Private Zone drawn on the map, 이 근처 over the visible map area, the nearest plan when conditions cannot be met, the time band dragged to plan again, and Quests taken alone, and made the answer frame the only chat screen. Released the new map (snunow/all/26.11.16-1). Reviewed the teammates' admin settings and HE revision work again.
+- 🔧 Tomorrow: Fix what the phone check finds and release again.
+- 💬 Issues: None
 
 </details>
 
@@ -1543,9 +1543,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Kept Quests taken alone apart from the parties, and polished the app: the shuttle notice as a toast, the Private Zone kept while the map moves, the chat history, follow-up questions under a reply, and the camera kept when an answer opens. Released snunow/all/26.11.17-1 and 26.11.17-2.
+- 🔧 Tomorrow: Release the app's new bundle.
+- 💬 Issues: None
 
 </details>
 
@@ -1572,9 +1572,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: The timetable reading is measured on copies of screenshots only, not yet on a phone.
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Released the app's new bundle (snunow/app/26.11.18-1, 26.11.18-2). Reviewed the first-run tour.
+- 🔧 Tomorrow: Finish the app: use it myself and fix what I find.
+- 💬 Issues: None
 
 </details>
 
