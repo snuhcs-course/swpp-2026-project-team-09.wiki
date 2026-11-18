@@ -1461,7 +1461,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: A2 replaces the A01 pull requests ([#207](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/207), [#210](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/210), [#217](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/217)), which are closed.
 
 **윤유상**
-- ✅ Today: Wrote the agentic map design and split it into four packages. Built its first steps: a meal's Plan computed on the server and changed from words, the answer drawn on the map, a Plan turned into a Quest with invitations, and kept Notifications in 알림. Reviewed the teammates' push, HE revision, and admin settings work.
+- ✅ Today: Wrote the agentic map design and split it into four packages. Built its first steps: a meal's Plan computed on the server and changed from words, the answer drawn on the map, a Plan turned into a Quest with invitations, and kept Notifications in 알림. Reviewed the teammates' push and HE revision work, and planned the admin settings work with 안진영.
 - 🔧 Tomorrow: Build the rest of the four packages.
 - 💬 Issues: None
 
@@ -1544,7 +1544,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **윤유상**
 - ✅ Today: Kept Quests taken alone apart from the parties, and polished the app: the shuttle notice as a toast, the Private Zone kept while the map moves, the chat history, follow-up questions under a reply, and the camera kept when an answer opens. Released snunow/all/26.11.17-1 and 26.11.17-2.
-- 🔧 Tomorrow: Release the app's new bundle.
+- 🔧 Tomorrow: Review the teammates' app clean-up.
 - 💬 Issues: None
 
 </details>
@@ -1572,7 +1572,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: The timetable reading is measured on copies of screenshots only, not yet on a phone.
 
 **윤유상**
-- ✅ Today: Released the app's new bundle (snunow/app/26.11.18-1, 26.11.18-2). Reviewed the first-run tour.
+- ✅ Today: Reviewed the first-run tour, and checked that the teammates' app clean-up fits the agentic map.
 - 🔧 Tomorrow: Finish the app: use it myself and fix what I find.
 - 💬 Issues: None
 
