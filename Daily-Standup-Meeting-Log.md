@@ -1391,7 +1391,6 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 **함재현 (PM)**
 - ✅ Today:
   - Read the UAT exercise in the Week 11-1 slides, and drafted the UAT scenarios from our requirements, design documentation and code.
-  - Wrote the 11-09 kickoff and 11-10 meeting logs on the wiki.
   - Collected the fixes from the heuristic evaluation sheet, and added my own: in-app notifications for 파티 events such as being removed or a 파티 closing.
 - 🔧 Tomorrow: Finish the UAT scenarios and the list of heuristic evaluation fixes.
 - 💬 Issues: None
@@ -1418,7 +1417,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **함재현 (PM)**
 - ✅ Today:
-  - Revised the UAT scenarios: fixed cases that don't match the code, added the missing ones, and translated the sheet into English for the team's copy.
+  - Revised the UAT scenarios: fixed cases that don't match the code, added the missing ones.
   - Added more fixes to the heuristic evaluation list: newly crawled events marked on the map until checked, and starred favorite events.
   - Checked which parts of the app's UI belong to matching.
 - 🔧 Tomorrow: Sort the heuristic evaluation fixes into what to do and what to hold, and write the P6 spec.
@@ -1558,7 +1557,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
   - Reviewed 김태현's P15-01 PR (#347).
   - Opened P06-07's PR (#348).
   - Checked that the merged changes reached Production, and tried building the app for iPhone with Xcode.
-  - Wrote the 11-15 mid-iteration meeting log on the wiki.
+  - Prepare presentation for TA meeting.
 - 🔧 Tomorrow: Address the review comments on #348.
 - 💬 Issues: The iPhone build fails on signing, since the bundle ID is registered to another member's account.
 
