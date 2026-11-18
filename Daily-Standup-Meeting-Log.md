@@ -1267,9 +1267,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: None
+- 🔧 Tomorrow: None
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -1292,9 +1292,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Read the notes of the 11-04 meeting with the professor on joining the AI agent with the map, and listed what the Assistant's tools can do today.
+- 🔧 Tomorrow: Attend the Iteration 4 kickoff meeting.
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -1321,9 +1321,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Attended the Iteration 4 kickoff meeting.
+- 🔧 Tomorrow: Attend the meeting on the AI–map feature.
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -1349,9 +1349,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Attended the team meeting that refined the AI–map integrated feature.
+- 🔧 Tomorrow: None
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -1374,9 +1374,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: None
+- 🔧 Tomorrow: None
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -1402,9 +1402,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: None
+- 🔧 Tomorrow: None
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -1430,9 +1430,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: None
+- 🔧 Tomorrow: None
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -1457,9 +1457,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Went over Iteration 3's A01 results (Anthropic API against OpenRouter) and planned A2 with 윤유상: the AI's key and provider switched from the admin site.
+- 🔧 Tomorrow: Write the A2 spec and tickets, and start building them.
+- 💬 Issues: A2 replaces the A01 pull requests ([#207](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/207), [#210](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/210), [#217](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/217)), which are closed.
 
 **윤유상**
 - ✅ Today:
@@ -1486,9 +1486,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Attended the mid-iteration meeting. Wrote the A2 spec and tickets ([#248](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/248)) and revised them after 윤유상's review. Built A02-01 to 04 ([#273](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/273), [#274](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/274), [#272](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/272), [#298](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/298)): global settings kept in the database and copied into each pod, the AI's keys by name through the Release, and the admin site's Settings page.
+- 🔧 Tomorrow: Run A2's baseline on both providers and write its docs (A02-05).
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -1514,9 +1514,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Ran the A2 baseline on the Anthropic path and wrote ADR 0013 and the docs ([#300](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/300)); a chat turn costs 77–86% less there, with scores within noise. Released the main server so that it takes the AI's keys from the Parameter Store.
+- 🔧 Tomorrow: Review the P15 spec and pick my clean-up items.
+- 💬 Issues: The P5 run on OpenRouter was cut off when my laptop slept, so that one comparison is against the last OpenRouter record.
 
 **윤유상**
 - ✅ Today:
@@ -1539,9 +1539,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Reviewed the P15 clean-up spec ([#346](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/346)). Found that the time written in the chat's system prompt stops its cache from being shared across minutes and Users, and listed my P15 items.
+- 🔧 Tomorrow: Write and build P15-51 (the system prompt) and P15-52 (reading a timetable image).
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -1568,9 +1568,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Built P15-51 ([#354](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/354)): the system prompt is cached across Users, 82% cheaper over ten requests a minute apart, and knows campus short names. Built P15-52 ([#353](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/353)): a timetable image is read by Claude Haiku on the blocks the phone finds, 345 of 345 class times right on nine screenshots. Reviewed 김태현's P15 pull requests ([#347](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/347), [#349](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/349)–[#352](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/352), [#355](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/355)–[#357](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/357)).
+- 🔧 Tomorrow: Merge [#353](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/353) and [#354](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/354), check the timetable reading on a phone, and start the next P15 items (shorter texts, the 파티 and 행사 tabs).
+- 💬 Issues: The timetable reading is measured on copies of screenshots only, not yet on a phone.
 
 **윤유상**
 - ✅ Today:
