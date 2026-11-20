@@ -928,7 +928,7 @@ The UAT ran once, on 2026-11-16, in class. Three of the five stories passed: UAT
 
 #### Setting
 
-- **Testers:** 최해성 and 남호진, SNU students outside the team, each played User A on a Galaxy S22. 함재현 ran the session, and 김태현 played the Administrator and prepared each story's data. Team members played B and C.
+- **Testers:** two SNU students outside the team, Tester 1 and Tester 2, each played User A on a Galaxy S22. 함재현 ran the session, and 김태현 played the Administrator and prepared each story's data. Team members played B and C.
 - **Build and server:** Release 26.11.04-1 (app 1.0.1), the newest Release when the session ran, as 4.1 plans. Unlike 4.1, it ran on swpp-a, the course server of the heuristic evaluation (6.1), over plain HTTP instead of Production. The branch 3.0/P15-he at c412dbc9 holds the Release with three UAT accounts and a script that prepares each story's data.
 - **Accounts:** unlike 4.1, the three UAT accounts are picked from a list on the sign-in screen, as in the heuristic evaluation, instead of SNU Google accounts.
 - **Steps:** the sheet splits the five procedures into 83 steps per tester and adds a few checks beyond the criteria, such as an offline Friend (UAT-3 step 20). Each verdict below comes from the steps that check its criteria.
@@ -950,16 +950,16 @@ Both testers ran every story.
 
 | Tester | Steps planned | Run | Accepted | Rejected | Not tested | Accepted of run | Mean satisfaction (1–5) |
 |---|---|---|---|---|---|---|---|
-| 최해성 | 83 | 79 | 75 | 4 | 4 | 94.9 % | 4.93 |
-| 남호진 | 83 | 78 | 74 | 4 | 5 | 94.9 % | 4.85 |
+| Tester 1 | 83 | 79 | 75 | 4 | 4 | 94.9 % | 4.93 |
+| Tester 2 | 83 | 78 | 74 | 4 | 5 | 94.9 % | 4.85 |
 | Total | 166 | 157 | 149 | 8 | 9 | 94.9 % | – |
 
 Both testers rejected the same four steps. Satisfaction is the mean over the steps each tester rated. With two testers, these figures find problems; they do not estimate how many users would succeed.
 
 #### Failures
 
-- **F1.** The Invite Link did not open the app (UAT-3 steps 7–9), for both testers. Severity: step 7 Severe from both; steps 8 and 9, which need the screen step 7 opens, Minor (최해성) and Significant (남호진). Tapped in the email, the link opened in the browser, and the accept screen never appeared. Cause: on swpp-a the link is an http:// address, while the app's App Link covers only https addresses (mobile/app.config.ts), so Android did not hand it to the app, and in that build the address had no page that opens the app. Production serves https and the file that verifies the App Link.
-- **F2.** A Friend was named for a breakfast question (UAT-5 step 11), for both testers. Neither gave a severity, both rated the step 5, and 남호진 commented that showing the names would be fine. Asked "내일 아침에 누구 돼?" (Who's free for breakfast tomorrow?), the Assistant named Friends instead of saying that only lunch and dinner are covered. Likely cause, not confirmed from logs: the limit is only an instruction in the Assistant's prompt. Its tools take only lunch or dinner, but nothing stops the model from answering for another time, and the same prompt defines 아침 as 07:00–11:00 for party searches. The free-time evaluation has a breakfast case for a meal with a named Friend (meals-breakfast, 3.3), but none for this question.
+- **F1.** The Invite Link did not open the app (UAT-3 steps 7–9), for both testers. Severity: step 7 Severe from both; steps 8 and 9, which need the screen step 7 opens, Minor (Tester 1) and Significant (Tester 2). Tapped in the email, the link opened in the browser, and the accept screen never appeared. Cause: on swpp-a the link is an http:// address, while the app's App Link covers only https addresses (mobile/app.config.ts), so Android did not hand it to the app, and in that build the address had no page that opens the app. Production serves https and the file that verifies the App Link.
+- **F2.** A Friend was named for a breakfast question (UAT-5 step 11), for both testers. Neither gave a severity, both rated the step 5, and Tester 2 commented that showing the names would be fine. Asked "내일 아침에 누구 돼?" (Who's free for breakfast tomorrow?), the Assistant named Friends instead of saying that only lunch and dinner are covered. Likely cause, not confirmed from logs: the limit is only an instruction in the Assistant's prompt. Its tools take only lunch or dinner, but nothing stops the model from answering for another time, and the same prompt defines 아침 as 07:00–11:00 for party searches. The free-time evaluation has a breakfast case for a meal with a named Friend (meals-breakfast, 3.3), but none for this question.
 
 #### Steps not tested
 
@@ -968,7 +968,7 @@ Both testers rejected the same four steps. Satisfaction is the mean over the ste
 | UAT-1 step 12: an event whose end has passed is no longer offered | Both | Not enough time in the session. |
 | UAT-3 step 14: A's position follows A over about 50 m | Both | The session was in a classroom. |
 | UAT-3 steps 18–19: sharing stops outside the Campus Boundary and resumes inside | Both | Leaving the campus was not possible in class. |
-| UAT-3 step 20: an offline Friend is dimmed after 2 minutes and removed after 10 | 남호진 | Not enough time in the session. |
+| UAT-3 step 20: an offline Friend is dimmed after 2 minutes and removed after 10 | Tester 2 | Not enough time in the session. |
 
 #### Follow-up actions
 
@@ -976,14 +976,14 @@ Both testers rejected the same four steps. Satisfaction is the mean over the ste
 |---|---|
 | F1 | Add a page at the link's address that opens the app (snunow://invite/\<token>), so that a link works where App Links cannot, and run UAT-3 steps 6–9 again in cycle 2. Built since: PR #366 (merged 2026-11-18, in dc4336b4) answers the link's address with a page whose button opens snunow://invite/\<token>, and keeps the link's token when it starts a stopped app; the Release snunow/all/26.11.20-1 took it to Production on 2026-11-20. The re-run of UAT-3 steps 6–9 is still to do. |
 | Steps not tested | UAT cycle 2: team members run them again, outside class, on the Production APK. Planned, not run yet. |
-| F2 | Decide whether breakfast is refused or answered (남호진's comment favours answering), fix it, and add this question to the free-time evaluation as a new case. |
-| Long, text-heavy answers with information not asked for (남호진, overall and UAT-5 step 10; 최해성, UAT-4 step 11 and UAT-5 step 2) | Shorter answers, nothing unasked, more cards: H5 in 6.4, deferred to the Assistant's rework. For UAT-4 step 11, check whether the badminton information came from an earlier conversation. |
-| Missing details asked in words (최해성, UAT-4 step 16) | Offer the missing fields, such as the number of people, as choices. |
-| Making a party asks too much (최해성, UAT-2 step 1) | Defaults, and the required fields first. |
-| A full party looks joinable until it is opened (남호진, UAT-2 step 6) | Mark full parties on the Board and turn off 참여하기. |
-| Adding a Friend by ID is clumsy; a link or a QR code is better (최해성, UAT-3 step 1) | The Invite Link, once F1 is fixed; a QR code is considered. |
-| Classes entered by hand (최해성, UAT-5 step 1) | None: the app already imports a timetable from a screenshot; the procedure had classes entered by hand to fix the setup. |
-| "시간 고려 아쉬움" (the time handling was a pity; 최해성, UAT-4 step 20) | Ask 최해성 what was meant. |
+| F2 | Decide whether breakfast is refused or answered (Tester 2's comment favours answering), fix it, and add this question to the free-time evaluation as a new case. |
+| Long, text-heavy answers with information not asked for (Tester 2, overall and UAT-5 step 10; Tester 1, UAT-4 step 11 and UAT-5 step 2) | Shorter answers, nothing unasked, more cards: H5 in 6.4, deferred to the Assistant's rework. For UAT-4 step 11, check whether the badminton information came from an earlier conversation. |
+| Missing details asked in words (Tester 1, UAT-4 step 16) | Offer the missing fields, such as the number of people, as choices. |
+| Making a party asks too much (Tester 1, UAT-2 step 1) | Defaults, and the required fields first. |
+| A full party looks joinable until it is opened (Tester 2, UAT-2 step 6) | Mark full parties on the Board and turn off 참여하기. |
+| Adding a Friend by ID is clumsy; a link or a QR code is better (Tester 1, UAT-3 step 1) | The Invite Link, once F1 is fixed; a QR code is considered. |
+| Classes entered by hand (Tester 1, UAT-5 step 1) | None: the app already imports a timetable from a screenshot; the procedure had classes entered by hand to fix the setup. |
+| "시간 고려 아쉬움" (the time handling was a pity; Tester 1, UAT-4 step 20) | Ask Tester 1 what was meant. |
 
 ## 5. Alpha & Beta Testing
 
