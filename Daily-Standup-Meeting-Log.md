@@ -1559,7 +1559,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
   - Got the app running on my iPhone with Xcode, after registering the new bundle ID for Kakao Map and Google sign-in.
   - Collected the HE revision log from the P6 tickets, and wrote the usability improvements into the testing documentation.
   - Went through the testers' comments from UAT cycle 1.
-  - Prepared the TA meeting slides and script: schedule, live demo, feature testing, UAT, alpha testing plan, requirements and design, and discussion.
+  - Prepared the TA meeting slides and script.
   - Wrote the 11-15 mid-iteration meeting log on the wiki.
 - 🔧 Tomorrow: Try the app on my iPhone and note what needs fixing.
 - 💬 Issues: None
