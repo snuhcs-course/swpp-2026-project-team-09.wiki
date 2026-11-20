@@ -1575,7 +1575,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: The timetable reading is measured on copies of screenshots only, not yet on a phone.
 
 **윤유상**
-- ✅ Today: Reviewed the first-run tour, and checked that the teammates' app clean-up fits the agentic map.
+- ✅ Today: Reviewed the first-run tour and the teammates' app clean-up. Made the merge queue run the basic checks and the main branch every job, steadied the tests of the settings copy, and let the answer card be raised to the pill by its handle.
 - 🔧 Tomorrow: Finish the app: use it myself and fix what I find.
 - 💬 Issues: None
 
@@ -1602,9 +1602,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Removed the party chat, a mock only the sender saw, and made a party's members get told when a step changes, a member arrives, or a member is late. Fixed what using the app showed: a building's card takes the shuttle when it is faster, the events search says what it searches, and the name and department always come from the SNU account. Reviewed the teammates' tutorial and map fixes.
+- 🔧 Tomorrow: Add my prompts to the AI Collaboration Report and release the app.
+- 💬 Issues: None
 
 </details>
 
@@ -1630,8 +1630,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Added my prompts to the Iteration 4 Prompt Log and gathered the material for the AI Collaboration Report. Fixed two tests that the latest merges broke, and released snunow/all/26.11.20-1, which takes the match server out of Production. Reviewed the AI evaluations' rerun, the match server's removal, and the demo README.
+- 🔧 Tomorrow: Attend the Iteration 5 kickoff meeting.
+- 💬 Issues: None
 
 </details>
