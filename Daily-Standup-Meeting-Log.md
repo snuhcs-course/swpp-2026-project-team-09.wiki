@@ -1570,9 +1570,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today: Built P15-51 ([#354](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/354)): the system prompt is cached across Users, 82% cheaper over ten requests a minute apart, and knows campus short names. Built P15-52 ([#353](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/353)): a timetable image is read by Claude Haiku on the blocks the phone finds, 345 of 345 class times right on nine screenshots. Reviewed 김태현's P15 pull requests ([#347](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/347), [#349](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/349)–[#352](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/352), [#355](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/355)–[#357](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/357)).
-- 🔧 Tomorrow: Merge [#353](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/353) and [#354](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/354), check the timetable reading on a phone, and start the next P15 items (shorter texts, the 파티 and 행사 tabs).
-- 💬 Issues: The timetable reading is measured on copies of screenshots only, not yet on a phone.
+- ✅ Today: Merged P15-51 ([#354](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/354), the cached system prompt and campus short names) and P15-52 ([#353](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/353), a timetable image read by Claude Haiku). Built and merged P15-54 ([#358](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/358), the 행사 tab as rows), P15-55 ([#367](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/367), a tap on the map clears the route), P15-56 ([#362](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/362), walking routes along the paths), P15-57 ([#360](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/360), the 관정 seat card with a time bar and a seat picture) and P15-58 ([#368](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/368), a 관정 card keeps one time). Reviewed 김태현's P15 PRs.
+- 🔧 Tomorrow: Merge P15-53 (the 새내기 튜토리얼 with guides on the map) and check the merged items on a phone.
+- 💬 Issues: One test run used all the memory and stopped my development machine; tests now run one file at a time under a memory cap.
 
 **윤유상**
 - ✅ Today: Reviewed the first-run tour and the teammates' app clean-up. Made the merge queue run the basic checks and the main branch every job, steadied the tests of the settings copy, and let the answer card be raised to the pill by its handle.
@@ -1597,9 +1597,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Merged P15-53 ([#359](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/359), the 새내기 튜토리얼 as a list with guides on the map) and P15-63 ([#375](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/375), one globe icon and a test of a tap on the map during a guide).
+- 🔧 Tomorrow: Write the Iteration 4 documents and the demo README.
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today: Removed the party chat, a mock only the sender saw, and made a party's members get told when a step changes, a member arrives, or a member is late. Fixed what using the app showed: a building's card takes the shuttle when it is faster, the events search says what it searches, and the name and department always come from the SNU account. Reviewed the teammates' tutorial and map fixes.
@@ -1625,9 +1625,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Wrote the Iteration 4 AI Collaboration Report and my Prompt Log, drafted the Iteration 4 changes to the Design Documentation and the Requirements and Specifications, redrew six design figures, wrote the demo README ([#379](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/379)), cut `iteration-4-demo`, and filled my rows of the schedule.
+- 🔧 Tomorrow: Retake the app's screenshots on the emulator and check the P15 items on a phone.
+- 💬 Issues: The P15 items merged in the last three days are not yet checked on a phone.
 
 **윤유상**
 - ✅ Today: Added my prompts to the Iteration 4 Prompt Log and gathered the material for the AI Collaboration Report. Fixed two tests that the latest merges broke, and released snunow/all/26.11.20-1, which takes the match server out of Production. Reviewed the AI evaluations' rerun, the match server's removal, and the demo README.
