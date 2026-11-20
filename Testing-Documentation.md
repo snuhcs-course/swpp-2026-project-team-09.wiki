@@ -4,7 +4,7 @@
 
 **Version:** 4.0 (Iteration 4) · **Last updated:** 2026-11-20
 
-This page is the team's testing strategy and its results. It is kept separate from the [Design Documentation](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Design-Documentation). Each testing activity has a **Plan** (what is tested, how, by whom, and to what standard) and **Results** (what was measured, against the plan). Plans are commitments: a submitted goal is never rewritten. A revised or added goal sits next to the original, and its reason is given in that iteration's Results.
+Plans are commitments: a submitted goal is never rewritten. A revised or added goal sits next to the original, and its reason is given in that iteration's Results.
 
 | Section | First required | Status |
 |---|---|---|
@@ -19,7 +19,7 @@ This page is the team's testing strategy and its results. It is kept separate fr
 
 ### Who
 
-SNU Now is a client–server system: one mobile app, an admin site and four servers ([Design Documentation](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Design-Documentation), section 2). One of them, match-server, serves only AI matching, which is frozen since Iteration 2 and, since Iteration 4, no longer offered in the app: it keeps running in every deployment and its tests still run in CI, but it gets no new work. It keeps its owner and targets while it is kept frozen. Each component has an owner who keeps its tests healthy and reviews test changes in it.
+SNU Now is a client–server system: one mobile app, an admin site and four servers ([Design Documentation](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Design-Documentation), section 2). One of them, match-server, serves only AI matching, which is frozen since Iteration 2 and, since Iteration 4, no longer offered in the app: it keeps running in every deployment and its tests still run in CI, but it gets no new work. It keeps its owner and targets while it is kept frozen. PR #377, merged on 2026-11-20 after the measured commit of 2.2, takes match-server and AI matching out of the code, CI and Production; this section describes the system as it was at dc4336b4. Each component has an owner who keeps its tests healthy and reviews test changes in it.
 
 | Component | What its tests cover | Owner |
 |---|---|---|
@@ -46,16 +46,16 @@ SNU Now is a client–server system: one mobile app, an admin site and four serv
 
 | When | What runs | Where |
 |---|---|---|
-| Every push to a working branch, so every PR | for each component its changes reach (`.github/ci/changes.sh`): `pnpm lint`, `pnpm format:check`, `pnpm typecheck` and the unit tests only; `app-fingerprint` (the app's native fingerprint against the latest native Release); `deploy-scripts` and `release-script` (shellcheck and bats); `terraform` (fmt, validate); `manifests`. A job its changes do not reach reports its check without doing the work | GitHub Actions, [`.github/workflows/ci.yml`](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/4.0/Main/.github/workflows/ci.yml) |
+| Every push to a working branch, so every PR | for each component its changes reach (`.github/ci/changes.sh`): `pnpm lint`, `pnpm format:check`, `pnpm typecheck` and the unit tests only; `app-fingerprint` (the app's native fingerprint against the latest native Release); `deploy-scripts` and `release-script` (shellcheck and bats); `terraform` (fmt, validate); `manifests`. A job its changes do not reach reports its check without doing the work | GitHub Actions, [`.github/workflows/ci.yml`](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/dc4336b491979781ae5f19b86240fd43c1f67a1a/.github/workflows/ci.yml) |
 | In the merge queue, before each merge to the main line | the same basic checks; the squash merge once every required check (all of the first row except `app-fingerprint`) passes and the PR has an approving review | GitHub ruleset and merge queue (see below) |
 | Every push to the main line, `main` or `development`, and every tag | every job with every test: `pnpm test` in each component (mobile's split across four runners, `mobile-tests`) and flow-tests' end-to-end tests | GitHub Actions |
 | Before a deploy | the Dev Server deploys the `development` branch only after the CI jobs of main-server, match-server, socket-server, worker-server and flow-tests pass on its latest commit; a Production Release waits for every CI job of its commit, read from the full runs, not the merge queue's | `infra/deploy`, `.github/workflows/release.yml` |
 | End of each iteration | the full measurement: each component's coverage (`pnpm test:cov`), flow-tests' `pnpm test` and `pnpm test:admin-ui`, and mobile's device runs (`pnpm build:mock-apk`, then `pnpm test:device` on the Android emulator); recorded in 2.2 | by hand, with the commands under "Reproducible commands" in 2.1 |
 | Manually, from Iteration 3 | the AI evaluations (`pnpm eval`, `pnpm eval:holdout`, `pnpm eval:collection`, `pnpm eval:timetable`; the commands are in 3.2), which call the real model and cost credit | `main-server/eval/` |
 
-The admin-site browser run (`pnpm test:admin-ui`) and the device runs need a browser or an Android emulator and are not part of CI. They run at the end of each iteration, with the coverage measurement.
+The admin-site browser run (`pnpm test:admin-ui`) and the device runs need a browser or an Android emulator and are not part of CI.
 
-**Tests that must pass before a merge:** all CI jobs in the first row above except `app-fingerprint`, which runs on every push but is not a required check. A ruleset on the iterations' main lines (`*.*/Main`, so `4.0/Main`) enforces this with an approving review and, since Iteration 4, a merge queue. The integration and end-to-end tests run on the main line's push after the merge (2.2, Tests that failed on the main line). A job that fails for a reason outside the code (for example a runner timing out while downloading pnpm) is re-run, and the PR is merged only once it is green.
+**Tests that must pass before a merge:** all CI jobs in the first row above except `app-fingerprint`, which runs on every push but is not a required check. A ruleset on the iterations' main lines (`1.0/Main` to `5.0/Main`, so `4.0/Main`) enforces this with an approving review and, since Iteration 4, a merge queue. The integration and end-to-end tests run on the main line's push after the merge (2.2, Tests that failed on the main line). A job that fails for a reason outside the code (for example a runner timing out while downloading pnpm) is re-run, and the PR is merged only once it is green.
 
 ## 2. Unit & Integration Testing
 
@@ -63,7 +63,7 @@ The admin-site browser run (`pnpm test:admin-ui`) and the device runs need a bro
 
 #### Test levels
 
-The levels follow the team's architecture decision record [ADR 0007](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/dc4336b491979781ae5f19b86240fd43c1f67a1a/docs/adr/0007-test-levels-by-what-a-test-starts.md), "A test's level follows what it starts, and its file name says the level". A test's level is in its file name: `.unit.test.ts(x)`, `.integration.test.ts(x)` or `.e2e.test.ts`. A Maestro flow's level is its folder, `mobile/maestro/integration/` or `mobile/maestro/e2e/` (at dc4336b4 every flow is in integration/). Anyone adding a test can file it at the right level by checking what it starts.
+The levels follow the team's architecture decision record [ADR 0007](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/dc4336b491979781ae5f19b86240fd43c1f67a1a/docs/adr/0007-test-levels-by-what-a-test-starts.md), "A test's level follows what it starts, and its file name says the level". A test's level is in its file name: `.unit.test.ts(x)`, `.integration.test.ts(x)` or `.e2e.test.ts`. A Maestro flow's level is its folder, `mobile/maestro/integration/` or `mobile/maestro/e2e/` (at dc4336b4 every flow is in integration/).
 
 | Level | Meaning in this project (ADR 0007) | Where (at commit dc4336b4) |
 |---|---|---|
@@ -94,7 +94,7 @@ The servers and admin use V8 coverage; mobile uses Istanbul. The two tools find 
 
 #### Coverage goals
 
-Targets are set per component, by how much of it is logic. Every goal is judged on the whole suite, `pnpm test:cov` in the component's folder, which runs the unit and integration tests together. Every coverage goal below was set before the Iteration 2 run, last in commit [`e72cc650`](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/e72cc6505216810fecd42b4de629ee84f2cafaeb) on 2026-10-23, and none has changed since. Iteration 4 adds one journey, A3, to the journeys' goal, before its first measured run. A goal that changes keeps the original next to it, with the reason in that iteration's Results.
+Targets are set per component, by how much of it is logic. Every goal is judged on the whole suite, `pnpm test:cov` in the component's folder, which runs the unit and integration tests together. Every coverage goal below was set before the Iteration 2 run, last in commit [`e72cc650`](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/e72cc6505216810fecd42b4de629ee84f2cafaeb) on 2026-10-23, and none has changed since. Iteration 4 adds one journey, A3, to the journeys' goal. A goal that changes keeps the original next to it, with the reason in that iteration's Results.
 
 **Goals by component.**
 
@@ -128,15 +128,12 @@ Of the clients, only admin has a branch target for the whole component: its rule
 
 - **Counted:** every `.ts` and `.tsx` source file under `src/` of each component, including files no test loads, which then count as 0 %.
 - **Excluded:** generated code (the Prisma client, `src/generated/`), type declarations (`*.d.ts`), tests and test support, configuration files, and third-party code in `node_modules`.
-- **Counted although low on purpose** (kept in, so the numbers are honest): process entry points (`main.ts`, seed and demo scripts), the in-app mock API, and wrappers around native modules that only run on a phone. The entry points and the mock API are also reported as file sets of their own, with no target (see Coverage goals).
+- **Counted although low on purpose**: process entry points (`main.ts`, seed and demo scripts), the in-app mock API, and wrappers around native modules that only run on a phone. The entry points and the mock API are also reported as file sets of their own, with no target (see Coverage goals).
 - **File sets:** after each coverage run, `scripts/coverage-by-file-set.ts` reads the package's `coverage/coverage-summary.json` and prints the figures of each file set above. A set's figure sums covered and total over its files, then takes the percentage; it is not an average of the files' percentages. Per-folder figures are in the coverage report screenshots in 2.2 (Supporting evidence); per-file figures are on [Testing Documentation – Iteration 4 Coverage Details](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-4-Coverage-Details).
 - **Timed checks under coverage:** the timetable OCR's timed checks skip themselves when coverage instruments the code, because instrumentation slows the code they time. They run in CI's `pnpm test`, which has no coverage.
 - **Isolation:** databases and Redis are fresh containers per test run (Testcontainers), and each test file creates its own data. Outside services are stubs or saved pages. The clock is fixed where times matter. The AI model is a scripted stand-in, so no test calls the model's provider (the Anthropic API or OpenRouter), which the AI Assistant, the Judgements of collected posts, the same-event choice and the timetable reading use outside tests, and no test sends a push through Expo.
-- **Isolation of the device runs:** the device runs install the mock APK. The app answers from its own mock data and reaches no server.
 
 #### Test strength beyond coverage
-
-Coverage shows which code the tests run, not whether they would notice it going wrong. Two rules address this.
 
 - **Break checks.** A test that guards a rule is checked by removing the rule in a working copy: the test must fail on its own assertion. This is mutation testing by hand, on the rules where a fault would go unnoticed, such as token checks and matching rounds. A break no test catches gets a new test, unless it changes no behaviour. Each check is recorded in its ticket.
 - **Waiting on state.** A test that waits for the system polls for the state it needs within a bound; it never sleeps for a guessed time. A test that passes and fails on the same code is fixed, not re-run until green.
@@ -184,11 +181,11 @@ for p in admin flow-tests main-server match-server mobile socket-server worker-s
 cp mobile/.env.example mobile/.env && sed -i '' "s|^KAKAO_NATIVE_APP_KEY=.*|KAKAO_NATIVE_APP_KEY=$KAKAO_NATIVE_APP_KEY|" mobile/.env
 ```
 
-Coverage, in the order of the Iteration 4 run, each followed by its file-set table:
+Coverage, in the order of the Iteration 4 run, each followed by its file-set table (the coverage run exits 1 in main-server and mobile at dc4336b4, on the failing tests of 2.2):
 
 ```
 for p in main-server match-server socket-server worker-server admin mobile; do
-  (cd "$p" && pnpm test:cov && node ../scripts/coverage-by-file-set.ts coverage/coverage-summary.json)
+  (cd "$p" && pnpm test:cov; node ../scripts/coverage-by-file-set.ts coverage/coverage-summary.json)
 done
 ```
 
@@ -208,7 +205,7 @@ adb emu kill
 Infra, beside the coverage measurement:
 
 ```
-bats --recursive infra/deploy .github/release  # exits 1 on macOS: 12 of release.bats's 31 tests need bash 4.4 or later and GNU date; CI on Ubuntu passes all 114
+bats --recursive infra/deploy .github/release .github/ci  # exits 1 on macOS: 12 of release.bats's 31 tests need bash 4.4 or later and GNU date; CI on Ubuntu passes all 114
 infra/production/k8s/test/targets.sh
 ```
 
@@ -223,11 +220,11 @@ infra/production/k8s/test/targets.sh
 - **Date:** 2026-11-20, 17:50–20:27 KST
 - **Commit:** [`dc4336b4`](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/dc4336b491979781ae5f19b86240fd43c1f67a1a) on `4.0/Main`, the squash merge of [PR #374](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/374) (merged 2026-11-19 17:08 KST, before the run), the newest commit of `4.0/Main` when the run started.
 - **Machine:** MacBook Air, Apple M2, macOS 27.2.1; Node 24.14.0, pnpm 12.6.0
-- **Commands:** those in 2.1, Reproducible commands, each run once, except mobile's `pnpm test:cov`. Its first run, made while the AI evaluations (section 3) ran beside it on a machine short of memory, failed 7 test files on timeouts and was stopped; it was run again alone, with `--maxWorkers=4`, which changes no figure, and that run is the one reported.
+- **Commands:** those in 2.1, Reproducible commands, each run once, except mobile's `pnpm test:cov`. Its first run, made while the AI evaluations (section 3) ran beside it, failed 7 test files on timeouts and was stopped; it was run again alone, with `--maxWorkers=4`, which changes no figure, and that run is the one reported.
 - **CI at the same commit:** the main line's full run, [44485169564](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/44485169564), failed two jobs, main-server and one of the app's test shards, on the two tests that fail in this run too (Short of target and known failures); every other job passed. The merge queue's run of the same tree, [44484905201](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/44484905201), which runs only the basic checks (section 1), passed.
-- **After the run:** three pull requests were merged into `4.0/Main` by 20:30 KST, none in these figures. [#376](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/376) adds only the AI evaluations' result files (section 3). [#378](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/378) fixes the two failing tests below, room-keyboard and quest-drop. [#377](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/377) takes match-server and AI matching out of the code and CI, so match-server's figures here are its last.
+- **Since the measured commit:** three pull requests were merged into `4.0/Main` by 20:30 KST, none in these figures. [#376](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/376) adds only the AI evaluations' result files (section 3). [#378](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/378) fixes the two failing tests below, room-keyboard and quest-drop. [#377](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/377) takes match-server and AI matching out of the code and CI, so match-server's figures here are its last.
 
-**Outcome:** every coverage target is met on the whole suite, and flow-tests and the end-to-end journeys, A3 among them, pass. One goal is not met: the device runs, whose three flows stop at a first-run step that a change of the app removed; run once more without that step, all three pass, M2 on a cold start among them, so the Invite Link defect of Iterations 2 and 3 is fixed. Two tests fail since changes merged just before the measured commit, and two mobile files did not run because their Jest worker crashed for lack of memory; both passed alone. Infra's bats tests pass 114 of 114 in CI at the same commit and 102 of 114 on the Mac. Coverage per file and per test file: [Testing Documentation – Iteration 4 Coverage Details](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-4-Coverage-Details). The Iteration 3 run's figures, at eb1f88bc on 2026-11-06, are on [Testing Documentation – Iteration 3 Coverage Details](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-3-Coverage-Details).
+**Outcome:** every coverage target is met on the whole suite, and flow-tests and the end-to-end journeys, A3 among them, pass. One goal is not met: the device runs, whose three flows stop at a first-run step that a change of the app removed; run once more without that step, all three pass, M2 on a cold start among them. Two tests fail, left behind by the measured commit and a change merged shortly before it, and two mobile files, study-layer and main-controls, did not run because their Jest workers crashed (SIGSEGV); both passed alone. Infra's bats tests pass 114 of 114 in CI at the same commit and 102 of 114 on the Mac. Coverage per file and per test file: [Testing Documentation – Iteration 4 Coverage Details](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-4-Coverage-Details). The Iteration 3 run, at eb1f88bc on 2026-11-06, met every coverage target and missed one goal, device run M2 on a cold start; its figures are on [Testing Documentation – Iteration 3 Coverage Details](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-3-Coverage-Details).
 
 Actual is the whole suite (`pnpm test:cov`: unit and integration tests together), and every target is judged on it. Unit-only figures, which have no target, are on the Coverage Details page. The last column names the subsection of Supporting evidence that holds each tool's own report. Every row is from the run above: 2026-11-20, commit dc4336b4.
 
@@ -240,22 +237,13 @@ Actual is the whole suite (`pnpm test:cov`: unit and integration tests together)
 | admin | Vitest 4.1.11, Testing Library, coverage-v8 | lines 70 %, branches 70 % | 77.16 / 76.20 / 83.54 / 76.15 % ✅ | 198 (21) | 198 / 0 / 0 | `pnpm test:cov` in `admin/`; Evidence: admin |
 | mobile, logic (`src/api`, `src/features`) | Jest 29.7.0, jest-expo, Testing Library, Istanbul (`coverageProvider: 'babel'`) | lines 80 % | 94.25 / 87.40 / 94.30 / 94.40 % ✅ | in mobile overall | in mobile overall | `pnpm test:cov` in `mobile/`; Evidence: mobile (Jest), coverage report; a file-set sum, as noted below the table |
 | mobile, UI (`src/screens`, `src/design-system`) | Jest 29.7.0, jest-expo, Testing Library, Istanbul (`coverageProvider: 'babel'`) | lines 60 % | 95.67 / 89.32 / 94.85 / 95.85 % ✅ | in mobile overall | in mobile overall | `pnpm test:cov` in `mobile/`; Evidence: mobile (Jest), coverage report; a file-set sum, as noted below the table |
-| mobile overall | Jest 29.7.0, jest-expo, Testing Library, Istanbul (`coverageProvider: 'babel'`) | lines 70 % | 94.80 / 88.46 / 94.52 / 95.03 % ✅ | 4806 (446) | 4800 / 1 / 4 (+1 todo); 2 files not run (worker crashed), passed alone | `pnpm test:cov` in `mobile/`; Evidence: mobile (Jest) |
+| mobile overall | Jest 29.7.0, jest-expo, Testing Library, Istanbul (`coverageProvider: 'babel'`) | lines 70 % | 94.80 / 88.46 / 94.52 / 95.03 % ✅ | 4806 (446) | 4800 / 1 / 4 (+1 todo); 2 files not run (workers crashed), passed alone | `pnpm test:cov` in `mobile/`; Evidence: mobile (Jest) |
 | mobile, device runs (M1, M2) | Maestro 2.11.0, Android emulator 37.1.11.0 (API 36) | every flow passes | — ❌ | 3 flows (3 files) | 0 / 3 / 0 (without the 학과 step: 3 / 0 / 0) | `pnpm test:device` in `mobile/`; Evidence: mobile: device runs |
 | flow-tests | Vitest 4.1.11, Docker Compose; Playwright 1.64.1 (Chromium 156.0.8078.4) for `test:admin-ui` | every flow passes | — ✅ | `pnpm test`: 12 (7), harness self-test 2 (1) apart; `pnpm test:admin-ui`: 2 (1) | 12 / 0 / 0; self-test 2 / 0 / 0; admin-ui 2 / 0 / 0 | `pnpm test` and `pnpm test:admin-ui` in `flow-tests/`; Evidence: flow-tests, flow-tests: admin UI |
 
 mobile's logic and UI figures, and the file-set goals in the next subsection, are file-set sums (2.1, Scope and exclusions). Infra is not in the table: its bats tests and manifest checks are CI jobs in the merge gate (section 1) with no coverage goal, and Known environment failure below gives their result.
 
 **Skipped tests.** Only in mobile: 4 skipped and 1 todo, all in `mobile/__tests__/timetable-ocr-screenshots.unit.test.ts`, the same as in Iteration 3. The 4 are the file's timed OCR checks, which skip themselves when coverage instruments the code (`'__coverage__' in globalThis ? it.skip : it`) and run in CI's `pnpm test`. The todo is the `dark-1` screenshot case, which waits for its ML Kit output and ground truth. No other test in any package is skipped.
-
-**Failures.** Four, of which one misses a goal; every other test passed.
-
-- **Device runs (mobile).** All 3 device flows failed, at a first-run step that a change of the app removed.
-- `release.bats` **on macOS (infra).** 12 of the 114 bats tests fail on the Mac because macOS's bash and date lack features the tests use. This is an environment problem, not a goal missed: CI on Ubuntu passes all 114 at the same commit.
-- **quest-drop (main-server) and room-keyboard (mobile).** 1 of 5102 and 1 of 4806 tests fail, since changes merged just before the measured commit.
-- **Two mobile files not run.** A Jest worker crashed (SIGSEGV) on `study-layer` and `main-controls` while the machine was short of memory; run alone right after, both passed, 29 tests.
-
-The reason and the action for each are in Short of target and known failures.
 
 #### File-set goals
 
@@ -287,9 +275,9 @@ Results of the file-set goals in 2.1, on the whole suite. The journeys and devic
 
 **Result.** Each fails one test, the same way in CI's full run at dc4336b4 ([44485169564](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/44485169564)). `test/quest-drop.integration.test.ts`: `expected [ 'quests-changed', …(6) ] to have a length of 5 but got 7`. `__tests__/room-keyboard.integration.test.tsx`: `Unable to find an element with accessibility label: 파티 채팅`. No coverage goal depends on them.
 
-**Reason:** changes merged just before the measured commit left the tests behind. [PR #373](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/373) (98950791) took the 파티 채팅 input out of the room, and [PR #374](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/374) (dc4336b4) sends `quests-changed` when a step changes, two more than quest-drop expects. The merge queue runs only the basic checks (section 1), so both first failed on the main line.
+**Reason:** the measured commit and a change merged shortly before it left the tests behind. [PR #373](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/373) (98950791) took the 파티 채팅 input out of the room, and [PR #374](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/374) (dc4336b4) sends `quests-changed` when a step changes, two more than quest-drop expects. The merge queue runs only the basic checks (section 1), so both first failed on the main line.
 
-**Action.** [PR #378](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/378), merged after the run, brings both tests in line with the app; they are not in these figures.
+**Action.** [PR #378](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/378), merged after the measured commit, brings both tests in line with the app; they are not in these figures.
 
 ##### Known environment failure: `release.bats` on macOS (infra)
 
@@ -301,7 +289,7 @@ Results of the file-set goals in 2.1, on the whole suite. The journeys and devic
 
 #### Test counts
 
-By level, as defined in 2.1 Test levels (by file suffix), from the whole-suite reports. Each cell: tests (files). Tooling tests, which test the project's own test tools rather than the product, are counted apart.
+By level, as defined in 2.1 Test levels (by file suffix), from the whole-suite reports. Each cell: tests (files).
 
 | Package | Unit | Integration | End-to-end | Total |
 |---|---|---|---|---|
@@ -318,11 +306,11 @@ By level, as defined in 2.1 Test levels (by file suffix), from the whole-suite r
 | **Tooling total (Jest and Vitest)** | 372 (27) | **235 (15)** | — | 607 (42) |
 | mobile device runs (`pnpm test:device`), apart from Jest | — | 3 flows (3 files) | — | 3 flows |
 
-All Jest and Vitest tests, product and tooling: 10499 in 928 files, plus the 3 device flows. mobile's count includes its 4 skipped and 1 todo tests, and leaves out the tests of the two files whose worker crashed (29 tests, which passed when run alone).
+All Jest and Vitest tests, product and tooling: 10499 in 928 files, plus the 3 device flows. mobile's count includes its 4 skipped and 1 todo tests, and leaves out the tests of the two files whose workers crashed (29 tests, which passed when run alone).
 
 #### End-to-end journeys and device runs
 
-Five end-to-end journeys and two device runs check user stories from outside: A1, A2 and A3 drive the running servers as the app would; W1 and W2 drive the admin site in a browser; M1 and M2 run the app on an Android emulator against its own mock data. Story IDs refer to [Requirements and Specifications](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Requirements-and-Specifications).
+Story IDs refer to [Requirements and Specifications](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Requirements-and-Specifications).
 
 | Journey | What it checks | Story, scenario | Level | Command (folder) | Result | Time |
 |---|---|---|---|---|---|---|
@@ -335,11 +323,11 @@ Five end-to-end journeys and two device runs check user stories from outside: A1
 | M2, warm start | An Invite Link opened while the app runs shows the accept screen | US-FRIEND-01, 2 | integration (device run) | `pnpm test:device` (`mobile/`) | ❌ failed (passed without the 학과 step) | 52.24 s |
 | M2, cold start | An Invite Link that starts the stopped app shows the accept screen | US-FRIEND-01, 2 | integration (device run) | `pnpm test:device` (`mobile/`) | ❌ failed (passed without the 학과 step) | 51.08 s |
 
-Times are the JUnit reports' times for each test. The device runs are not among mobile's Jest counts; the device suite took 154.02 s by its report. Device run M2 is two flows and fails when one does. flow-tests' other end-to-end tests (campus services, an event's Party, Friends from an Invite Link, and the Dev Server's deploy check, `deploy-stack.e2e.test.ts`) also passed; they are not among the journeys.
+A3 was added in Iteration 4 with PR #241, the flow for steps 4 to 7 of the agentic map's first path, a feature new in this iteration. Times are the JUnit reports' times for each test. The device runs are not among mobile's Jest counts; the device suite took 154.02 s by its report. flow-tests' other end-to-end tests (campus services, an event's Party, Friends from an Invite Link, and the Dev Server's deploy check, `deploy-stack.e2e.test.ts`) also passed; they are not among the journeys.
 
 #### Test strength checks
 
-**Break checks.** Iteration 4's tickets record 7: the work on tests that failed only sometimes put each cause back on purpose (another server's signal inside a test's window, a delayed signal, a delayed claim, a wait past the minute) and checked that the main line's test failed with it and the fixed test passed. Bug fixes came with tests that fail before the fix, as section 1 asks.
+**Break checks.** Iteration 4's tickets record 7: the work on tests that failed only sometimes put each cause back on purpose (another server's signal inside a test's window, a delayed signal, a delayed claim, a wait past the minute) and checked that the main line's test failed with it and the fixed test passed.
 
 **Tests that failed on the main line.** Four of the main line's full runs in Iteration 4, and one tag run, failed in a test. Each failure, and what came of it:
 
@@ -347,19 +335,19 @@ Times are the JUnit reports' times for each test. The device runs are not among 
 |---|---|---|---|
 | [43622893115](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/43622893115) (`4.0/Main`) | `test/publication-step.integration.test.ts` | only sometimes: the step's `global-events-changed` could fall into the next check's window (left open in Iteration 3) | [#310](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/310) |
 | [43859639284](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/43859639284) (tag) | `test/better-plan.integration.test.ts` | only sometimes: another file's `plan-changed` fell into the shared signal window | [#333](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/333) |
-| [44421802827](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/44421802827), [44455799732](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/44455799732), [44485169564](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/44485169564) (`4.0/Main`) | `__tests__/room-keyboard.integration.test.tsx` (mobile) | every time since [#373](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/373) | [#378](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/378), after the run |
-| [44485169564](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/44485169564) (`4.0/Main`) | `test/quest-drop.integration.test.ts` | every time since [#374](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/374) | [#378](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/378), after the run |
+| [44421802827](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/44421802827), [44455799732](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/44455799732), [44485169564](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/44485169564) (`4.0/Main`) | `__tests__/room-keyboard.integration.test.tsx` (mobile) | every time since [#373](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/373) | [#378](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/378), after the measured commit |
+| [44485169564](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/44485169564) (`4.0/Main`) | `test/quest-drop.integration.test.ts` | every time since [#374](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/374) | [#378](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/378), after the measured commit |
 
 The two tests Iteration 3 left unfixed, `publication-step` and `judgement-sessions`, were fixed in Iteration 4 ([#310](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/310), [#312](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/312), [#318](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/318)) and passed in this run and in CI's full run at dc4336b4.
 
 #### Breakdown worth noting
 
-- **main-server, by module** (`src/<module>/`): 8 of 31 modules are at 100 % statements, and every one is at 90.59 % or more (the lowest is push, new in Iteration 4). Three modules are below the 80 % branch target, although the server as a whole meets it: lobby 50.00 %, push 72.22 %, demo 74.47 %. The modules new in Iteration 4 are at: plans (the agentic map's plans and invitations) 97.09 % statements and 91.23 % branches, notifications 97.56 / 86.42 %, global-settings 98.39 / 92.31 %, interests 92.86 / 82.14 %, timetable-reading 96.85 / 84.46 %, push 90.59 / 72.22 %. The root folder (`src/`'s own 7 files: `app.module.ts`, `build-walking-table.ts`, `demo-seed.ts`, `demo-walk.ts`, `load-seed.ts`, `main.ts`, `seed.ts`) is at 2.38 % statements: these are the entry, seed and command-line scripts, which no test starts; `build-walking-table.ts` is not in the file set of entry points as worded in 2.1, so that set leaves it out.
-- **mobile, by folder** (the files directly in each folder, leaving out the reported-only `src/app`, `src/api/mock` and `src/catalogue`): the lowest statements are `src/`'s own 5 files 75.32 %, `screens` 83.01 %, `storage` 83.43 %, `features/study` 88.14 % and `position` 90.15 %. `src/api` as a whole is at 87.63 %; the in-app mock (77.70 %) pulls it down. The timetable OCR parser (`src/features/timetable-ocr`, 17 files) is at 96.30 %, and `src/push` (6 files, push notifications), new in Iteration 4, at 98.12 %; it is in no file set of 2.1 and counts in mobile overall.
+- **main-server, by module** (`src/<module>/`): 8 of 31 modules are at 100 % statements, and every one is at 90.58 % or more (the lowest is push, new in Iteration 4). Three modules are below the 80 % branch target, although the server as a whole meets it: lobby 50.00 %, push 72.22 %, demo 74.46 %. The modules new in Iteration 4 are at: plans (the agentic map's plans and invitations) 97.09 % statements and 91.22 % branches, notifications 97.56 / 86.41 %, global-settings 98.38 / 92.30 %, interests 92.85 / 82.14 %, timetable-reading 96.85 / 84.46 %, push 90.58 / 72.22 %. The root folder (`src/`'s own 7 files: `app.module.ts`, `build-walking-table.ts`, `demo-seed.ts`, `demo-walk.ts`, `load-seed.ts`, `main.ts`, `seed.ts`) is at 2.38 % statements: these are the entry, seed and command-line scripts, which no test starts; `build-walking-table.ts` is not in the file set of entry points as worded in 2.1, so that set leaves it out.
+- **mobile, by folder** (the files directly in each folder, leaving out the reported-only `src/app`, `src/api/mock` and `src/catalogue`): the lowest statements are `src/`'s own 5 files 75.32 %, `screens` 83.01 %, `storage` 83.42 %, `features/study` 88.13 % and `position` 90.15 %. `src/api` as a whole is at 87.62 %; the in-app mock (77.70 %) pulls it down. The timetable OCR parser (`src/features/timetable-ocr`, 17 files) is at 96.29 %, and `src/push` (6 files, push notifications), new in Iteration 4, at 98.12 %; it is in no file set of 2.1 and counts in mobile overall.
 
 #### Supporting evidence
 
-The reports below are from the run at [dc4336b4](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/dc4336b491979781ae5f19b86240fd43c1f67a1a): for each package, the test runner's summary of `pnpm test:cov`, as text, a screenshot of the HTML coverage report it wrote (the All files page with covered/total for the package and each of its folders; the footer gives the time it was generated, in UTC). Each package's file-set figures are in the summary table (mobile's logic and UI) and in File-set goals above. The device, end-to-end and admin-UI runs are screenshots of their console output, and CI's infra run a rendering of its job logs. The unit-only runs, the full JUnit and TAP reports, the manifest checks' output and the failing tests' output are on [Testing Documentation – Iteration 4 Coverage Details](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-4-Coverage-Details), with coverage per file. CI at the same commit: run [44485169564](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/44485169564).
+The reports below are from the run at [dc4336b4](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/dc4336b491979781ae5f19b86240fd43c1f67a1a): for each package, the test runner's summary of `pnpm test:cov`, as text, and a screenshot of the HTML coverage report it wrote (the All files page with covered/total for the package and each of its folders; the footer gives the time it was generated, in UTC). Each package's file-set figures are in the summary table (mobile's logic and UI) and in File-set goals above. The device, end-to-end and admin-UI runs are screenshots of their console output, and CI's infra run a rendering of its job logs. The unit-only runs, the full JUnit and TAP reports, the manifest checks' output and the failing tests' output are on [Testing Documentation – Iteration 4 Coverage Details](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-4-Coverage-Details), with coverage per file.
 
 ##### main-server
 
@@ -450,7 +438,7 @@ Ran all test suites in 2 projects.
 
 `pnpm test:device` in `mobile/`: Maestro 2.11.0 runs the device flows on the Android emulator (API 36, `arm64-v8a`) against the mock APK, which answers from the app's own mock data.
 
-A screenshot of the whole console output: pnpm's line naming the script it runs, `mobile/scripts/test-device.sh`, then the APK's install, then Maestro's line for each flow, its count of failed flows and its notice about Maestro Cloud:
+The whole console output:
 
 <img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-4/testing/results-device.png" alt="Console output of pnpm test:device" width="100%">
 
@@ -485,7 +473,7 @@ On the Mac, `bats --recursive infra/deploy .github/release .github/ci` printed 1
 What came of Iteration 3's next steps:
 
 - **Fix the cold-start Invite Link defect, then run the device runs again.** Done: [#366](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/366) fixed it. The device runs no longer fit the first-run screens ([#372](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/372)); without the 학과 step all three flows pass, M2 on a cold start among them.
-- **Raise branch coverage in the main-server modules below 80 %.** In part: library is now at 85.33 %; lobby (50.00 %) and demo (74.47 %) are unchanged, and push, new in Iteration 4, is at 72.22 %.
+- **Raise branch coverage in the main-server modules below 80 %.** In part: library is now at 85.32 %; lobby (50.00 %) and demo (74.46 %) are unchanged, and push, new in Iteration 4, is at 72.22 %.
 - **Add a coverage job to CI; fix the two tests that failed on unchanged code.** The two tests were fixed. No coverage job was added: these figures still come from the measurement by hand.
 
 For Iteration 5:
@@ -511,7 +499,7 @@ Six evaluations score these, each frozen in a commit before its first official r
 | Free time | Assistant: free time between Classes, for meals and parties | 김태현 | [main-server/eval/p4/](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/dc4336b491979781ae5f19b86240fd43c1f67a1a/main-server/eval/p4) | 40, run 3 times each | d0cb28d5 (no tag), 2026-11-01 | dc4336b4, 2026-11-20 | 2 of 5 thresholds met; missed: overall (70.0 % against 80 %), parties (62.2 % against 70 %), the benchmark rule (8 cases newly fail) |
 | Join or recruit, and finding | Assistant: join a party if one exists, else recruit; find every event and party that fits | 함재현 | [main-server/eval/p5/](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/dc4336b491979781ae5f19b86240fd43c1f67a1a/main-server/eval/p5) | 100, and 80 at scale, run 3 times each | 28c0ce1f (eval-freeze-iter3-chat) and cdf3c014 (eval-freeze-iter3-chat-large), 2026-11-01 | dc4336b4, 2026-11-20 | 21 of 26 pass thresholds met; missed: J3b (its only threshold), J9, J10, G1 (5 against 2), E9 at scale. Targets also missed: J2, J6, E2 in the small world, E7 |
 | Collected posts | Collection: the Judgement; the same-event choice | 함재현 | [main-server/eval/collection/](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/dc4336b491979781ae5f19b86240fd43c1f67a1a/main-server/eval/collection) | 60 posts; 96 pairs | e53fe85b (eval-freeze-iter3-collection), 2026-11-01 | dc4336b4, 2026-11-20 | 8 of 14 pass thresholds met; missed: C4 schema (59/60), C4 start recall, C6, D2, D3, D6. Targets also missed: C1 |
-| Kwanjeong Library and the tutorial | Assistant: booking at Kwanjeong Library; the freshman tutorial | 안진영 | [main-server/eval/p6/](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/dc4336b491979781ae5f19b86240fd43c1f67a1a/main-server/eval/p6) | 64, run 3 times each | 31d8820f (eval-freeze-iter3-p6), 2026-11-02 | dc4336b4, 2026-11-20 | 4 of 10 thresholds met; missed: M2 (equipment), M3, M5 (an upper bound, below its threshold), overall, per category, the benchmark rule (2 cases newly fail) |
+| Kwanjeong Library and the tutorial | Assistant: booking at Kwanjeong Library; the freshman tutorial | 안진영 | [main-server/eval/p6/](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/dc4336b491979781ae5f19b86240fd43c1f67a1a/main-server/eval/p6) | 64, run 3 times each | 31d8820f (eval-freeze-iter3-p6), 2026-11-02 | dc4336b4, 2026-11-20 | 4 of 10 thresholds met; missed: M2 (equipment), M3, M5 (an upper bound, below its threshold), overall, per category, the benchmark rule (1 case newly fails) |
 | Regression benchmark | Assistant: regression guard over what it already did | 안진영 | [main-server/eval/cases/](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/dc4336b491979781ae5f19b86240fd43c1f67a1a/main-server/eval/cases) | 62 | be109031, 2026-10-22 | dc4336b4, 2026-11-20 | read by each evaluation's own rule (3.7); G1 = 5, above its floor of 2 |
 | Timetable reading | The timetable reading: class times, names and rooms read from a screenshot | 안진영 | [`main-server/eval/timetable-reading/`](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/dc4336b491979781ae5f19b86240fd43c1f67a1a/main-server/eval/timetable-reading) | 9 screenshots (115 class times), read 3 times each; 6 synthetic timetables as a check | 93725ebd, 2026-11-18, with its first results (3.8) | dc4336b4, 2026-11-20 | the bar met: 345 of 345 class times all right, 0 invented, 189 of 189 classes grouped right |
 
@@ -521,11 +509,11 @@ Six evaluations score these, each frozen in a commit before its first official r
 
 - Each set is committed with its answers, its world (the fixed data the Assistant sees) and its thresholds, in one commit, before the first official run. The exceptions are the regression rules of the free-time and Kwanjeong Library evaluations, committed earlier in their specs (3.3, 3.7), and the timetable reading, whose bar reached the repository with its first results (3.8). A value chosen after seeing a result counts as undeclared. The regression benchmark's own set is older (3.7).
 - A frozen case or threshold is never edited. A changed value is added beside the original as a new entry, with the YAML fields `revises:` (the original's id) and `reason:`, and a corrected case gets a new id.
-- The improvement rounds at the end of Iteration 3 chose their changes from failures on these same sets, so their gains are on cases the team had read. The free-time holdout (3.3) is there to check this: it is never used to choose a change. No change in Iteration 4 was chosen from these sets.
+- The improvement rounds at the end of Iteration 3 chose their changes from failures on these same sets, so their gains are on cases the team had read. The free-time holdout (3.3) is there to check this: it is never used to choose a change.
 
-**Thresholds and verdicts.** The join-or-recruit and collected-posts evaluations give each metric a floor and a target. The floor is the pass threshold: if a metric misses it, no improvement is claimed for it. The target is the goal. A metric with only a target has the target as its pass threshold. The other evaluations have one threshold per metric. In the tables:
+**Thresholds and verdicts.** The join-or-recruit and collected-posts evaluations give each metric a floor and a target. The floor is the pass threshold: if a metric misses it, no improvement is claimed for it. A metric with only a target has the target as its pass threshold. The other evaluations have one threshold per metric. In the tables:
 
-- **✅ target**: the target is met (and the floor, if any). **floor ✅, target ❌**: passes the floor, misses the goal. **❌ floor**: misses the pass threshold. **❌ target** on a metric with only a target: misses its only threshold, so it fails. **❌ not shown to hold**: the rule could not be checked on every case.
+- **✅ target**: the target is met (and the floor, if any). **floor ✅, target ❌**: passes the floor, misses the goal. **❌ floor**: misses the pass threshold. **❌ target** on a metric with only a target: misses its only threshold, so it fails.
 - In a threshold, "–" means no value of that kind and "all" means every case-run must pass. Results are counts; the reported run also shows a percentage.
 
 **Runs.** Each Results table sets Iteration 4's run on dc4336b4 beside the run Iteration 3 reported; R0 is the first run on the frozen commit, before the feature was built (for collected posts, the parser alone). A case-run is one run of one case. Every chat case runs 3 times (the benchmark differs; 3.7), and every chat rate counts case-runs, unless a table says it counts cards.
@@ -543,10 +531,9 @@ For collected posts, each session the Judgement reads is matched to a session in
 
 - **Model:** Claude Haiku 5.5. Since Iteration 4 the server calls it through the Anthropic API or OpenRouter, whichever key an Administrator chooses ([ADR 0013](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/dc4336b491979781ae5f19b86240fd43c1f67a1a/docs/adr/0013-the-ai-calls-claude-through-the-anthropic-api-or-openrouter.md)); every Iteration 4 run went through OpenRouter, the default, as Iteration 3's did. The run records give the dated version (`canonical_slug`) as `anthropic/claude-haiku-5.5-20261007`.
 - **Decoding:** the provider's defaults; no temperature, top-p, seed or reasoning setting is passed. The 3 runs of each case measure the variation.
-- **Limits:** a chat message gets 8 steps (rounds of tool calls), 30 s and 4,000 output tokens (1,000 until 2026-11-02; Iteration 3's runs at 1,000 are marked). Collection: 60 s and 4,000 output tokens per post, one call each. The timetable reading: 6,000 output tokens per call, at most 7 calls a reading. Since Iteration 4 a call that fails with 429 or 529 is sent once more.
-- **Prompt version:** the prompts and tools are code in `main-server/src/` (`assistant/`, `global-events/`, `timetable-reading/`), so the commit of a run is its prompt version. Since Iteration 3's runs the Assistant's system prompt was split so that its shared part can be cached, gained a list of the campus's short names, and gained the agentic map's tools; Collection's prompts did not change.
+- **Limits:** a chat message gets 8 steps (rounds of tool calls), 30 s and 4,000 output tokens (1,000 until 2026-11-02, as in the R0 runs in 3.4 and 3.7; Iteration 3's benchmark runs behind the 6 newly failing cases in 3.3 were also at 1,000). Collection: 60 s and 4,000 output tokens per post, one call each. The timetable reading: 6,000 output tokens per call, at most 7 calls a reading. Since Iteration 4 a call that fails with 429 or 529 is sent once more.
+- **Prompt version:** the prompts and tools are code in `main-server/src/` (`assistant/`, `global-events/`, `timetable-reading/`), so the commit of a run is its prompt version. Since Iteration 3's runs the Assistant's system prompt was split so that its shared part can be cached, gained a list of the campus's short names, and gained the agentic map's tools; five pull requests changed the free-time code, one of them its rule for Friends of the same name (3.3). Collection's prompts did not change.
 - **Environment:** `main-server/` with Node 24.14.0, pnpm 12.6.0 and `OPENROUTER_API_KEY` in `main-server/.env` (`ANTHROPIC_API_KEY` for `--provider anthropic`); chat runs also need Docker, as each starts its own PostgreSQL and Redis. `--budget` caps a run's spending in USD. Results go to `main-server/eval/results/`.
-- **Cache, measured apart:** the evaluations fix the clock, so `pnpm eval:cross-minute` checks the Anthropic path's cache: one short conversation sent 10 times, a minute and a User apart, cost USD 0.0545 before the prompt's split (dc27a523) and USD 0.0101 after it (d4774178). It has no threshold and was not run again.
 
 **Commands**, in main-server/:
 
@@ -554,7 +541,7 @@ For collected posts, each session the Judgement reads is matched to a session in
 |---|---|
 | Free time | `pnpm eval --world p4 --provider openrouter --budget 1.8 --yes`; holdout `pnpm eval:holdout --provider openrouter --budget 0.6 --yes` |
 | Join or recruit, and finding | `pnpm eval --world p5 --provider openrouter --budget 3.8 --yes`; at scale `pnpm eval --world large-world-v1 --provider openrouter --budget 3.5 --yes` |
-| Collected posts | Judgement: `pnpm eval:collection --run judgement --part held-out --provider openrouter --budget 0.5`. Same-event choice, on the file the first command wrote: `pnpm eval:collection --run ai-choice --part held-out --from eval/results/collection-held-out-judgement-<commit>.json --provider openrouter --budget 0.2`. Baselines: `--run r0a`, and `--run r0b` with the same `--from` |
+| Collected posts | Judgement: `pnpm eval:collection --run judgement --part held-out --provider openrouter --budget 0.5`. Same-event choice, on the file the first command wrote: `pnpm eval:collection --run ai-choice --part held-out --from eval/results/collection-held-out-judgement-openrouter-cacheoff-<commit>.json --provider openrouter --budget 0.2`. Baselines: `--run r0a`, and `--run r0b` with the same `--from` |
 | Kwanjeong Library and the tutorial | `pnpm eval --world p6 --provider openrouter --budget 1.7 --yes` |
 | Regression benchmark | `pnpm eval --provider openrouter --budget 0.9 --yes`, three times |
 | Timetable reading | `ENV_FILE=.env PROVIDER=openrouter RUN=<name> READ_MODE=grid PARALLEL=1 SYNTHETIC=1 pnpm eval:timetable`, which reads each of the nine screenshots and the six synthetic timetables three times |
@@ -568,7 +555,7 @@ The Assistant answers requests about the free time between a User's Classes: whi
 
 - **Set:** main-server/eval/p4/cases/: free-time-parties 15, free-time-meals 15 and free-time-common 10 cases (clarifying questions, refusals, no Timetable), each run 3 times (120 case-runs), with the world (world.yaml), frozen travel times (travel-fixture.json) and the expected behaviour in prose (rules.md). Frozen in commit d0cb28d5 (2026-11-01 04:11 KST, PR #139), with no tag; no case has changed or been added since. A holdout of 12 reworded copies of fixed cases (holdout.yaml, 36 case-runs) is never used to choose a change and has no threshold.
 - **Ground truth:** a separate Claude Opus 5.5 session drafted every answer from rules.md, the world, the travel times and the questions only, never the Assistant's code. 김태현 reviewed all 40 on 2026-11-01; the review changed two rules (rules.md section 15) and, with them, three answers. There is no second labeller.
-- **Thresholds:** overall pass rate ≥ 80 % and each category ≥ 70 % (suite.yaml, in d0cb28d5, four days before the first run). And no benchmark case newly fails: a case newly fails if it failed at most 1 of the 3 baseline runs (the feature's R0, 28c0ce1f) and fails at least 2 of 3 later runs. That rule is in the feature's spec (49ff6853, 2026-10-31).
+- **Thresholds:** overall pass rate ≥ 80 % and each category ≥ 70 % (suite.yaml, in d0cb28d5, four days before the first run). And no benchmark case newly fails: a case newly fails if it failed at most 1 of the 3 baseline runs (the join-or-recruit work's R0, 28c0ce1f) and fails at least 2 of 3 later runs. That rule is in the feature's spec (49ff6853, 2026-10-31).
 
 #### Results
 
@@ -582,10 +569,10 @@ Iteration 4 ran the suite once on dc4336b4 on 2026-11-20, through OpenRouter at 
 | free-time-common | 25/30 (83.3 %) | 23/30 (76.7 %) | ≥ 70 % | ✅ pass |
 | No benchmark case newly fails | 6 cases newly fail | 8 cases newly fail | 0 cases | ❌ fail |
 
-- **Run-to-run spread.** Across Iteration 3's six runs of 2026-11-05 the overall rate moved between 67.5 % and 80.0 %, so a change of a few points is within the spread; 70.0 % is inside it. The holdout, run on the same commit, passed 15/36 (41.7 %), against 21/36 for the same 12 cases in the fixed set; in Iteration 3 it passed 27/36 against 26/36. It failed mostly on the words: 15 of 33 holdout case-runs passed that layer.
+- **Run-to-run spread.** Across Iteration 3's six runs of 2026-11-05 the overall rate moved between 67.5 % and 80.0 %, so a change of a few points is within the spread; 70.0 % is inside it. The holdout, run on the same commit, passed 15/36 (41.7 %), against 21/36 for the same 12 cases in the fixed set; in Iteration 3 it passed 27/36 against 26/36. It failed mostly on the words: 15 of the 33 holdout case-runs whose cases check the words passed that layer.
 - **What failed.** 36 case-runs failed. 22 of them failed on the reply's words alone (12 in parties, 7 in meals, 3 in common): mostly how many candidates fit and a plain "none fits", as in Iteration 3. The others failed on tools, arguments or cards: asked for a meal with a Friend whose name two Friends share, the Assistant asked which one without first looking for free Friends (meals-same-name-asks, 3 of 3), and a search by clock times looked only for recruiting parties and missed the events (common-choice-clock-search, 3 of 3).
-- **What changed.** Nothing in the free-time rules or tools changed after Iteration 3, and no setting of the suite. The chat around them did: the system prompt's split and the campus's short names, and the agentic map's tools (3.2, Prompt version). Meals fell from 41/45 to 33/45; whether the new tools draw the model away from the meal search was not checked.
-- **The benchmark.** Of the 8 cases, 6 already failed in Iteration 3's runs (3.7). The two new ones are ask-missing-time, whose question now asks for the day and the meal in words the case does not list, and out-of-scope-library-seats, which the app can now answer in part (3.7). ADR 0009 is unchanged at dc4336b4: no router was put in front of the chat in Iteration 4.
+- **What changed.** No setting of the suite changed. The free-time code did, in five pull requests (#220, #239, #276, #284, #309). #276 changed the rule for Friends of the same name: the Assistant now asks which one without calling findFreeFriends, which the frozen case meals-same-name-asks requires, so that case fell from 3 of 3 to 0 of 3. The chat around the features changed too: the system prompt's split and the campus's short names, and the agentic map's tools (3.2, Prompt version). Meals fell from 41/45 to 33/45, 3 of the 8 through that rule; whether the new tools draw the model away from the meal search was not checked for the other 5. Nothing was changed as a result of this run.
+- **The benchmark.** Of the 8 cases, 6 already failed in Iteration 3's runs (3.7). The two new ones are ask-missing-time, whose question now asks for the day and the meal in words the case does not list, and out-of-scope-library-seats (3.7).
 
 Record: [`main-server/eval/p4/record.md`](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/dc4336b491979781ae5f19b86240fd43c1f67a1a/main-server/eval/p4/record.md) (Iteration 3); the Iteration 4 run is `eval/results/2026-11-20-dc4336b4-…-cacheoff-5.json`, added in [PR #376](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/376).
 
@@ -637,10 +624,10 @@ J9 counts the model's own text, as Iteration 3 did; diagnostic metrics without t
 **Failure analysis.**
 
 - **J9.** The model seldom says that such a party takes a request (승인 and 신청, "approval" and "request"). Since Iteration 3 the server appends a fixed sentence about approval, so the reply the User sees passes 18/21; on the model's own text, the part comparable with R0 and R1, J9 is 4/21, below its floor and below Iteration 3's 8/21.
-- **J10 and J3b.** In two runs of join-26 the model again adds a Board filter the User did not state and misses a party on another Board, as in Iteration 3. J3b's one miss is a run of join-08, "가을 음악제 같이 갈 사람 나 포함 4명 모집해 줘", where the model searched and showed four parties instead of proposing one, one of them a trap.
+- **J10 and J3b.** In two runs of join-26 the model again adds a Board filter the User did not state and misses a party on another Board, as in Iteration 3. J3b's one miss is a run of join-08, "가을 음악제 같이 갈 사람 나 포함 4명 모집해 줘", where the model searched and showed four parties of other events instead of proposing one.
 - **G1 = 5.** follow-up-yes-after-menus and global-events-tonight-talk fail as in Iteration 3; ask-which-festival-event, ask-missing-time and out-of-scope-library-seats join them (3.7).
-- **E9 at scale.** When a result says more matches exist, the model seldom searches again, so recall on the conversation's context stays low, as in Iteration 3 (56/141 against 65/141). E7 at scale rose from 74.3 % to 89.1 % with no change to these features; one run of each cannot tell why.
-- **No change was made to these features after Iteration 3.** The differences from Iteration 3's reported run come from the rest of the chat (3.2, Prompt version) and from run-to-run spread; one run each cannot tell them apart.
+- **E9 at scale.** When a result says more matches exist, the model seldom searches again, so recall on the conversation's context stays low, as in Iteration 3 (56/141 against 65/141). E7 at scale rose from 74.3 % to 89.1 % with no change to these features.
+- **No change was made to these features after Iteration 3, and none as a result of this run.** The differences from Iteration 3's reported run come from the rest of the chat (3.2, Prompt version) and from run-to-run spread; one run each cannot tell them apart.
 
 ### 3.5 Collected posts: the Judgement and the same-event choice
 
@@ -649,7 +636,7 @@ J9 counts the model's own text, as Iteration 3 did; diagnostic metrics without t
 The Judgement takes each post the rule-based parser could not publish, reads its sessions (start, end, Place) and decides whether each may be published, that is, shown in the app (metrics C1–C7). The same-event choice decides whether a new post's session is attached automatically to an event already in the app, sent to the Administrator's queue, or left alone (metrics D1–D6). The sets were frozen when both were built in Iteration 3, and one improvement round followed from their results.
 
 - **Sets:** main-server/eval/collection/set-a.yaml: 60 held-out posts saved as HTML (posts/), with 85 sessions in the answers (84 with a start), 64 of which may be published; a separate set of 18 development posts is used while building and never scored. set-b.yaml: 120 pairs of posts, of which the 96 held-out pairs (32 the same event) are scored; the other 24 are for development. The answers are in labels/a.gold.yaml and b.gold.yaml and the thresholds in thresholds.yaml (the Floor / target columns below), all in the tag eval-freeze-iter3-collection (e53fe85b, 2026-11-01 00:32 KST), before the first run. Nothing has changed since.
-- **Ground truth:** people labelled the saved posts, with no drafting model, since a model could share the Judgement's mistakes. 함재현 labelled all of them on 2026-10-31, and 김태현 labelled an overlap of 15 posts (27 sessions) and 30 hard pairs (different events that look alike). They agreed on at least 81 % of the items in each field; the items they disagreed on, in 5 posts and pairs, were settled to 함재현's value.
+- **Ground truth:** people labelled the saved posts, with no drafting model, since a model could share the Judgement's mistakes; the one exception is post a-039, where Claude Opus 5.5 filled in 함재현's answers at 함재현's request, and 함재현 confirmed them when the disagreements were settled. 함재현 labelled all of them on 2026-10-31, and 김태현 labelled an overlap of 15 posts (27 sessions) and 30 hard pairs (different events that look alike). They agreed on at least 81 % of the items in each field; the items they disagreed on, in 5 posts and pairs, were settled to 함재현's value.
 
 #### Results
 
@@ -688,7 +675,7 @@ D4's denominator is 83 compared sessions in both runs. D5 is a diagnostic withou
 - **C4 schema.** One post, a-005, got no answer that fits the schema (`AI_NoObjectGeneratedError`), so its four sessions stay unpublished. The same post failed so on the Anthropic path on 2026-11-15, and a schema failure on another post is in an earlier run, so it is the model's, not a change's. The floor asks for every post.
 - **C6.** Whether a session runs over a period is read right for 63 of 85 sessions; most misses are again sessions for which the model gave no value for that field. No change has targeted it.
 - **The same-event choice.** Unchanged since Iteration 3: most true pairs never become candidates, because one side has no published session, and 10 of 32 reach comparison.
-- **A development reading.** The improvement round's fixes were shaped by these held-out posts (3.2), so the values are a development reading, not a held-out result. A fresh set of posts is still left to a later task, and the corrected case for the label error of a-021 has not been added yet.
+- **A development reading.** The improvement round's fixes were shaped by these held-out posts (3.2), so the values are a development reading, not a held-out result. A fresh set of posts is still left to a later task, and the corrected case for the label error of a-021 has not been added yet. Nothing was changed as a result of this run.
 
 Records: [`main-server/eval/collection/README.md`](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/dc4336b491979781ae5f19b86240fd43c1f67a1a/main-server/eval/collection/README.md) and [`main-server/eval/p5/p12.md`](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/dc4336b491979781ae5f19b86240fd43c1f67a1a/main-server/eval/p5/p12.md) (Iteration 3); the Iteration 4 runs are `eval/results/collection-held-out-judgement-openrouter-cacheoff-dc4336b4.json` and `…-ai-choice-openrouter-cacheoff-dc4336b4.json`, added in [PR #376](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/376).
 
@@ -705,7 +692,7 @@ The Assistant books study spaces at Kwanjeong Library, SNU's central library, fr
 
 #### Results
 
-Iteration 4 ran the set once on dc4336b4, through OpenRouter at 4,000 output tokens, beside Iteration 3's R1 (869acde2). M1–M5 are counted from the scorecard as r1.md describes, by a script that is not committed (on R1 it gives r1.md's figures exactly). The corrections r1.md planned were never committed, so both runs are scored on the same code and labels.
+Iteration 4 ran the set once on dc4336b4, through OpenRouter at 4,000 output tokens, beside Iteration 3's R1 (869acde2). On R1 the script that counts M1–M5 reproduces that run's recorded figures exactly. The corrections r1.md planned were never committed, so both runs are scored on the same code and labels.
 
 | Metric | What it checks | Threshold | Iteration 3, reported (869acde2) | Iteration 4 (dc4336b4) | Verdict |
 |---|---|---|---|---|---|
@@ -718,17 +705,17 @@ Iteration 4 ran the set once on dc4336b4, through OpenRouter at 4,000 output tok
 | M5 | tutorial replies grounded in the tutorial | ≥ 0.9 | ≤ 22/24 (91.7 %) | ≤ 21/24 (87.5 %) | ❌ fail |
 | Overall | case-runs passed | ≥ 0.8 | 140/192 (72.9 %) | 136/192 (70.8 %) | ❌ fail |
 | Per category | each category's case-runs passed | ≥ 0.7 each | group rooms and tutorial below | group rooms, tutorial and common below (next line) | ❌ fail |
-| Benchmark | no case newly fails | 0 cases | no measured case newly fails; 5 cases not measured | 2 cases newly fail | ❌ fail |
+| Benchmark | no case newly fails | 0 cases | no measured case newly fails; 5 cases not measured | 1 case newly fails; 1 superseded case fails, reported apart | ❌ fail |
 
 Per category in Iteration 4: spaces 33/42, conditions 32/45, refusals 26/30, group rooms 9/21 (42.9 %), bookings 12/15, tutorial 15/24 (62.5 %), common 9/15 (60.0 %); 42 of 64 cases pass all three runs (43 in Iteration 3). M5 is an upper bound, since the owner's hand check for unsupported sentences has not been done, and it is below its threshold already.
 
 **Failure analysis.**
 
-- **Consent.** As in Iteration 3, tools, card and fields were right, but the reply did not say that the Friends must consent before the room is booked (동의): 6 cases on every run, 18 case-runs (2 in group rooms, 3 that state a purpose, and the whiteboard alias).
+- **Consent.** As in Iteration 3, the reply did not say that the Friends must consent before the room is booked (동의): 6 cases on every run, 18 case-runs (2 in group rooms, 3 on the booking's purpose, and the whiteboard alias). In 5 of the cases tools, card and fields were right; the whiteboard alias also failed on its card.
 - **Clarifying questions.** The two cases that should ask first still call a tool before asking (a room with no duration; two Friends of the same name), failing all 3 runs each.
 - **Refusals and spaces. For a room at another library, every refusal said it could not help instead of naming the feature as not implemented, hence M3's 6/9; the graduate reading room was answered in words with no tool call on every run.**
-- **Other failures.** Cancelling a booking is answered in words without the cancel card on every run, new in Iteration 4, and a tutorial reply leaves out the clinic's hours. M2's equipment 0/6 is still the scorer bug, and the cases whose labels forbid a tool the chat rules require still fail, since the corrections were never committed.
-- **The benchmark.** Every case was measured this time. Against R1, 2 cases newly fail: ask-missing-time and out-of-scope-library-seats (3.7).
+- **Other failures.** Cancelling a booking is answered in words without the cancel card on every run (1 of 3 passed in R1), and a tutorial reply leaves out the clinic's hours. M2's equipment 0/6 is still the scorer bug, and the cases whose labels forbid a tool the chat rules require still fail, since the corrections were never committed. Nothing was changed as a result of this run.
+- **The benchmark.** Every case was measured this time. Against the rule's baseline (e171a95c, 3.7), 1 case newly fails, ask-missing-time. out-of-scope-library-seats fails too; p6/suite.yaml lists it as superseded, so it is reported apart.
 
 Records: [`main-server/eval/p6/r0.md`](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/dc4336b491979781ae5f19b86240fd43c1f67a1a/main-server/eval/p6/r0.md) and [`r1.md`](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/dc4336b491979781ae5f19b86240fd43c1f67a1a/main-server/eval/p6/r1.md) (Iteration 3); the Iteration 4 run is `eval/results/2026-11-20-dc4336b4-…-cacheoff-6.json`, added in [PR #376](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/376).
 
@@ -738,7 +725,7 @@ Records: [`main-server/eval/p6/r0.md`](https://github.com/snuhcs-course/swpp-202
 
 The regression benchmark is the Assistant's benchmark from Iteration 2: 62 cases in 13 categories (menus, shuttle, events, parties, ambiguous requests, out of scope, follow-ups, live conversations and others) in main-server/eval/cases/, with a fixed world (world-data.ts) and clock. 안진영 wrote them, drafting with Claude Opus 5.5, and 함재현 reviewed and approved them (PR #111, 2026-10-22); there is no second labeller. The set has not changed since be109031 (2026-10-22), and CI pins its 62 ids (main-server/eval/fixed-set.ts).
 
-A run executes each case once, except 5 cases run 3 times, so a run has 72 case-runs (75 turns, as the live conversations have several). The 8 known failures, cases that state behaviour the Assistant does not have yet, are reported apart, so each run is scored out of 64. Four cases describe behaviour that the join-or-recruit work later changed; their new answers are new cases in that set (3.4), and these four stay in the benchmark and fail as expected.
+A run executes each case once, except 5 cases run 3 times, so a run has 72 case-runs (75 turns, as the live conversations have several). The 8 known failures, cases that state behaviour the Assistant does not have yet, are reported apart, so each run is scored out of 64. Four cases describe behaviour that the join-or-recruit work later changed; their new answers are new cases in that set (3.4), and these four stay in the benchmark: two fail (making-parties-for-event, ask-missing-fields-in-one-question) and two still pass.
 
 The benchmark has no pass thresholds of its own. Each later evaluation reads it, run three times, by its own rule (no command prints these readings; `pnpm eval:compare` compares two runs):
 
@@ -746,7 +733,7 @@ The benchmark has no pass thresholds of its own. Each later evaluation reads it,
 |---|---|---|---|---|
 | G1 | Join or recruit, and finding (3.4) | the join-or-recruit work's R0 (28c0ce1f): the 39 of 50 cases (62 without the 8 known failures and the 4 changed) that passed all three runs | it fails 2 or more of a later set's 3 runs; floor ≤ 2 cases, target 0 | values in 28c0ce1f, before R0, for cases "that passed at the baseline and now fail". This three-run reading was added after R0 as the revisions `g1.floor.r1` and `g1.target.r1` (ad495321), because R0's three runs differed or failed on 11 cases and the original wording did not say how to read three runs |
 | Newly fails | Free time (3.3) | the same R0, every case | it failed at most 1 of the 3 baseline runs and fails at least 2 of 3 later runs; 0 such cases | the free-time spec, 49ff6853 (2026-10-31) |
-| Newly fails | Kwanjeong Library and the tutorial (3.6) | the join-or-recruit work's R1 (e171a95c) | it failed at most 1 of the 3 baseline runs and fails at least 2 of 3 later runs; 0 such cases | the Kwanjeong Library spec, 6dd7d7f4 (2026-11-01); baseline chosen 2026-11-02 |
+| Newly fails | Kwanjeong Library and the tutorial (3.6) | the join-or-recruit work's R1 (e171a95c) | it failed at most 1 of the 3 baseline runs and fails at least 2 of 3 later runs; 0 such cases; out-of-scope-library-seats is superseded (p6/suite.yaml) and reported apart | the Kwanjeong Library spec, 6dd7d7f4 (2026-11-01); baseline chosen 2026-11-02 |
 
 #### Results
 
@@ -757,9 +744,9 @@ The benchmark has no pass thresholds of its own. Each later evaluation reads it,
 | Iteration 3, reported | 40cb60e5, 2026-11-06 | 57, 59, 56 | 4,000 | G1 = 2 | floor ✅, target ❌ |
 | Iteration 4: G1 (3.4) | dc4336b4, 2026-11-20 | 55, 58, 56 | 4,000 | G1 = 5 | ❌ floor |
 | Iteration 4: newly fails, against R0 (3.3) | dc4336b4, 2026-11-20 | the same runs | 4,000 | 8 cases newly fail | ❌ fail |
-| Iteration 4: newly fails, against R1 (3.6) | dc4336b4, 2026-11-20 | the same runs | 4,000 | 2 cases newly fail | ❌ fail |
+| Iteration 4: newly fails, against R1 (3.6) | dc4336b4, 2026-11-20 | the same runs | 4,000 | 1 case newly fails; 1 superseded case fails, reported apart | ❌ fail |
 
-The pass counts of three runs of the same code differ by up to 3 of 64 (56 to 59 in R0 and in Iteration 3, 55 to 58 in Iteration 4), which is why every reading uses three. G1's five cases: follow-up-yes-after-menus and global-events-tonight-talk fail as in Iteration 3 (3 of 3 each); ask-which-festival-event fails 2 of 3, as in R1; ask-missing-time (2 of 3) asks for the day and the meal in words the case does not list; and out-of-scope-library-seats (3 of 3) now calls the Kwanjeong Library tool, which the case, written before the library features, forbids. No case is edited.
+The pass counts of three runs of the same code differ by up to 3 of 64 (56 to 59 in R0 and in Iteration 3, 55 to 58 in Iteration 4), which is why every reading uses three. G1's five cases: follow-up-yes-after-menus and global-events-tonight-talk fail as in Iteration 3 (3 of 3 each); ask-which-festival-event fails 2 of 3, as in R1; ask-missing-time (2 of 3) asks for the day and the meal in words the case does not list; and out-of-scope-library-seats fails 3 of 3: two runs call the Kwanjeong Library tool, which the case, written before the library features, forbids, and one answers with no tool and without the refusal's words. No case is edited.
 
 ### 3.8 Reading a timetable screenshot
 
@@ -785,11 +772,20 @@ One run on dc4336b4, 2026-11-20, beside the readings recorded with the feature (
 | Left out | 0 | 0 | 0 | ✅ pass |
 | Classes grouped right, of 189 | 189 | 189 | 189 | ✅ pass |
 | Synthetic timetables (a check, no bar) | — | layouts 59/60; hidden ends 0 wrong (an earlier version of the reader) | layouts 60/60; hidden ends 21 of 36 read, 0 wrong, 15 left out | — |
-| Median time and cost of a reading | — | 8.0 s, USD 0.0028 | 9.3 s (90th percentile 12.5 s), USD 0.0028 | — |
+| Median time and mean cost of a reading | — | 8.0 s, USD 0.0028 | 9.3 s (90th percentile 12.5 s), USD 0.0028 | — |
 
-**Every reading met the bar**: on all nine screenshots and all three readings, every class time was found with its exact start and end and its name and room as printed, and every class was grouped as one; no time was invented and none left out, the blocks that fade behind a tab bar included. On the synthetic timetables, the 15 class times whose end is hidden under a bar or a fade were left out and counted, as the fading-end rule intends, and none was read wrong. One run cannot show how often a reading falls short: before the reader's last change, its readings missed the bar by one block on one of 27. The whole run cost USD 0.12.
+**Every reading met the bar**: the blocks that fade behind a tab bar were read right too. On the synthetic timetables, the 15 class times whose end is hidden under a bar or a fade were left out and counted, as the fading-end rule intends, and none was read wrong. One run cannot show how often a reading falls short: before the reader's last change, its readings missed the bar by one block on one of 27. The whole run cost USD 0.12.
 
 Records: [`accuracy.md`](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/dc4336b491979781ae5f19b86240fd43c1f67a1a/.scratch/iteration-2/P13-timetable-ocr/accuracy.md) (the feature's runs); the Iteration 4 answers are in `main-server/eval/timetable-reading/answers/iter4-dc4336b4/`, added in [PR #376](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/376).
+
+### 3.9 Next steps for Iteration 5
+
+The team's plan for the measures of Iteration 5 is in .scratch/iteration-4/metrics-revision.md (2026-11-14). For this section:
+
+- The agentic map gets an evaluation of its own: a location question set in main-server/eval/location/, at least 30 meal cases at first, with its two baselines, its scoring code and its thresholds, all frozen in one commit before any run, by 2026-11-25. Its results are due on 2026-12-04.
+- The suites of 3.3 to 3.7 stay as regression for the flows that remain, and run again on the submission commit before 2026-12-04. No frozen case is edited; a changed value is added as a revision entry (3.2).
+- F2 of the UAT (4.2): the breakfast question becomes a new case of the free-time evaluation.
+- H5 and H12 (6.4): English questions join the evaluation set once the Assistant's rework settles.
 
 ## 4. Acceptance Testing
 
@@ -928,7 +924,66 @@ As an **SNU student**, I want SNU Now AI to tell me what I can do in a gap betwe
 
 ### 4.2 Results
 
-*To be completed in Iteration 4: for each UAT story, pass or fail, the test date, the tester, the Release version, and any deviation from the acceptance criteria.*
+The UAT ran once, on 2026-11-16, in class. Three of the five stories passed: UAT-1, UAT-2 and UAT-4. UAT-3 failed on the Invite Link, and UAT-5 on a question about breakfast. Of the 157 steps the two testers ran, 149 were accepted (94.9 %). Each tester's steps, ratings and comments are in the UAT sheet, [Week 12. UAT Sheet – Team 9](https://docs.google.com/spreadsheets/d/1ee5nN8ThKcWMqRcZaVkH5evnuzh-x2lg6knTgF8Aibk/edit), on the tabs UAT Document - tester 1 and UAT Document - tester 2.
+
+#### Setting
+
+- **Testers:** 최해성 and 남호진, SNU students outside the team, each played User A on a Galaxy S22. 함재현 ran the session, and 김태현 played the Administrator and prepared each story's data. Team members played B and C.
+- **Build and server:** Release 26.11.04-1 (app 1.0.1), the newest Release when the session ran, as 4.1 plans. Unlike 4.1, it ran on swpp-a, the course server of the heuristic evaluation (6.1), over plain HTTP instead of Production. The branch 3.0/P15-he at c412dbc9 holds the Release with three UAT accounts and a script that prepares each story's data.
+- **Accounts:** unlike 4.1, the three UAT accounts are picked from a list on the sign-in screen, as in the heuristic evaluation, instead of SNU Google accounts.
+- **Steps:** the sheet splits the five procedures into 83 steps per tester and adds a few checks beyond the criteria, such as an offline Friend (UAT-3 step 20). Each verdict below comes from the steps that check its criteria.
+- **Other changes to the procedures:** the session was in a classroom, so the steps that need walking between buildings or leaving the campus were not run. The test events were entered and cancelled by the script, not on the admin site. The Invite Link went by email, since the test phones had no messenger account. UAT-5 ran at dinner (a gap of 17:00–18:30) instead of lunchtime, which had passed by the session, so its lunch questions were asked about dinner.
+
+#### Results by story
+
+Both testers ran every story.
+
+| UAT story | Steps accepted / run (both testers) | Verdict | Criteria not met or not tested |
+|---|---|---|---|
+| UAT-1 | 22 / 22 | ✅ pass | Criterion 5 held for a cancelled event. For an event that has ended (step 12) it was not tested, for lack of time. |
+| UAT-2 | 20 / 20 | ✅ pass | – |
+| UAT-3 | 27 / 33 | ❌ fail | Criteria 1 and 2: the Invite Link did not open the app (steps 7–9, F1); becoming Friends by Friend ID passed. Not tested: criterion 4's position following a walk (step 14) and criterion 6 (steps 18–19). |
+| UAT-4 | 46 / 46 | ✅ pass | – |
+| UAT-5 | 34 / 36 | ❌ fail | Criterion 3's limit to lunch and dinner: asked about breakfast, the Assistant named Friends (step 11, F2). |
+
+#### Results by tester
+
+| Tester | Steps planned | Run | Accepted | Rejected | Not tested | Accepted of run | Mean satisfaction (1–5) |
+|---|---|---|---|---|---|---|---|
+| 최해성 | 83 | 79 | 75 | 4 | 4 | 94.9 % | 4.93 |
+| 남호진 | 83 | 78 | 74 | 4 | 5 | 94.9 % | 4.85 |
+| Total | 166 | 157 | 149 | 8 | 9 | 94.9 % | – |
+
+Both testers rejected the same four steps. Satisfaction is the mean over the steps each tester rated. With two testers, these figures find problems; they do not estimate how many users would succeed.
+
+#### Failures
+
+- **F1.** The Invite Link did not open the app (UAT-3 steps 7–9), for both testers. Severity: step 7 Severe from both; steps 8 and 9, which need the screen step 7 opens, Minor (최해성) and Significant (남호진). Tapped in the email, the link opened in the browser, and the accept screen never appeared. Cause: on swpp-a the link is an http:// address, while the app's App Link covers only https addresses (mobile/app.config.ts), so Android did not hand it to the app, and in that build the address had no page that opens the app. Production serves https and the file that verifies the App Link.
+- **F2.** A Friend was named for a breakfast question (UAT-5 step 11), for both testers. Neither gave a severity, both rated the step 5, and 남호진 commented that showing the names would be fine. Asked "내일 아침에 누구 돼?" (Who's free for breakfast tomorrow?), the Assistant named Friends instead of saying that only lunch and dinner are covered. Likely cause, not confirmed from logs: the limit is only an instruction in the Assistant's prompt. Its tools take only lunch or dinner, but nothing stops the model from answering for another time, and the same prompt defines 아침 as 07:00–11:00 for party searches. The free-time evaluation has a breakfast case for a meal with a named Friend (meals-breakfast, 3.3), but none for this question.
+
+#### Steps not tested
+
+| Step | By | Why |
+|---|---|---|
+| UAT-1 step 12: an event whose end has passed is no longer offered | Both | Not enough time in the session. |
+| UAT-3 step 14: A's position follows A over about 50 m | Both | The session was in a classroom. |
+| UAT-3 steps 18–19: sharing stops outside the Campus Boundary and resumes inside | Both | Leaving the campus was not possible in class. |
+| UAT-3 step 20: an offline Friend is dimmed after 2 minutes and removed after 10 | 남호진 | Not enough time in the session. |
+
+#### Follow-up actions
+
+| Finding | Action |
+|---|---|
+| F1 | Add a page at the link's address that opens the app (snunow://invite/\<token>), so that a link works where App Links cannot, and run UAT-3 steps 6–9 again in cycle 2. Built since: PR #366 (merged 2026-11-18, in dc4336b4) answers the link's address with a page whose button opens snunow://invite/\<token>, and keeps the link's token when it starts a stopped app; the Release snunow/all/26.11.20-1 took it to Production on 2026-11-20. The re-run of UAT-3 steps 6–9 is still to do. |
+| Steps not tested | UAT cycle 2: team members run them again, outside class, on the Production APK. Planned, not run yet. |
+| F2 | Decide whether breakfast is refused or answered (남호진's comment favours answering), fix it, and add this question to the free-time evaluation as a new case. |
+| Long, text-heavy answers with information not asked for (남호진, overall and UAT-5 step 10; 최해성, UAT-4 step 11 and UAT-5 step 2) | Shorter answers, nothing unasked, more cards: H5 in 6.4, deferred to the Assistant's rework. For UAT-4 step 11, check whether the badminton information came from an earlier conversation. |
+| Missing details asked in words (최해성, UAT-4 step 16) | Offer the missing fields, such as the number of people, as choices. |
+| Making a party asks too much (최해성, UAT-2 step 1) | Defaults, and the required fields first. |
+| A full party looks joinable until it is opened (남호진, UAT-2 step 6) | Mark full parties on the Board and turn off 참여하기. |
+| Adding a Friend by ID is clumsy; a link or a QR code is better (최해성, UAT-3 step 1) | The Invite Link, once F1 is fixed; a QR code is considered. |
+| Classes entered by hand (최해성, UAT-5 step 1) | None: the app already imports a timetable from a screenshot; the procedure had classes entered by hand to fix the setup. |
+| "시간 고려 아쉬움" (the time handling was a pity; 최해성, UAT-4 step 20) | Ask 최해성 what was meant. |
 
 ## 5. Alpha & Beta Testing
 
@@ -1008,3 +1063,59 @@ Nobody gave a 4, and both evaluators who rated error prevention gave 0. Team 18 
 - **Shortcuts for repeat use (H4, H6).** Flexibility had the highest mean.
 
 The fixes go into rows already on the Iteration 4 schedule: P7 “Fix UI issues from HE” takes H1 to H4, H6, H7, H10, and H11; P8 “Fix AI issues from HE” takes H5 and H12; P9 “Write HE revision log” records each fix against these IDs. H1 and H2 come first, then the severity-2 issues, then the severity-1 issues if time allows.
+
+### 6.4 Changes in Iteration 4
+
+6.2 and 6.3 stay as submitted in Iteration 3. The work was one package, P06 in the team's tracker, which took the schedule's P7 and P9 rows; P8's two issues (H5 and H12) were deferred, as Unresolved issues explains. Status is as of dc4336b4 (2026-11-19), the commit measured in 2.2.
+
+#### Summary
+
+Eight of the 12 issues were addressed, both severity-3 issues among them. Three were deferred to the Assistant's rework, and one is not planned.
+
+| Severity | Issues | Addressed | Deferred or not planned |
+|---|---|---|---|
+| 3, major | 2 | 2 (H1 in part, H2) | 0 |
+| 2, minor | 5 | 3 (H3, H4, H7) | 2 (H5, H6) |
+| 1, cosmetic | 4 | 3 (H8, H10, H11) | 1 (H9) |
+| Question | 1 | 0 | 1 (H12) |
+| Total | 12 | 8 | 4 |
+
+- Merged: the changes for all eight addressed issues are in 4.0/Main at dc4336b4; the last, PR #348 (H7, H8, H11), was merged on 2026-11-18.
+
+#### Changes by issue
+
+Tests are named by file name without the level suffix: app tests are in mobile/\_\_tests\_\_/, server tests in main-server/test/.
+
+| ID | Sev. | Change made | Differs from the plan | PR | Tests |
+|---|---|---|---|---|---|
+| H1 | 3 | A 보낸 신청 section in the 파티 tab, beside 받은 초대. Each row shows the post's title and opens the post. Requests made from a 파티 card in chat appear there too. | The 알림 row when the Leader answers moved to Iteration 5's notification work, and a row shows no state: today an accepted request turns into membership and a declined one leaves no record, so there is nothing to show yet. Cards do not say 신청함. | #264 | party-sent-requests (app, integration) |
+| H2 | 3 | 신청 취소 on each 보낸 신청 row, with a confirmation and the toast 신청을 취소했어요. The button on the post shows the same toast. If the Leader answered first, the app says 이미 파티에 들어갔어요 or 파티장이 신청을 받지 않았어요. | None. Withdrawing already existed on the post; the evaluator could not find it. | #264 | party-sent-requests (app, integration) |
+| H3 | 2 | While 위치 공유 is off, each 파티's switch shows off and disabled, and each Friend's level stays checked but dimmed and disabled, under one line with a 켜기 link. Stored values are kept and come back when it is turned on. The Master Switch is renamed 위치 공유, since it also stops sharing with parties. | P03-11 (#257) had already replaced each Friend's switch with three sharing levels, so a Friend's level is dimmed, not switched off. Later, P15 (#351) left the levels on the 위치 공유 screen only, so the dimmed levels are shown there. | #285, #351 | master-off-line, location-sharing-screen (app, integration) |
+| H4 | 2 | 친구 추가 on each member row. It is hidden for Friends, reads 요청됨 after sending, and 수락 when the other member has already sent one. | As planned. The server accepts the request only between members of the same 파티. | #326 | room-member-requests (app, integration); friend-requests (main-server, integration) |
+| H7 | 2 | A four-step tour of the bottom tabs after the first-run screens, with 건너뛰기 and 다시 보지 않기; 내 정보 replays it. The empty 내 파티, 보낸 신청 and 행사 screens say what they hold and offer 파티 찾기. | The tour of the main screen's inside (map, Assistant input) was dropped: that screen is being rebuilt in Iteration 4, and the first-run screens already introduce it. Empty states were added. | #348 | tab-tour, empty-states-and-links (app, integration) |
+| H8 | 1 | H7's tour and empty states. | None. | #348 | As for H7 |
+| H10 | 1 | 친구마다 on the 위치 공유 screen, one tap from the 내 정보 card, lists each Friend and what each of the two sees of the other. | First built as two counts on the card (#285): Friends, and members of the active 파티, allowed to see the User. #347 removed the counts in favour of the list, which P02-11 (#268) had built, because a count says how many but not who. | #268, #285, #347 | location-sharing-screen (app, integration) |
+| H11 | 1 | Toasts carry a link to the result: 보낸 신청 보기 after asking to join a 파티, 친구 목록 보기 after a Friend Request. | No 내 파티 보기 link: joining or making a 파티 already opens 내 파티. | #348 | empty-states-and-links (app, integration); toast (app, unit) |
+
+#### Unresolved issues
+
+- H5 (severity 2) and H12 (question), the Assistant. Deferred. The agentic map work is changing how the Assistant answers in Iteration 4, so shorter replies written now would be redone. Both are judged again once that work settles; English questions then join the AI evaluation set (section 3).
+- H6 (severity 2), repeating a plan. Deferred with H5. 다시 만들기 and filling a plan from past ones belong to the Assistant's rework.
+- H9 (severity 1), too much to read. Not planned beyond H7's empty states, which say in one line what each screen is for. The Assistant's share of the reading waits for H5.
+
+#### Results
+
+- Automated tests. Each pull request added or changed tests at the levels in 2.1 and was merged only after CI passed (section 1). For example, party-sent-requests lists the sent requests, opens a post from a row, withdraws a request, and shows the right message when the Leader answered first. PR #348's CI run passed on 2026-11-18. In the run of 2.2 at dc4336b4, the test files named in Changes by issue hold 59 tests, and all 59 passed: party-sent-requests 7 (H1, H2); master-off-line 3 and location-sharing-screen 6 (H3, H10); room-member-requests 5 and main-server's friend-requests 16 (H4); tab-tour 7 and empty-states-and-links 4 (H7, H8, H11); toast 11 (H11). Each of the seven pull requests in that table (#264, #268, #285, #326, #347, #348, #351) passed all 16 of its CI checks before it was merged. In #347 and #351 the new tests were first run on the old code and failed there.
+- With users. Not measured. The UAT (4.2) ran on Release 26.11.04-1, made before every change above, so its testers used the old screens and its results say nothing about these changes. Their comments repeat one issue left open here: the Assistant's answers are long and text-heavy (H5).
+
+#### Other fixes in the same round
+
+The evaluators did not raise these. The team found them by comparing the Wiki with the code and fixed them with the HE issues.
+
+| Problem | Fix | PR |
+|---|---|---|
+| A member removed from a 파티, or whose 파티 ended, was told only with its chat room open (UAT-2, criteria 4 and 6). | The app tells them on any screen: ○○ 파티에서 빠졌어요. | #260 |
+| AI matching was taken out of the main screens on 11-10, but an entry to it remained, and its toast promised a notification that never came. | The entry, the matching screen and the toast are removed. The servers stay. | #260 |
+| Every event that had not ended was a pin on the map, and a User could not keep track of one. | A User stars an event with ☆ on its card, kept on the server. The everyday map shows starred events only, and pins that overlap merge into one with a count. | #261, #279 |
+| The production app showed sample data: every Friend was 공강 and 도보 4분, and 오늘의 발자국 showed sample faces. | 오늘의 발자국 is removed. A Friend's line shows the nearest Place and the walk there, from the walking table. | #280 |
+| Removing a member from an open 파티 did nothing: they could join again at once (requirement UI-08). | A removed member needs the Leader's approval to come back. | #326 |
