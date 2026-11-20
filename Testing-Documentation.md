@@ -46,7 +46,7 @@ SNU Now is a client–server system: one mobile app, an admin site and four serv
 
 | When | What runs | Where |
 |---|---|---|
-| Every push to a working branch, so every PR | for each component its changes reach (`.github/ci/changes.sh`): `pnpm lint`, `pnpm format:check`, `pnpm typecheck` and the unit tests only; `app-fingerprint` (the app's native fingerprint against the latest native Release); `deploy-scripts` and `release-script` (shellcheck and bats); `terraform` (fmt, validate); `manifests`. A job its changes do not reach reports its check without doing the work | GitHub Actions, [`.github/workflows/ci.yml`](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/dc4336b491979781ae5f19b86240fd43c1f67a1a/.github/workflows/ci.yml) |
+| Every push to a working branch, so every PR | for each component its changes reach (`.github/ci/changes.sh`): `pnpm lint`, `pnpm format:check`, `pnpm typecheck` and the unit tests only; `app-fingerprint` (the app's native fingerprint against the latest native Release); `deploy-scripts` and `release-script` (shellcheck and bats); `terraform` (fmt, validate); `manifests`. A job its changes do not reach reports its check without doing the work | GitHub Actions, [`.github/workflows/ci.yml`](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/4.0/Main/.github/workflows/ci.yml) |
 | In the merge queue, before each merge to the main line | the same basic checks; the squash merge once every required check (all of the first row except `app-fingerprint`) passes and the PR has an approving review | GitHub ruleset and merge queue (see below) |
 | Every push to the main line, `main` or `development`, and every tag | every job with every test: `pnpm test` in each component (mobile's split across four runners, `mobile-tests`) and flow-tests' end-to-end tests | GitHub Actions |
 | Before a deploy | the Dev Server deploys the `development` branch only after the CI jobs of main-server, match-server, socket-server, worker-server and flow-tests pass on its latest commit; a Production Release waits for every CI job of its commit, read from the full runs, not the merge queue's | `infra/deploy`, `.github/workflows/release.yml` |
@@ -322,7 +322,7 @@ All Jest and Vitest tests, product and tooling: 10499 in 928 files, plus the 3 d
 
 #### End-to-end journeys and device runs
 
-Five end-to-end journeys and two device runs check user stories from outside: A1, A2 and A3 drive the running servers as the app would; W1 and W2 drive the admin site in a browser; M1 and M2 run the app on an Android emulator against its own mock data. Story IDs refer to Requirements and Specifications.
+Five end-to-end journeys and two device runs check user stories from outside: A1, A2 and A3 drive the running servers as the app would; W1 and W2 drive the admin site in a browser; M1 and M2 run the app on an Android emulator against its own mock data. Story IDs refer to [Requirements and Specifications](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Requirements-and-Specifications).
 
 | Journey | What it checks | Story, scenario | Level | Command (folder) | Result | Time |
 |---|---|---|---|---|---|---|
