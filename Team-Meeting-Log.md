@@ -617,25 +617,17 @@ The schedule was confirmed on 11-10.
 <details>
 <summary><b>🏁 Iteration review (2026-11-20)</b></summary>
 
-**Agenda:**
+**Agenda:** Review Iteration 4, and plan UAT cycle 2, which runs next week at the start of Iteration 5.
 
-**Attendees:**
+**Attendees:** 김태현, 안진영, 윤유상, 함재현
 
 #### 📌 Decisions
 
-1. **Topic:**
+1. **Testing in Iteration 5:** the team prepares the UAT, the alpha test and the beta test carefully.
+2. **Every document read by a person:** Iteration 5 is the last iteration, so team members read all the documentation themselves and give feedback on it.
 
 #### 🗣️ Discussion
 
-- **Topic:**
-
-#### ❓ Open questions
-
-1. **Topic:**
-
-#### 📋 Action items
-
-| Owner | Action | Due |
-|---|---|---|
+- **UAT cycle 2:** it runs next week, early in Iteration 5.
 
 </details>
