@@ -617,7 +617,7 @@ The schedule was confirmed on 11-10.
 <details>
 <summary><b>🏁 Iteration review (2026-11-20)</b></summary>
 
-**Agenda:** Review Iteration 4, and plan UAT cycle 2, which runs next week at the start of Iteration 5.
+**Agenda:** Review Iteration 4, and plan UAT cycle 2, which runs on 11-23 at the start of Iteration 5 (Release and Beta Testing, PM: 김태현).
 
 **Attendees:** 김태현, 안진영, 윤유상, 함재현
 
@@ -625,9 +625,11 @@ The schedule was confirmed on 11-10.
 
 1. **Testing in Iteration 5:** the team prepares the UAT, the alpha test and the beta test carefully.
 2. **Every document read by a person:** Iteration 5 is the last iteration, so team members read all the documentation themselves and give feedback on it.
+3. **What Iteration 5 still has to do:** the app shows its selling points more clearly, and its usability and tutorial become easier to understand.
 
 #### 🗣️ Discussion
 
-- **UAT cycle 2:** it runs next week, early in Iteration 5.
+- **Iteration 4 retrospective:** students rate the app well, which is encouraging. What is left is making the app's selling points come across better, and making its usability and tutorial easier to follow.
+- **UAT cycle 2:** it runs on Monday 11-23, early in Iteration 5.
 
 </details>
