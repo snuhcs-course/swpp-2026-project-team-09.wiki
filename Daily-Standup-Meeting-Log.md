@@ -1554,12 +1554,15 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **함재현 (PM)**
 - ✅ Today:
-  - Reviewed 김태현's P15-01 PR (#347).
-  - Opened P06-07's PR (#348).
-  - Checked that the merged changes reached Production, and tried building the app for iPhone with Xcode.
-  - Prepare presentation for TA meeting.
-- 🔧 Tomorrow: Address the review comments on #348.
-- 💬 Issues: The iPhone build fails on signing, since the bundle ID is registered to another member's account.
+  - Reviewed 김태현's P15 PRs (#347, #349–#352, #355, #356, #361, #366), 안진영's P15 PRs (#358, #360, #362, #367) and 윤유상's PRs (#363–#365).
+  - Opened and merged P06-07 (#348).
+  - Got the app running on my iPhone with Xcode, after registering the new bundle ID for Kakao Map and Google sign-in.
+  - Collected the HE revision log from the P6 tickets, and wrote the usability improvements into the testing documentation.
+  - Went through the testers' comments from UAT cycle 1.
+  - Prepared the TA meeting slides and script: schedule, live demo, feature testing, UAT, alpha testing plan, requirements and design, and discussion.
+  - Wrote the 11-15 mid-iteration meeting log on the wiki.
+- 🔧 Tomorrow: Try the app on my iPhone and note what needs fixing.
+- 💬 Issues: None
 
 **김태현**
 - ✅ Today: Built and merged P15-01 to 08 (#347, #349–#352, #355–#357), including the new app icon, splash and wordmark, and released the app to AWS (snunow/app/26.11.18-2).
@@ -1583,8 +1586,10 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **함재현 (PM)**
 - ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+  - Installed the current Release build on my iPhone.
+  - Tried the app on my iPhone and noted what needs fixing.
+- 🔧 Tomorrow: Revise and review the design, requirements & specification and testing documentation, and wrap up Iteration 4.
+- 💬 Issues: None
 
 **김태현**
 - ✅ Today:
@@ -1608,8 +1613,11 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **함재현 (PM)**
 - ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+  - Tried the app on my iPhone and noted what needs fixing.
+  - Revised and reviewed the design, requirements & specification and testing documentation.
+  - Wrapped up Iteration 4: checked once more what has to be submitted, and submitted it.
+- 🔧 Tomorrow: Prepare Iteration 5, and QA and build the AI–map integrated feature.
+- 💬 Issues: None
 
 **김태현**
 - ✅ Today:
