@@ -4,10 +4,21 @@ The full prompt log behind the [AI Collaboration Report – Iteration 4](AI-Coll
 
 Prompts sent to Claude Code during Iteration 4 (2026-11-07 ~ 2026-11-20), quoted verbatim or lightly edited, tagged with author and date, and grouped by purpose. Within each group, entries are in date order.
 
-> **TODO (윤유상):** this page holds 안진영's, 함재현's and 김태현's entries so far. Add your own under the same headings, in the same form: `- [name, MM-DD, task or PR] (what the prompt was for) "prompt"`.
-
 ## Spec, scoping and working rules
 
+- [윤유상, 11-10, Ideation] (the iteration's direction after the professor meeting: the map and the Assistant bound together, answering location-based questions)
+  "4.0/Main의 현황을 파악해 둬. 이제부터 교수님의 피드백을 바탕으로 지도와 AI assistant의 화학적 결합, 즉 완전한 위치 기반의 쿼리를 지원하는 AI assistant를 집중적으로 개발해 보려고 해. 현재 구현은 맵과 AI assistant 섹션이 따로따로 노는 물리적 결합에 가깝다면, 이를 화학적 결합으로 바꾸기 위한 첫 번째는 현재 기능을 interactive한 상호작용을 지원하도록(ex. 친구를 표시할 때 줌을 하여 반짝이게 보여주기) migration을 하는 것이야. 그리고 두 번째로는 위치 기반의 쿼리를 확실하게 보여줄 수 있는 새로운 코어 피처를 개발해야 할 것 같아. 예를 들어, 위치를 항상 AI assistant의 context로 제공하여, '배고파', '피곤해' 같은 말도 다음 수업의 시간과 위치를 고려하여 그 사이 동선에서 카페를 들르는 동선 및 시간을 계산해 준다든가 하는 기능 정도만 내가 생각해 보았어. 이 아이디어는 깊게 고민하지 않고, 단순히 브레인스토밍한 것이니까 여기에 매몰될 필요는 없어. (…)"
+- [윤유상, 11-10, Ideation] (the professor's point that the agent does too little, made a goal for the core feature)
+  "A안보다는 B안이 나은 것 같기는 하지만, UI에 대한 선택도 코어 피처와 무엇에 집중할지를 결정하고 나서야 구상을 할 수 있다고 생각해. 그리고 최초 프롬프트에서 내가 빼먹은 말이 있는데, 교수님과의 면담 내용을 보면 교수님께서 에이전트가 하는 일이 너무 없다고 했었고, 나도 이 부분에 대해서 깊이 공감하여 화학적 결합과 더불어 에이전트가 잘할 수 있는 부분에 대해 깊이 고민하고 이를 잘 나타낼 수 있는 코어 피처와 데모를 내세우고 싶어. 이미 현존하는 유저 스토리를 개선하는 것도 좋고, '배고파'와 같은 새로운 유저 스토리를 제시하는 것도 좋아."
+- [윤유상, 11-10, Ideation] (user stories decided by what users need, not by what the code has today)
+  "푸시 알림은 유저 스토리에 필요하다면 만들 수 있어. 현재 구현 상태를 기반으로 유저 스토리를 정하려는 것이 아니야. 설령 푸시 알림이 있더라도 바로 볼지, 지연 시간에 대한 플래닝 등 유저 스토리의 weak point가 많다고 느껴서 내가 비판한 거야. 뭐 물어보지도 않았는데, 친구가 뜨는 건 그냥 앱의 철학이라고 생각해. 교수님도 결국 브레인스토밍이라고 본인 말을 다 받아들일 필요는 없다고 하셨어. 앱에 들어갔을 때, 내 (위치를 공유할 정도로 가장 친한) 친구들은 뭐를 하고 있나 궁금할 수도 있긴 하잖아. 앱의 기본 가정은 친구를 친한 친구로만 하기 때문에 엄청 많지 않을 거라는 암묵적인 가정이 들어 있기는 해.
+  친구에 대한 위치 공유 세팅은 아직 답변하기 어려워. 우리가 아직 위치 공유 모델에 대한 깊은 고민을 안 해 보고 현재는 단순히 정확한 위치 공유로 되어 있기는 하잖아.
+  교수님은 우리 앱에 포텐셜이 높다고 하셨어. 왜냐하면 위치 기반의 에이전트 자체가 거의 없다고 하셨던 걸로 기억해. 위치 기반의 정보가 있을 때 에이전트는 무엇을 더 할 수 있게 되는지를 고민해 보면 멋진 유저 스토리가 나올 수 있을 것 같아. 결국 에이전트의 장점과 위치를 중점으로 생각해보자."
+- [윤유상, 11-10, Ideation] (whether the map agent helps students who already know the campus, not only freshmen)
+  "나도 브레인스토밍 식으로 툭툭 던지고 있으니까 내 모든 말을 다 수용할 필요는 없다고 앞서 이야기한 것 알지? 너 또한 비판적으로 받아들여줘.
+  대표 장면은 그 두 개로 하는 것은 좋은 것 같아.
+  추가적으로 드는 생각이 지도 에이전트가 이렇게 정해 주었을 때, 학교를 오래 다닌 사람보다 더 잘하는 게 있는지에 관한 부분이야. 코딩도 처음 하는 사람에게 에이전트는 매우 유용했고, 코딩 고인물들한테는 초반에는 매력적으로 느껴지지 않다가 결국에는 압도적인 생산성 및 능력에 코딩 에이전트가 결국에는 이기게 되었잖아. 우리 지도 에이전트는 새내기에게는 매력적일 수는 있어도 학교 고인물들에게도 매력적일까? 이런 측면에서 행사 같이 다 알 수 없는 분야에 대한 스토리가 있어야 하지 않을까 고민 중이야. 꼭 그렇지 않아도 고인물들에게도 매력적이려나? 밥을 추천할 때 시간이 다 돼서 닫으면 편의점을 추천해 주는 등이 유용하려나? 관정 예약이나 그룹스터디룸 대신 예약은 유용할 수 있을 것 같기는 해.
+  조금 두서없이 이야기했는데, 브레인스토밍 단계이니 이해해줘."
 - [함재현, 11-12, P06] (the HE findings sorted into UI, server and AI fixes, with 함재현's own additions)
   "(Google Sheets link) 이 시트에 있는 우리 앱의 수정 사항을 정리해. - 미감, 사용감 등 interface 및 ui에 관한 것 - 서버, 데이터 처리나 사용 로직과 관련된 것 - ai feature 개선 사항에 관한 것 이 카테고리로 정리하고 어떻게 수정하면 좋을지까지 네가 제안해봐. 저기 제안 방향이 적혀있다면 그것도 포함하고. ~/desktop/SNU NOW 폴더 안에 'he 개선사항 정리.md'로 정리해서 적어봐."
   "내가 찾은 수정사항도 추가해줘. 우리 앱에 '알림' 창이 있지? 푸쉬나 핸드폰 알림 말고 인 앱에 있는 알림 탭. 거기서 '@@ 파티에서 추방된 경우'나 '@@ 파티가 활성화/비활성화 됨', '파티가 없어짐' 등 알림 얻을 수 있도록. 그거 외에도 토스트로 살짝 떴다가 사라지는 알림 있는지 코드 찾아서 찾아보고 그거 다 알림 탭에 넣으면 좋겠다 싶으면 그것도 다 넣는 쪽으로 수정 방향 추가해줘"
@@ -15,6 +26,10 @@ Prompts sent to Claude Code during Iteration 4 (2026-11-07 ~ 2026-11-20), quoted
   "또 수정사항 있음. 지금은 모든 행사가 map 위에 띄워져 있는 거 같은데, 맞지? 코드로 확인해봐. 이걸 새로 fetching해온 (크롤링) 행사에 대해서만 게임에서 새 퀘스트 뜬 것마냥 느낌표로 표시해주고, 확인하면 없어지는 걸로. 대신 '즐겨찾기 느낌으로 관심 행사'를 행사 카드 또는 맵에 뜬 행사 카드에서 누를 수 있게 해서 그거는 그대로 남겨놓는 방식으로 바꾸고 싶음. …"
   "음 그러면 일단 이번 iter에서는 필터를 달진 못할 것 같네. 새로 크롤링된 건 일단 1일동안 띄우는 걸로 해야할 듯. 근데 지금 map에서 그 장소에서 행사 카드를 띄워주는데, 느낌표를 5개로 띄우면.... 그 장소에 못 띄우는 거 아님?"
   "ㄴㄴ 핀까지 사라지는 걸 의도하긴 함. 물론 그 장소에 다른 확인하지 않은 행사가 있다면 리스트에서 내가 확인한 것만 빠지고 핀은 여전히 있긴 해야겠지."
+- [윤유상, 11-13, Working rules] (every answer in a TL;DR form)
+  "항상 TLDR 형식으로 답변해줘."
+- [윤유상, 11-13, Ideation] (the agent asked to test whether a feature is useful before asking how to build it)
+  "근데 닿는 범위를 그리는게 유용한지에 대해 생각을 해봐. 계속 너도 내게 질문을 하기 전에 비판적으로 생각을 하라니까?"
 - [안진영, 11-14, A2] (before planning A2: what Iteration 3's move to the Claude Console had shown; lightly edited) "지난 Iteration 3에서 OpenRouter를 Claude Console로 바꿨을 때, 동작에 차이가 없다는 것을 확인했었나? 그때 실험 결과가 어떻게 나왔는지 정리해 줘."
 - [안진영, 11-14, A2] (closing the Iteration 3 pull requests and starting again from a teammate's plan; the pasted plan is cut here; lightly edited) "그 작업은 close하고, 조금 더 다듬은 계획으로 Iteration 4에서 새로 구현해야 할 것 같아. 스케줄표에는 없지만 대략적인 계획은 다음과 같아. … 브랜치는 어떻게 관리하면 좋을까?"
 - [함재현, 11-14, P06] (what to fix and what to hold; AI items held until the new answer design)
@@ -34,10 +49,22 @@ Prompts sent to Claude Code during Iteration 4 (2026-11-07 ~ 2026-11-20), quoted
   "… 2. 일단 구현 자체를 준비만 해놓고, 그걸 머지하고 배포할지 말지는 우리가 나중에 결정할거라 그냥 구현만 하면 될 듯? 3. a로 ㄱㄱ"
 - [김태현, 11-14, P04 push] (asked for a one-shot prompt to take over the push work from a teammate's PDF) "@"push-next-steps.ko.pdf"
   /ask-matt 이 pdf에 나온대로 작업을 이어 받아서 시작하려고 해, 이전에 해야하는 작업들은 PR로 이미 머지가 되어 있을거고, 그 위에서 작업을 시작하면 될 것 같아, 새 세션에서 pdf를 던져주고 one shot으로 하려고 하거든? 해당 작업을 시작할 수 있는 프롬프트를 작성해줘. 물어볼게 있으면 물어봐."
+- [윤유상, 11-14, Location model] (a 30-minute rule the agent had taken from the professor's example removed)
+  "30분 규칙은 교수님 말 예시에서 나온거였네... 빼줘."
+- [윤유상, 11-14, Agentic map design] (per-kind notification switches dropped to keep the design on the big picture and the killer feature)
+  "알림 종류별 끄기는 너무 디테일이고 큰 그림과는 전혀 상관없어서 빼줬으면해. 큰 그림, 킬러 기능에 집중해줘. 과도한 디테일은 엔지니어링 오버헤드일 뿐이야"
+- [윤유상, 11-14, P01 (package A start)] (the working rules for package A: a clean start, the pipeline, Opus subagents, and course-based tests)
+  "작업 나누기가 완료되면 바로 하나 시작을 해야 할 것 같아. 구현 시작 전에는 관련 있는 것은 미리 커밋을 해서 PR을 만들어두고, 관련 없는 것들은 다 stash해서 깨끗한 상태에서 시작을 하도록 해. 구현은 mattpocock pipeline과 karpathy guideline을 사용할 것이야. 구현은 subagent opus 5.5를 사용하도록 하고, 작업 리뷰 및 PR 올리기는 너가 직접 하면 돼. 추가적인 리뷰는 subagent opus 5.5를 사용하면 돼. 무엇을 바로 시작하면 되는지 알려줬으면 해. 사람이 해야 하는 작업이 있다면 빠르게 알려줘. 작업을 나누면 무엇무엇이 있고, 당장 무엇부터 시작하는게 좋을까? 내 기대는 사실상 코어 로직은 크게 바뀌지 않고 UI가 바뀌는것이라서 작업 시간이 그렇게 길지 않을 것이라고 기대하는 중이야. 테스트를 만들 때는 수업 자료의 테스트 관련 문서들을 참고하여 완성도 높은 테스트를 만들어주었으면 해."
+- [윤유상, 11-14, P02–P05 PRs] (merges wait for a teammate's approval, and approved PRs are merged by the orchestrating session)
+  "머지는 PR 승인이 필요하니까 완료되었다고 알려주면 내가 팀원에게 리뷰 요청을 보낼게. Approve 된 것은 너가 잘 orchestrate 해서 머지해도돼."
 - [안진영, 11-15, A2] (how the session divides the work between models; lightly edited) "Fable 5.2가 전체 오케스트레이션을 맡고, 서브에이전트는 Opus 5.5 medium을 사용해서 토큰을 적절히 아끼면서 개발해 보자."
 - [안진영, 11-15, [#248](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/248)] (during the A2 grilling: cutting the statistics out of the scope; lightly edited) "통계는 구현하지 말고, 키 전환 위주로만 구현하자."
 - [안진영, 11-15, [#248](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/248)] (during the A2 grilling: no new AWS permission for the running server; lightly edited) "Terraform 코드는 건드리지 말고, 우리가 키 목록을 넘겨주는 쪽이 나을 것 같아. 키를 추가할 때만 신경 쓰면 되니까. 특정 기능이 생길 때마다 권한 설정을 바꾸면 나중에 유지보수하기 어려워질 것 같아서."
 - [안진영, 11-15, A2] (after the spec merged: several keys of one provider, chosen from a list; lightly edited) "같은 provider 안에서도 키를 여러 개 등록해 두고 드롭다운으로 바꿀 수 있게 하는 것을 기대했어. 그러면 전환이 1분 안에 바로 반영되고."
+- [윤유상, 11-15, Orchestration] (the model policy: Fable as the control tower, every side session on Opus 5.5)
+  "머지는 바로바로 한다고 가정하면 일요일 오전까지 다 마무리 할 수 있지 않을까? 그리고 하위 세션을 열 때는 Opus 5.5 Extra를 사용하도록 policy를 변경할래? 사용량이 많이 들긴 하네. 앞으로는 최종 컨트롤 타워는 페이블인 너가 맡고 나머지는 Opus 5.5에게 맡기자."
+- [윤유상, 11-16, Orchestration] (status briefings fixed to three numbers: the merge queue, unmerged PRs, and PRs not yet opened)
+  "현황 알려줘. 앞으로 현황은 머지큐 현황, 머지 안된 PR 개수(우리가 작업한 것만), 그리고 올라오지 않은 PR 개수로 브리핑해줘."
 - [함재현, 11-17] (rules for reviewing teammates' PRs: Fix before merge only, approve when clear, never merge; on 11-18 widened to every member)
   "루프 걸자. 김태현이 올리는 pr에 대해 영어로 코멘트 달고, 다시 새 커밋 올라오면 코멘트 달고, 수정됐는지 확인해보고. 백그라운드로 ㄱㄱ. fix before merge랑 suggestion을 따로 둬. suggestion의 경우에 저기서 어떻게 하겠다 또는 수정을 해서 온 경우 네가 판단해보고 이제 고칠 게 없다 판단되면 approve해. merge는 절대 금지."
   "아 수정할게, suggestion 말고 '꼭 고쳐야 하는 것' 즉 fix before merge만 코멘트로 달아놓도록 해줘"
@@ -93,6 +120,8 @@ Prompts sent to Claude Code during Iteration 4 (2026-11-07 ~ 2026-11-20), quoted
 - [김태현, 11-10, A1] (answering on the map before the user asks, at a certain zoom) "지금까지 얘기한거 말고, 새로운 아이디어거든? +) 물어보기 전에 지도로 답해주기
   특정 줌 이상에서, 자주하는 질문들은 물어보지 않아도 바로바로 지도상에서 카드로 띄워주기?
   → (정류장 카드-다음 셔틀 예상도착시간, 식당카드-메뉴, 혼잡도, 행사카드-태그 기반 행사/파티 자동 추천) / 이 내용인데, 이걸 한번 너가 wireframe에 반영하면 어떻게 될지 초안을 interactive하게 적용을 해볼래? main지도 화면에서 확대를 하면 자동으로 몇가지 정해놓은 카드가 뜨도록 일단 wireframe에 만들고 싶어, 정말 필요한 최소한의 정보만 담고 싶어. 한번 만들어봐. 새로운 보드가 생긴다면 내가 만든 A, B 행 오른쪽에 두고. 내 아티팩트가 아니라 원본 아티팩트에 작업하는거야"
+- [윤유상, 11-10, Wireframes] (class times in examples taken from times that exist at SNU)
+  "수업 시간은 서울대학교 시스템에서 존재하는 시간으로 했으면 해."
 - [김태현, 11-14, P04 push] (the `/implement` for push tickets 02, 01, 03 and 04) "/implement push-next-steps.ko.pdf 의 3번, 티켓 02·01·03·04를 이 세션에서 PR을 여는 데까지 진행한다. 규칙은 PDF와 그 PDF가 가리키는 spec·티켓을 따른다. 아래는 PDF에 없는 것만 적었고, 이 프롬프트가 PDF와 어긋나면 PDF를 따른다.
 
   \## 진행
@@ -113,6 +142,12 @@ Prompts sent to Claude Code during Iteration 4 (2026-11-07 ~ 2026-11-20), quoted
   - PR 4개의 링크와 각 PR의 테스트 결과.
   - PDF 5번 체크리스트 가운데 티켓 항목의 상태.
   - 하지 못한 확인과 그 이유, 내가 직접 해야 할 일."
+- [윤유상, 11-14, Location model] (agents debate the location-sharing model among themselves before proposing it)
+  "어떻게 하는 것이 최선인지 에이전트 끼리 논의를 해봐. 나는 개인적으로는 에이전트가 남의 언급으로 인해 자동으로 granularity를 조절한다는 아이디어는 잘 모르겠어. 물론, granularity를 나누는 것 자체는 괜찮다고 생각해."
+- [윤유상, 11-14, Agentic map wireframes] (the wireframes of every app flow, close to the real design, as the base for implementation)
+  "그러면 이제 와이어프레임으로 넘어가도 되나? 와이어프레임에서의 요구 사함은 모든 기능에 대한 앱 플로우 화면 제시야. 디자인은 실제 앱이 차용할 디자인에 매우 가깝게 해야 하고, 이제부터는 디테일적인 부분들을 잘 챙겨줬으면 해. 결국, 구현은 와이어프레임을 기반으로 할 것이기 때문에 와이어프레임을 아주 잘 만드는 것이 중요해. 메이저 스토리라인 뿐만 아니라 모든 기능들에 대해서 어떻게 되어야 하는지, 그 외 지원하지 않는 프롬프트에 대해서는 어떻게 해야 하는지 다 제시가 되어야해. 나의 피드백을 많이 거치긴 해야 할테니 안진영의 아티팩트에서 가장 및에 구분선을 그어주고, 작업을 시작해줘. 내 피드백이 필요할거니까 너무 내부적으로 에이전트끼리 피드백을 하느라 과도한 시간이 소모되지 않도록 해줘."
+- [윤유상, 11-14, Work split] (no mock answers: the app must answer with the real engine and actually work)
+  "지금은 가짜 답을 쓸 시점이 아니야. 실제 답을 쓰고 실제로 동작하는 앱을 만들어야해. 가짜 응답을 쓰는 것은 이런 측면에서 별 문제가 아닌가?"
 - [함재현, 11-15, [#261](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/261), [#260](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/260), [#264](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/264)] (P06-01, 03 and 04 in three sessions at once; each `/implement` prompt was written by `/ask-matt` from the first message; cut here)
   "/ask-matt 병렬로 구현 가능한 3개의 티켓을 각 세션에서 따로따로 implement하고자 함. 3개 티켓 고르고 각각 프롬프트 짜줘. '각 티켓에 해당하는 브랜치 새로 따기 - 각 티켓 별 유의사항 (이 대화 세션 참고해서) - pr 올리기 (4.0/Main 타겟, pr 템플릿 맞춰서 영어로.) - 리뷰 대기 (코멘트 올라오는 걸 백그라운드로 대기했다가 올라오면 읽고 수정 반영. 어프루브 나올 때까지 루프로 백그라운드)' 형식으로 진행할 거야. 그리고 테스트나 빌드를 포함해서 노트북 자원을 많이 쓰는 백그라운드 작업은 각 세션 당 3개 이하로. 각 세션 당 서브에이전트도 3개 이하로."
   "아니다 무거운 작업은 한 번에 하나 << 이렇게 바꿔줘 셋 다."
@@ -120,6 +155,19 @@ Prompts sent to Claude Code during Iteration 4 (2026-11-07 ~ 2026-11-20), quoted
   "테스트 그냥 바뀐 것만 돌려 전체 돌리지 말고"
 - [함재현, 11-15, [#279](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/279), [#280](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/280), [#285](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/285)] (P06-02, 05 and 06, stacked on approved tickets that had not merged)
   "/ask-matt 이전 프롬프트 형식 따서 3개 프롬프트 전문 따봐. 추가된 지시사항은 '테스트는 바뀐 부분만 돌리기'. 절대 전체 테스트를 다 돌리지 말도록. 어차피 ci 돌잖아? 바뀐 부분만 돌려줘."
+- [윤유상, 11-15, A02 (#248)] (the admin-site switch between OpenRouter and the Claude API, with two caching options weighed)
+  "https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/248
+  PR 248은 내가 별도로 병렬로 요청한 사항이야. 아마 우리가 작업 진행중인 것에는 영향이 없을거야.
+  어드민에서 글로벌 밸류를 관리하고 싶어. 어드민에서 스위치를 두어서 open router를 쓸지 아니면 claude api를 쓸지를 자유롭게 관리를 하고 싶었어.
+  대략 어드민에서 값을 바꾸면(스위치를 건드리면) db에 작성값이 들어갈 것이야. 캐싱 폴리시에 대해서는 많이는 고민 안해보았는데, 크게 두가지 방법이 있을 것 같아.
+  1. 크론을 둔다. db에 작성값을 업데이트하면서 리비전을 올리고 크론이 올라간 리비전을 각 파드가 원래 가지고 있언 인메모리 리비전과 비교하여 리비전이 올랐으면 db에서 다시 값을 로드해서 인메모리 캐시를 업데이트한다.
+  2. 인메모리 캐시 대신에 레디스를 둔다.
+  
+  어떤 것이 더 좋을까?"
+- [윤유상, 11-15, A02-01 (#273)] (the settings revision checked every minute, not every five seconds, and pods checking together)
+  "5초는 과하고 1분은 어때? 너가 물어보는 것이 정확히 무엇이야? 그리고 파드들이 동시에 리비전 체크를 진행하도록 하면 거의 동시에 하게 되는 것 아닌가?"
+- [윤유상, 11-15, #286 (P02-18)] (Friends with the same name: a profile and the department always, not surnames only in a clash)
+  "겹칠 때만 성을 붙인다는 발상은 별로 같아. 그리고 2번 민수랑 같이 상황에서도 과를 보여주는 것은 좋은데 과마저 같을 수도 있잖아. 좀 더 근본적으로 사람의 프로필을 들어가서 본다던지 그런 방안이 존재해야 할 것 같아. 작은 글씨로 학과 혹은 학번 까지도 디폴트로 보여주는 것도 괜찮을 것 같기도 한데 다시 고려해봐. 그리고 너무 오래걸리는데 짧게 할 수 있도록 해줘."
 - [함재현, 11-16, [#348](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/348), [#326](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/326)] (P06-07 and 08, with the overlapping migrations raised on the PRs)
   "마이그레이션 겹치는 거에 대한 문제와 토의 방향성을 08pr에 적도록 해놨나? 안 해놨으면 수정해서 프롬프트 전문 줘"
   "261에 코멘트로 남겨봐"
@@ -127,6 +175,8 @@ Prompts sent to Claude Code during Iteration 4 (2026-11-07 ~ 2026-11-20), quoted
   "ㅇㅇ 1번은 나도 원래 관심사 매칭 여부 결정하는 모듈 만들고 하고 싶었는데 일단 시간 상 올리온 지 24시간 안 된 행사로 일단 넣자고 한 거라 1번은 지울 필요 없을 듯. 3번 지우는 건 확인."
   "아 26은 지워도 됨. 15도 고쳐도 되고. 근데 스위치 키면 별표시 행사까지 없어지는 거는 내 쪽 문제가 아니고 거기가 문제 아님? 우리가 할 수 있는 게 있나?"
   "ㅇㅇ 1번에 2-b 하되, 1번의 구현 내용 및 방향도 그쪽 코멘트에 같이 달아줘"
+- [윤유상, 11-16, P03-15] (every activity done alone, a meal, study or an event, made a Quest too)
+  "혼자하는 모든 것들도 퀘스트화 할 수 있어야해. 예를 들면 혼자 밥 먹는거 혼자 공부하는 거 혼자 행사 가는 것 등. 이 부분 관련해서 패치 진행해줘."
 - [김태현, 11-17, P15] (starting the app clean-up from the wireframes, checked on the emulator first) "(artifact link)
 
   지금부터 '앱 청소'라고 해서 실제 출시를 위해 앱의 사용성 개선, ui 개선, usage fix 등등 자잘한 것들을 할거야, 그러기 위해서 wire frame을 개선하는게 필요해. 해당 wire frame을 먼저 바꾸고, 내가 승인하면 그렇게 바꾸는 스펙을 작성 후, 그렇게 모아진 청소거리들을 한번에 티켓으로 분할하고 고칠거야, 일단 스펙을 쓰는건 나중의 일이고, wire frame을 먼저 한번에 바꾸자. 사실 지금 앱과 와이어프레임이 아주 살짝은 어긋나는 부분이 있거든? 그니까 내가 어떤 부분을 바꾸자고 말을 하면, 일단 애뮬레이터에서 그 부분을 먼저 확인하고, 그 다음 바꾸자는 내 말에 따라 after wireframe을 만들어서 보여주면 돼. 애뮬레이터는 아이폰으로 하든 안드로이드로 하든 너가 접근하고 화면을 읽기 쉬운걸로 해. 일단 애뮬레이터 띄워서 앱 들어가봐"
@@ -155,6 +205,10 @@ Prompts sent to Claude Code during Iteration 4 (2026-11-07 ~ 2026-11-20), quoted
   티켓 자체는 내가 만들라면 만들고, 일단 어떻게 할건지 정해보자"
 - [김태현, 11-18, P15] (the keyboard that does not close on a press outside) "아홉 번째, 기본 메인 지도 화면에서 AI 채팅 입력칸을 누르면 키보드가 뜨잖아? 이 상태에서 메세지를 보내지 않는 이상 키보드가 내려가지 않아. 다른 경우에도 이런 문제가 있는진 모르겠어, 아무튼 입력창을 눌러서 키보드가 띄워졌는데, 그 상태에서 키보드가 아닌 앱의 다른 어느부분이든 누르면 키보드가 내려가도록 했으면 좋겠어, 코드 보고 문제 상황 파악해봐, 파악한 다음 티켓 쓰자"
 - [김태현, 11-19, P15] (the tab bar: 식단 in place of "+", with the map in the middle) "이 페이지에서, 최 하단에 지도, 파티, 행사, 내 정보, +가 있는데 +는 이미 있는 파티 만들기 탭으로 넘어가잖아, 차라리 + 버튼을 지우고, 우리의 메인이 되는 지도를 가운데로 옮긴다음에 비는 칸 하나는 첨부한 식단 탭으로 넘어가는 버튼으로 두고 싶거든? 디자인 예시좀 줘봐"
+- [윤유상, 11-19, P15-61] (party chat dropped in favour of meeting in front of a place)
+  "아예 없애고 어디 앞에서 모이기 같은거를 만들면 안되려나? 채팅 자체 구현은 안하고 싶기는 하네"
+- [윤유상, 11-19, Map-first answer design] (a map-first, readable and polished answer screen designed first as an artifact for one scenario)
+  "이제 AI assistant 관련 수정사항을 얘기해줄게. 전반적으로 하위의 채팅 UI도 과해서 최대한 맵에서 모든 정보를 표현하는 방법이 좋겠다는 피드백을 받았어. 그러기 위해서는 맵 위의 가시성이 좋아야 할 것 같아. 어떻게 하면 좋을까? 한번 가시성 좋고, 미감적으로 훌륭하게 디자인을 해서 아티팩트로 한가지 시나리오에 대해서만 만들어볼래? 아래에 구분선을 만들고 새로 만들면 좋겠어."
 
 ## Testing and verification
 
@@ -173,11 +227,17 @@ Prompts sent to Claude Code during Iteration 4 (2026-11-07 ~ 2026-11-20), quoted
   "(Google Sheets link) 이거 사본 링크인데 한글인 부분 다 영어로 자연스럽게 바꿔줘. 다만 뭐 '민턴 모임' 등 인 앱에서 만들어야 하는 파티나 행사는 한글 그대로 써도 됨."
   "(Google Sheets link) 이 사본 내용을 (Google Sheets link) 여기 시트에 그대로 옮겨줘. 옵션 선택박스나 pos/neg 등의 초이스를 포함해 양식을 깨지 않도록 주의해."
   "(Google Sheets link) (Google Sheets link) 두 시트에 내용 차이 있는지 면밀히 검토하고 확인해봐. 절대 수정하거나 새로 쓰는 행위는 금지."
+- [윤유상, 11-14, #220–#222] (app screens attached under Test Results of every PR so far)
+  "지금까지의 PR에 대해서 Test results에 앱 화면을 첨부하고 싶어."
+- [윤유상, 11-14, Metrics revision] (the metrics redirected to agent evaluation: task success and tool-call trajectory without a human)
+  "흠... 내가 생각한 메트릭은 휴먼 개입 없이 agent의 task 성공률, tool call trajectory 등 수업자료에 나와있는 agent evaluation 관련 메트릭을 생각한 거였는데, 그런 측면에서는 이미 충분한거야?"
 - [안진영, 11-15, [#300](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/300)] (A02-05: the budget for the baseline runs on both providers; lightly edited) "한도는 10달러로 하자. 넘을 가능성이 없다고 판단되면 따로 묻지 말고 진행해."
 - [김태현, 11-15, P9] (what the UAT needs, and the data to prepare for each story) "@"Week11/Week 11-1 Acceptance Testing.pdf" @"team9_iter4_uat.xlsx"
   여기에 UAT에 대한 내용이 있을것 같거든? 우리 스케줄표 iteration4에 보면 P9에 Prepare user acceotance testing 있지, 이걸 하려고 해. 그리고 xlsx 파일은 우리 조의 UAT 문서야, 여기의 setup에 아마 어떤 데이터들이 준비가 되어야 하는지 쓰여 있을거야.
 
   pdf를 읽고 이 UAT 가 어떤 식으로 진행이 되는건지 아주 간단하게 요약하고, 그 정보를 바탕으로 데이터 준비는 뭐뭐를 하면 되는지 정리해줘. 각 story별로"
+- [윤유상, 11-15, Team PR reviews] (the review of every new teammate PR delegated to a side session, checked against our work)
+  "내가 작업한 PR이 아닌 새로운 PR이 올라올 때마다 하위세션에게 위임해서 우리의 작업과 잘 align하는지 리뷰할 수 있도록 해줘."
 - [김태현, 11-16, P9] (answers on the UAT version, phones and seed data) "Q1. 4.0/Main으로 안할거야, 지금 AWS에 올라가 있는 릴리즈 버전과 동일한 커밋 버전으로 할거야. 그래서 UAT 시트도 수정할 필요 없어.
   Q2. 안드로이드 폰은 두대 뿐이야, ios에 빌드해서 그걸 다른 하나로 사용할거야. 계정을 바꿔가면서 하는건 너무 오버헤드가 커
   Q3. 그렇게 해.
@@ -187,6 +247,8 @@ Prompts sent to Claude Code during Iteration 4 (2026-11-07 ~ 2026-11-20), quoted
   Q7. 저녁으로 해, 그리고 이게 시트랑 어떻게 다른지 가이드 pdf에 남겨줘. 추가로 아마 뭐 저녁시간이 없는 날로 물어보면 그날은 식사가 있는 식당이 없다고 말하는 부분이 있을텐데 지금 데이터상 기숙사는 항상 밥을 제공해서 그게 불가능할거야, 스크립트 실행시 그 데이터도 가려도 돼. AI한테만 가리는게 아니라 당연히 사용자 입장에서 앱에 안보이도록 가려놔야 해
   Q8. 4.0/P09 uat는 왜 쓰는거야? 이건 새로 파겠다는거야? 3.0/P15-he에는 바로 push 해도 돼, 대신 push를 뭘 했고 하겠다는건 알려줘야돼.
   Q9. 응 만들어. 추가로 Q7에서 말한 시간대 수정처럼 현재 계획과 살짝 다르거나 UAT 진행중에 알아둬야 하는 부분도 간단하게 남겨놔줘."
+- [윤유상, 11-16, A03-08 (#318)] (three tests with the same kind of risk questioned as flaky, leading to a root fix)
+  "같은 종류의 위험이면 flaky 하다는거 아니야? 지금은 운좋게 통과된 것이지 않을까?"
 - [안진영, 11-17, A2] (what a chat turn costs: the size of the system prompt; lightly edited) "AI 비서의 시스템 프롬프트는 요청마다 몇 토큰 정도 들어가?"
 - [안진영, 11-17, A2] (what the eval's turns would cost in real use; lightly edited) "우리 metric을 한 번 돌리면 모두 몇 turn이 실행돼? Anthropic에서 1~2달러 정도 든 것 같은데, 이를 실사용량으로 환산하면 어느 정도인지 알고 싶어."
 - [안진영, 11-17, P15-51] (the question that found the cache was not shared across Users; lightly edited) "서로 다른 사용자의 요청이라도 5분 이내에 들어오면 캐시가 공유돼?"
@@ -198,6 +260,12 @@ Prompts sent to Claude Code during Iteration 4 (2026-11-07 ~ 2026-11-20), quoted
 - [김태현, 11-18, P17] (feature-test coverage by server, written into the TA meeting slides) "Wiki에 테스팅 다큐먼트에 있는 테스팅 있잖아, 이중에서 feature testing에 server별로 테스트를 커버리지 모드로 돌려서 커버리지 수치 알려줘, line이랑 branch 정도면 될것 같아. 모든 테스팅을 돌리지 마. 내가 말한 것만 돌려. 애매하면 물어보고
 
   돌리고 나서 결과를 첨부한 링크의 구글 시트에 feature testing 슬라이드 아래쪽에 요약해서 작성해줘."
+- [윤유상, 11-18, A03-12] (every CI failure reported as a flaky old test, a broken change, or a wrong new test)
+  "flaky test인지(원래 테스트가 잘못되었는지) / 해당 PR에서 잘못 작업했는지 / 해당 PR에서 잘못 추가한 테스트인지 로 리포트해줘. 앞으로도"
+- [윤유상, 11-18, Team PR reviews] (one session made the standing reviewer of every teammate PR, re-reviewing each push)
+  "해당 세션을 팀원의 PR을 계속 리뷰하는 세션으로 할게. 새로운 PR이 올라오면 우리의 설계와 align 하는지 체크 및 PR 리뷰를 진행해줘. PR 리뷰를 하고 나서도 수정사항이 계속 올라올테니, 수정사항을 감지하면 계속 리뷰를 할 수 있도록 하고 승인하도록 해줘."
+- [윤유상, 11-18, Merge rule] (a merge rule: everyone who commented on a PR must approve it first)
+  "승인을 받았다 하더라도 다른 사람이 만약 코멘트를 남겼다면 그 사람도 승인을 받아야 머지하도록 전체 Policy를 세팅해줘."
 
 ## Build, deployment and infrastructure
 
@@ -212,6 +280,12 @@ Prompts sent to Claude Code during Iteration 4 (2026-11-07 ~ 2026-11-20), quoted
 
 
   이걸 기반으로 조사해서 결과(가능한지, 불가능한 부분이 없는지) 알려주고 이외의 결정사항들이나 그런것들을 알려줌 + 그릴링해줘."
+- [윤유상, 11-15, A03-04, A03-05 (#290)] (no second CI run on a commit the merge queue already verified)
+  "동일한 해시 커밋에 대해 이미 검증되었으면 두번할 이유는 전혀 없어. 방안 2는 이미 변경된 파일에 대해서만 체크하니까 괜찮지 않을까 싶네. 그런데 어디에서인가 큐에서도 변경된 파일에 대해서만 체크한다는 것을 본 것 같은데 아닌건가?"
+- [윤유상, 11-16, Release 26.11.16-1] (the Release and its migrations run by the agent once every planned PR had merged)
+  "다 머지되었네. 릴리스랑 마이그레이션이랑 다 자동으로 진행해줘."
+- [윤유상, 11-18, A03-11] (basic checks per PR and frequent Releases, as a hundred 20-minute PR runs would stall work)
+  "매일 릴리스를 진행하기는 할 거야. PR은 많게는 100개정도가 될텐데 100개당 20분이 걸린다고 하면 작업이 불가능할 것 같아. 그래서 기본적인 테스트만 진행하고 릴리스를 자주 하는 방식으로 하는게 좋을 것 같아."
 
 ## Documentation and communication
 
@@ -223,6 +297,8 @@ Prompts sent to Claude Code during Iteration 4 (2026-11-07 ~ 2026-11-20), quoted
   "내꺼 세션 뒤져가지고 이번 Iteration 4 (11.07 ~ 오늘까지) 어떤 일 했는지 양식 맞춰서 데일리 로그 작성한 후 이 대화 세션에 보여줘. 깃허브 위키 수정은 아직 금지."
   "11-18 수정안까지 포함해서 위키에 올려줘. 그리고 11-19, 11-20에 iphone으로 앱 써보면서 앱 고쳐야 할 것들 체크해봤다는 한 줄 넣어줘. … tomorrow는 iter5 준비하고 ai-map integrated feature qa 및 구현 이걸로 적어줘. 깃허브에 바로 반영시켜봐."
 - [김태현, 11-18, Alpha] (a draft of the alpha-test scenarios, looser than the UAT's) "이거 초안 작성해봐, 각 시나리오별로, UAT에 쓴 시나리오랑 then은 데이터가 다 준비된 상태에서 하는 specific하고 객관적인 결과였잖아? 이거는 alpha testing에 적을 시나리오라 스토리 자체는 유지해도 결과나 그런건 좀 추상적으로(?) 적어야 할 것 같거든? 예를 들면 각 테스터는 본인 시간표 일정에 맞게 파티나 식당을 추천받는다. 뭐 이런식으로. 고려해서 작성해줘"
+- [윤유상, 11-18, Wiki standups] (nothing written to the Wiki before the draft is approved)
+  "내가 승인하기 전까지는 wiki에 작성하지 마."
 
 ## Planning, meetings and presentations
 
@@ -242,6 +318,9 @@ Prompts sent to Claude Code during Iteration 4 (2026-11-07 ~ 2026-11-20), quoted
 - [함재현, 11-12, Wiki] (the Team Meeting Log: the 11-09 kickoff and the 11-10 ideation meeting, written in the earlier logs' scale and tone)
   "iteration 4 킥오프 미팅 (2026-11-09 실행) 요약해줄게. 이거 깃허브 위키에 적어줘. 내가 적어준 걸 단순히 영어로 옮겨서 적지 말고, iter2, iter3 때 미팅 로그 어떻게 남겨졌나, 어떤 어투로 남겨졌나, 어느 정도 스케일에서 요약이 되었나 (내용의 단위 규모 측면에서) 파악한 후에 내가 밑에 남긴 미팅 요약을 영어로 작성해. 1. 결정 사항 - 이번 이터레이션에서 할 일 : ai-map integrated feature 개발하기, he 결과로 나온 수정 사항들 fix하기, uat 준비/실행/리뷰하기. …"
   "그리고 11-10에 ideation 관련한 팀미팅이 있었음. 의제는 11-09 미팅에서 나온 ai-map integrated feature 방향성을 구체화하는 것. 1. 논의된 것 및 결정사항 - 함재현이 제시한 '똑독한 길찾기'는 시간, 노력의 집중이 다른 곳에 집중되었으면 해서 안 하기로 함. - 김태현, 안진영, 함재현이 제시한 와이어프레임의 Ui 방향성은 좋지만, 서로 겹치는 부분이 많고 구현을 먼저 하게 되면 충돌하는 지점이 클 것 같아 '아티팩트 및 시스템 디자인'을 우선 확정한 다음 구현으로 들어가는 2 step으로 진행하고자 함. … 이 정도인데, 초안을 이 대화 세션에 적어줘봐. 그리고 추가로 내용 보강하거나 내게 묻고 싶은 거 있으면 되물어."
+- [윤유상, 11-14, Proposal deck] (the English proposal deck for teammates: why the design fits the professor's asks, conclusion first)
+  "(예시 발표 PDF)
+  마무리되면 팀원들에게 영어로 위와 같은 포맷으로 html 혹은 pdf를 만들어서 우리 proposal을 할거야. 즉, 우리가 논의한 것들을 정리하고, 이것이 왜 교수님이 원하는 화학적 결함, 위치 기반의 에이전트, 하는 일이 많은 에이전트에 부합을 하는지, 그리고 왜 완성도가 높은지, 왜 테크니컬 뎁스가 있는지를 설득할 수 있어야해. 내가 첨부한 스타일처럼 가독성 좋게 해줘. 이해를 돕기 위해 아티팩트 그림이 필요하면 pdf에 포함시켜줘. 그리고 작업을 어떻게 나누어서 일요일까지 진행할지에 대한 플랜도 넣어놔둬. 전체 슬라이드 구성은 두괄식으로 해줘."
 - [함재현, 11-18, Wiki] (the mid-iteration meeting, from rough notes into the log's form; the notes are cut here) "아래 내용 미드 이터레이션 미팅 내용인데 좀 두서없이 막 적었거든? 위키의 이전 이터레이션 미드 미팅 내용이랑 양식 참고해서 초안 이 대화 세션에 남겨봐. 위키는 아직 업데이트 하지 말고 …" → "Decisions에서 2번째 근데 결국 aws production 서버는 우리가 pr 열어뒀던거 합치고 배포해보기 위해서 쓰기로 했고 안 되는 게 있음에도 (http) 학교 서버에서 진행하기로 결정하긴 했었음" → "위키에 올려봐"
 - [함재현, 11-18, Slides] (the TA meeting slides drafted from 4.0/Main and the open PRs; decisions left blank for 함재현)
   "(Google Slides link) 이건 이전 ta meeting 발표 자료고(이전 꺼지만 iter4로 이름만 바꿔놓음) 첨부된 거는 이번 ta meeting 때 발표 자료가 가지고 있어야 할 내용들임. draft를 만들어봐. 네가 고려해야 할 점은 이게 iter 4 meeting이라는 점이야. 깃허브 원격 저장소에 반영된 4.0/Main(이터레이션) 및 현재 열려 있는 pr들을 참고해가지고 iter3 버전과는 어떤 것들이 달라졌는지 직접 확인해보고 작성해야함. … 내가 결정해야 하는 부분은 세션 중에 묻지 말고, 구글 문서 발표 자료 저기에다가 공란으로 비워둔 뒤에 이 세션에 결정해야 할 것으로 남겨줘."
