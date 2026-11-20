@@ -4,7 +4,7 @@
 
 **Version:** 4.0 (Iteration 4) · **Last updated:** 2026-11-20
 
-Plans are commitments: a submitted goal is never rewritten. A revised or added goal sits next to the original, and its reason is given in that iteration's Results.
+Unless a section says otherwise, this page describes the system at commit [dc4336b4](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/dc4336b491979781ae5f19b86240fd43c1f67a1a) on `4.0/Main` (merged 2026-11-19). The tests of section 2 and the evaluations of section 3 ran on that commit on 2026-11-20, and the UAT of 4.2 ran on 2026-11-16 on Release 26.11.04-1. Plans are commitments: a submitted goal is never rewritten. A revised or added goal sits next to the original, and its reason is given in that iteration's Results.
 
 | Section | First required | Status |
 |---|---|---|
@@ -692,7 +692,7 @@ The Assistant books study spaces at Kwanjeong Library, SNU's central library, fr
 
 #### Results
 
-Iteration 4 ran the set once on dc4336b4, through OpenRouter at 4,000 output tokens, beside Iteration 3's R1 (869acde2). On R1 the script that counts M1–M5 reproduces that run's recorded figures exactly. The corrections r1.md planned were never committed, so both runs are scored on the same code and labels.
+Iteration 4 ran the set once on dc4336b4 on 2026-11-20, through OpenRouter at 4,000 output tokens, beside Iteration 3's R1 (869acde2). On R1 the script that counts M1–M5 reproduces that run's recorded figures exactly. The corrections r1.md planned were never committed, so both runs are scored on the same code and labels.
 
 | Metric | What it checks | Threshold | Iteration 3, reported (869acde2) | Iteration 4 (dc4336b4) | Verdict |
 |---|---|---|---|---|---|
