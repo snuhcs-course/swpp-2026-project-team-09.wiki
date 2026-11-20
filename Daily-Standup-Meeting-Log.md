@@ -1565,7 +1565,7 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **김태현**
-- ✅ Today: Built and merged P15-01 to 08 (#347, #349–#352, #355–#357), including the new app icon, splash and wordmark, and released the app to AWS (snunow/app/26.11.18-2).
+- ✅ Today: Built and merged P15-01 to 10 (#347, #349–#352, #355–#357, #361, #366), including the new app icon, splash and wordmark, the keyboard that closes on a press outside, and the Invite Link opening from a stopped app, and released the app to AWS (snunow/app/26.11.18-2).
 - 🔧 Tomorrow: Fix the issues found in the UAT, and update the test document.
 - 💬 Issues:
 
@@ -1592,8 +1592,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **김태현**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Listed the remaining fixes, designed UI improvements for the party members' buttons and the tab bar, and reviewed 윤유상's P15 pull requests (#373, #374).
+- 🔧 Tomorrow: Write the Testing Documentation.
 - 💬 Issues:
 
 **안진영**
@@ -1620,8 +1620,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **김태현**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Wrote the Testing Documentation.
+- 🔧 Tomorrow: Prepare for Iteration 5.
 - 💬 Issues:
 
 **안진영**
