@@ -8,7 +8,7 @@
 
 ## 1. Where AI Was Used
 
-Claude Code wrote the code, tests, eval sets and their runs, specs and tickets, PR descriptions and reviews; 130 of the 153 Iteration 4 commits on 4.0/Main carry a Co-Authored-By: Claude trailer, and git grep -l "AI-generated with Claude" lists the files it changed. new wireframes were built from boards drawn on the team's Claude Design canvas. Haiku reads a timetable image, P15-52), chosen by measuring variants. the AI's key and provider are switched on the admin site (A2). 윤유상 built the agentic map (P01–P05) with one Fable session directing Opus side sessions, 김태현 the push notifications (P04) and the app clean-up with one subagent per ticket, and 함재현 the fixes from the heuristic evaluation and the UAT (P06, P07).
+Claude Code wrote the code, tests, eval sets and their runs, specs and tickets, PR descriptions and reviews; 130 of the 153 Iteration 4 commits on 4.0/Main carry a Co-Authored-By: Claude trailer, and git grep -l "AI-generated with Claude" lists the files it changed. new wireframes were built from boards drawn on the team's Claude Design canvas. Haiku reads a timetable image, P15-52), chosen by measuring variants. the AI's key and provider are switched on the admin site (A2). 윤유상 built the agentic map (P01–P05) with one Fable session directing Opus side sessions, 김태현 the push notifications (P04) and the app clean-up with one subagent per ticket, and 함재현 the fixes from the heuristic evaluation and the UAT (P06, P3).
 
 **Not used:**
 

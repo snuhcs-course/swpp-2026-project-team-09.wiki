@@ -813,7 +813,7 @@ As an **SNU student**, I want to describe what I am looking for, such as a time,
 
 ##### US-AI-03 · A party from one sentence
 
-As an **SNU student**, I want to describe a party in a sentence and get it filled in, so that I do not fill in the form field by field. **\[TODO owner of P01 and P02: since the agentic map, a meal, a meeting and a new recruiting party are answered as plans on the map (US-AI-08, 09). Say which sentences still give this card, or retire the story.\]**
+As an **SNU student**, I want to describe a party in a sentence and get it filled in, so that I do not fill in the form field by field. Since the agentic map, a meal, a meeting and a new recruiting party are answered as plans on the map (US-AI-08, 09); this card is what the Assistant shows when it proposes a party another way.
 
 1. **A Proposal made** (Positive)
    - **Given** the User has one Friend named 이민수
@@ -1149,7 +1149,7 @@ This section lists work that is built but not switched on, frozen, or shown but 
 | The same event, recognised | Built, not switched on: a new post of an event already in the app joins that event, instead of showing it twice, when its title and start equal the event's or when the AI model judges it the same event. Already on: a post that links the collected notice of an event joins that event. | 5 or later |
 | extra.snu programmes | Built, not switched on: the university's extra-curricular programmes as events. They wait until a new post of an existing event is recognised (above), so that none is shown twice. | 5 or later |
 | The 관정 quest checked | Built, not switched on: the tutorial's 관정도서관 quest completes when the phone finds the User's booking at the library. Until then "완료했어요" marks it done, like every quest. | 5 or later |
-| AI 매칭 | Removed from the app in Iteration 4. The server part still runs and is described by no story. | 4 |
+| AI 매칭 | Removed in Iteration 4: first from the app, then the match server and the main server's part from the code and Production. | 4 |
 | Shown but not working yet | Sample data, also in the live app: other parties' photos and tags (and with them the 관심사 part of 찾기's order and of "추천 이유"). The event announcer caption, 공식 recruiting and 지난 일정 parties appear only with sample data. Party photos and tags stay on the phone that entered them. Since Iteration 4, 올리기 opens 파티 만들기, the Friend panel's lines are real, and 오늘의 발자국, 빈 시간 말하기 and 파티 채팅 are removed. | 5 or later |
 | Clearer search results for SNU Now AI, better AI reading | SNU Now AI's search, on since Iteration 3: each result the Assistant receives says which words matched, whether it starts in the time asked or is under way, and how to enter, and too many results can be narrowed by Board, day or word. Built, not switched on: the AI reading handles places and conflicting times better. Both measured before and after (Testing Documentation, sections 3.4 and 3.5). | 3 (search); 5 or later (AI reading) |
 | A meeting proposed for the party | Partly built in Iteration 4: SNU Now AI plans a meeting between Friends (US-AI-09). Built on the server only, with no screen yet: a better plan for the Leader after a decline, and a member's report of being late. Still planned: a meeting place for an existing party's members, from their positions. | 4; the rest 5 or later |
@@ -1513,7 +1513,7 @@ The 공강에 밥 boards are in Flow 6 (section 7.2).
 </tr>
 </table>
 
-- **Shows.** Since Iteration 4 the chat sheet is gone and the answer is drawn on the map, in an answer frame. At the top, a pill with ✕ ("답 닫기") and "새 대화". At the bottom, one card that is raised by its handle. While the Assistant works, dots with "그만". Below the input, before a question: the examples 배고파, 오늘 볼 만한 거 있어? and 공부할 자리, with the line "대화 내용은 AI 제공자에게 전송돼요". "지난 답 N개" brings earlier answers back. \[TODO owner of P01 and P02: check this entry against the app; release 26.11.20-1 shows no examples under the input, where it has the 이전 답 button.\] An answer can carry:
+- **Shows.** Since Iteration 4 the chat sheet is gone and the answer is drawn on the map, in an answer frame. At the top, a pill with ✕ ("답 닫기") and "새 대화". At the bottom, one card that is raised by its handle. While the Assistant works, dots with "그만". While the User types a first question, the examples 배고파, 오늘 볼 만한 거 있어? and 공부할 자리 stand above the keyboard, with the line "대화 내용은 AI 제공자에게 전송돼요". "이전 답" under the input and "지난 답 N개" bring earlier answers back. An answer can carry:
    - a plan on the map: the place, the time, each person's way and marks, with "이대로 초대" (make the party and send the invitations), "여기로" (a Quest for the User alone), "처음으로" and "근거". Arrows move between plans, and chips and the time band change one.
    - in a gap between classes, a box under a card: "가는 길 도보 N분" (or 셔틀), "다음 수업까지 N분", or "HH:MM엔 나서야 해요".
    - a lookup on the map: the way to a Place, a named restaurant's menu, where a Friend is, today's classes, or a study space near what the map shows.
