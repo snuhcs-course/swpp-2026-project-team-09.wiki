@@ -89,8 +89,10 @@ All of these can be added without a new native build, and the privacy policy wil
 |---|---|---|
 | **Event and party pop-ups** | screen\_viewed is also sent when an event or party pop-up opens | Tab access (O1) |
 | **Solo plans** | New event solo\_plan\_creation\_\*, sent when a solo plan is saved | In-app action (O2) |
-| **Answer type** | Property of assistant\_reply\_completed, from a fixed list (plan, party, event, lookup, study space, library, or tutorial); never the answer’s text | Answer time and in-app action per AI feature (Section 4) |
+| **Answer type** | Property of assistant\_reply\_completed, from a fixed list (plan, party, event, lookup, study space, library, or tutorial), with whether the answer showed an action button; never the answer’s text | Answer time, in-app action, and action-button acceptance per AI feature (Section 4) |
 | **Action source** | Property of the party, seat booking, and solo plan events: the type of AI answer the action started from, or none | In-app action (O2) |
+| **Timetable imports** | New event timetable\_import\_\*, sent when a timetable screenshot is read: the reader used (server or phone), the reading time, the number of classes added, and the number it could not add, by reason (left out as uncertain, refused by the rules, or over the limit of 15); never the screenshot, class names, or rooms | Timetable reading (Section 4) |
+| **Timetable class changes** | New event timetable\_class\_\*, sent when a class is added, edited, or deleted, with whether it came from the latest import | Timetable reading (Section 4) |
 | **Database snapshots** | Read-only queries several times a day, because a party is deleted once it ends | Public party use and connected parties (O3) |
 | **Feedback survey** | In-app card, and email for testers who opt in (Section 5.1) | Real-world action (O2), meetings and barriers (O3) |
 | **Bug report button** | 내 정보 (Section 5.2) | Wrong AI answers (Section 4), bug handling (Section 5.2) |
@@ -132,13 +134,14 @@ O1–O3 metrics are defined in Section 1. Besides them, we monitor T1–T8.
 | **Event and party search, joining before recruiting, and creating a party (US-AI-02, 03, 04, 06)** | Finds the right events and parties, offers joining before recruiting, and creates a party as asked | ≥ 80% |
 | **Lookups and study spaces (US-AI-01, 11, 12)** | Finds the right menu, hours, place, schedule, or study space, or says there is none | ≥ 80% |
 | **관정도서관 booking (US-LIB-02)** | Right space and time, or a refusal with the reason | ≥ 80% |
+| **Timetable screenshot reading (US-CLASS-02)** | Every class time within 5 minutes, name and room exact, classes grouped right, and nothing invented | 100% |
 | **All features** | Server answer time | p95 ≤ 8 s |
 
 ### 4.2 Method
 
 | Item | Plan |
 |---|---|
-| **Evaluation set** | Cases in main-server/eval/cases written for answers on the map. Cases and metrics for the recent AI improvements will be added by December 4 |
+| **Evaluation set** | Cases in main-server/eval/cases written for answers on the map. Cases and metrics for the recent AI improvements will be added by December 4. The timetable reading keeps its frozen set in main-server/eval/timetable-reading (9 screenshots with 115 class times, each read 3 times) and runs it again on the beta build, since its code changed after November 20 |
 | **Same as the beta app** | Every case is sent with all the capabilities the beta app declares, and expected answers are corrected for this before the freeze |
 | **Scoring** | At least three runs per case; judged by code, not by a model: action, tool, conditions, cards, and wording. Percentages are shares of passing case-runs |
 | **Freeze** | Cases, metrics, thresholds, and scoring code are committed by December 4, before the first official run, and never edited; a correction is added beside the original with its reason |
@@ -151,6 +154,7 @@ O1–O3 metrics are defined in Section 1. Besides them, we monitor T1–T8.
 |---|---|---|
 | **Evaluation runs** | Every failed case-run, from its saved record | After each run |
 | **PostHog** | Failed answers by reason; answer time and in-app action (O2) by answer type; action-button acceptance: answers whose action button the tester pressed and that led to its result (a party created or joined, a seat booked, or a solo plan saved) ÷ answers that showed an action button, by answer type | Daily |
+| **PostHog (timetable reading)** | Imports that added at least one class ÷ imports started. Misses the app knows of: classes it could not add, by reason. Misreads: imported classes the tester edited or deleted within a day ÷ imported classes. Misses found by testers: classes added by hand within a day of an import ÷ (imported classes + classes added by hand), read as an upper bound, since some may not have been in the screenshot. Also the reader used and the reading time | Daily |
 | **Slack alerts** | SNU Now AI errors on the main server | Daily |
 | **Bug reports** | Wrong answers reported by testers | Daily |
 | **Survey** | How useful the answers were and what testers did with them | After December 11 |
