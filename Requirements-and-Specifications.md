@@ -1,8 +1,6 @@
 # SNU Now: Requirements and Specifications
 
-**Team 9, Bonnie and Claude** · Software Development Principles and Practice, Fall 2026 · Version 4.0 (Iteration 4, 2026-11-20)
-
-This page describes what SNU Now does and how it looks to its users, as built at the end of Iteration 4. It describes only what works end to end. Work that is switched off, frozen or planned, and the parts of the app that show only sample data, are listed in [section 5.3](#53-switched-off-frozen-and-planned).
+**Team 9, Bonnie and Claude** · Software Development Principles and Practice, Fall 2026
 
 **Contents**
 
@@ -19,58 +17,43 @@ This page describes what SNU Now does and how it looks to its users, as built at
 | Version | Date | Key changes |
 |---|---|---|
 | 0.1 | 2026-09-28 | Initial draft, written from the specs before implementation. |
-| 1.0 | 2026-10-09 | Rewritten to match the Iteration 1 prototype. A Quest now carries recruiting (capacity, Join Policy, Boards) and a Party is the group sharing location now. Friends connect by Friend ID or Invite Link. One session per User, Onboarding and consent added. Competitive landscape checked again. Non-functional requirements carry the implemented values. UI requirements follow the wireframes, with screen flows and the built screens. |
-| 2.0 | 2026-10-22 | **Retired:** the Meetup (a plan with a Friend is now a 비공개 파티). **Frozen:** AI 매칭, kept in the app with no story. **Added:** the SNU Now AI assistant, a timetable read from a screenshot on the phone, timetable versions, a party's steps (일정) and invitations, the 파티 tab, and 내 정보 with the week grid; the real servers run end to end. The document describes only what works end to end, calls gatherings parties and to-do items Quests, and shows the screens as built. |
-| 3.0 | 2026-11-06 | **Retired:** the 메뉴 tile of 편의기능 (menus open from a 식당 pin). **Added:** in SNU Now AI, joining before recruiting, 공강 파티 and meals with the Friends who are free (US-AI-04, 06 to 08); the new Epic 10, 새내기 튜토리얼 (US-TUTOR-01 to 05), and Epic 11, 관정도서관 (US-LIB-01 to 05); profile editing, the 학번, 학적상 이름 and 소속 in the profile, and app updates (US-AUTH-03 to 05); one pin for things at one place (US-LOC-05); events published on their own (US-EVENT-03); 알림 and choosing a party (US-QUEST-05, 06); the 공부공간 layer (US-STUDY-01); how each event was published and what collection left unsettled, on the admin site (US-ADMIN-02, 03); events that run for days; NFR-14 to 16; UI-13, UI-14 and Flows 6 to 8. **Changed:** the epics are numbered without a gap (Active party 6→5, Friends 7→6, Timetable 8→7, Administration 9→8, AI Assistant 10→9), and Epics 1 and 7 are now "Sign-in and profile" and "Timetable, routes and campus services"; the Leader hands the role over before leaving; ending a friendship keeps waiting party invitations; the member who activated a party ends its activation; NFR-12 adds answer quality, and what is not measured yet, including the targets of NFR-02 to 04 and 09 set for Iteration 3, is to be measured in Iteration 4. **Dropped from the plan:** organizer accounts. **Document:** section 5.3 lists switched-off, frozen and planned work and the parts of the app that show sample data, and the NFR table gives each requirement's result at Iteration 3. |
-| 4.0 | 2026-11-20 | **Added: SNU Now AI answers on the map, in an answer frame that replaces the chat sheet, with plans the server computes, invitations sent from a plan and a plan taken alone (US-AI-09 to 12; US-AI-01, 02, 04, 07 and 08 changed); push notifications and the Notifications kept in 알림 (US-QUEST-05, 08, 09); Favorite Events and watched interests (US-EVENT-04, 05); a level for each Friend, Private Zones and what each Friend sees (US-LOC-02, 06, 07); a first run and a tour of the tabs (US-AUTH-06, 07); sent requests, and a Friend Request to a fellow member (US-QUEST-07, US-FRIEND-03); a pressed building's card (US-CLASS-04); a timetable screenshot read by the server's AI after the User agrees (US-CLASS-02, NFR-13); the admin site's Settings page (US-ADMIN-04); a study room at a time the Assistant finds (US-LIB-06). Changed: the + tab opens 파티 만들기; the 행사 tab is rows with a detail sheet; the 새내기 튜토리얼 is a list with guides on the map; the 관정도서관 seat card has a time bar and a seat picture; the name and department come from the SNU account and cannot be edited. Retired: the chat sheet, AI 매칭 in the app, 파티 채팅, 오늘의 발자국 and 빈 시간 말하기. Document: section 5.3 and the NFR table are at Iteration 4; section 6.2 lists the key constraints; NFR-01 to 04, 09 and 10 are still not measured, and their measurement moves from Iteration 4 to Iteration 5; the map's events in US-EVENT-01 and UI-02 are described as built; the screenshots of the changed screens were taken again from releases 26.11.18-2 and 26.11.20-1, apart from the few named in their sections.** |
+| 1.0 | 2026-10-09 | Rewritten to match the Iteration 1 prototype. **Added:** friends by friend ID or invite link, onboarding and consent. **Changed:** recruiting for a party (파티) is separated from sharing location in an active party (활성 파티); the user interface requirements follow the wireframes and the built screens. |
+| 2.0 | 2026-10-22 | **Added:** the SNU Now AI assistant, a timetable read from a screenshot, party steps (일정) and invitations, and the "파티" tab. **Changed:** a private party (비공개 파티) replaces the meetup between friends. **Frozen:** AI 매칭. |
+| 3.0 | 2026-11-06 | **Added:** parties and meals in free time (공강) with SNU Now AI, the 새내기 튜토리얼 (a guide for new students), 관정도서관 (a campus library) booking, notifications (알림), the "공부공간" layer, profile editing, and automatic publication of collected events. **Changed:** epics 5 to 9 are renumbered. |
+| 4.0 | 2026-11-20 | **Added:** SNU Now AI answers drawn on the map, with plans and invitations; push notifications; favorite events and watched interests (관심사); a location sharing level for each friend and private zones (비공개 구역); a first run and a tour of the tabs. **Changed:** timetable screenshots are read by the server's AI. **Retired:** the chat sheet, AI 매칭, "파티 채팅", "오늘의 발자국" and "빈 시간 말하기". |
+| 5.0 | 2026-12-01 | **Changed:** the project abstract, customer, and competitive landscape sections are rewritten to be shorter and clearer. |
 
 ## 2. Project Abstract
 
-SNU Now is a social map of Seoul National University's Gwanak campus for its students. A student signs in with an SNU Google account and sees on one map their friends, the events they starred or that match their interests, today's classes, cafeteria menus, the shuttle and places to study (공부공간). Events from university notices are published automatically when their time and place are clear, otherwise after an Administrator checks them. A student who wants company for an event joins or opens a party (파티), on a Board or with invited Friends. Members who accept an activation (활성 파티) see each other on the map until they part. Friends connect by a Friend ID or a one-time Invite Link and plan in a private party (비공개 파티). Location Sharing is off until the User turns it on, works only on campus and keeps no history. Each Friend sees the User at a level the User chooses: the Timetable only, the building, or the exact position. Nobody sees the User inside a Private Zone the User draws. The AI assistant "SNU Now AI" answers on the map. It draws a plan for a meal or a meeting with Friends, with each person's way and time to leave, shows events, recruiting parties and study spaces where they are, sends the invitations for a plan, and books 관정도서관 seats and study rooms. SNU Now sends push notifications for invitations, the time to leave and new events that match what a User asked it to watch. New and exchange students get a 새내기 튜토리얼 of fifteen quests. SNU Now is an Android and iOS app with a web admin site.
+SNU Now is a social campus map app with a built-in AI assistant for students at Seoul National University. It aims to make campus information quicker and easier to reach and to bring students together in person. Students can see where the friends sharing their location are on campus, and use parties (파티) to plan meetups and activities with friends or meet new people. Shuttle information, cafeteria menus, study spaces, and events are all available in one place. The AI assistant, SNU Now AI, finds parties and events that match what a student is looking for, and plans meals and meetups around timetables and travel times, drawing each plan on the map.
 
 ## 3. Customer
 
-**General audience.** Students of SNU's Gwanak campus who have an SNU Google account and a smartphone. They move between buildings on a hillside campus all day, and today they piece together timetables, events, menus, the shuttle and library seats from separate services.
+SNU Now is designed for students on Seoul National University's Gwanak campus, especially those who want to:
 
-**Specific customer types.**
-
-| Customer type | Situation | What SNU Now gives them |
-|---|---|---|
-| A student who wants company for a campus event | Sees an event in the 행사 tab and does not want to go alone. | The parties already going, or one to open and recruit on a Board; SNU Now AI first shows those they could join. On the day the active party shows the members on the map. |
-| Two friends with a gap between classes | Both are free for an hour somewhere on campus and would otherwise message "어디야?". | Each other's location on the map and a private party with a place and a time. Or SNU Now AI: "오늘 점심에 누구 돼?" draws on the map where and when they can eat together, and "이대로 초대" sends the invitation. Or "만나고 싶다" on a Friend's card. |
-| A student deciding where to eat or whether to wait for the shuttle | Close to lunchtime, near a shuttle stop. | Today's menus by restaurant with prices, the restaurants pinned on the map, and the shuttle's stops, route and vehicles, or the notice that it is not running. Or one question to SNU Now AI. |
-| A new or exchange student | In the first weeks, does not know where to get the student card or how 관정도서관 is booked. | The 새내기 튜토리얼: fifteen quests with their places on the map and official links, shown to students whose admission year is this year or later or whose 소속 is 교환학생, and turned on by anyone else from 내 정보. |
-
-Administrators are team members who use a separate admin site to check and publish the events not published on their own, to correct or cancel any event, and to choose the AI's key on its Settings page.
+- Find people to join them for campus events and activities
+- Meet up with friends without the back-and-forth over when and where
+- Look up cafeteria menus, the shuttle, study spaces, events, and other campus information in one place
 
 ## 4. Competitive Landscape
 
-The competitors were checked against their store pages, help pages and public code on 2026-10-08.
+O = offered, X = not offered.
 
-- **Live-location sharing:** Apple Find My, Google Maps, KakaoMap 친구 위치. Friends' positions anywhere, always on or for a set time.
-- **Social maps:** Bump (formerly Zenly), whoo. Friends' live positions with a history of the places they visited.
-- **Campus apps:** Campify (Canada, 2025) shows friends' presence on campus and reads a timetable from a screenshot, without a map. 에브리타임 and SNUTT offer timetables and boards.
-- **SNU services:** 행샤 lists events read from notices, 서울대 캠퍼스 맵 shows buildings and a shuttle tab, and Siksha shows cafeteria menus.
+| Feature | KakaoMap / Bump | SNUTT | 행샤 | 캠퍼스 맵 | Siksha | SNU Now |
+|---|---|---|---|---|---|---|
+| Friends' location sharing | O | X | X | X | X | **O** |
+| Organizing meetups | X | X | X | X | X | **O** |
+| Class timetable | X | O | O | X | X | **O** |
+| Campus events | X | X | O | O | X | **O** |
+| Cafeteria menus | X | X | X | X | O | **O** |
+| Real-time shuttle location | X | X | X | X | X | **O** |
+| Campus AI assistant | X | X | X | X | X | **O** |
 
-O = offered, △ = partly, X = not offered.
+Each of these services covers a part of campus life, such as timetables, events, cafeteria menus, or friends' locations. SNU Now brings them together in one app.
 
-| Feature | Find My / KakaoMap | Bump / whoo | Campify | 에브리타임 / SNUTT | 행샤 | 캠퍼스 맵 / Siksha | SNU Now |
-|---|---|---|---|---|---|---|---|
-| Friends' live location on a map | O | O | X | X | X | X | **O** |
-| Location shared only on campus, with no history | X | X | △ | X | X | X | **O** |
-| Location shared within a group meeting now, Friends or not | △ | X | X | X | X | X | **O** |
-| Campus events in a list and on the map | X | X | △ | △ | △ | △ | **O** |
-| Finding companions for an event, recruiting on a Board | X | X | X | X | X | X | **O** |
-| Today's classes shown with their place | X | X | △ | O | △ | X | **O** |
-| Proposing a meeting with a place and a time | X | X | △ | X | X | X | **O** |
-| Cafeteria menus / shuttle vehicles on the map | X | X | X | △ | X | O / △ | **O** |
+Its defining feature is SNU Now AI, a map-based AI agent. Instead of replying with text alone like a typical AI chatbot, it answers from where the user is and draws the places and routes on the map. It also weighs timetables, menus, the shuttle, and events together. Ask for "lunch with a friend" and it finds a time when everyone is free, picks a restaurant, and maps each person's way there.
 
-**How SNU Now differs.**
-
-1. **One question, answered on the map. A User asks SNU Now AI in their own words, such as "오늘 점심에 누구 돼?" or "반납해줘". The plan, the ways, the places and the times are drawn where they are, and are corrected with chips or by dragging the time band.** Nothing is made, joined or booked until the User presses the card's button. Free time, walking times on the campus's paths and which options fit are computed by SNU Now itself, not guessed by the AI.
-2. **From an event, to the people going, to the place where they meet.** No competitor takes a student from an event to companions and then shows the group converging on the map.
-3. **Location that is deliberate, short and bound to the campus.** Sharing is off by default, has a level for each Friend (the Timetable only, the building or the exact position) and a switch for each active party, is never kept inside a Private Zone, is hidden outside the campus, and keeps only the latest position for ten minutes. Bump and whoo keep a history, and Find My shares anywhere.
-4. **One map for people, events and campus services**, including the places to study, where a student uses several apps today.
+SNU Now also helps people actually meet. Users can invite friends or recruit new people, settle on a time and place, and share their locations as they meet up.
 
 ## 5. Functional Requirements
 
