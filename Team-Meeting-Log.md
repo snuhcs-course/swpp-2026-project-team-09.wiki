@@ -633,3 +633,93 @@ The schedule was confirmed on 11-10.
 - **UAT cycle 2:** it runs on Monday 11-23, early in Iteration 5.
 
 </details>
+
+## Iteration 5: Release and Beta Testing (2026-11-21 – 2026-12-04, PM: 김태현)
+
+<details>
+<summary><b>🚀 Kickoff meeting (2026-11-23)</b></summary>
+
+**Agenda:** Set the Iteration 5 roadmap: who does what, and in what order.
+
+**Attendees:** 김태현, 안진영, 윤유상, 함재현
+
+#### 📌 Decisions
+
+1. **Finishing the app (윤유상):** 윤유상 keeps polishing the app until it is finished.
+2. **Server error monitoring (김태현):** 김태현 sets up monitoring for the app server's errors. Client errors are optional.
+   - Alerts go to a channel such as Slack or Discord.
+   - About three log levels are enough: info, warn and error.
+   - A simple API test page on the admin site sends a message at each level, so the alerts can be tried by hand.
+   - One person owns it, and the goal is to finish it today.
+3. **Telemetry (안진영):**
+   - The basics, such as counting logins, start now, in parallel with item 1.
+   - The rest follows once the app is finished.
+   - Where the dashboard lives is decided next week.
+4. **Key metrics (함재현):** 함재현 owns the key metrics.
+5. **How the team works from here:** tasks are no longer split strictly by person. Members ask each other for help and share the load as it comes.
+6. **Checking a PR:** before merging a PR, test it on a phone connected to a laptop. It is the fastest way to check.
+
+#### 🗣️ Discussion
+
+- **Planned work:** strengthening the metric and adding a simple tutorial come after the app is finished.
+- **Alert channel:** it is not yet known whether the Slack integration needs a paid plan.
+- **Order of the telemetry work:** the screens and flows to record are settled only once the app is finished, so only the basics start now and the rest waits for item 1.
+
+#### 📋 Action items
+
+| Owner | Action | Due |
+|---|---|---|
+| 윤유상 | Finish the app | — |
+| 김태현 | Set up server error monitoring: log levels, an alert channel and an API test page on the admin site | 11-23 |
+| 안진영 | Start the basic telemetry, such as counting logins | — |
+| 안진영 | Finish the telemetry once the app is done, and decide where the dashboard lives | — |
+| 함재현 | Key metrics | — |
+
+</details>
+
+<details>
+<summary><b>🔍 Mid-iteration check-in (2026-11-29)</b></summary>
+
+**Agenda:** Share where each member stands, and divide the rest of the iteration before the alpha test.
+
+**Attendees:** 김태현, 안진영, 윤유상, 함재현
+
+#### 📌 Decisions
+
+1. **윤유상:** keeps fixing the app, and finishes strengthening the metric.
+2. **김태현 and 함재현:** start on the documentation, and take on more code work if it is needed.
+3. **안진영:** strengthens the telemetry, and revises the beta testing plan and the documentation.
+
+#### 🗣️ Discussion
+
+- **Alpha test:** it runs in class tomorrow, 11-30.
+- **Documentation:** before the final submission, every document has to be read through by a person, cleared of slop and polished.
+- **Beta testing plan:** it still has to be finalized.
+
+</details>
+
+<details>
+<summary><b>🏁 Iteration review (2026-12-04)</b></summary>
+
+**Agenda:**
+
+**Attendees:** 김태현, 안진영, 윤유상, 함재현
+
+#### 📌 Decisions
+
+1. **Topic:**
+
+#### 🗣️ Discussion
+
+- **Topic:**
+
+#### ❓ Open questions
+
+1. **Topic:**
+
+#### 📋 Action items
+
+| Owner | Action | Due |
+|---|---|---|
+
+</details>
