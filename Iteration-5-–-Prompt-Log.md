@@ -4,7 +4,7 @@ The full prompt log behind the [AI Collaboration Report – Iteration 5](AI-Coll
 
 Prompts sent to Claude Code during Iteration 5 (2026-11-21 ~ 2026-12-04), quoted verbatim or lightly edited, tagged with author and date, and grouped by purpose. Within each group, entries are in date order.
 
-> **TODO (김태현, 안진영, 윤유상):** add your own entries under the headings below, in date order, in the same form: `- [name, MM-DD, task or PR] (what the prompt was for) "prompt"`.
+> **TODO (안진영, 윤유상):** add your own entries under the headings below, in date order, in the same form: `- [name, MM-DD, task or PR] (what the prompt was for) "prompt"`.
 
 ## Spec, scoping and working rules
 
@@ -42,6 +42,22 @@ Prompts sent to Claude Code during Iteration 5 (2026-11-21 ~ 2026-12-04), quoted
   
   
   첨부 이미지 혹은 피드백들은 outdated 되어 있을 수 있으니 참고해줘. 재현은 가능하면 Opus5.5 Extra 하위세션으로 진행하고, 너는 메인 오더와 리뷰 및 피드백 + orchestration을 진행해줘."
+- [김태현, 11-22, Orchestration] (starting the orchestrator on the app-fixes PDF, asking only the open decisions and an OK before each spec PR and merge; P10) "snu-now-app-fixes/snu-now-app-fixes-orchestration.pdf 를 처음부터 끝까지 읽어. 너는 이 문서의 오케스트레이터야. 0장 순서대로 진행하고, 나한테는 3장의 "남은 결정"만 물어봐(05번 목업 포함). 같은 폴더의 items.md와 screens/에 원문과 스크린샷 원본이 있어. spec PR을 열기 전과 각 PR을 머지하기 전에는 내 OK를 받아."
+- [김태현, 11-23, Design] (the `/to-spec` for posting the main server's warnings and errors to Slack, with the human steps kept apart; A2) "/to-spec 기준은 server-logging-guide.ko (1).pdf다(작성자와 합의한 확정안). 사실은 이 세션에서 검증한 결과를 따른다.
+  - 먼저 origin/5.0/Main에서 worktree를 만들어 들어간다(브랜치 5.0/A02-server-error-alerts). 지금 체크아웃은 4.0 브랜치라 .scratch/iteration-5가 없다.
+  - spec 위치는 .scratch/iteration-5/A02-server-error-alerts/spec.md. 저장소 관례대로 영어로 쓴다.
+  - 범위: main 서버의 warn·error → Fluent Bit(logging 네임스페이스, terraform helm_release) → 비공개 채널 #team9-main-server-error(만들어 둠). socket과 worker server도 슬랙 채널은 만들어 뒀다. 나머지 두 서버도 최종 목표이긴 하니, 두 서버(socket,worker)의 확장성도 염두에 두고 작업한다.
+  - 사람이 할 일(슬랙 웹훅, Secret, terraform apply, Production 확인)은 사람 몫으로 구분한다. terraform apply는 계정 주인이 한다.
+
+  PR은 아직 올리지 않는다."
+- [김태현, 11-23, Orchestration] (the `/to-tickets` for A02: agent tickets for PR A and PR B, human tickets for the webhook and `terraform apply`; A2) "/to-tickets .scratch/iteration-5/A02-server-error-alerts/spec.md 를 티켓으로 나눠 줘.
+  - worktree .claude/worktrees/A02-server-error-alerts 안에서, issues/NN-&lt;slug&gt;.md 로 만든다. 저장소 관례대로 영어로 쓰고, 각 티켓에 Status와 Blocked by 줄을 넣는다.
+  - 구현 티켓은 ready-for-agent로 둔다. 범위는 PR A(LOG_FORMAT·로그 규칙, 시험 API, Log test 페이지)와 PR B(파이프라인과 bats 테스트, terraform·README)다. 티켓마다 어느 PR에 들어가는지 적는다.
+  - spec의 People's steps는 ready-for-human 티켓으로 둔다. 슬랙 웹훅, 진짜 웹훅으로 로컬 실행, 팀 공지, PR A 머지와 Release, 계정 주인의 plan과 순서대로 apply, Production 확인이다. 웹훅 URL은 어디에도 적지 않는다고 각 티켓에 쓴다.
+  - socket·worker 연결은 티켓으로 만들지 않는다(Out of Scope).
+  -
+
+   작업이 다 끝나면 5.0/Main으로의 PR을 연다."
 - [윤유상, 11-24, Orchestration] (the prompt that starts a main orchestration session after an account switch: read the hand-over file, report the state, then delegate)
   "이 세션은 SNU Now 작업의 메인(오케스트레이션) 세션이야. 계정을 바꿔서 이전 세션들은 읽기만 되고 이어 쓸 수 없어.
   
@@ -82,10 +98,14 @@ Prompts sent to Claude Code during Iteration 5 (2026-11-21 ~ 2026-12-04), quoted
   "… q4 1,2,4,5가 매우 중요하고 특히 5가 메인임. 물론 ai feature는 지금도 계속 작동 방식을 바꾸고 있고 아티팩트랑 다른 점도 많아서, 앞으로 구현될 화면 구성도 비슷한 방식으로 이루어질 수 있도록 다른 티켓에 인계는 잘 되어야 할 듯. Q5 a로 가자. 근데 구현 전에 에뮬로 전-후 비교해놓고 검토하기보단, 에뮬로 '전'만 일단 남겨놓은 다음에, … pr에 구현된 사진을 또 올리고 머지 전 수정할지 말지 고민해보는 쪽으로 가야 할 듯?"
 - [함재현, 11-25, Working rule] (no local test runs, one heavy job and one emulator at a time across the ticket sessions)
   "/ask-matt ㅇㅋ 굿 01 티켓에 대해 프롬프트 짜줘. 01 브랜치 새로 따고, 유의사항 정리해서 적어봐. 그리고 무거운 작업은 한 번에 하나만. 서브 에이전트는 3개 이하. … 그리고 테스트는 돌리지 마. lint정도? 아주 짧고 간단한 것만 돌리고 나머지는 깃허브 ci에 맡기는 걸로. … 빌드하고 있을 땐 다른 티켓에서 알아서 리소스 쓰는 작업은 잠깐 멈추고, 에뮬은 반드시 한 번에 한 티켓만 돌릴 수 있도록. 세션을 각기 다른 곳에서 쓸거라.."
+- [김태현, 11-25, Working rule] (standing rules for the P06 tickets: open the PR, watch review comments with auto-fix, never merge; P10) "맞아, 그대로 08 티켓 써주고, 완성되면 implement 까지 해서 PR열어줘. / 마찬가지로 리뷰 코멘트 남는건 감시하면서 auto fix 키고, 머지는 하지마. 애뮬레이터에서 확인하는 절차도 필요 없어. 나머진 이전까지 한 것과 동일하게 해, 이 규칙(/이후에 쓴 내용)은 기억해놔."
 - [윤유상, 11-26, Prompt revision] (a checklist page of prompts and answer screens kept up to date)
   "혹시 따로 아니팩트를 만들어서 밥 관련 프롬프트 체크리스트와 응답 화면을 기록해줄 수 있나? 앞으로도 밥 관련 수정 요청하면 알아서 기록해뒀으면 해서. 프롬프트를 기록하는게 주 목적이고, 응답 화면 사진은 outdated 되어도 돼."
 - [윤유상, 11-26, Orchestration] (several agents asked for their views before a decision)
   "음... 그렇구나? 기억이 안나긴 하네. 어떻게 할까? 좀 여러 에이전트의 생각을 듣고 싶어."
+- [김태현, 11-26, Working rule] (a new rule: every PR body carries before and after images, uploaded through Claude in Chrome; P10) "응 전에 해왔던 대로 티켓 작업하고, 작성하면 구현세션에 넘겨서 구현하고 draft로 올리고 해당 버전으로 빌드해서 앱 실행해줘.
+
+  그리고 규칙으로 추가하고 싶은거 하나는, PR 올릴때 앞으로는 본문에 before after 이미지를 같이 올리고 싶거든? 해당 작업으로 어떤게 어떻게 바뀌었는지, 깃허브 본문에 너가 직접 접근해서 이미지 올리려면 아마 chrome 확장프로그램 claude를 사용하면 가능할거라고 생각해. 가능하면 그거까지 하도록 해줘. 이미지가 굳이 필요없고 이미지로 설명할 수 없는 PR이면 이미지를 꼭 넣어야 하는건 아니야"
 - [윤유상, 11-27, Prompt revision] (one reported fault: survey every place of the same kind and fix them together)
   "내가 문제를 리포트하면 항상 저것뿐만 아니라 다른 곳도 문제 있는지 조사해서 한번에 수정할 수 있도록 해."
 - [윤유상, 11-27, Working rule] (a capability is one shared feature for every answer kind, kept as a standing rule)
@@ -115,6 +135,24 @@ Prompts sent to Claude Code during Iteration 5 (2026-11-21 ~ 2026-12-04), quoted
 - [윤유상, 11-29, Orchestration] (a focus queue for what is being finished now, kept short)
   "최대한 빠르게 집중 큐가 쌓이지 않도록 잘 조율해줘. (…)"
 - [함재현, 11-29, Working rule] (a PR waits for fyoon46's approval even when two have approved) "ㅇㅇ 두 명이 승인했어도 Fyoon46의 승인은 지켜봐"
+- [김태현, 11-29, Design] (the `/to-spec` for A05 한마디, with the migration's limits and the alpha-test deadline; [#804](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/804)) "/to-spec A05 한마디(Holder Note)
+
+  - "A05 한마디: 결정 정리"대로 쓰고, 새로 결정하지 말 것. 확인할 것 두 가지는 추천대로 확정.
+  - 작업 위치: origin/5.0/Main을 fetch해서 새 worktree .claude/worktrees/a05-holder-note, 브랜치 5.0/A05-holder-note. 지금 checkout은 건드리지 말 것.
+  - 스펙: .scratch/iteration-5/A05-holder-note/spec.md, 영어. 상태는 스킬 기본값 대신 needs-triage, 담당 TaeHyun79.
+  - 시안: ③과 "파티원에게만 보여요"를 빼고 ⑦은 알림 줄만 남겨 캔버스를 고치고, 같은 이미지를 references/에 넣어 스펙에서 링크. ②가 확정안, ①은 비교용.
+  - GLOSSARY.md에 Holder Note 항목 추가.
+  - 테스트 이음새는 기존 두 곳만: main-server의 HTTP 통합 테스트, 앱의 파티 상세·알림 통합 테스트. 쓰기 전에 ADR 0007을 읽고, 로그 가림은 기존 로그 테스트에 추가.
+  - migration 제한(배포 후 이전 Release로 못 되돌림, 서버 먼저 앱 나중)과 알파 11/30 전 Release 목표, 못 맞추면 12/4까지를 적을 것.
+  - 파일마다 origin/5.0/Main 코드로 사실을 다시 확인할 것. 틀린 결정이 나오면 고치지 말고 나에게 물을 것.
+  - 로컬 커밋까지만. push, PR, 티켓, 구현은 하지 말 것. 끝나면 스펙 요약과 이미지를 보여줄 것."
+- [김태현, 11-29, Orchestration] (the `/to-tickets` for A05 and a docs-only draft PR, with a Korean note for the team chat; [#804](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/804)) "/to-tickets A05 스펙대로 01 서버 저장, 02 파티 상세 화면, 03 알림 세 장
+
+  - 같은 worktree와 브랜치(5.0/A05-holder-note)에, 영어로. 상태는 needs-triage, 담당 TaeHyun79. 새로 결정하지 말 것.
+  - 이어서 push하고 5.0/Main으로 문서만 담은 draft PR을 열 것. 담는 것은 스펙, 티켓 3장, GLOSSARY, 시안 이미지뿐이고 코드는 없어야 함.
+  - PR 본문은 영어로 . 시안 이미지가 본문에서 바로 보이게 하고(chrome extension으로 claude를 사용하면 가능), 팀원이 판단할 것을 적을 것: 무엇을 왜 추가하는지, migration 1개와 그 제한(배포 후 이전 Release로 못 되돌림), 범위 밖, 구현은 동의 후 PR 하나로, 알파(11/30) 전 Release 목표.
+  - 팀 채팅에 붙여 넣을 짧은 한국어 소개글(PR 링크, 의견을 구하는 질문, 오늘 아침까지 답 요청)을 나에게 줄 것. 직접 보내지는 말 것.
+  - ready 전환, 리뷰 요청, merge, 구현은 하지 말 것."
 - [윤유상, 11-30, Orchestration] (the main session relays side sessions’ requests for phone pictures at once)
   "휴대폰 사진이 필요한 것이 있다면 바로바로 답변할 수 있도록 하위세션과 잘 이야기해줘."
 - [윤유상, 11-30, Working rule] (parallel work is the default, without being asked each time)
@@ -154,6 +192,8 @@ Prompts sent to Claude Code during Iteration 5 (2026-11-21 ~ 2026-12-04), quoted
   그리고 현재 새 채팅 띄우기 UI가 여전히 불편하고 채팅에서 벗어나서 메인 UI로 가는 것이 잘 작동 안하는 것 같아."
 - [윤유상, 11-22, Design] (the AI’s single opinion questioned; several candidates asked for)
   "현재 결정해야 하는 것이 UI 개선안인가? 좀 여러 후보를 보여주면 안돼? 결국 너의 의견은 모든 것을 지도 뒤에 표시 하지 않고, 하단의 텍스트를 써야 한다는건가? 그러면 지도 기반의 에이전트라는 우리 앱의 정체성을 가장 잘 보여줄 수 있는 것, 즉 지도를 가장 잘 사용하는 UI 혹은 기능은 뭐야?"
+- [김태현, 11-25, Design] (ticket 09: the lines under the last row of 내 정보's cards, checked on the connected phone; P10) "지금 폰 연결되어 있거든? 아홉번째 작업 하려고 해, 지금 화면 보면,
+  관심사 아래 line, 탭 안내 다시 보기 밑에 line, 관정도서관 로그인 밑에 line 있잖아. 이거 해당 블록이 거기서 끝나는데 그 line들이 있을 이유가 없거든? 무슨 말인지 알겠어? 이거 삭제하려고 해, 화면 확인하고 삭제한 화면 그려서 나한테 보내줘봐, 그렇게 하면 되는지 체크해줄게"
 - [윤유상, 11-26, Design] (the model’s answer is not silently changed)
   "다른 식당을 골랐을 경우에는 그대로 두고 싶어. 모델이 답변한 것을 의도적으로 바꾸는건 이상한 것 같아.
   
@@ -165,6 +205,12 @@ Prompts sent to Claude Code during Iteration 5 (2026-11-21 ~ 2026-12-04), quoted
   "js만 받으면 되면 로컬에서 머지해보고 빌드하면 안 느린 거 아님? 일단 ios 그렇게 구현해봐 근데 리퀴드 글래스 api 이거 그냥 자체는 ㅈㄴ투명하지 않나? 불투명도 조절해서 내가 아티팩트에 올려준 정도의 탁함을 구사할 수 있는 건가?"
   "ios 0, 안드 80 (추가 확인 필요 없음)으로 가자"
 - [함재현, 11-26, Catching an error] (two findings from UAT cycle 1 that had never been fixed; [#586](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/586); the feedback is pasted and cut here) "빠르게 하나 티켓 만들고 구현해볼까? ui관련은 아닌데 usability 관련된 로직임. [가득 찬 파티 목록에서 지우기]-UAT1 피드백인데 고친적 없다해서 적음 … << 이거 수정사항 지금 반영되었는지 확인해보고 [신청한 파티에 참여 신청 버튼이 있음] 파티를 이미 신청했는데 해당 파티의 참여 신청 버튼이 아직 활성화 되어있음 (모집 중인 파티 탭에서) 이거 신청 취소 버튼으로 만들고 버튼 디자인은 '초대' - '신청 취소' 버튼과 동일하게. 크기는 지금과 같게 만들어야 할 듯함. (사진 1, 2 참고)"
+- [김태현, 11-26, Design] (the 파티 찾기 redesign, item by item: filters like 행사's, fixed while scrolling; P10) "너가 써준 개선안들을 내가 하나씩 보면서 수정 방향을 얘기해주면, 너가 거기에 맞춰서 이미지들을 그리면서 제안해줘. 먼저 1. 파티 &gt; 찾기부터 보자.
+
+  * 개선안의 전체/식사/진로/취미/공연 이거 필터링하는 버튼 있잖아, 이거 지금 폰에서 행사탭 들어가보면 전체/오늘/이번주/파티모집중 이거 필터링하는거랑 UI가 다르거든? 행사쪽이랑 맞춰줘.그리고 카드 상단쪽에 '모집 중인 파티' 이거 글씨 부분 삭제해줘. 그리고 행사 탭도 아래로 스크롤했을때 전체/오늘 .. 이거는 스크롤에 같이 딸려 올라가지 않고 위치가 고정이거든? 파티의 버튼도 이런식으로 구성이 되어야 해.
+  * 1/1명, 1/2명 이거 옆에 아이콘 있잖아, 이 아이콘은 필요없어, 기존처럼 글씨만 남겨줘."
+- [김태현, 11-26, Design] (찾기 without 관심 없음 and 참여 신청 on the cards, the 모집글 sliding up as a sheet; P10) "B안으로 하자.
+  그냥 찾기 탭에서 관심 없음 버튼과, 참여신청 버튼을 없애버리는건 어떻게 생각해? 그리고 그 파티를 눌렀을때 파티모집글로 넘어가잖아? 이게 지금 새로운 탭 자체로 넘어가는데, 지금 폰 화면 띄워놓은거 행사눌렀을때 밑에서 위로 올라온 본문이거든? 이렇게 모집글이 올라오게 두고 싶어, 그리고 관심없음/참여신청 버튼도 여기다가 만들고. 위에 결정한것들이랑 지금 말한거 고려해서 다시 그려서 덮어쓰고 설명해줘봐"
 - [윤유상, 11-27, Design] (the AI’s merged card design rejected)
   "나는 시간 카드에 합쳐서 하는 것은 반대야. 너무 UI가 빽빽해 보이고 별로야. 지금처럼 구분되는 것이 더 좋아 보여. 다만 구분되는 경우에 시간 카드를 위로 올릴 경우 UI가 이상해지기는 할거야. 유튜브처럼 차라리 위로 올리는게 아니라 옆도 고려해볼만한 것 같고(근데 위가 더 자연스럽긴 해), 아니면 위로 올렸을 때 저렇게 화살표처럼 되도록 해도 될 것 같고. 아무튼 조금 더 신경써서 UI 디자인을 해봐"
 - [윤유상, 11-27, Refactoring] (a read-only survey of what to refactor, before the next feature area)
@@ -173,6 +219,24 @@ Prompts sent to Claude Code during Iteration 5 (2026-11-21 ~ 2026-12-04), quoted
   "그러면 리팩토링 대상들에 대해 너가 인지를 하고 있고, 내가 작업 요청을 할 때, 너가 판단하기에 리팩토링과 함께 하면 좋을 것 같으면 그렇게 하겠다는거야?"
 - [함재현, 11-27, Orchestration] (fourteen tickets split into sessions that do not touch the same files, stacked where one waits on another; [#699](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/699)–[#721](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/721)) "음 일단 그러면 '충돌이 없는 것' 묶어가지고 몇 개 세션에서 각각 몇 개의 티켓씩 구현할 것인지 계획 적고 디펜던시가 있는 티켓은 머지가 바로 되지 않을 걸 염두에 둬서 그 브랜치 위에서 따서 구현하는 그런 식으로 계획 세워봐"
 - [함재현, 11-27, Orchestration] (one prompt per session: open a ticket's PR, then build the next while it waits for review) "티켓 Status 전부 ready-for-agent로 바꿔줘 그리고 이거 세션에서 4개 티켓 한다 하면 꼭 저렇게 4번 나눠서 쳐야됨? 그냥 한 프롬프트로 20 올리고, 기다리기 시작하면 브랜치 새로 파서 다음 티켓 그때 구현하고, 뭐 기다릴 필요 없으면 브랜치 새로 파서 또 변경점 구현하고 pr 올리고 이런 ㄴ식으로 하면 안 되나"
+- [김태현, 11-27, Refactoring] (관련 행사 고르기 as one list, and removing the code that guessed 진로 / 이벤트 / 축제; P10) "탭 없애버리고 하나의 목록으로 그냥 두자. 혹시 지금 임시방편으로 둔 진로/이벤트/축제로 나누는 규칙이 있다고 했잖아, 이 코드 자체도 없애버리는거에 대해서는 어떻게 생각해? 다른 앱의 동작에 영향을 안주지 않아? 쓸모도 없어보이고, 파티는 어차피 사용자가 게시판을 정하고, 태그 달리는게 정확하지도 않은데 심지어 쓰는 곳도 거의 없잖아"
+- [김태현, 11-27, Design] (내 파티's cards: a 비공개 tag in the board's place, and other ways to mark a 파티 the User leads; P10) "* 공개 범위와 게시판을 한 태그에 같이 쓰는거, 이거 그냥 공개 범위는 공개인 경우 게시판이 필수니 게시판 태그를 두면 되고, 비공개인 경우 게시판이 없을테니 대신 '비공개' 라는 태그를 같은 형식으로 두는 걸로 가자
+  * 내가 방장인 파티는 식별되도록 하는데, UI가 마음에 안들어, 태그를 두는 식으로 한다면 왕관 아이콘만 두고 싶고, 사실 그거 말고 다른 방법이 없을까 싶네? 다른 시안을 몇개 더 만들어줘.
+  * 장소 줄 오른쪽 지도 버튼도, 아이디어는 좋거든? 누르면 지도에서 보여주는, 근데 이것도 왕관이랑 마찬가지로 다른 식으로 둘 수 없나? 시안 몇개 고민해봐. 어떻게 보여줄지는 아직이야, 일단 보여주는 경로만 정해보자
+  * 오늘, 내일, 활성화 중, ... 이런 묶음과 묶음 사이 간격(시안에서는 테스트파티 아래쪽거랑 '내일' 글씨 사이의 간격이 조금 멀어보이는데, 이거 조금만 줄여줘"
+- [김태현, 11-27, Design] (파티 만들기 with its settings edited in place rather than in sheets; P10) "8 파티 만들기 추가 의견 알려줄게
+
+  * 언제, 어디서, 관련 행사 이 문구들은 삭제해줘.
+  * 모집자 정보 오른쪽에 '방금' 이 문구는 뭐지? 필요 없어보이는데 삭제하고 싶어
+  * 밑에 파티 설정: 인원/공개 범위/태그 정도는 팝업이 올라오는거까진 아니어도 in space로 처리할 수 있는 UI를 넣었으면 좋겠네, 친구 초대는 팝업이 올라와도 괜찮을 것 같은데. in place로 UI 넣는 시안 가져와줘, 근데 기존처럼 하지말고. 내가 말해준 느낌은 지켜야돼."
+- [김태현, 11-27, Design] (every sheet slides down on close: a tap on the handle or above, or a swipe from the top of its scroll; P10) "그리고 하나 더 하자,
+
+  * 지금까지 만들어둔 시스템 곳곳에, 팝업창이 뜨는게 있지? 파티 찾기에서 파티 카드를 누른다거나, 행사 팝업을 띄워줄때라든가, 뭐 만들기창에서도 팝업이 뜨는 경우가 몇가지 있는데, 지금 이 팝업창들이 올라올때 부드럽게 올라오고(이건 아마 지금 적용이 되어있는듯), 내려갈때 부드럽게 내려가게 하려고 하거든?(지금은 툭 없어짐)
+
+  내려갈때 동작은, 일단 당연히 부드럽게 내려가야해 없어지는게 아니라. 팝업창 올라온거 제일 위에 가로로 생긴 바를 터치하면 내려가도록 + 그 위 빈공간을 터치해도 내려가도록 + (*)그냥 팝업창 뜬 곳의 어디든지부터 시작해서 아래로 스와이프하면 내려가도록. 대신 (*) 이거는 팝업창에 스크롤하는 부분이 있어서 해당 스크롤이 최상단이 아니면 내려가면 안돼, 또 최상단이 아닐때 스와이프를 시작해서 최상단에 도달했더라도, 시작한 지점이 최상단이 아니라면 내려가면 안돼.
+
+
+  아마 비슷한 동작을 해주는게 AI assistant에 질문하고 답변 팝업이 올라왔을때 쪽 코드에 비슷한 부분이 있을거거든? 이걸 참고해봐. 이건 따로 이미지 만들지 않고 그냥 시작할거거든? 제대로 이해했는지 브리핑해봐"
 - [윤유상, 11-28, Design] (an option that breaks the shared list rejected)
   "A는 이상한데. 결국에는 우리가 원하던 공용 모듈화를 또 깨는거잖아. 나는 공용 목록을 그대로 쓰고 싶어. 그렇다면 단계 번호를 바꾸던가 좀 다른 안들이 필요해보이네. 예를 들어 선택하지 않은 것은 식당 아이콘, 책 아이콘을 쓴다던지. 물론 순서를 나타낼 수 있다면 좋긴 하겠지만"
 - [윤유상, 11-28, Refactoring] (one shared drag handle and scroll behaviour for every card)
@@ -185,6 +249,7 @@ Prompts sent to Claude Code during Iteration 5 (2026-11-21 ~ 2026-12-04), quoted
   "어드민에서 켜고 끌 수 있게 만들어줘"
   "p06 아래로 넣고 비교과 수집 스위치도 같이 구현해서 티켓 다른 티켓과 동일한 형식으로 해가지고 완료한 후 pr 올려."
 - [함재현, 11-28, Orchestration] (six tickets in one session, ticket after ticket, under the rules the other sessions shared; [#798](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/798)–[#812](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/812)) "/ask-matt 구현할 때 반영하자. 이제 저 모든 티켓 한 세션에서 구현하게 프롬프트 짜줘. 하나 구현시키고 pr 올리고 브랜치 옮기고 구현하고 pr 올리고 이런 식. 유의사항 잘 써주고 특히 a04, p06 관련된 공통 규칙 rules 이거 다른 세션에서 사용했었는데 그거 확인해서 이 다른 세션도 공통 규칙 따르도록 해봐. 매트포콕 스킬로 {slash}implement {파일 경로}로 시작하는 프롬프트 짜줘"
+- [김태현, 11-28, Design] (the place sheet of 파티 만들기: the keyboard bug, and three equal ways to pick a place with one add button; P10) "또 예를 들어 35 이런식으로 누르고 목록에서 35동을 골랐을때 팝업이 닫히고 건물 입력이 들어가는데 키보드가 닫히지 않는 버그가 있어, 키보드 내려가야돼. 그리고 지금 동작이 목록에서 누르면 바로 들어가잖아. 이것도 사용하는 입장에서 헷갈리거든? 어떤걸 선택했는지(건물, 지도에서 골라서 지도에서 고른 위치, 아니면 이름으로만 쓰기)는 팝업창에서 확인을 하고, 거기서 뭐 장소 추가라던가 확인 버튼을 눌러야 이제 본 화면으로 돌아가면서 추가되는 식으로 가게 바꿔줘. 지도에서 고르는 것도 (건물, 지도에서 골라서 지도에서 고른 위치, 아니면 이름으로만 쓰기) 이 세가지와 동일 선상에 있는건데 지금 뭔가 메인 버튼처럼 나와있네? 저 선택지가 세가지(맞지?) 라는 부분이 UI로 인식되게 개선안 다시 가져와줘. + 추가하는 최종 버튼도 따로 두고"
 - [윤유상, 11-29, Refactoring] (a text field fault fixed in the shared part so it holds everywhere)
   "text 칸에서 커서를 대면 텍스트 압쪽 마진이 사라져버리는데, 이 부분 수정해줘. text input은 공용화 리팩토링과 함께 진행하여 다른 곳에도 이런 것이 없도록 해줘."
 - [윤유상, 11-29, Design] (no extra exception rules)
@@ -192,6 +257,16 @@ Prompts sent to Claude Code during Iteration 5 (2026-11-21 ~ 2026-12-04), quoted
 - [함재현, 11-29, Design] (the lowered AI slides away with the bar, and the map's credit line follows it down; [#807](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/807), [#812](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/812))
   "안드로이드는 확인 안되는데 아이폰의 경우 중앙 지도 버튼 누르면 하단바가 없어졌다 생겼다 하는데 이거 아래로 스르륵 위로 스스륵 하면서 미끄러지듯이 사라지고 올라오는 거 안됨?"
   "아 이거 미끄러지면서 내려가는 건 좋은데, 하단 검색 창이랑 '이어서', '내일 저녁 수락 0/1' 등등 같이 올라오면 openstreetmap 국토 지리 정보원, kakao 이 글자 줄이 올라간 채로 있거든? 이거 중앙 버튼 눌러서 하단으로 창들 내려갈 때 저 Openstreet 및 문구들 하단바 바로 위까지 같이 내려오도록 만들어줘"
+- [김태현, 11-29, Orchestration] (the `/implement` for A05 tickets 01 to 04 in one draft PR, with subagents, TDD and a phone build to check; [#819](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/819)) "/implement A05 한마디(Holder Note): 티켓 01–04를 draft PR 하나로
+
+  시작 전
+  - origin/5.0/Main을 fetch해서 새 worktree .claude/worktrees/a05-implementation, 브랜치 5.0/A05-01-04-holder-note에서 작업. 메인 checkout과 다른 worktree는 건드리지 말 것.
+
+  구현
+  티켓들을 기본적으로 서브에이전트들을 각각 두고 구현하게 하고, blocked가 없으면 티켓들은 서브에이전트 병렬로 돌려도 돼. 테스트는 전체 jest가 아니라 구현 내용에 관련되고 영향이 있는 부분만 돌리도록 하고, 일단 draft로 올리고 PR 본문에 claude chrome 확장 사용해서 사진 넣어야돼. 구현 완료되면 폰에 해당 구현 브랜치로 OTA 끄고 실제 prod에 붙는 버전 빌드하고 설치해서 내가 폰으로 확인할 수 있게 해줘. 내가 폰으로 확인하고 ok 라고 하면 draft open 하고 리뷰 받으면 돼.
+  - 순서 01 → 02 → 03 → 04, 티켓마다 커밋 하나. 리뷰 수정은 뒤에 새 커밋으로. rebase, amend, force push 금지.
+  - /tdd로, 스펙에 정한 기존 이음새에서만. 새 이음새, 새 의존성, 범위 밖 기능, 주변 리팩터링 금지. 목표는 단순한 구현.
+  - 네이티브 fingerprint에 드는 파일(mobile/app.json, app.config.ts 설정, google-services.json, plugins, mobile/.gitignore, 네이티브 의존성)은 손대지 말 것."
 - [윤유상, 11-30, Design] (reuse the part already built instead of a new interface)
   "엥 왜 새로운 인터페이스를 짜? 같이 버튼에서 우리가 이미 만들어놓은거 쓰면 되잖아. 하단 채팅에는 간단하게 텍스트만 두어도 돼."
 - [윤유상, 11-30, Refactoring] (one shared map mark: sizes, tails, emphasis and clustering)
@@ -257,6 +332,8 @@ Prompts sent to Claude Code during Iteration 5 (2026-11-21 ~ 2026-12-04), quoted
   "1. 9명보단 훨씬 더 모을 것 같은데, 네가 가정하지 말고 대충 30~50명 이상은 모은다 생각하고 다시 수치랑 계산 방식 설정해봐. 2. ㅇㅇ 넣고 수치도 지금 기준으로 계산식 넣을 만한 거는 (… 다른 앱에서 이것만큼은 이런 수치와 계산식으로 기본적으로 한다 등을 웹 서칭으로 알아보고) 보완해서 넣어봐 3. … posthog를 사용하는 거에 대한 걸 리뷰어에게 맡긴다는 식으로 가보자"
   "어라, 25일까지 내야하는 베타 Readiness form 문서는 제출할 필요는 없어졌다함. 대신에 25일날 ta meeting에서 베타 테스팅 플랜에 대해서 얘기해볼 거라 하니 … 우선 beta readiness 여기서 내가 결정하고 수정하라 지시해서 업데이트된 내용을 beta testing plan 문서에도 적용시켜줘"
 - [함재현, 11-24, Catching an error] (activating a 파티 is weak evidence that people met) "… 그리고 m11에서 실제로 만남 << 의 근거로 파티를 활성화해봤다 이거는 너무 근거가 빈약하지 않나? 그냥 뭔지 궁금해서 활성화 켜보는 경우도 많을 것 같고 만났지만 활성화는 안 킨 경우도 많을 것 같은데"
+- [김태현, 11-24, Verification] (coverage for the TA meeting: measure only what can be run locally; P5) "이거 지금 기준으로 고치고 싶은데, 수치로 직접 잴 수 있는건 로컬에서 그냥 coverage 정도만 재서 포함하고 싶거든? 나머진 적당한 것들로 채우고, 괜찮을까?"
+- [김태현, 11-24, Verification] (rerunning only the failed tests, in case the load slowed them; P5) "실패한거 혹시 부하때문에 느려져서 일수도 있으니까, 다 끝나면 실패한것들만 한번 다시 돌려봐. (전체 말고 반드시 실패한것만 골라서 돌려)"
 - [윤유상, 11-25, Catching an error] (the build did not follow the agreed design)
   "같이 관련해서 피드백 먼저 할게. 한줄에 한명씩 하는 것으로 설계했구나?
   
@@ -281,6 +358,7 @@ Prompts sent to Claude Code during Iteration 5 (2026-11-21 ~ 2026-12-04), quoted
   "근데 공부할 자리도 같이 버튼이 있어야 하는 것 아닌가? 왜 이게 분기가 되어서 공통 UI를 안쓰고 이러헥 됐냐? 그리고 그룹스터디룸도 지금 고려되고 있는거야?"
 - [윤유상, 11-27, Verification] (the phone still showed the old UI)
   "630 확인하려고 하는데 예전 UI 같은데? 내 핸드폰 봐봐. 그리고 공부공간 에서 쓰는 책 아이콘으로 전반적으로 통일됐으면 해. 프롬프트 공부할 자리 버튼에는 예전 아이콘이야."
+- [김태현, 11-28, Verification] (whether the interests on the phone's onboarding really bring matching 행사 and 파티 notices; P10) "지금 연결한 안드로이드 폰에서 띄운 화면 보면, 무엇에 관심이 있는지 묻잖아, 고른 것과 맞는 행사와 모집이 뜨면 알려 준다는데 이게 지금 작동해? 작동한다면 어떤식으로 작동하는지, 잘 되는지를 평가해봐. 스크린샷 하나 보여주고"
 - [윤유상, 11-29, Catching an error] (fix the root cause, not the symptom)
   "뿌리부터 고칠 수 있었으면 해. 그정도로 어려운 작업은 아니잖아. 내 생각에는 30분이면 되겠는데?"
 - [함재현, 11-29, Verification] (the beta testing plan checked against the TA's telemetry notice and the code; the Docs link is hidden; cut here) "(Google Docs link) 주어진 링크의 베타 테스팅 플랜을, 첨부파일들과 내가 아래에 적을 ta의 코멘트를 바탕으로 평가해. 특히 텔레메트리 등 코드로 파악할 수 있는 부분은 우리 저장소, 프로젝트 디렉토리 전반의 코드를 바탕으로 해서 첨언할 거 있는지 검토해봐. …"
@@ -288,10 +366,13 @@ Prompts sent to Claude Code during Iteration 5 (2026-11-21 ~ 2026-12-04), quoted
 - [함재현, 11-29, Design] (the AI usage target lowered to 50% with a supporting ratio, and missed classes counted two ways in the plan)
   "… "한 번 이상 질문"을 주 지표로 두고, "질문한 날 ÷ 활성인 날"을 보조로 두는 게 자연스럽습니다. << 이거 그냥 그대로 쓸 건데, 50%로 목표 낮추고, "질문한 날 / 활성인 날"을 보조로 두려고 함 그거 반영해서 수정좀 한글 영어 페이지 둘 다"
   "음 그러면 앱이 스스로 아는 누락, 사용자 행동으로 드러나는 누락 (이건 물론 상한이라는 것까지 표시해서) 문서에 추가하자. … 작업하고서 수정 전 후 diff로 비교할 수 있게 ide에 띄워줘봐."
+- [김태현, 11-29, Verification] (whether the AI evaluation sets from 11-20 still fit the app after answers moved onto the map; P11) "지금 이미 기존에 세팅되어있던 평가셋이나 11월 20일 결과가 표기된것들은,  지금 사실 저때보다 많은 feature들이 구현되고 AI 답변도 지도 위로 옮겨가게 바뀌었잖아, 이 지표들이 현재 코드와 동작 기준에서도 유효하게 잘 적용할 수 있는거야?"
 - [윤유상, 11-30, Verification] (checked on the phone before the PR)
   "새내기 가이드는 일단 진행하여 내 핸드폰으로 확인해본 후에 PR 올리고 머지할 수 있도록 하자. (…)"
 - [윤유상, 11-30, Catching an error] (the answer broke its own numbering rule)
   "질의 결과는 이렇게 떠. 번호가 2번이 이미 있으면 카드에는 2번을 넣을 필요가 없어. 식당과 공부할 자리와 똑같은 규칙이야. 일관성을 유지해. 그리고 카드를 눌렀을 때 뭔가가 뜨는데 저런게 필요한가? 식당, 공부할 자리에는 그런거 없지 않았나?"
+- [김태현, 11-30, Verification] (three events and about fifteen 파티 as seed data for testers to play with in the alpha test; P12) "곧 알파테스트를 할건데, 파티와 행사 같은 것들은 미리 좀 예시로 많이 만들어두려고 하거든? 계정은 김태현, 함재현 둘이 파티를 열어놓을거고, specific한 시나리오나 상황을 위함은 아니고 그냥 테스터 입장에서 여러가지 상황을 보고 테스트하며 상호작용 할수 있도록 하려고 해, 날짜는 뭐 오늘 네시 이후~ 목요일 정도까지 자유롭게 행사랑 파티를 각각 여러 설정으로 열어놓고 싶어. 제목, 본문, 날짜/시간, 파티나 행사, 모집자, 태그하는 행사, ... 등등을 신경써서 행사 세가지 정도랑 파티는 15개정도 예시로 만들어줘, 내가 그대로 보고 우리 앱에 넣을 수 있게"
+- [김태현, 11-30, Verification] (a 관정 booking shown in 오늘's schedule but missing from its 예약 row; P14) "이거 오늘 탭인데, 관정도서관 예약을 했거든? 그래서 위에 일정에 뜨잖아, 근데 아래 예약 란에 안떠. 원인을 분석해봐."
 - [윤유상, 12-01, Catching an error] (the AI had misread the question)
   "아 내가 걱정한 것은 이미 일정에 넣었는데 다시 옛답으로 돌아가서 일정에 넣기를 누르면 어떻게 동작하는지였어. 너는 내가 무엇을 걱정하는 것으로 착각한거지?"
 - [윤유상, 12-02, Catching an error] (a change reported as applied was not)
@@ -305,10 +386,23 @@ Prompts sent to Claude Code during Iteration 5 (2026-11-21 ~ 2026-12-04), quoted
 
 ## Build, deployment and infrastructure
 
+- [김태현, 11-22, Verification] (whether a location-based service report needs a business registration; [#423](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/423)) "그 위치정보를 서버로 보낸다고 하면, 위치기반서비스사업 신고필증을 받아야 된다고 했잖아? 이거 하려면 반드시 사업자 등록을 해야돼? 혹시 이과정에 필요한 서류랑 기간같은거 알 수 있으면 조사해서 알려줘."
 - [함재현, 11-23, Verification] (the UAT branch's server and its test accounts checked before the session) "지금 uat branch 원격에 올라간 거 있지? 그거 릴리즈 하고있지? swpp-a 서버 사용하는 거 맞는지 확인해보고 안에 가짜 계정들 (테스트를 위한) 데이터들 있는지 확인할 수 있으면 확인해봐. 내가 말한 것들 다 말해줘"
+- [김태현, 11-23, Catching an error] (a second fact-check: Fluent Bit as a DaemonSet against the server posting to Slack itself; A2) "한번 더 사실 관계 따져봐, fluent bit daemon set을 release로 올리는 방식이 불가능한건지, main-server가 슬랙에 직접 보낸다는게 뭔지, /eli5:eli5 그림으로 살짝 설명해봐줘도 될것 같아"
+- [김태현, 11-23, Orchestration] (running A02 from an orchestrator session that also leads the human tickets in order; A2) "이거 이제 머지 됐거든? 작업을 시작하려고 하는데, 일단 PR은 스펙대로 A,B두개로 올릴 생각이고,(일단 구현은, 문서는 어떨지 모르겠네 추가 PR이 필요할지) 구현은 새 세션에서 시작하면 되겠지? 새로운 세션을 orchestrator로 두고, 구현은 각각 서브에이전트를 두면서 작업하고 있어, 지금 이 프로젝트 그룹에 있는 orchestrator 세션과 비슷하게 작업하는거지. 하면서 사람이 해야하는 ticket도 orchestrator가 관리하고 나한테 어떻게 진행하면 되는지 방법을 알려주면서, 완료하면 확인하고, 그 다음 작업도 순서대로 진행해주는 식으로 말이야. 어떻게 진행하면 될까? 이렇게 하는 방식이 좋겠지?"
 
 ## Documentation and communication
 
+- [김태현, 11-29, Design] (metrics that fit an APK link left open, and a first telemetry plan from PostHog and the code; P11) "응 그렇게 두 사본 5.2에 반영해줘, 그리고 베타 목표의 지표랑 성공 기준 말이야, 우리가 apk 링크를 계속 열어둘거니까 어느정도 이에 맞게 지표랑 성공기준을 좀 바꿔야될 것 같거든? 아무래도 기간 중 마지막 즈음에 참여한 사용자는 탭/핵심 기능 접근률이라던지, 뭐 다른곳에서도 절대적인 시간이 부족하니 신뢰할만한 데이터로 포함시키기 어렵잖아? 이거 감안해서 너가 생각해서 해당 부분들 다시 써주고,
+
+  텔레메트리랑 계측 계획도 일단 초안 써줘. [PostHog 대시보드 링크] 여기 링크에 posthog 대시보드가 있고, 지금 코드랑 깃허브 관련 PR 기록에서 뭘 수집하는지 파악할 수 있으면 조사 후에 쓰면 될것 같아. posthog에 우리가 원하는 지표를 추가할 수도 있는걸로 알고 있거든? 많이 추가하는건 바라지 않지만 아무튼 추가해서 가능한거라면 초안에 포함해도 돼."
+- [김태현, 11-29, Verification] (the Beta Testing Plan put on the wiki, the same as the Google Doc to the letter; P11) "[Google 문서 링크]
+
+  이 문서, 우리 Github Wiki에 게시해야 하거든? 적당한 위치에 문서 만들어서 이 내용 그대로 글자 단위로 동일하게 넣어줘. 표 형식도 맞춰서 넣어주고, 넣은 후에 깨지는 부분 없는지, 누락된 부분 없는지도 한번 점검해줘. 푸시까지 하면 돼"
+- [김태현, 12-01, Design] (whether the document needs a glossary, where, and how its terms are written; P15) "이거 지금 정하고 가자. 첫번째는 용어집이 있어야 하는가? 두번째는 용어집의 위치는 어디여야 하는가? 용어집을 둔다면, 이 문서에서 해당 용어들을 쓸 때 표기를 어떻게 해야 하는가? 에 대해, 지금 문서 상황을 전혀 고려하지 않은 상태로 너의 의견을 말해줘."
+- [김태현, 12-02, Prompt revision] (section 7 without tables: each screen's notes drawn on its wireframe; P15) "난 이 표가 필요한가 싶거든? 아래쪽 내용들도 전부 마찬가지지만, 이렇게 표를 만든다기보다, 각 와이어프레임 앞에 지금처럼 두 문장 내외의 설명 후에, 가이드라인의 요소들은 전부 와이어프레임 안에서 표시가 됐으면 좋겠어, 지금 각 화면 아래에 설명을 쓰기도 하잖아. 이걸 최대한 활용해서(너무 길어져서 못생겨지지 않는 선에서) 가이드라인의 요소를 모두 달성하도록 해(사실 UI로도 충분히 보이면 줄글이 필요없잖아, 이것도 판단해).
+  표는 일단 전부 삭제하고. 이렇게 작성을 한 다음에 검증했을 때 그래도 가이드라인의 요소를 만족하기에 조금 부족한 면이 있다고 생각하면 그때 문장으로 설명하는 것을 고려해서 조금만 부연설명은 하도록 해. 이 작업을 지금 7절 전반적으로 한번에 적용하자. 처음 다시 작성할때처럼 오케스트레이터한테 이 사항을 전달하고 오케스트레이터가 알아서 하위 세션과 서브에이전트들을 사용해서 작업하도록 해줘. 처음부터 영어로 쓰듯이 작성하는거 잊지 말고"
+- [김태현, 12-02, Verification] (the Requirements and Specifications synced to the wiki, images checked, pushed; P15) "이거 이제 Wiki랑 싱크 맞춰줘. 이미지 잘 들어가고 깨지지 않았는지 확인해야돼. 푸시도 하고"
 - [함재현, 12-03, Design] (the Design Documentation checked against the code and made much shorter, English first and Korean after; the Docs link is hidden)
   "(Google Docs link) 해야 할 것 : 주어진 링크의 docs 내용을 읽어볼 것. 그 다음 현재 iter5에서 진행된 코드 변경점 및 결정 사항들을 pr, adr, 코드 전반 필요한 부분을 읽으면서 문서의 각 절에 있는 design 설계들이 어떻게 업데이트 되었는지 파악한다. docs의 내용에 대해 진위를 파악하고, 잘못된 부분을 찾아 짚어주며, iter5에서 업데이트 된 사항들을 각 절에 알맞게 추가한다. 이때 첨부된 design doc 가이드라인을 참고하도록 한다. 궁극적인 목표는, 필요한 부분만 남겨 design documentation 문서를 경량화하고 보기 좋은 깔끔한 문서로 두는 것이다. 깃허브 wiki의 문서들은 절대 건들지 말아라."
   "진행하고 before after 각 절마다 (n.n 번호대) 간략하게 어떤 부분을 어떻게 축약했는지 마크다운으로 데스크탑/스누나우 폴더 거기에다가 정리해서 넣어줘. 그리고 영어 문서를 먼저 자연스럽게 맥락에 맞는 문장으로 잘 고치고, 그 다음에 한글 버전을 다시 번역하든 고치는 식으로 진행해."
@@ -316,3 +410,4 @@ Prompts sent to Claude Code during Iteration 5 (2026-11-21 ~ 2026-12-04), quoted
 
 ## Planning, meetings and presentations
 
+- [김태현, 11-25, Design] (a slide with the Slack alerts from Sentry and Fluent Bit; P5) "9,10 적당한 슬라이드, 위치에, 우리 지금 슬랙에 sentry(app crash)랑 Fluent Bit인가? 구현해서 슬랙에 전달되게 해놨잖아, 이 슬랙 테스트 알림 오는거 스크린샷해서 하나 보여주고 싶거든? 첨부한 스크린샷 같은거 넣고 싶어, 그냥 슬라이드 하나 추가해서 이런식으로 만들어져 있다, 를 보여줘도 될거같거든? 알아서 추가해봐"
