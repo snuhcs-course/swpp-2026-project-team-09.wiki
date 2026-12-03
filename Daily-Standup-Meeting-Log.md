@@ -1635,3 +1635,396 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 </details>
+
+## Iteration 5: Release and Beta Testing (2026-11-21 – 2026-12-04, PM: 김태현)
+
+<details>
+<summary><b>2026-11-21 (Sat)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+  - Reviewed 윤유상's PRs (#381–#420).
+  - Checked the new Release for my iPhone build, and which APK to upload to ONE store.
+- 🔧 Tomorrow: Prepare UAT cycle 2.
+- 💬 Issues: None
+
+</details>
+
+<details>
+<summary><b>2026-11-22 (Sun)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+  - Prepared UAT cycle 2: checked the scenario sheet against the latest Release, fit it into the 45-minute session, applied the TA's feedback on cycle 1, set up fake persona accounts on the school server, and made an English copy of the sheet.
+  - Finished removing the match server: deleted its SSM parameters and dropped its database.
+  - Reviewed 윤유상's PRs (#419–#493).
+- 🔧 Tomorrow: Run UAT cycle 2.
+- 💬 Issues: None
+
+</details>
+
+<details>
+<summary><b>2026-11-23 (Mon)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+  - Checked the UAT branch's server and test accounts, and installed the build on the test phones.
+  - Ran UAT cycle 2.
+  - Found that the shuttle data was not reaching the server, and checked which scenarios it affects.
+  - Reviewed 윤유상's PRs (#490–#528).
+- 🔧 Tomorrow: Plan the beta readiness work.
+- 💬 Issues: None
+
+</details>
+
+<details>
+<summary><b>2026-11-24 (Tue)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+  - Looked into moving the AI chat history from the app to the server: why it was kept on the app, how big the move is, and what it would allow.
+  - Planned beta readiness from the lecture slides: what telemetry is for, the four golden signals, and how similar social, map and AI apps use telemetry.
+  - Drafted the beta readiness report in English and Korean, with metrics and formulas sized for 30–50 beta testers.
+  - Reviewed 윤유상's PRs (#536–#545).
+- 🔧 Tomorrow: Turn the draft into the beta testing plan for the TA meeting.
+- 💬 Issues: None
+
+</details>
+
+<details>
+<summary><b>2026-11-25 (Wed)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+  - Turned the beta readiness draft into the beta testing plan for the TA meeting.
+  - Wrote the spec and tickets for the in-app tour (#551), with the guide character 샤샤, and checked whether the character is safe to use beyond the course.
+  - Set the scope of the UI and usability polish, and wrote its spec and seven tickets (#560). Captured every screen on the emulator, and started A04-01, 04 and 05 in parallel sessions.
+  - Reviewed 안진영's PRs (#546–#549).
+- 🔧 Tomorrow: Finish the A04 tickets.
+- 💬 Issues: None
+
+</details>
+
+<details>
+<summary><b>2026-11-26 (Thu)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+  - Built A04-01 and 03 to 07 (#561–#564, #571, #572): a glass layer with Liquid Glass blur on iOS, word-tab filters, the 파티 tab, the map's marks, and the 행사 and timetable layouts.
+  - Built P06-10 (#586) from a UAT cycle 1 finding, and P06-11 (#594), which adds a time slot per set of class hours.
+  - Released the changes and installed them on my phone.
+  - Reviewed 윤유상's PRs (#552–#618).
+- 🔧 Tomorrow: Find what users of 파티 and 행사 cannot tell from the app.
+- 💬 Issues: A04-02 waits for the AI work it builds on.
+
+</details>
+
+<details>
+<summary><b>2026-11-27 (Fri)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+  - Built P06-11a (#680): two slots of a class may share a day.
+  - Went through the app's logic for what users of 파티 and 행사 cannot tell, and wrote P06 tickets 20 to 33 (#692, #696).
+  - Built P06-20, 22, 23 and 32 (#699, #701, #702, #704).
+  - Summarized my A04 and P06 work with before/after screenshots, and captured the in-app AI flows for A04-02.
+  - Reviewed 윤유상's PRs (#619–#698).
+- 🔧 Tomorrow: Build the rest of P06 tickets 20 to 33.
+- 💬 Issues: None
+
+</details>
+
+<details>
+<summary><b>2026-11-28 (Sat)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+  - Built the rest of P06 tickets 20 to 33 (#707–#721).
+  - Wrote P06 tickets 37 to 40 (#747, #750) and built them (#752–#755): 알림 counts the unread, groups by day, deletes by a swipe, and opens the 파티's room.
+  - Built A04-08 (#759) and P06-42 (#764), fixed 알림's screen transition (#785), and added switches for AI 분류, 중복제거 and 비교과 수집 to the admin site (#786, #790).
+  - Wrote A04 tickets 09 to 12 (#793).
+  - Reviewed 윤유상's PRs (#685–#794).
+- 🔧 Tomorrow: Build A04-09 to 12.
+- 💬 Issues: None
+
+</details>
+
+<details>
+<summary><b>2026-11-29 (Sun)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+  - Built A04-09 to 14 (#798–#802, #807, #812): the AI in the middle of the bottom bar, the 오늘 tab with 관정 bookings, the counts, and the lowered AI sliding down with the map's credit.
+  - Revised the beta testing plan's AI evaluation in English and Korean: the offline sets, and beta signals such as AI usage, action button acceptance, SUS and timetable reading misses. Moved it to the wiki.
+  - Reviewed 윤유상's PRs (#740–#831).
+- 🔧 Tomorrow: Set up a development server.
+- 💬 Issues: None
+
+</details>
+
+<details>
+<summary><b>2026-11-30 (Mon)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+  - Set up a new AWS account and a Dev Server answering HTTPS at dev.snunow.com (#902).
+  - Reinstalled the expired builds on the iPhones.
+  - Reviewed 윤유상's PRs (#816–#909).
+- 🔧 Tomorrow: Finish the Dev Server's setup.
+- 💬 Issues: None
+
+</details>
+
+<details>
+<summary><b>2026-12-01 (Tue)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today: Reviewed 윤유상's PRs (#901–#974).
+- 🔧 Tomorrow: Check what the Dev Server still lacks.
+- 💬 Issues: None
+
+</details>
+
+<details>
+<summary><b>2026-12-02 (Wed)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+  - Checked what the Dev Server still lacks for releasing and building the app from the dev branch.
+  - Reviewed 윤유상's PRs (#897–#988).
+- 🔧 Tomorrow: Shorten the design documentation.
+- 💬 Issues: None
+
+</details>
+
+<details>
+<summary><b>2026-12-03 (Thu)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+  - Shortened the design documentation: redrew its figures in one style, matched its tables to the requirements document, made a Korean version, and applied the fixes from an independent review.
+  - Reviewed 윤유상's PRs (#996–#1005).
+- 🔧 Tomorrow: Wrap up Iteration 5.
+- 💬 Issues: None
+
+</details>
+
+<details>
+<summary><b>2026-12-04 (Fri)</b></summary>
+
+**김태현 (PM)**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**안진영**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**윤유상**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+**함재현**
+- ✅ Today:
+- 🔧 Tomorrow:
+- 💬 Issues:
+
+</details>
