@@ -1642,9 +1642,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-11-21 (Sat)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Worked on registering the app on ONE store.
+- 🔧 Tomorrow: Finish the ONE store registration.
+- 💬 Issues: The registration failed: ONE store asks for a location-based service business report certificate (위치기반서비스사업 신고필증).
 
 **안진영**
 - ✅ Today:
@@ -1669,8 +1669,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-11-22 (Sun)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Prepared the copyright and license list and the submission zip, wrote the spec and tickets for the app fixes outside the AI (P06, #472), fixed P06-06 and 07 (#475, #480), and wrote P06's wrap-up (#489).
+- 🔧 Tomorrow: Take part in UAT cycle 2.
 - 💬 Issues:
 
 **안진영**
@@ -1697,8 +1697,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-11-23 (Mon)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Took part in UAT cycle 2, and sent the main server's warnings and errors to Slack (A02): spec and tickets (#529), JSON logs and Fluent Bit (#530, #531), and the wrap-up (#532).
+- 🔧 Tomorrow: Extend A02 to the worker and socket servers, and write the specs for Iteration 5's tasks.
 - 💬 Issues:
 
 **안진영**
@@ -1726,8 +1726,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-11-24 (Tue)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Sent the worker and socket servers' warnings and errors to Slack too (#533–#535) and released both servers, set up Iteration 5's tasks in the schedule, wrote their specs, and prepared the TA meeting slides.
+- 🔧 Tomorrow: Hold the TA meeting.
 - 💬 Issues:
 
 **안진영**
@@ -1755,8 +1755,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-11-25 (Wed)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Held the TA meeting, and made app fixes P06-02, 03, 08 and 09 (#554–#556, #559).
+- 🔧 Tomorrow: Keep working on the app fixes outside the AI (P06).
 - 💬 Issues:
 
 **안진영**
@@ -1784,8 +1784,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-11-26 (Thu)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Installed 5.0/Main on my phone and collected feedback on the app.
+- 🔧 Tomorrow: Write and build P06 tickets from the feedback.
 - 💬 Issues:
 
 **안진영**
@@ -1813,8 +1813,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-11-27 (Fri)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Improved the 찾기, 행사 and 내 파티 screens (P06-12 to 18, #621, #633, #636, #638, #649, #668, #670), fixed the event collection failing on a post (#628), and opened PRs for the party room, the sheets and 파티 만들기 (#688, #705, #712).
+- 🔧 Tomorrow: Finish the open P06 PRs.
 - 💬 Issues:
 
 **안진영**
@@ -1843,8 +1843,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-11-28 (Sat)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Merged the party room, sheet and 파티 만들기 changes (#688, #705, #712), and added the place sheet to the room's 일정 form (#749).
+- 🔧 Tomorrow: Write the Beta Testing Plan.
 - 💬 Issues:
 
 **안진영**
@@ -1873,8 +1873,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-11-29 (Sun)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Wrote the Beta Testing Plan and published it on the wiki, wrote and built A05, a 한마디 from each party member (#804, #819), and prepared the app release submission.
+- 🔧 Tomorrow: Take part in the alpha test, and start updating the Requirements and Specifications.
 - 💬 Issues:
 
 **안진영**
@@ -1901,8 +1901,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-11-30 (Mon)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Made sample parties and events for the alpha test, and started updating the Requirements and Specifications.
+- 🔧 Tomorrow: Keep updating the Requirements and Specifications.
 - 💬 Issues:
 
 **안진영**
@@ -1929,8 +1929,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-12-01 (Tue)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Rewrote sections 1 to 4 of the Requirements and Specifications and put them on the wiki, restarted the PR review watch, and trimmed the glossary in section 5.
+- 🔧 Tomorrow: Update the remaining sections of the Requirements and Specifications.
 - 💬 Issues:
 
 **안진영**
@@ -1954,8 +1954,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-12-02 (Wed)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Updated sections 5 to 7 of the Requirements and Specifications and put version 5.1 on the wiki.
+- 🔧 Tomorrow: Update the other Iteration 5 documents and prepare the submission.
 - 💬 Issues:
 
 **안진영**
@@ -1981,8 +1981,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-12-03 (Thu)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: Started preparing the Iteration 5 submission.
+- 🔧 Tomorrow: Write, review and submit the Iteration 5 deliverables.
 - 💬 Issues:
 
 **안진영**
@@ -2008,8 +2008,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-12-04 (Fri)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today:
-- 🔧 Tomorrow:
+- ✅ Today: None
+- 🔧 Tomorrow: None
 - 💬 Issues:
 
 **안진영**
