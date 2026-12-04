@@ -2024,7 +2024,14 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 
 **함재현**
 - ✅ Today:
+  - Drafted the Iteration 5 AI Collaboration Report in the shared Google Doc, kept to one page and checked against the guideline.
+  - Updated the Requirements & Specification doc to the latest code: checked the changes since 12-01, retook the app screenshots on the iPhone, rebuilt the annotated figures and recorded the commit the update is based on.
+  - Checked the Design and Testing docs against the code, PRs and ADRs, and fixed the critical items in the Design doc.
+  - Reviewed 윤유상's PRs (#1013–#1028).
 - 🔧 Tomorrow:
+  - Prepare the beta test.
+  - Discuss what to put on the poster.
 - 💬 Issues:
+  - The app screenshots had to be taken on a cable-connected iPhone, which had to be unlocked and tapped by hand at each step.
 
 </details>
