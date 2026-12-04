@@ -4,8 +4,6 @@ The full prompt log behind the [AI Collaboration Report – Iteration 5](AI-Coll
 
 Prompts sent to Claude Code during Iteration 5 (2026-11-21 ~ 2026-12-04), quoted verbatim or lightly edited, tagged with author and date, and grouped by purpose. Within each group, entries are in date order.
 
-> **TODO (윤유상):** add your own entries under the headings below, in date order, in the same form: `- [name, MM-DD, task or PR] (what the prompt was for) "prompt"`.
-
 ## Spec, scoping and working rules
 
 - [윤유상, 11-21, Working rule] (one sentence on what a PR changes before it is merged)
