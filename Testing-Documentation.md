@@ -1001,7 +1001,7 @@ UAT cycle 2 ran on 2026-11-23 on the Gwanak campus. All five stories passed. Of 
 #### Key findings
 
 - No step was rejected, and both failures of cycle 1 passed on re-run (see Changes since cycle 1).
-- **K1.** An hour said without 오전 or 오후 was read as a morning hour (UAT-4 step 6). The tester suggested that the Assistant ask back. Fixed after the session: since [PR #716](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/716) (merged 2026-11-28), such an hour is read as its nearest upcoming time.
+- **K1.** An hour said without 오전 or 오후 was read as a morning hour (UAT-4 step 6). The tester suggested that the Assistant ask back. Partly fixed after the session: since [PR #716](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/716) (merged 2026-11-28), such an hour said alone ("9시") is read as its nearest upcoming time, but not one on a day the User names, as in this step ("내일 9시"); that case is still left to the Assistant's own reading and stays open.
 - **Not tested.** UAT-3 step 7, A's position following A over 30–50 m outdoors: walking outdoors did not fit in the session's fixed time. It stays open.
 - The tester's comments were otherwise positive, on the Assistant's answers (UAT-4 steps 1 and 11, UAT-5 step 1) and on the Friend and party rules (UAT-3 step 6, UAT-2 step 11).
 
