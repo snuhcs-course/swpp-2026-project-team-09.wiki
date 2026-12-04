@@ -1652,9 +1652,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Fixed the Assistant's answer errors found in the usage test, wrote the map-first answer screen's spec and built its first parts, moved the app's integration tests to a nightly run, and released the app.
+- 🔧 Tomorrow: Build the rest of the map-first answer screen.
+- 💬 Issues: None
 
 **함재현**
 - ✅ Today:
@@ -1679,9 +1679,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Built the rest of the map-first answer screen (numbered candidates, menus, kinds of food, earlier questions), let the Assistant read the User's Quests and change a made 파티 in place, added "@" mentions of a Friend, and released the app.
+- 🔧 Tomorrow: Take part in UAT cycle 2, and put the study-seat answer on the map.
+- 💬 Issues: None
 
 **함재현**
 - ✅ Today:
@@ -1707,9 +1707,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Took part in UAT cycle 2. Put the study-seat answer on the map, made the answer two sheets, answered a Restaurant's hours from its serving hours, and released the app.
+- 🔧 Tomorrow: Make every answer one card that lowers into its dock.
+- 💬 Issues: None
 
 **함재현**
 - ✅ Today:
@@ -1736,9 +1736,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: The scope was narrowed to crash reports first, after a teammate's feedback.
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Made every answer one card that lowers into its dock, gave each main-server request one log line with a request ID, enlarged Production's node disks, and released the app and the main server.
+- 🔧 Tomorrow: Attend the TA meeting, and make the answer's sheet one surface.
+- 💬 Issues: None
 
 **함재현**
 - ✅ Today:
@@ -1765,9 +1765,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Attended the TA meeting. Made the answer's sheet one surface moved by a drag, left out Restaurants whose menu closes the meal, and released the app.
+- 🔧 Tomorrow: Polish the meal answer on the map.
+- 💬 Issues: None
 
 **함재현**
 - ✅ Today:
@@ -1794,9 +1794,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Polished the meal answer: people picked in the time card, coral marks, ways with the shuttle's ride, walking times that count the climb, a price ceiling, and a cancelled Class left out. Fixed the nightly app tests and released the app.
+- 🔧 Tomorrow: Build the study answer on the map.
+- 💬 Issues: None
 
 **함재현**
 - ✅ Today:
@@ -1823,9 +1823,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Built the study answer on the map: ranked study places with opening hours and holidays, the 관정 seat ticket, and a group study room booked once every Friend consents. Released the app.
+- 🔧 Tomorrow: Show each step of several requests with its own answer.
+- 💬 Issues: None
 
 **함재현**
 - ✅ Today:
@@ -1853,9 +1853,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Showed each step of several requests with its own answer, gave each kind one colour on every screen, added Quests taken alone, fixed the sheets, searches and starred events, repaired the nightly integration tests, and released the app.
+- 🔧 Tomorrow: Fix the timetable reading and the form of a Quest taken alone.
+- 💬 Issues: None
 
 **함재현**
 - ✅ Today:
@@ -1883,9 +1883,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: PostHog showed 2 daily users while 4 teammates used the app, because usage data was off by default; P08-17 fixes it.
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Attended the mid-iteration check-in. Made the timetable reading keep every class, made a 비공개 Quest with nobody invited a Quest taken alone, polished the 메뉴 screen, the small maps and the cards on the map, and released the app.
+- 🔧 Tomorrow: Take part in the alpha test, and answer about events and 파티 in the answer frame.
+- 💬 Issues: None
 
 **함재현**
 - ✅ Today:
@@ -1911,9 +1911,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Took part in the alpha test. Answered about events and 파티 in the answer frame, made a card on the map the chat's context, built one card per place, the received invitation's scene and the time card set by hand, moved the main server's integration tests to the nightly run, and released the app.
+- 🔧 Tomorrow: Move the map's marks and the cards' buttons onto shared parts.
+- 💬 Issues: None
 
 **함재현**
 - ✅ Today:
@@ -1939,9 +1939,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Moved the map's marks, button rows, notices and glass surfaces onto shared parts, merged overlapping marks by one rule, gave every 새내기 가이드 item facts from official pages, let 파티 만들기 take more 일정, and released the app.
+- 🔧 Tomorrow: Build one Quest screen, and tie a route to its card.
+- 💬 Issues: None
 
 **함재현**
 - ✅ Today: Reviewed 윤유상's PRs (#901–#974).
@@ -1964,9 +1964,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Built one Quest screen for the form, the room and the 모집글, let a Quest be marked done, gave a class its own card on the map, tied a route to its card, set one mark size per zoom, and released the app.
+- 🔧 Tomorrow: Polish the friend panel, and move the timetable reading to the server.
+- 💬 Issues: None
 
 **함재현**
 - ✅ Today:
@@ -1991,9 +1991,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Built the friend panel's requests and the friend moment, a month calendar for a Quest's day, and the Quest list's done mark. Stopped the phone from reading a timetable picture itself, made a collection evaluation set, and released the app.
+- 🔧 Tomorrow: Run the evaluations of the metrics and record their results.
+- 💬 Issues: None
 
 **함재현**
 - ✅ Today:
@@ -2018,9 +2018,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: None
 
 **윤유상**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Moved the timetable reading's block finding to the main server, ran the evaluations of the shuttle's arrival estimate, the same-event step, collection by rule, interest matching, the chat suite and the timetable reading, and released the app and the main server.
+- 🔧 Tomorrow: Finish the demo video and prepare the beta test.
+- 💬 Issues: The same-event step caught fewer true duplicates on its test set than its target.
 
 **함재현**
 - ✅ Today:
