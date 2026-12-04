@@ -2008,8 +2008,8 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 <summary><b>2026-12-04 (Fri)</b></summary>
 
 **김태현 (PM)**
-- ✅ Today: None
-- 🔧 Tomorrow: None
+- ✅ Today: Reviewed, revised and put together the documents due for submission, and submitted them.
+- 🔧 Tomorrow: Check the Beta Testing Plan and the telemetry.
 - 💬 Issues:
 
 **안진영**
