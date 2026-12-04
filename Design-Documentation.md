@@ -128,7 +128,7 @@ Pressing 만들기 runs the party form's own requests and then sends one invitat
 
 ### 3.1 Data model
 
-Every identifier is a UUID made by the database, except a Place's id (decision 5) and a few tables keyed by what they belong to. The main database has 47 tables after 55 migrations. Figure 6 shows how the main ones relate, and the table below lists their columns; the tables the figure already explains (Invite Links, the collection AI's answers, the guide's progress, Places, watched interests, Favorite Events and Private Zones) are left out of it. Class Quests are not stored: they are computed from the timetable when the to-do list is read. Two remnants of retired features stay in the schema, written by no code: the table meetups (the Meetup) and the column quests.match_id (AI 매칭).
+Every identifier is a UUID made by the database, except a Place's id (decision 5) and a few tables keyed by what they belong to. The main database has 47 tables after 54 migrations. Figure 6 shows how the main ones relate, and the table below lists their columns; the tables the figure already explains (Invite Links, the collection AI's answers, the guide's progress, Places, watched interests, Favorite Events and Private Zones) are left out of it. Class Quests are not stored: they are computed from the timetable when the to-do list is read. Two remnants of retired features stay in the schema, written by no code: the table meetups (the Meetup) and the column quests.match_id (AI 매칭).
 
 ![Figure 6 The main tables of the main database and how they relate](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-5/design/data-model.png)
 
