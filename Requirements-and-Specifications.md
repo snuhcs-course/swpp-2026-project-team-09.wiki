@@ -2,7 +2,7 @@
 
 **Team 9, Bonnie and Claude** · Software Development Principles and Practice, Fall 2026
 
-This document describes the app at commit [f9068fc6](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/f9068fc6c6128ec99c97e4ad29f5aad93dafe859) on 5.0/Main (merged 2026-12-02).
+This document describes the app at commit [182df9ac](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/182df9acda77100a566aa3ecec6b4b30760628b8) on 5.0/Main (merged 2026-12-04).
 
 **Contents**
 
@@ -25,6 +25,7 @@ This document describes the app at commit [f9068fc6](https://github.com/snuhcs-c
 | 4.0 | 2026-11-20 | **Added:** SNU Now AI answers drawn on the map, with plans and invitations; push notifications; favorite events and watched interests (관심사); a location sharing level for each friend and private zones (비공개 구역); a first run and a tour of the tabs. **Changed:** timetable screenshots are read by the server's AI. **Retired:** the chat sheet, AI 매칭, "파티 채팅", "오늘의 발자국" and "빈 시간 말하기". |
 | 5.0 | 2026-12-01 | **Changed:** the project abstract, customer, and competitive landscape sections are rewritten to be shorter and clearer. |
 | 5.1 | 2026-12-02 | **Added:** usage data, sent only with the user's consent. **Changed:** the 새내기 튜토리얼 becomes the 새내기 가이드, with information only; the functional, non-functional, and user interface requirements are rewritten as twelve user stories, seven non-functional requirements, and twelve screen flows drawn on the app's screens. |
+| 5.2 | 2026-12-04 | **Changed:** the terms, user stories and screen flows follow the app at 182df9ac. Watched interests are matched by 22 interest topics (관심 주제), which can also be chosen on 관심사. A party is made in one Quest form with a month calendar. Timetable screenshots are read only by the server's AI. Friend requests can be answered on the map. Everyone is asked again for the usage data. |
 
 ## 2. Project Abstract
 
@@ -71,9 +72,9 @@ The following terms are used throughout the rest of this document.
 | Board | 게시판 | One of the four lists where open and approval parties look for members: 식사 (meals), 진로 (careers), 취미 (hobbies), and 공연 (performances). |
 | step | 일정 | A single item on a party's schedule, such as attending an event or going to a café afterwards. |
 | active party | 활성 파티 | The members of a party who are sharing their exact locations with each other right now. One member activates the party, and the others join by accepting. |
-| Quest | 퀘스트 | An item on a user's to-do list: a party, a class, or something to do alone. |
+| Quest | 퀘스트 | An item on a user's to-do list: a party, a class, or something to do alone. Each user marks a Quest done for themselves, and it then leaves their map. |
 | sharing level | 시간표만 / 지금 있는 건물 / 정확한 위치 | How much of a user's location a friend can see: only their timetable, the building they are in, or their exact location. Each side chooses a level, and the lower of the two applies to both. |
-| watched interest | 관심사 | Something a user has asked SNU Now AI to watch for. The user is notified when a matching event or party appears afterwards. Not to be confused with the interests (관심사) on a profile. |
+| watched interest | 관심사 | One of 22 interest topics (관심 주제) a user has chosen, or something the user has asked SNU Now AI to watch for, matched to the nearest topics. The user is notified when a matching event or party appears afterwards. Not to be confused with the interests (관심사) on a profile, which are shown but never matched. |
 | Plan |  | A time, a place, and each person's way there, worked out by SNU Now AI and drawn on the map. |
 | Administrator | Administrator (admin site) | A team member who reviews, publishes, and corrects events on the admin site. |
 
@@ -179,11 +180,11 @@ As an **SNU student**, I want to keep the events I like on my map and be notifie
    - **When** the user stars it
    - **Then** it stays on the user's map until it ends or is cancelled, and the user can list their starred events alone.
 2. **Watch for new events and parties** (Positive)
-   - **Given** the user has told SNU Now AI in their own words what to watch for, and it is now a watched interest
+   - **Given** the user has told SNU Now AI in their own words what to watch for, and it is now a watched interest, matched to the nearest interest topics
    - **When** an event on that topic is published or an open or approval party on it is posted, even if it is worded differently
    - **Then** the user is notified, and the event or party is marked on the map.
-3. **Add a 21st watched interest** (Boundary)
-   - **Given** the user already has 20 watched interests
+3. **Add a 41st watched interest** (Boundary)
+   - **Given** the user already has 40 watched interests, chosen topics included
    - **When** the user asks SNU Now AI to watch for another
    - **Then** it is not added, and the user is told to remove one first.
 4. **Ask to watch for something else** (Negative)
@@ -244,7 +245,7 @@ As an **SNU student**, I want to set a sharing level for each friend and mark pl
 As an **SNU student**, I want to turn a screenshot of my timetable into one SNU Now can use, so that it knows when I am busy and where my classes are without my entering them one by one.
 
 1. **Import a screenshot** (Positive)
-   - **Given** a user who has chosen whether screenshots are read by an outside AI service or only on the phone
+   - **Given** a user who has agreed to send screenshots to an outside AI service
    - **When** the user picks a screenshot of their timetable
    - **Then** the classes found become a new timetable, which is in use right away. Each room number that matches a campus building is linked to that building.
 2. **Import a picture without a timetable** (Negative)
@@ -438,7 +439,7 @@ Section 7.1 maps the whole app, and section 7.2 follows each flow on real screen
 
 The map shows the screens and the input that opens each one, from sign-in to the five tabs and beyond.
 
-![Map of the app](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-5/requirements/overview.png)
+![Map of the app](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-5/requirements-5.2/overview.png)
 
 These failures apply to all or most screens, and the flows do not repeat them:
 
@@ -455,7 +456,7 @@ These failures apply to all or most screens, and the flows do not repeat them:
 
 The first time the app opens, the user signs in with an SNU Google account, agrees to the terms, and makes a profile. Three optional setup cards and a short tour of the five tabs then lead to the map.
 
-![UI-01 flow](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-5/requirements/ui-01.png)
+![UI-01 flow](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-5/requirements-5.2/ui-01.png)
 
 #### A. Finding people to do things with
 
@@ -463,13 +464,13 @@ The first time the app opens, the user signs in with an SNU Google account, agre
 
 Starting from the 행사 tab, the user finds an event, picks one of the parties going to it, and joins or asks to join. Once the party is active, the members who accepted find each other on the map.
 
-![UI-02 flow](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-5/requirements/ui-02.png)
+![UI-02 flow](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-5/requirements-5.2/ui-02.png)
 
 ##### UI-03 · Recruit people and run a party (US-02)
 
-The user posts a party from the 파티 tab and finds it under 내 파티. As its Leader, the user lets people in, invites friends and can hand the party over. The flow ends when the Leader ends the party.
+The user makes a party in the Quest form from the 파티 tab and finds it under 내 파티. As its Leader, the user lets people in, invites friends and can hand the party over. The flow ends when the Leader ends the party.
 
-![UI-03 flow](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-5/requirements/ui-03.png)
+![UI-03 flow](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-5/requirements-5.2/ui-03.png)
 
 ##### UI-04 · Find or make a party by asking SNU Now AI (US-03)
 
@@ -479,23 +480,23 @@ The user types a request into the SNU Now AI input on the 지도 tab. SNU Now AI
 
 ##### UI-05 · Hear about new events and parties of interest (US-04)
 
-The user stars events in the 행사 tab and asks SNU Now AI on the 지도 tab to watch for new events and parties. The flow ends with the list of watched interests and with Notifications, where each match arrives.
+The user stars events in the 행사 tab, chooses interest topics under 관심사, and asks SNU Now AI on the 지도 tab to watch for new events and parties. The flow ends with the list of watched interests and with Notifications, where each match arrives.
 
-![UI-05 flow](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-5/requirements/ui-05.png)
+![UI-05 flow](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-5/requirements-5.2/ui-05.png)
 
 #### B. Meeting up with friends
 
 ##### UI-06 · Become friends and choose what they see (US-05, US-06)
 
-The user adds friends from "친구 관리" on the 내 정보 tab, by friend ID or with an invite link. Under "위치 공유" there, the user decides whether to share their location, how much each friend sees, and where it stays hidden.
+The user adds friends from "친구 관리" on the 내 정보 tab, by friend ID or with an invite link, and answers requests there or in the friend panel on the 지도 tab. Under "위치 공유" there, the user decides whether to share their location, how much each friend sees, and where it stays hidden.
 
-![UI-06 flow](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-5/requirements/ui-06.png)
+![UI-06 flow](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-5/requirements-5.2/ui-06.png)
 
 ##### UI-07 · Import a timetable from a screenshot (US-07)
 
-On the 내 정보 tab, the user fills the timetable card by importing a screenshot of their timetable or by adding classes by hand. The imported timetable is put in use at once, and the user can switch between saved timetables.
+On the 내 정보 tab, the user fills the timetable card by importing a screenshot of their timetable, read by an outside AI service, or by adding classes by hand. The imported timetable is put in use at once, and the user can switch between saved timetables.
 
-![UI-07 flow](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-5/requirements/ui-07.png)
+![UI-07 flow](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-5/requirements-5.2/ui-07.png)
 
 ##### UI-08 · Use free time between classes with SNU Now AI (US-08)
 

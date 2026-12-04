@@ -22,7 +22,7 @@ This page is for the development team: how SNU Now is built and why. It describe
 | 2.0 | 2026-10-23 | The Meetup retired and AI matching frozen; the Assistant added to the main server; timetable screenshots and versions; Production on Amazon EKS. |
 | 3.0 | 2026-11-06 | 공강 파티 and 공강에 밥 with an offline walking table; 관정도서관 booking with the session kept on the phone; collected posts kept as source posts; the app's JavaScript through EAS Update. |
 | 4.0 | 2026-11-20 | Answers drawn on the map with Plans the server computes; push notifications; watched interests; a sharing level per Friend; the AI's key chosen on the admin site; timetables read by the server's AI; AI 매칭 removed. |
-| 5.0 | 2026-12-04 | Iteration 5's design: several requests per message, study plans, meal plans by walking, price and cuisine, the Holder Note, crash reports and usage data, and the collection switches on the admin site. The page was checked against the code and cut by half: deployment moved to the DevOps Documentation, the decisions grouped into 15, history and duplicated detail removed, and the Design Patterns written in detail. |
+| 5.0 | 2026-12-04 | Iteration 5's design: several requests per message, study plans, meal plans by walking, price and cuisine, the Holder Note, crash reports and usage data, the collection switches on the admin site, a timetable's class blocks found on the server, interests matched by a fixed list of 22 topics, and the Tour's Practice on the phone. The page was checked against the code and cut by half: deployment moved to the DevOps Documentation, the decisions grouped into 16, history and duplicated detail removed, and the Design Patterns written in detail. |
 
 ## 2. System Architecture
 
@@ -36,7 +36,7 @@ The mobile app talks to one API, the main server, and keeps one socket to the so
 
 | Component | Responsibility | Owns |
 |---|---|---|
-| **Mobile app** | The map, Avatars and every screen. Uploads the User's position, refetches what a signal names, finds the class blocks of a timetable screenshot, draws the Assistant's answers on the map, registers for push on Android and calls 관정도서관 from its own web views. | Tokens, preferences, timetable versions, the library session and the conversation (section 3.2). |
+| **Mobile app** | The map, Avatars and every screen. Uploads the User's position, refetches what a signal names, sends a timetable screenshot to be read, draws the Assistant's answers on the map, registers for push on Android and calls 관정도서관 from its own web views. | Tokens, preferences, timetable versions, the library session and the conversation (section 3.2). |
 | **Admin site** | Drafts and events with the same-event queue, Places, Collection status, friendships, Administrators and the global settings. | Nothing. The token is an HttpOnly cookie. |
 | **main-server** | The only API (modules in section 3.8). Enforces the visibility rule, runs the Assistant and its Plans, reads timetables, sends Notifications, publishes collected posts and publishes signals. | The database; short-lived state in Redis; the signing key and the keys of outside services. |
 | **socket-server** | Verifies the token on connect, keeps a room per User and per session, and delivers positions, signals, session endings and shuttle vehicles. | Nothing. |
@@ -48,7 +48,7 @@ The mobile app talks to one API, the main server, and keeps one socket to the so
 
 **Figure 2.** Inside the mobile app: screens, feature modules, and the clients and native modules between them and the outside.
 
-No screen calls the map SDK, the text recognizer, a web view, the socket, the push service or the network directly. Three local Expo modules sit at the edge: snu-now-map around the Kakao Maps SDK (section 4.2); snu-now-ocr around ML Kit, used only for a small copy of a timetable screenshot in which the app finds the class blocks; and snu-now-web-cookies, which can only clear the web views' cookies. Server state lives in a TanStack Query cache that signals invalidate, and a pushed position replaces one entry. In Expo Go and in tests a plain ground stands in for the map.
+No screen calls the map SDK, the text recognizer, a web view, the socket, the push service or the network directly. Three local Expo modules sit at the edge: snu-now-map around the Kakao Maps SDK (section 4.2); snu-now-ocr around ML Kit, which no screen uses since the main server finds a timetable's class blocks itself (ADR 0015); and snu-now-web-cookies, which can only clear the web views' cookies. Server state lives in a TanStack Query cache that signals invalidate, and a pushed position replaces one entry. In Expo Go and in tests a plain ground stands in for the map.
 
 The 지도 tab is the map with an answer frame, an input pill and one card; the Assistant answers with marks, routes and a camera move. src/push/ alone uses expo-notifications, src/telemetry/ alone uses Sentry and PostHog, and the library client alone talks to 관정도서관: every library call runs as a fixed script in a hidden web view on the site's own origin, so no app code reads its session cookie (decision 10).
 
@@ -67,11 +67,11 @@ The 지도 tab is the map with an answer frame, an input pill and one card; the 
 | Area | Libraries and versions | Used for |
 |---|---|---|
 | All projects | Node.js 24, pnpm 12.6, TypeScript 6.0, oxlint 1.85, Prettier 3 | Runtime, one lockfile per project, strict typing, one lint and format configuration. |
-| Servers | NestJS 12.1 with `microservices`, `websockets` (Socket.IO 4.8), `schedule`, `jwt` and `idempotency` 0.0.1 (pinned); Zod 4.6; `google-auth-library` 11.1; `ioredis` 6.0; cheerio 1.2; Playwright 1.64 with headless Chromium; `yaml` 2.9 | Redis transport, sockets, scheduled Collections, ES256 tokens, repeatable creating requests, validation, ID token checks, HTML parsing and a headless browser in the worker, and YAML content files. |
+| Servers | NestJS 12.1 with `microservices`, `websockets` (Socket.IO 4.8), `schedule`, `jwt` and `idempotency` 0.0.1 (pinned); Zod 4.6; `google-auth-library` 11.1; `ioredis` 6.0; cheerio 1.2; Playwright 1.64 with headless Chromium; yaml 2.9; sharp 0.35 (libvips) | Redis transport, sockets, scheduled Collections, ES256 tokens, repeatable creating requests, validation, ID token checks, HTML parsing and a headless browser in the worker, YAML content files, and finding a timetable picture's class blocks. |
 | AI | Vercel AI SDK 7.0 (ai), @ai-sdk/anthropic 4.0, @openrouter/ai-sdk-provider 3.1; the Anthropic API and OpenRouter | The Assistant's tool loop and every other model call: timetables, post topics, dish cuisines and the collection AI. One model, Claude Haiku 5.5, through the provider of the key chosen on the admin site; on the Anthropic API the constant prompt is cached. |
 | Data | PostgreSQL 18, Prisma 7.10.0 (pinned), Redis 8 | The main database with partial indexes and CHECK constraints; short-lived state in Redis. PostGIS is installed but unused. |
-| Mobile app | Expo SDK 57, React Native 0.86 (New Architecture), Expo Router, TanStack Query 5, `expo-location`, `expo-task-manager`, `expo-secure-store`, `expo-image-picker, expo-updates, expo-notifications 57.0,` AsyncStorage 2.2, `socket.io-client` 4.8, `react-native-nitro-google-signin` 2.3, `react-native-webview` 13.16 | Screens, the query cache, positions in the foreground and background, secure token storage, over-the-air updates, push through Firebase Cloud Messaging, Google sign-in through Credential Manager, and the library's web views. |
-| Text recognition | Google ML Kit Text Recognition v2, Korean (Android `text-recognition-korean` 16.0.1, iOS `GoogleMLKit/TextRecognitionKorean` 9) | Bundled in the OCR module, which gives the app a small copy of a timetable screenshot; the recognized text is not used (ADR 0015). |
+| Mobile app | Expo SDK 57, React Native 0.86 (New Architecture), Expo Router, TanStack Query 5, `expo-location`, `expo-task-manager`, `expo-secure-store`, `expo-image-picker, expo-updates, expo-notifications 57.0,` AsyncStorage 2.2, `socket.io-client` 4.8, `react-native-nitro-google-signin` 2.3, `react-native-webview 13.16, react-native-reanimated 4.5, react-native-svg 15.15, react-native-view-shot 5.1, expo-image 57.0, @expo/ui 57.0` | Screens, the query cache, positions in the foreground and background, secure token storage, over-the-air updates, push through Firebase Cloud Messaging, Google sign-in through Credential Manager, and the library's web views. |
+| Text recognition | Google ML Kit Text Recognition v2, Korean (Android `text-recognition-korean` 16.0.1, iOS `GoogleMLKit/TextRecognitionKorean` 9) | Bundled in the OCR module, which the app no longer uses: the main server finds a timetable's blocks itself (ADR 0015). |
 | Map | Kakao Maps SDK (Android 2.15, iOS 2.12), Kakao walking route REST API | The map, through the team's native modules (ARM devices only); walking routes, 1,000 free calls a day. |
 | Admin site | Next.js 16.3, React 19.2, Tailwind 4, Google Identity Services, Kakao Maps JavaScript SDK | The admin site and its position picker. |
 | **Monitoring** | Sentry (@sentry/react-native 8.36), PostHog (posthog-react-native 4.87, posthog-node 6.0), Fluent Bit 5.1, Slack | App crashes with source maps; usage events after consent; the servers' warnings and errors in Slack (decision 14). |
@@ -85,17 +85,18 @@ Each decision names what was chosen and why, and what was not chosen where there
 2. **Signal and fetch; only positions and shuttle vehicles carry coordinates.** Avatars must move within seconds, while everything else changes slowly. A lost signal only delays a screen, because the app refetches on connect, on reconnect and on returning to the foreground, and a failed Collection is repeated by the next one. Notifications, which must not be lost, are table rows instead (decision 12). *Not chosen:* a transactional outbox or a durable queue.
 3. **PostgreSQL enforces the rules that concurrent requests could break.** Partial unique indexes, CHECK constraints and row locks hold even when two requests pass a check in code at the same moment (section 3.1). *Not chosen:* rules in code only.
 4. **Only the latest position is kept, in Redis, for 10 minutes.** Keeping no history is the more private choice, and state replaced every few seconds does not belong in a table. The Campus Boundary and the Place at a point are computed in server code, since the outlines are few enough to need no spatial index.
-5. **Reference data comes from open sources and keeps its ids.** Places come from the SNU campus map, OpenStreetMap and the national map, and a Place's id is the UUID v5 of its source id, so seed data reloaded at every start keeps its ids. Korean map services forbid storing their data (ADR 0002).
+5. **Reference data comes from open sources and keeps its ids.** Places come from the SNU campus map, OpenStreetMap and the national map, and a Place's id is the UUID v5 of its source id, so seed data reloaded at every start keeps its ids (ADR 0002). Kakao's walking routes may not be stored, so travel times come from our own table (ADR 0010).
 6. **Google sign-in limited to snu.ac.kr, with one session per User.** The server verifies the ID token. The access token lasts an hour and is signed with ES256, so the socket server checks it with the public key alone; the refresh token lasts 30 days and rotates. Sessions are a table read on every request, so signing in elsewhere takes effect at once. *Not chosen:* a shared signing secret; sessions in Redis; Administrators as a flag on the User.
 7. **A party recruits; its active party is the group together now.** The party holds the Leader, capacity, Join Policy and members, because people recruit days ahead; the active party shares locations only while they are together. A plan with a Friend is simply a 비공개 파티. *Not chosen:* one object for both; a separate Meetup beside parties.
 8. **The Assistant is a stateless module of the main server on a thin model library.** The Vercel AI SDK runs only the loop of model and tool calls. Each capability joins the one chat as tools and a prompt fragment (ADR 0009), and the server computes every Plan. The app keeps the conversation and sends a Proposal or Plan only when the User presses its button. *Not chosen:* LangChain or LangGraph (ADR 0005); conversations on the server.
-9. **Timetable screenshots are read by the server's AI; versions live on the phone.** The phone finds the class blocks, and Claude Haiku reads their text after the User agrees once; the picture is neither stored nor logged (ADR 0015). Switching versions rewrites the server's timetable through the existing routes. *Not chosen:* the phone's own ML Kit reader, removed in Iteration 5 as less accurate; versions on the server.
+9. **Timetable screenshots are read on the server; versions live on the phone.** After the User agrees once, the phone sends the picture alone. The main server finds the day columns and class blocks from the pixels with sharp, and Claude Haiku reads the hour labels and each block's text. The picture is neither stored nor logged (ADR 0015). Switching versions rewrites the server's timetable through the existing routes. *Not chosen:* the phone's own ML Kit reader, removed in Iteration 5 as less accurate; blocks found on the phone, which an evaluation could not measure from the picture alone; versions on the server.
 10. **A third party's session stays on the phone.** 관정도서관 knows the User only by a session cookie, so every library call runs in a web view on the library's own origin, and no server or model ever holds the cookie. The server only checks a booking and proposes it as a card (ADR 0012). *Not chosen:* a server-side proxy that logs in for the User.
-11. **Switches an Administrator flips are global settings.** The AI's key and the four collection switches are kept in the database, and each pod rechecks them every minute, so a switch needs no Release. The keys themselves stay in Parameter Store, and the provider follows from the key (ADR 0013). *Not chosen:* letting the running server read Parameter Store.
+11. **Switches an Administrator flips are global settings.** The AI's key and the four collection switches are kept in the database, and each pod rechecks them every minute, so a switch needs no Release. The keys themselves stay in Parameter Store, and the provider follows from the key (ADR 0013). *Not chosen:* a start-up setting for the provider, which would need a Release to switch; one key per provider; a Redis copy of the settings; keys added on the admin site and stored in the database (ADR 0013).
 12. **Notifications are table rows, sent at most once.** Every 15 seconds the due rows are marked sent and then pushed through Expo's push service, so two pods never send the same one, and a lost push still shows in 알림. *Not chosen:* a durable queue.
 13. **A Friend sees a level, not a switch.** Each side of a friendship chooses the Timetable, the building or the exact position, and the other sees the lower of the two; inside a User's Private Zones, at most 5, no position is kept.
 14. **Crashes and usage go to hosted services; errors go to Slack.** Sentry takes the app's crashes, and its alerts reach Slack through the main server; PostHog takes usage data only after consent; Fluent Bit posts each server's warnings and errors to Slack. The beta test put the app on real phones, where a crash left no trace, and pod logs do not outlive the pod. *Not chosen:* a log store or crash collector of our own.
 15. **Two deployments with two models.** The Dev Server pulls the development branch and runs Docker Compose, because GitHub cannot reach the course servers (ADR 0003, ADR 0004); Production runs on Amazon EKS, and GitHub Actions pushes each Release to it (ADR 0006). The app's JavaScript goes to EAS Update from the same Release tags. Details are in the DevOps Documentation.
+16. **The Tour's Practice runs on the phone.** While a new User practises in the Tour, the app's one client (apiClient) answers from an in-memory Practice client built on the mock client, and the screens are the real ones. Nothing reaches the main server, so no other User can ever see a Practice 파티 or Practice Person (ADR 0016). *Not chosen:* ghost Users and parties on the server, filtered out of every query; copies of the screens made for the Tour.
 
 ### 2.6 Main flows
 
@@ -127,7 +128,7 @@ Pressing 만들기 runs the party form's own requests and then sends one invitat
 
 ### 3.1 Data model
 
-Every identifier is a UUID made by the database, except a Place's id (decision 5) and a few tables keyed by what they belong to. The main database has 47 tables after 54 migrations. Figure 6 shows how the main ones relate, and the table below lists their columns; the tables the figure already explains (Invite Links, the collection AI's answers, the guide's progress, Places, watched interests, Favorite Events and Private Zones) are left out of it. Class Quests are not stored: they are computed from the timetable when the to-do list is read.
+Every identifier is a UUID made by the database, except a Place's id (decision 5) and a few tables keyed by what they belong to. The main database has 47 tables after 55 migrations. Figure 6 shows how the main ones relate, and the table below lists their columns; the tables the figure already explains (Invite Links, the collection AI's answers, the guide's progress, Places, watched interests, Favorite Events and Private Zones) are left out of it. Class Quests are not stored: they are computed from the timetable when the to-do list is read. Two remnants of retired features stay in the schema, written by no code: the table meetups (the Meetup) and the column quests.match_id (AI 매칭).
 
 ![Figure 6 The main tables of the main database and how they relate](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-5/design/data-model.png)
 
@@ -191,7 +192,7 @@ Every route is served by the main server as JSON over HTTP, with the access toke
 | Parties (U) | `POST /quests (go to an event), POST /quests/own (make a party), GET /quests (the to-do list), GET /quests/recruiting (the Boards), GET and PATCH /quests/{id}; join, leave, remove a member, hand over the Leader and end; steps, done and the Holder Note; join requests and invitations` |
 | Active parties (U) | `POST /parties, GET /parties and /parties/mine; join, sharing, remove a member, leave and end` |
 | Assistant (U) | POST /assistant/messages (section 3.6.1): 429 over the daily limit, 503 whenever the Assistant cannot answer. POST /assistant/answers recalculates a Plan and POST /assistant/taps answers a pressed building or Friend, both without the model. |
-| Tutorial (U) | `GET /tutorial and its progress routes, kept for apps from before the 새내기 가이드` |
+| Tutorial (U) | `GET /tutorial (the 새내기 가이드's content), POST /tutorial/stop and /tutorial/enable; the start and complete progress routes are kept for apps from before the 새내기 가이드` |
 | Group study rooms (U) | `Room requests: make, read (the requester's card polls), companions (the only reply with a 학번, answered no-store), consent or decline, result and one more Friend; POST /library/seat-stays. The phone books with 관정도서관 itself and reports back (decision 10).` |
 | Campus data (U) | `POST /timetable/readings; timetable classes; Places (list, search, at a point); events and favorites; menus; the shuttle and its vehicles; walking routes; study spaces` |
 | Plans (U) | `POST /plans (a Plan becomes a party with its invitations), PUT /plans/{questId}, GET /quest-invitations/{id} (with the invitee's own way); a late report and a better Plan after a decline (no screen yet)` |
@@ -225,7 +226,7 @@ Sharing is therefore always mutual, and "hidden", "switched off" and "unrelated"
 
 ### 3.6 Algorithms
 
-Four features use one language model: the Assistant, timetable reading, the topics of new posts for watched interests, and the cuisine of each dish. The collection AI is built and switched off (section 3.6.6).
+Four features use one language model: the Assistant, timetable reading, the topic of each new post, out of a fixed list of 22, for watched interests, and the cuisine of each dish. The collection AI is built and switched off (section 3.6.6).
 
 #### 3.6.1 The Assistant's turn
 
@@ -254,7 +255,7 @@ Only the phone calls the library, in the User's own session (decision 10). The s
 
 #### 3.6.4 Reading a timetable screenshot and switching versions
 
-A screenshot is read in two steps (ADR 0015, US-07). The phone finds the day columns and the coloured class blocks from the pixels and, with the User's one-time agreement, sends the picture and the blocks to POST /timetable/readings. Claude Haiku reads the hour labels and each block's text; server code turns the blocks into times, groups the blocks of one course and checks the answer. Limits: 80 blocks, 7 model calls and 24 seconds per reading, 10 readings per User per day, and 5 MB. If the User declines, or the server does not answer within 25 seconds, nothing is read and the classes are entered by hand.
+A screenshot is read on the server (ADR 0015, US-07). With the User's one-time agreement, the phone sends the picture alone to POST /timetable/readings. The main server decodes it with sharp and, on a 330-pixel-wide copy, finds the day columns and each coloured block from the pixels alone. It then asks Claude Haiku two things at once: the layout (the hour labels and each block's rough start and end) and each block's text. Server code fits the blocks' times to the pixels, groups the blocks of one course and checks every answer. A block it cannot be sure of is left out and counted, never guessed. Without a grid, the model reads the whole picture. Limits: 80 blocks, 7 model calls and 24 seconds per reading, 10 readings per User per day, and 5 MB. If the User declines, or the server does not answer within 25 seconds, nothing is read and the classes are entered by hand.
 
 **Versions.** The phone keeps up to 10 timetable versions. A switch resets the server's timetable and posts the chosen classes, each with its own Idempotency-Key, so an interrupted switch resumes with the same keys; a timetable changed on another phone is kept as a new version instead of being overwritten.
 
@@ -277,7 +278,7 @@ The collection AI (a judgement of each post the rules leave, and the choice amon
 - **Concurrency.** Beyond the rules of section 3.1, both Users are locked in id order for Friend requests and Invite Links, a refresh token reused within 60 seconds counts as a retry, and publishing a collected post holds an advisory lock so that two pods see each other's work.
 - **Repeated requests.** The NestJS idempotency module with a Redis store keeps records for 24 hours; a request still running answers 409, and the same key with a different body answers 422 (section 4.4).
 - **The Assistant's limits**: 500 messages a day, 8 model calls, 30 seconds and 4,000 output tokens are environment settings; a message is at most 1,000 characters and a request 24,000. Without a usable AI key the server still runs: the Assistant answers 503 and timetables are not read.
-- **Own code or a library.** Our own native modules wrap the Kakao map SDK, for which no maintained wrapper exists, ML Kit, and the clearing of cookies, since @react-native-cookies/cookies would not build and could read every cookie. Security code comes from libraries (Google sign-in, google-auth-library). A thin model library replaces an agent framework (decision 8), and the walking table is our own because Kakao's routes may not be stored (ADR 0010).
+- **Own code or a library.** Our own native modules wrap the Kakao map SDK, for which no maintained wrapper exists, and the clearing of cookies, since @react-native-cookies/cookies would not build and could read every cookie. The ML Kit module is still in the app but unused since the server finds a timetable's blocks. Security code comes from libraries (Google sign-in, google-auth-library). A thin model library replaces an agent framework (decision 8), and the walking table is our own because Kakao's routes may not be stored (ADR 0010).
 - **Security.** Sharing is off by default; sign-out ends the session and clears the position; secrets between servers are compared in constant time; the admin token is an HttpOnly cookie; and the database is encrypted at rest. The model never sees coordinates, a push never carries a position, and a companion's 학번 reaches only the booker's phone. Infrastructure security is in the DevOps Documentation. Still open: a Redis password, general rate limits and CORS.
 
 ### 3.8 Modules and division of work
@@ -289,8 +290,8 @@ Modules follow the features, which is also how the work is divided:
 | main-server | `auth, users, administrators, friends, invite-links, quests, parties, location-sharing, timetable, global-events, places, menus, shuttle, walking-route, travel, collection, assistant, plans, notifications, push, interests, global-settings, timetable-reading, library, tutorial, study-spaces, lobby, usage, sentry-alerts, log-test, health, common, demo; the AI evaluations in eval/ (Testing Documentation, section 3).` |
 | socket-server | `users`, `signals`, `shuttle`, `health`, `common` |
 | worker-server | `menu`, `event`, `shuttle`, `health`, `common` |
-| Mobile app | `app (the routes), screens, features, api, live, position, map, session, auth, storage, library, push, update, consent, telemetry, catalogue, hooks, navigation, design-system; the native modules snu-now-map, snu-now-ocr and snu-now-web-cookies` |
-| Admin site | `app`, with a page or folder for each area (events, queue, places, collection, users, administrators, settings, log-test, sign-in) and the `health` routes; `main-server.ts`, its one client of the main server, and `session.ts` |
+| Mobile app | `app (the routes), screens, features, api, live, position, map, session, auth, storage, library, push, update, consent, telemetry, catalogue, hooks, navigation, design-system; the native modules snu-now-map, snu-now-ocr (unused since ADR 0015's server-side blocks) and snu-now-web-cookies` |
+| Admin site | `app`, with a page or folder for each area (events, queue, places, collection, users, administrators, settings, log-test, sign-in) and the `health` routes; `main-server.ts, its one client of the main server, session.ts, global-settings.ts, kakao-maps.ts and seoul-time.ts` |
 
 ## 4. Design Patterns
 
@@ -325,7 +326,7 @@ export class SeedTravel implements TravelProvider {
 // main-server/src/travel/travel.module.ts
 providers: [{ provide: TRAVEL_PROVIDER, useFactory: () => readSeedTravel(SEED_DIRECTORY) }],
 // main-server/src/assistant/lookup/way.service.ts (a client)
-constructor(@Inject(TRAVEL_PROVIDER) private readonly travel: TravelProvider) {}
+constructor(/* … */ @Inject(TRAVEL_PROVIDER) private readonly travel: TravelProvider) {}
 ```
 
 **Roles.**
@@ -333,7 +334,7 @@ constructor(@Inject(TRAVEL_PROVIDER) private readonly travel: TravelProvider) {}
 - **Strategy.** TravelProvider, the interface every provider keeps.
 - **Concrete strategies.** SeedTravel (the walking table and the shuttle's times) in production, FixtureTravel (a frozen fixture) in the evaluations, and frozen copies in the tests.
 - **Context.** The planners and services that receive it through @Inject(TRAVEL_PROVIDER) or as an argument.
-- **Selector.** Nest's dependency injection: TravelModule binds the production strategy, and the evaluations and the tests override it.
+- **Selector.** Nest's dependency injection: TravelModule binds the production strategy, and startApp (main-server/test/start-app.ts) overrides the token with FixtureTravel for the evaluations or a frozen copy for the tests.
 
 The same shape is used for GoogleIdTokenVerifier (main-server/src/auth/), with GoogleAuthLibraryVerifier in production and a test verifier in the tests, and for the model port (ModelPort and MODEL_FACTORY in main-server/src/assistant/model-port.ts), which binds the Anthropic or OpenRouter model of the chosen key, or a scripted model in the tests.
 
@@ -352,8 +353,9 @@ function thing({ id, position, image, text: words, order, passive }: MapMarker, 
     anchorX: image.anchor.x, anchorY: image.anchor.y, text: words ?? null,
     order: order ?? 0, glideMs, passive: passive ?? false /* ... */ };
 }
-// MapHandle.fitTo, with padding per edge, becomes the module's moveCamera
+// With camera rules, MapHandle.fitTo becomes the module's moveCamera; without them, the module's own fitTo with the widest padding
 fitTo: (points, options): void => {
+  const animated = options?.animated ?? false;
   const camera = fit(points, options ?? {}, rules);
   if (camera !== null) {
     void sentToView(view.current?.moveCamera({ ...camera.centre, zoom: camera.zoom - shift, animated }));
@@ -374,11 +376,11 @@ function chooseMap(): ComponentType<MapProps> {
 - **Adaptee.** The SnuNowMap native view around the Kakao Maps SDK.
 - **Client.** Every screen, through Map, which chooses NativeMap or PlainMap at run time.
 
-Other adapters: native-ocr.ts (mobile/src/features/timetable-ocr/) wraps the ML Kit module; HiddenViewTransport (mobile/src/library/hidden-transport.ts) adapts a hidden web view to LibraryTransport; and adapter.ts (main-server/src/assistant/) is the one file that adapts the Vercel AI SDK to the Assistant's own types (ADR 0005).
+Other adapters: native-ocr.ts (mobile/src/features/timetable-ocr/) wraps the ML Kit module; HiddenViewTransport (mobile/src/library/hidden-transport.ts) adapts a hidden web view to LibraryTransport; and adapter.ts (main-server/src/assistant/) is the one file in the Assistant that adapts the Vercel AI SDK to the Assistant's own types (ADR 0005).
 
-### 4.3 Observer: change signals
+### 4.3 Observer: change signals (publish–subscribe across servers)
 
-**Where.** SignalsService (main-server/src/common/signals.service.ts) publishes a signal over Redis. SignalsController and SignalsGateway (socket-server/src/signals/) deliver it to the Users' rooms. On the phone, mobile/src/live/ (connection.ts, live-updates.tsx, listeners.ts) passes it to its subscribers.
+**Where.** SignalsService (main-server/src/common/signals.service.ts) publishes a signal over Redis. SignalsController and SignalsGateway (socket-server/src/signals/) deliver it to the Users' rooms. On the phone, mobile/src/live/ (connection.ts, live-updates.tsx, listeners.ts) passes it to its subscribers. Across servers a signal travels publish–subscribe through Redis; on the phone, listenersOf() is the classic subject that observers register with, as in onLateReport (late-reports.ts) and onInvitationAnswer (invitation-answers.ts).
 
 **Problem, and why Observer.** When one User's action changes another User's data, that User's app must update without polling. The main server should not know about sockets, and the socket server should not know what a signal means (section 2.3, signal and fetch).
 
@@ -409,7 +411,7 @@ export function listenersOf<Value>(): Listeners<Value> {
 
 ### 4.4 Other patterns
 
-- **Decorator.** loggedModel and retriedOnce in main-server/src/assistant/adapter.ts wrap a language model, adding logging and one retry on 429 or 529 without changing its interface.
+- **Decorator.** In main-server/src/assistant/adapter.ts, loggedModel wraps a language model, and retriedOnce is a middleware applied through the AI SDK's wrapLanguageModel. Together they add logging and one retry on 429 or 529 without changing the model's interface.
 - **Factory.** MODEL_FACTORY_PROVIDER and modelThrough (main-server/src/assistant/model-port.ts) build the model for the chosen AI key.
 - **Singleton through dependency injection.** PrismaService (main-server/src/common/prisma.service.ts), the Redis connection and SignalsService are each made once by the NestJS container and injected where they are needed.
 - **Idempotency Key, a reliability pattern.** RedisIdempotencyStore (main-server/src/common/redis-idempotency.store.ts) implements the IdempotencyStore of the NestJS module with one atomic Redis script per step, so a request sent twice never creates a second party (section 3.7).

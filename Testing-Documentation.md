@@ -1063,8 +1063,8 @@ Alpha only; beta results come after the beta.
 | # | Issue (tester, scenario) | Severity | Before the beta |
 |---|---|---|---|
 | A1 | The 친구 ID field typed letters twice with Samsung Keyboard (a tester's screen recording) | 2 | Fixed and checked on a phone: [PR #993](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/993) (merged 2026-12-03) |
-| A2 | Approval and open parties look the same in 모집 중인 파티, and the 참여 button of an active party was hard to find (조준우, S1) | 2 | Not changed |
-| A3 | A class time was misread from a timetable screenshot (손훈일, S5) | 2 | Not changed |
+| A2 | Approval and open parties look the same in 모집 중인 파티, and the 참여 button of an active party was hard to find (조준우, S1) | 2 | Changed and checked on a phone: 파티 활성화 is now the main button, on the right, on the party's card over the map, [PR #935](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/935) (merged 2026-12-01). The approval/open mark was not changed. |
+| A3 | A class time was misread from a timetable screenshot (손훈일, S5) | 2 | Changed and checked on a phone: the main server now reads every timetable picture and finds its class blocks, [PR #1001](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1001) (merged 2026-12-03), [PR #1005](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1005) (merged 2026-12-04) |
 | A4 | 만나고 싶다 on a Friend's card sent an invitation where a chat was expected (김기환, S3) | 3 | Changed and checked on a phone: the button reads 만나기, [PR #928](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/928) (merged 2026-12-01) |
 | A5 | Received Friend Requests are only in 오늘 and 내 정보 (조준우, S2) | 3 | Fixed and checked on a phone: [PR #992](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/992) (merged 2026-12-03) shows them in the friend panel, with a dot on the map's 친구 button |
 | A6 | Sent Friend Requests are not shown (조준우, S3) | 3 | Fixed and checked on a phone: [PR #999](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/999) (merged 2026-12-03) |
@@ -1072,7 +1072,7 @@ Alpha only; beta results come after the beta.
 | A8 | Findability and layout: the required fields of 파티 만들기 (손훈일, 조준우, 권혁준; S2), a crowded home screen (김기환, 조준우), the answer sheet's results and party rows (손훈일, S4), the first switch-on of location sharing (손훈일, S1), one's own 친구 ID and Private Zones (권혁준), a Leader's own parties in 내 파티 (조준우, S2), the AI input's notice (조준우, S4) | 3 | Not changed |
 | A9 | Requests for more: importing from course registration (김기환), more restaurants and buses (손훈일), directions to a meeting place and event names on the map (권혁준) | 3 | Not changed |
 
-**Unresolved issues.** Some comments asked for what the app already has but the tester did not find; the team judged the others not needed. Every change the team judged needed was made before the beta.
+**Unresolved issues.** A2's approval/open mark, A8 and A9: the team judged each of these comments not needed, out of the app's scope, or a request for something the app already has but the tester did not find. Every change the team judged needed was made before the beta.
 
 ## 6. Heuristic Evaluation
 
