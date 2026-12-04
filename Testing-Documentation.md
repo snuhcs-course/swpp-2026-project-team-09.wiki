@@ -403,7 +403,7 @@ Each test's time: [Coverage Details, 5.6](https://github.com/snuhcs-course/swpp-
 
 **Reason.** The flows still expect the 학과 list that [PR #372](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/372) (2026-11-19) removed: the app takes the name and the department from the SNU account and locks both fields. Iteration 4's Action, to change the sign-in subflow in a PR of Iteration 5, was not done, and the device runs are not in CI (section 1), so nothing failed when the step went stale.
 
-**Action.** In a PR after this measurement, take the 학과 step out of `maestro/subflows/sign-in.yaml` (the same change as the diagnostic run) and run `pnpm test:device` again on the same emulator. This result stays as recorded.
+**Action.** In a PR after this measurement, take the 학과 step out of `maestro/subflows/sign-in.yaml` (the same change as the diagnostic run) and run `pnpm test:device` again on the same emulator. This result stays as recorded. **Done after this measurement:** [PR #1031](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1031) (2026-12-04) replaced the 학과 step with a check of the fixed fields' line, and all three flows (M1, M2 cold start, and M2 warm start) then passed on the emulator, M2 warm start on a run of that flow alone.
 
 #### Known failures: main-server
 
@@ -437,7 +437,7 @@ Each test's time: [Coverage Details, 5.6](https://github.com/snuhcs-course/swpp-
 
 The six not traced fail the same way alone, so they are not flaky, but this measurement did not find the change behind each.
 
-**Action.** In a PR after this measurement, bring the 12 files in line with the app: for the six traced to a PR, change the expectation to what that PR made the app do; for the other six, first find the change behind each from the assertion, then do the same. Run them again alone, and the whole suite with coverage.
+**Action.** In a PR after this measurement, bring the 12 files in line with the app: for the six traced to a PR, change the expectation to what that PR made the app do; for the other six, first find the change behind each from the assertion, then do the same. Run them again alone, and the whole suite with coverage. **Follow-up, the same night:** every failure of this measurement was traced to its cause, and none was a fault of the app; each test expected the app as it was before a deliberate change. [PR #1032](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1032) fixed main-server's three files and [PR #1031](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1031) the three device-run flows, which all pass on the emulator. The mobile files are brought in line in a PR of the same night, each by the ticket that changed the app: eight of the twelve, the two not traced at the measurement among them, already pass when run alone, and the other four follow.
 
 #### Known environment failure: infra on macOS
 
