@@ -35,8 +35,8 @@
 
 | Metric | Definition | Source | Target |
 |---|---|---|---|
-| **Public party use** | Created or joined a public party ÷ counted testers | Database | ≥ 10% |
-| **Connected parties** | Parties whose members include strangers, whether they joined from a board or by invitation | Database | ≥ 3 |
+| **Public party use** | Created or joined a public party ÷ counted testers | PostHog (main server) | ≥ 10% |
+| **Connected parties** | Parties whose members include strangers, whether they joined from a board or by invitation | PostHog (main server) | ≥ 3 |
 | **Meetings** | Respondents who report meeting a stranger in person through a party | Survey | ≥ 3 |
 | **Barriers** | Why testers did not join or meet, and whether they would have outside the exam period | Survey | Report only |
 
@@ -62,7 +62,7 @@
 
 | Source | Data collected | Covers |
 |---|---|---|
-| **PostHog** | App usage events (below), each with a random account ID and session ID, app release, device model, and OS version. The main server also sends completed core actions, except seat bookings. | Opted-in testers |
+| **PostHog** | App usage events (below), each with a random account ID and session ID, app release, device model, and OS version. The main server also sends completed core actions, except seat bookings, and the member counts of parties, with the AI conversation’s ID when the request came from one. | Opted-in testers |
 | **Sentry** | App sessions, JavaScript errors, native crashes, and ANRs (app not responding), by app version | All testers, unless they turn it off |
 | **Main server database** | Sign-ins, onboarding, timetables, friends, parties and their members, solo plans, location sharing, and usage-data choice | All testers |
 | **AWS CloudWatch** | Requests, 5xx responses, and response times of the main server; server and database CPU | All requests |
@@ -83,17 +83,18 @@ PostHog events (\* is sent when the action is requested, completed, or failed, w
 
 ### 3.2 Data to Be Added
 
-All of these can be added without a new native build, and the privacy policy will be updated with them.
+All of these except the feedback survey and the bug report button were added on December 4 in an over-the-air update, and version 2 of the privacy policy names them.
 
 | Addition | How it will be collected | Needed for |
 |---|---|---|
 | **Event and party pop-ups** | screen\_viewed is also sent when an event or party pop-up opens | Tab access (O1) |
 | **Solo plans** | New event solo\_plan\_creation\_\*, sent when a solo plan is saved | In-app action (O2) |
-| **Answer type** | Property of assistant\_reply\_completed, from a fixed list (plan, party, event, lookup, study space, library, or tutorial), with whether the answer showed an action button; never the answer’s text | Answer time, in-app action, and action-button acceptance per AI feature (Section 4) |
-| **Action source** | Property of the party, seat booking, and solo plan events: the type of AI answer the action started from, or none | In-app action (O2) |
+| **Answer type** | Property of assistant\_reply\_completed, from a fixed list (plan, party, event, lookup, study space, library, 새내기 가이드, or text only), with whether the answer showed an action button; never the answer’s text | Answer time, in-app action, and action-button acceptance per AI feature (Section 4) |
+| **Action source** | Property of the party, seat booking, and solo plan events: the type of AI answer the action started from, or none. Each AI conversation gets a random ID that is linked to nothing stored, and each question carries its turn number. An action started from an answer carries the same ID and the answer’s turn, and so do the main server’s events for it, so a conversation can be followed to its result | In-app action (O2) |
 | **Timetable imports** | New event timetable\_import\_\*, sent when a timetable screenshot is read: the reader used (server or phone), the reading time, the number of classes added, and the number it could not add, by reason (left out as uncertain, refused by the rules, or over the limit of 15); never the screenshot, class names, or rooms | Timetable reading (Section 4) |
 | **Timetable class changes** | New event timetable\_class\_\*, sent when a class is added, edited, or deleted, with whether it came from the latest import | Timetable reading (Section 4) |
-| **Database snapshots** | Read-only queries several times a day, because a party is deleted once it ends | Public party use and connected parties (O3) |
+| **Party member counts** | Main server events instead of database snapshots, because a party is deleted once it ends: when someone joins, how many members were already friends and how many were not; when a party ends or is deleted, party\_closed with its final members counted the same way | Public party use and connected parties (O3) |
+| **Other usage events** | New events: assistant\_opened (with how SNU Now AI was opened), assistant\_action\_pressed, assistant\_reply\_cancelled, onboarding\_step, guide\_viewed, friend\_panel\_opened, location\_sharing\_changed, party\_activated, party\_entered, holder\_note\_saved, and push\_opened | Setup, tab, and core feature access (O1), AI usage (O2), feature usage (T5) |
 | **Feedback survey** | In-app card, and email for testers who opt in (Section 5.1) | Real-world action (O2), meetings and barriers (O3) |
 | **Bug report button** | 내 정보 (Section 5.2) | Wrong AI answers (Section 4), bug handling (Section 5.2) |
 
@@ -103,7 +104,7 @@ O1–O3 metrics are defined in Section 1. Besides them, we monitor T1–T8.
 
 - **Tester:** an snu.ac.kr account that uses the app during the beta, excluding team and test accounts; in-class and out-of-class testers are reported separately and together
 - **Active:** opened the app that day (KST)
-- **Coverage:** PostHog metrics cover opted-in testers only and are reported with the opt-in rate; database metrics cover everyone
+- **Coverage:** PostHog metrics, including the main server’s events, cover opted-in testers only and are reported with the opt-in rate; database metrics cover everyone
 - **Reporting:** rates with their counts and 95% Wilson intervals, times as median and p95; targets are fixed before the alpha (AI metrics in Section 4 by December 4), and later changes go in the change log with their reasons
 
 | # | Metric | Definition | Source | Target |
@@ -121,8 +122,8 @@ O1–O3 metrics are defined in Section 1. Besides them, we monitor T1–T8.
 
 - **Consent:** before onboarding, testers are told what is collected, why, who receives it (Sentry and PostHog, both in the US), and how long it is kept, and give their consent
 - **Opt-in and opt-out:** usage data and survey emails are opt-in, and every feature works without them; usage data and crash reports can be turned off at any time in 내 정보
-- **Data minimization:** PostHog and Sentry receive only random account IDs, app and device information, route patterns, and error messages; no names, emails, student IDs, GPS positions, friends, party titles, AI questions or answers, or session replays. Sentry also keeps the country, region, and city it infers from the connection, but not the IP address. Database records are reported only in aggregate
-- **Access and retention:** team members only, and results do not identify testers; Sentry up to 90 days, PostHog one year, database snapshots, survey responses, and bug reports until the course ends
+- **Data minimization:** PostHog and Sentry receive only random account and conversation IDs, app and device information, route patterns, error messages, and types and counts such as an answer’s type or a party’s number of members; no names, emails, student IDs, GPS positions, friends, party titles, AI questions or answers, or session replays. Sentry also keeps the country, region, and city it infers from the connection, but not the IP address. Database records are reported only in aggregate
+- **Access and retention:** team members only, and results do not identify testers; Sentry up to 90 days, PostHog one year, survey responses and bug reports until the course ends
 
 ## 4. App-specific AI Quality Evaluation
 
@@ -194,3 +195,4 @@ O1–O3 metrics are defined in Section 1. Besides them, we monitor T1–T8.
 | Date | Change | Reason |
 |---|---|---|
 | **November 29, 2026** | Plan submitted; later changes are added below | – |
+| **December 4, 2026** | O3’s party counts come from main server events instead of database snapshots. The events of Section 3.2 were added, with a conversation ID that links an AI answer to the action taken from it | A party is deleted when it ends, so snapshots taken a few times a day miss short parties; the ID shows which answer an action came from |
