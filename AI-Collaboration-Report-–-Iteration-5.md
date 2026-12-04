@@ -39,7 +39,7 @@ Claude Code wrote the code, tests, eval sets, specs, and PRs: every Iteration 5 
 ## 5. Prompt Revisions
 
 - **Before** (함재현, 11-27): one prompt per ticket → **After**: "그냥 한 프롬프트로 20 올리고, 기다리기 시작하면 … 다음 티켓 …". No session sat idle while its PR waited for review: fourteen tickets in about 12 hours.
-- **Before** (김태현, 12-02): design notes in tables → **After**: "표는 일단 전부 삭제하고. … 와이어프레임 안에서 표시가 됐으면 좋겠어". A screen that already shows a rule needs no table to repeat it.
+- **Before** (김태현, 12-02): design notes in tables → **After**: "와이어프레임 안에서 표시가 됐으면 좋겠어 … 표는 일단 전부 삭제하고". A screen that already shows a rule needs no table to repeat it.
 - **Before** (윤유상, 11-27): "…진짜 우리 앱 화면 같이 해주면 안되나?" → **After** (11-30): "항상 실제화면에 기반한 아티팩트로 제안서를 작성해줘." Options then came as drawings over real screens.
 
 ## 6. Manual Fixes and Why
