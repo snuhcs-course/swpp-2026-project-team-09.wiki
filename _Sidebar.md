@@ -11,6 +11,7 @@
   - [Iteration 2 Coverage Details](Testing-Documentation-–-Iteration-2-Coverage-Details)
   - [Iteration 3 Coverage Details](Testing-Documentation-–-Iteration-3-Coverage-Details)
   - [Iteration 4 Coverage Details](Testing-Documentation-–-Iteration-4-Coverage-Details)
+  - [Iteration 5 Coverage Details](Testing-Documentation-–-Iteration-5-Coverage-Details)
 - [Beta Testing Plan](Beta-Testing-Plan)
 - [DevOps Documentation](DevOps-Documentation)
 

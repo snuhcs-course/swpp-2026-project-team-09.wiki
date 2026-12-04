@@ -2,6 +2,8 @@
 
 **Team 9, Bonnie and Claude** · Software Development Principles and Practice, Fall 2026
 
+This document describes the app at commit [f9068fc6](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/f9068fc6c6128ec99c97e4ad29f5aad93dafe859) on 5.0/Main (merged 2026-12-02).
+
 **Contents**
 
 1. [Document Revision History](#1-document-revision-history)
