@@ -284,6 +284,8 @@ Results of the file-set goals in 2.1, on the whole suite. The journeys and devic
 
 **Action.** In a PR after this measurement, add `readGlobalEvent` to the study-room test's list, and make the two migration tests create their rows in a form the older schema accepts; then run the three files again.
 
+**Done after this measurement.** [PR #1032](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1032) (merged 2026-12-04) made both changes: `readGlobalEvent` is in the study-room test's exact list, and the two migration tests write their rows in SQL. Run alone on that branch, the three files pass (8 tests, none skipped).
+
 ##### mobile: 13 tests in 12 integration test files, and one worker crash
 
 **Result.** 13 of mobile's 912 test files failed. In 12, 13 tests failed on their assertions; all are integration tests. Run again alone after the measurement (`jest --runInBand`, without coverage), the 12 files failed with exactly the same 13 tests, and no other test failed. The 13th file, `__tests__/answer-picking-sheet.integration.test.tsx`, did not run: its Jest worker was ended by `SIGSEGV` while the AI evaluations ran beside the suite. Alone, its one test passed, so that failure came from the load, not from the test or the app, as two files' crashes did in Iteration 4. No coverage goal depends on these tests.
@@ -825,7 +827,63 @@ On the six synthetic timetables, a check with no bar, 59 of the 60 class times o
 - **What changed.** Settings: none (3.2); no reading wrote more than 4,480 output tokens over all its calls (Iteration 4: 5,447), so the run's limit of 6,000, below Production's 16,000, cut no call short. Cases: none. Code, in the server's reader (`main-server/src/timetable-reading/`): [PR #811](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/811) changed the prompt (classes side by side read each in its own half, times checked off the hour labels, names, crossing times and long rooms kept), and [PR #794](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/794), [#1000](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1000) and [#1007](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1007) changed which blocks, names and rooms the reader keeps. [PR #1001](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1001) removed the phone's own reader, which this run does not exercise. Nothing was changed as a result of this run.
 - **Record.** `main-server/eval/timetable-reading/answers/iter5-0c7bd80f/` (not committed at 0c7bd80f).
 
-### 3.9 Next steps
+### 3.9 AI chat metric
+
+The Assistant takes what the User types on the map screen, calls tools, and answers on the map. This evaluation asks whether it behaves correctly for every feature in every situation: ten features (meals, restaurants and hours, study places, library booking, events, parties, Friends, the schedule, the shuttle, and refusals) in five situations (one question, a question from a card, a question naming Friends, several requests in one sentence, and a conversation of five to eight turns).
+
+#### Plan
+
+- **Set:** `main-server/eval/i5/`. 236 cases fill the feature-by-situation table, and a separate set of 30 was written apart from them. Both were frozen by hash in commit e6591215f before any model call; afterwards cases were only added (9, 6, and 20 corrected twins), which gives 271.
+- **Assertion:** rules, not a judge model. Each turn is checked for the action taken, the tools called, their arguments, and the words said or not said.
+- **Protocol:** every case is run three times (k = 3). Pass rate is over runs with a Wilson 95 % interval; pass@3 counts a case that passes at least once, and pass^3 a case that passes all three times.
+- **Settings:** Claude Haiku 5.5 through OpenRouter, as the server calls it, with the server's default settings. The evaluation's world is fixed seed data.
+- **Thresholds:** none were set before the run, so this section calls no figure a pass or a miss.
+- **Ground truth:** the expected behaviour of each case was written with AI assistance from the product's rules. 19 of the 236 expectations were judged wrong after the answers were read; they stay in the headline figure and are also reported apart.
+
+#### Results
+
+The original 236 cases, by round of fixes (every case three times, N = 708 runs):
+
+| Code | Pass rate (Wilson 95 %) | pass@3 | pass^3 |
+| --- | --- | --- | --- |
+| Before any fix (the app as released until 2026-12-04) | 78.4 % [75.2, 81.3] | | 70.3 % |
+| After round one | 84.2 % | | |
+| After round two (0be9fb9d1) | **86.3 % [83.6, 88.6]** | 90.7 % [86.3, 93.8] | 80.9 % [75.4, 85.4] |
+
+Other readings of the round-two run:
+
+| Set | Pass rate | pass@3 | pass^3 |
+| --- | --- | --- | --- |
+| Without the 19 cases whose expectation was judged wrong (217) | 91.6 % [89.2, 93.5] | 95.4 % | 86.6 % |
+| The whole suite (271) | 85.4 % [82.8, 87.6] | 90.4 % | 79.0 % |
+| Conversations of five to eight turns (19) | 82.5 % | | 68.4 % |
+
+Round three fixed five causes that reach library booking, study places, and refusals: a refusal's words were lost when the refusal came after an answer's tool, a seat was booked over the next Class from a gap too short to sit in, a return or cancel asked which seat, a party was booked person by person, and two prompt lines contradicted each other. The 90 cases of those features were run again under the same conditions, the same cases before and after:
+
+| The same 90 cases | Pass rate | pass@3 | pass^3 |
+| --- | --- | --- | --- |
+| Round two (0be9fb9d1) | 78.1 % [72.8, 82.7] | 83.3 % | 70.0 % |
+| Round three (504269031) | 85.2 % [80.5, 88.9] | 90.0 % | 77.8 % |
+
+A suite-wide run on the round-three code is the next run.
+
+These are development figures: the fixes were chosen from these cases' failures, each by its cause and none by a case's wording. The separate set of 30 gives the one test figure, its first read before any fix: 68.9 % [58.7, 77.5] (N = 90). Its failures were read in the analysis that followed, so later reads of it are not test figures.
+
+**Failure analysis.** After round three, 20 suite cases fail all three runs: 10 whose expectation was judged wrong, 7 where the case or its checker disagrees with the product's own rule (listed, and applied to no figure), and 3 that are the Assistant's own faults. 30 cases pass in some runs and fail in others. Causes not yet fixed: a tool other than the case's (8 cases), wording (4), replies longer than the case allows (4), and single causes (8).
+
+**Check on a phone.** One team member typed 20 sentences into the released app (release `snunow/all/26.12.04-8`) on a phone and compared the screen with what should show: 18 of 20 matched (90.0 %, 95 % interval 69.9–97.2 %). One of the two that differed asked for today's events late on a Friday night, when none were left that day or that week.
+
+**Released.** The fixes of all three rounds were merged on 2026-12-04 and are in release `snunow/all/26.12.04-8`.
+
+#### Limits
+
+- No threshold was set before the run.
+- The figures are development figures, apart from the first read of the separate set.
+- The rules check tools, values, and words; they do not judge whether an answer reads naturally. Two sheets for a person, 30 expectations and 40 real answers, are prepared and not yet filled.
+- The phone check is one person's single pass.
+- Commands are in `main-server/eval/i5/README.md`; results and scorecards are in `main-server/eval/results/`.
+
+### 3.10 Next steps
 
 What came of Iteration 4's next steps:
 
