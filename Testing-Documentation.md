@@ -11,9 +11,10 @@ Sections 1 to 3 describe the system at commit [0c7bd80f](https://github.com/snuh
 | [1. Test Responsibility & Schedule](#1-test-responsibility--schedule) | Iteration 2 | Plan in effect |
 | [2. Unit & Integration Testing](#2-unit--integration-testing) | Iteration 2 | Plan and Iteration 5 results |
 | [3. AI Module Testing](#3-ai-module-testing) | Iteration 3 | Plan and Iteration 5 results |
-| [4. Acceptance Testing](#4-acceptance-testing) | Iteration 3 (plan), Iteration 4 (results) | Plan in Iteration 3, cycle 2 results in Iteration 5 |
-| [5. Alpha & Beta Testing](#5-alpha--beta-testing) | Iteration 5 | Alpha plan and results; beta plan (the beta runs 2026-12-07 to 2026-12-11) |
-| [6. Heuristic Evaluation](#6-heuristic-evaluation) | Iteration 3 | Iteration 3 results; Iteration 4 changes in 6.4 |
+| [4. Accuracy Metrics without AI](#4-accuracy-metrics-without-ai) | Iteration 5 | Walking times and shuttle arrival times, Iteration 5 results |
+| [5. Acceptance Testing](#5-acceptance-testing) | Iteration 3 (plan), Iteration 4 (results) | Plan in Iteration 3, cycle 2 results in Iteration 5 |
+| [6. Alpha & Beta Testing](#6-alpha--beta-testing) | Iteration 5 | Alpha plan and results; beta plan (the beta runs 2026-12-07 to 2026-12-11) |
+| [7. Heuristic Evaluation](#7-heuristic-evaluation) | Iteration 3 | Iteration 3 results; Iteration 4 changes in 7.4 |
 
 ## 1. Test Responsibility & Schedule
 
@@ -566,7 +567,7 @@ Six evaluations score these, each frozen in a commit before its first official r
 - ✅ target: the target is met (and the floor, if any). floor ✅, target ❌: passes the floor, misses the goal. ❌ floor: misses the pass threshold. ❌ target on a metric with only a target: misses its only threshold, so it fails. ✅ pass and ❌ fail: a single threshold met or missed.
 - "–" means no value of that kind; in a threshold, "all" means every case-run must pass.
 
-**Runs.** An evaluation is run again on 0c7bd80f only if its set, its scorer or runner, or the app code it exercises changed since its Iteration 4 run on dc4336b4 (2026-11-20); otherwise its Iteration 4 result stands, as for collected posts (3.5). This rule is new in Iteration 5; Iteration 4 planned to run every suite of 3.3 to 3.7 again (3.9). Every Iteration 5 run was made on 2026-12-04, 02:44–04:33 KST, on 0c7bd80f (0c7bd80f9b311297b907a856803c595414f09948), the squash merge of [PR #1007](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1007) on 5.0/Main and its newest commit when the runs started; nothing was merged after it before they ended. R0 is the first run of a set on its frozen commit, before the feature was built. A case-run is one run of one case. Every chat case runs 3 times (the benchmark differs; 3.7), and every chat rate counts case-runs, unless a table says it counts cards.
+**Runs.** An evaluation is run again on 0c7bd80f only if its set, its scorer or runner, or the app code it exercises changed since its Iteration 4 run on dc4336b4 (2026-11-20); otherwise its Iteration 4 result stands, as for collected posts (3.5). This rule is new in Iteration 5; Iteration 4 planned to run every suite of 3.3 to 3.7 again (3.11). Every Iteration 5 run was made on 2026-12-04, 02:44–04:33 KST, on 0c7bd80f (0c7bd80f9b311297b907a856803c595414f09948), the squash merge of [PR #1007](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1007) on 5.0/Main and its newest commit when the runs started; nothing was merged after it before they ended. R0 is the first run of a set on its frozen commit, before the feature was built. A case-run is one run of one case. Every chat case runs 3 times (the benchmark differs; 3.7), and every chat rate counts case-runs, unless a table says it counts cards.
 
 **How each case is judged.** By deterministic rules in code (`main-server/eval/expect.ts`, `score.ts`). No model grades anything, so a saved run can be scored again at no cost. A chat case-run passes when every check of its case holds:
 
@@ -730,6 +731,86 @@ D5 is a diagnostic without a threshold.
 - **What changed.** Settings: none; the result is Iteration 4's run. Cases: none in sets A and B; set C was added beside them (Plan). Code: nothing on the path a run executes; Iteration 5's collection changes ([PR #786](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/786), [#628](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/628)) lie outside it. Nothing was changed as a result of Iteration 4's run.
 - **Record.** `main-server/eval/results/collection-held-out-judgement-openrouter-cacheoff-dc4336b4.json` and `…-ai-choice-openrouter-cacheoff-dc4336b4.json` (committed in [PR #376](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/376)).
 
+#### Plan: set C, random posts for rules and Judgement together
+- **Measured:** per post, event or not (events recall, precision); per session, *published right* (right ÷ published) and *found* (published right ÷ publishable).
+- **Set:** [main-server/eval/collection/set-c.yaml](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/c38562be30c034f569ba5e2e5b7ada8cadc5903c/main-server/eval/collection), random SNU Now and extra.snu posts (cases may only be added): 200 in [111ea0dcb](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/111ea0dcb1274d565b39baa05ee7872eb05e617e) (2026-12-03; 60 development, 140 held out); on 2026-12-04, c-201–c-300 (fresh, held out) and c-301–c-330 (development, selection words) in ff4523a58 (16:25 KST), and the third sample c-331–c-400 in ff6c56dc5 (19:20).
+- **Ground truth** (labels/c.gold.yaml): Claude agents only, under the team's labels/GUIDE.md: two blind Opus 5.5 passes (event or not: κ 0.983 for the 130 new posts, κ 1.000 for the third sample of 70), a third reading of disagreements, poster readings, and an audit by another model.
+- **Assertion:** score-c.ts, not string matching: found on the same day; published right only if date, Place and minutes match.
+- **Thresholds** (thresholds-c.yaml, ruled 2026-12-04 in 71ced9f8e (06:10 KST; on 5.0/Main through c1e10d5a5, PR #1010), before any held-out read): published right floor 0.95, target 0.98; found floor 0.70, target 0.85 (proposed 0.40 / 0.60); events precision floor 0.95; events recall target 0.60.
+- **Settings:** model and decoding as 3.2; no seed exists, so k = 3 runs; output limit 6,000 tokens and 120 s (12,000 from fix 5); prompt hash 00a1ec921f6f in both test reads. **Command**, in main-server/ (fresh 100: held-out-fresh), results in eval/results/collection-c-held-out-3-course.md:
+
+LAB_RETRY_FAILED=1 LAB_VARIANTS=held-out-3-k1,held-out-3-k2,held-out-3-k3 pnpm eval:collection:c-lab
+
+COURSE_PART=held-out-3 pnpm eval:collection:c-course
+
+#### Results: set C
+The first two reads of the 140 held-out posts (2026-12-04, PRs #1010 and #1017; prompt e9c9256a9637, then the merged 240535135647) missed the published-right floor (0.712–0.748), mostly through programmes only for chosen participants. Fixes on the development part, enlarged to 90 posts, cut its wrong sessions per run from 33, 24, 31 to 5, 0, 5 (fixes 4 and 5 changed nothing beyond spread):
+
+| **Fix** | **Change** | **Commit, 2026-12-04** |
+| --- | --- | --- |
+| 1 | Posts that choose participants go to the Judgement | 06402bff2, 15:25 |
+| 2b, 3 | "Chosen" only if the post says how; a bare building name means its 본관 | 3b6016a82, e34e4f87d, 17:42 |
+| 4, 5 | Rules' sessions wait for the Judgement's "event"; answer limit 12,000 tokens | f6641d6bd, 19:09 |
+
+Merged in [86ea6578f](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/86ea6578f12324e038ad737478e849df215364da) ([PR #1023](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1023), fixes 1–3) and [c38562be3](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/c38562be30c034f569ba5e2e5b7ada8cadc5903c) ([PR #1027](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1027)); released in snunow/all/26.12.04-7. The fresh 100 were frozen after fix 1; the third sample was drawn when all five were written, then labelled and frozen after their commit.
+
+**Third sample, 70 posts, the clean test:** read once, three runs, 2026-12-04, product at f6641d6bd (results 6fb5b96e3); 41 posts should publish, 29 not; the four review changes after the freeze read none differently. pass^3 0.829 [0.72, 0.90].
+
+| **Metric (floor; target)** | **Run 1** | **Run 2** | **Run 3** | **Verdict** |
+| --- | --- | --- | --- | --- |
+| Published right (0.95; 0.98) | 40/48 = 0.833 \\[0.70, 0.91\\] | 36/43 = 0.837 \\[0.70, 0.92\\] | 41/65 = 0.631 \\[0.51, 0.74\\] | ❌ floor |
+| Found (0.70; 0.85) | 40/53 = 0.755 \\[0.62, 0.85\\] | 36/53 = 0.679 \\[0.55, 0.79\\] | 41/53 = 0.774 \\[0.64, 0.87\\] | floor ✅ in runs 1, 3; target ❌ |
+| Events recall (–; 0.60) | 55/57 = 0.965 | 55/57 = 0.965 | 54/57 = 0.947 | ✅ target |
+| Events precision (0.95; –) | 55/59 = 0.932 | 55/58 = 0.948 | 54/59 = 0.915 | ❌ floor |
+
+**Fresh 100 posts, a test of fix 1 only:** read once, three runs, 2026-12-04 (7bc5cda8f, 18:23 KST), rescored without new calls after review narrowed fix 3 and the selection signs (73c4d8893, 18:58); 55 should publish, 45 not. pass^3 0.850 [0.77, 0.91].
+
+| **Metric (floor; target)** | **Run 1** | **Run 2** | **Run 3** | **Verdict** |
+| --- | --- | --- | --- | --- |
+| Published right (0.95; 0.98) | 49/62 = 0.790 \\[0.67, 0.87\\] | 49/62 | 48/63 = 0.762 | ❌ floor |
+| Found (0.70; 0.85) | 49/66 = 0.742 \\[0.63, 0.83\\] | 49/66 | 48/66 = 0.727 | floor ✅ only with fix 3; target ❌ |
+| Found without fix 3 | 45/66 = 0.682 | 45/66 | 44/66 = 0.667 | ❌ floor |
+| Events recall; precision | 74/76 = 0.974 each | 74/76 | 74/76 | ✅ target; floor ✅ |
+
+**Failure analysis** (wrong sessions per run: third sample 8, 7, 24; fresh 13, 13, 15):
+
+- Members-only team schedules with no selection word: c-300 (12 per run; its Judgement answer never parsed), c-392 (16, run 3 only), c-167 among the first 140.
+- Selection stated only on a poster, which the product does not read: c-377 (6 per run).
+- Selection wording that fix 1's signs do not recognise: c-393, c-211 (1 per run).
+- Missed (run 1: 13 of 53; fresh 17 of 66): mostly no Place, held by a check or not read (fresh: c-208, c-213, c-234, c-237, c-247, c-254, c-261, c-274, c-282).
+
+**Caveats** (from the metric report):
+
+- No person has checked any label, though the plan was to freeze set C only after one had.
+- Fixes 2b and 3 were written after the fresh freeze by the session that had seen its labels, so the fresh 100 clear the found floor only through fix 3 (0.667–0.682 without it).
+- The 30 development posts added on 2026-12-04 were chosen for selection words, so the development part holds more of that cause than random posts do.
+- No fix catches members-only team schedules that use no selection word (c-167, c-300).
+- Rereading the first 140 posts with fixes 1–3 gives published right 0.81; this is not a test, as the fixes were chosen from them.
+- The found threshold was raised after the development figures were seen.
+- Fixes apply only to posts collected from now on.
+- Intervals are wide (published right about ±0.11 on 70 posts).
+
+#### Plan: set D, a test set for the method changed on set B
+- **Set:** main-server/eval/collection/set-d.yaml, 115 candidate pairs among set C's event posts (6 the same event), none from set B; frozen in 111ea0dcb (2026-12-03).
+- **Ground truth** (labels/d.gold.yaml): two passes of three agents, agreeing on all 115.
+- **Assertion:** each pair's outcome (merged, queued, apart) against its label, in every run.
+- **Thresholds**, committed before the run in 19e0b04f1 (2026-12-04 18:23 KST), still marked proposed: wrong merges 0 in each run; true pairs merged or queued in all runs ≥ 5/6.
+- **Settings:** as 3.2, k = 3; method settled in 47fdfb51b (2026-12-03), as at 386996e71 on 5.0/Main. **Command** (set B: without SAME_EVENT_SET=d), report in eval/results/same-event-methods/set-d-report.md:
+
+SAME_EVENT_SET=d SAME_EVENT_PROVIDER=openrouter SAME_EVENT_BUDGET=3 SAME_EVENT_METHODS=chosen-r1,chosen-r2,chosen-r3 pnpm eval:collection:same-event
+
+#### Results: set D
+Run once, three runs, 2026-12-04, at 3a315895f (on 5.0/Main in [9d6e5b9ef](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/9d6e5b9effa173e6c72fa3692b44e66a01cf17db), [PR #1022](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1022)); no call failed, nothing changed after it, and every run decided every pair alike.
+
+| **Metric** | **Each run** | **Threshold** | **Verdict** |
+| --- | --- | --- | --- |
+| D1: wrong merges | 0 (109/109 apart \\[0.97, 1.00\\]; unseen 85/85 \\[0.96, 1.00\\]) | 0 | ✅ pass |
+| D2: true pairs merged or queued | 3/6 \\[0.19, 0.81\\] | ≥ 5/6 | ❌ fail |
+
+**Failure analysis:** the AI merged d-002 and d-015; the link rule queued d-001. d-017, d-036 and d-032 never became candidates: the Judgement read their dates differently (days with no time, four dates as one period, a day's timetable as a week).
+
+**Caveats** (from the metric report): labels are agents' only, and the 30-pair human calibration sheet is still empty; all 6 true pairs were seen after the method was settled, so unseen pairs measure wrong merges only; 6 pairs are too few to judge the catch rate; Production's switches sameEvent.titleRule and sameEvent.aiChoice are off by default and were not checked; Judgements were reused from saved reads.
+
 ### 3.6 Booking at Kwanjeong Library, and the freshman tutorial
 
 #### Plan
@@ -827,7 +908,99 @@ On the six synthetic timetables, a check with no bar, 59 of the 60 class times o
 - **What changed.** Settings: none (3.2); no reading wrote more than 4,480 output tokens over all its calls (Iteration 4: 5,447), so the run's limit of 6,000, below Production's 16,000, cut no call short. Cases: none. Code, in the server's reader (`main-server/src/timetable-reading/`): [PR #811](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/811) changed the prompt (classes side by side read each in its own half, times checked off the hour labels, names, crossing times and long rooms kept), and [PR #794](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/794), [#1000](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1000) and [#1007](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1007) changed which blocks, names and rooms the reader keeps. [PR #1001](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1001) removed the phone's own reader, which this run does not exercise. Nothing was changed as a result of this run.
 - **Record.** `main-server/eval/timetable-reading/answers/iter5-0c7bd80f/` (not committed at 0c7bd80f).
 
-### 3.9 AI chat metric
+#### Plan: 40 pictures
+- **Set:** [main-server/eval/timetable-reading/test-2026-12/](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/d45f7ce2f264a853cedf5853a28dc51886fa0271/main-server/eval/timetable-reading/test-2026-12): 40 pictures (SNUTT 30, 에브리타임 10), 376 truth blocks; 24 timetables drawn at random from the course list, 16 the collector's own. Ten pictures show timetables the reading was tuned on earlier, so results are also given on the other 30. Frozen when [PR #1006](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1006) (안진영) merged as [d45f7ce2f](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/d45f7ce2f264a853cedf5853a28dc51886fa0271) on 2026-12-04 at 15:01 KST. One change before the merge, in the README: 65 rooms in 에브리타임 pictures lost the note "(무선랜제공)" (ticket P06-216).
+- **Ground truth:** the text printed in the picture; times from the course list (random timetables) or the hour axis (the collector's). An agent drafted every truth file; 안진영 checked all 40 against the pictures on 2026-12-03, and a second person looked at 3 in PR #1006's review.
+- **Assertion:** by code. Blocks pair when on the same day and overlapping by more than a third of their span, largest overlap first. A block is all right when day, start and end (± 5 min), name (after Unicode normalisation, space tidying, dropping a trailing "…") and room (after dropping spaces around a hyphen and a trailing bracketed note) match. Unpaired truth blocks and every block of a failed reading are missed; unpaired blocks read are invented. Saturday blocks of snutt-s09 are set aside.
+- **Metrics:** those in the results table. 95 % intervals: bootstrap over pictures (10,000 draws, seed 20261204); Wilson for pass@3 and pass^3.
+- **Threshold:** at least 90 % of truth blocks all right over the 40 pictures. Set on 2026-12-03 before that day's check run; committed on 2026-12-04 01:28 KST in the set's README ([d57589f9d](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/d57589f9d410f3db2f7044b4ed71b118a7377a0d), on branches 5.0/timetable-metric-run and 5.0/timetable-test-set-draft; on 5.0/Main with the set in d45f7ce2f), after the check run and before any metric run. The rest of the method was written in ticket P06-217 (.scratch/iteration-5/P06-app-fixes/issues/217-timetable-metric.md) at [463d6cf9d](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/463d6cf9d13d1f9bfb5b8894cbe8d5f9f299b17f) (2026-12-04 15:22 KST) and last changed before the run in [21ed4b02](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/21ed4b0298d3b4ab9fdf18b8fac42b07c7301599); both only on 5.0/timetable-metric-run, reaching 5.0/Main in 386996e71 ([PR #1018](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1018)).
+- **Deviations:** a check run on 2026-12-03 read all 40 by another method (Anthropic API, effort medium, 120 s and 6,000 tokens per call, blocks not placed as the server does); its 92.5 % (at d6a08202; 93.2 % re-scored at 2752e31c with uncommitted changes) is not a result, but two rules were chosen after it: the room check of P06-216 and ignoring a trailing "…". The route declared at 463d6cf9d (Anthropic API, effort medium, thinking on) became OpenRouter in 21ed4b02, before the run, as the environment holds no Anthropic key and OpenRouter is Production's default. The re-read rule changed after the first results (Results).
+- **Settings:** Claude Haiku 5.5 (anthropic/claude-haiku-5.5, no dated version recorded) through OpenRouter, as the server calls it: no decoding parameter, effort or thinking setting sent. Server limits: at most 7 calls a reading, a 24 s deadline for the whole reading, 16,000 output tokens a call. Prompt version 8d49a9bd2ea5 (first 12 hex digits of a SHA-256 over the reader's five instruction texts). k = 3: 120 readings.
+- **Command**, in main-server/: ENV_FILE=<.env> pnpm eval:timetable-metric; re-read failed readings with RUN=<run> REREAD=<picture>.<n>,…; re-score saved answers with RUN=<run> pnpm eval:timetable-metric:score.
+
+#### Results: 40 pictures
+One metric run on 2026-12-04 at [21ed4b02](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/21ed4b0298d3b4ab9fdf18b8fac42b07c7301599) (16:48 KST); first-pass answers in [953aefe6](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/953aefe6863008c064240e5dc4318d8f614bbded); re-read at [f13cc26b](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/f13cc26b43d14e11858afbbca1e82b85566a9fca) (adds only the re-read option and a record of each call's platform); results at [3e6f1db6](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/3e6f1db6812edfe4f3fc672f6fa2d456e2bf28d1). These, and the amendment 48b48215a, are on 5.0/timetable-metric-run and reached 5.0/Main in [386996e71](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/386996e715280a7af57691a9ed8748bdbabddf25) ([PR #1018](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1018), 윤유상, merged 2026-12-04).
+
+**Two figures.** Under the rule declared before the run (every block of a failed reading is missed), the first pass gave 86.2 % on 40 pictures (95 % interval 76.2–94.2 %), below the pass mark, and 91.7 % on the 30 untuned; 10 of 120 readings failed, 8 on a provider call with no HTTP status and 2 at the 24 s deadline. After this was seen, the rule was changed: a reading stopped by a call with no HTTP status is read again once. All 8 completed, giving the official 92.9 % (93.9 % on the 30). The change came after the result and raises it, so both are reported; ticket P06-217 records it as an amendment ([48b48215a](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/48b48215a4fab4c1850adff8cf99789d7e32502f), 17:57 KST).
+
+| **Measure** | **Metric, 40 pictures** | **Metric, 30 untuned** | **First pass, 40 / 30** |
+| --- | --- | --- | --- |
+| Blocks all right (pass mark 90 %) | 92.9 % (86.7–97.4) ✅ pass | 93.9 % (87.6–98.3) | 86.2 % ❌ fail / 91.7 % |
+| Blocks found | 95.9 % (90.0–100.0) | 97.7 % (92.7–100.0) | 89.2 % / 95.5 % |
+| Times right (± 5 min) | 95.9 % (90.0–100.0) | 97.7 % (92.7–100.0) | 89.2 % / 95.5 % |
+| Names right | 93.2 % (87.0–97.6) | 94.3 % (87.9–98.6) | 86.4 % / 92.0 % |
+| Rooms right | 95.7 % (89.8–99.7) | 97.3 % (92.2–100.0) | 88.9 % / 95.1 % |
+| Whole timetable right | 93/120, 77.5 % (65.8–87.5) | 69/90, 76.7 % (62.2–88.9) | 85/120 / 66/90 |
+| pass@3 | 85.0 % (70.9–92.9) | 83.3 % (66.4–92.7) | 80.0 % / 80.0 % |
+| pass^3 | 65.0 % (49.5–77.9) | 66.7 % (48.8–80.8) | 57.5 % / 63.3 % |
+| Failed readings | 2/120 (deadline 2) | 0/90 | 10/120 (provider 8, deadline 2) / 3/90 |
+| Invented / weekend set aside | 0 / 3 | 0 / 0 | 0 / 2; 0 / 0 |
+
+N is 1,128 truth blocks (376 × 3) on 40 pictures and 792 on the 30.
+
+**Failure analysis** (80 of 1,128 blocks not all right; 156 in the first pass; no block has two causes, none invented, none found with a wrong time):
+
+| **Cause** | **Readings** | **Blocks** | **Pictures** |
+| --- | --- | --- | --- |
+| No day row in the picture (taken scrolled down; every block dropped) | 5 | 32 | snutt-s03, everytime-s10 |
+| Spaces in names (e.g. "시민경제교육과 시장경제") | 17 | 31 | various |
+| 24 s deadline (not read again) | 2 | 14 | everytime-s10.3, snutt-s10.2 |
+| Room the app cannot store (3-105/3-106) | 3 | 3 | snutt-r02 |
+| Provider call with no HTTP status (first pass only; all right when read again) | 8 | 76 | snutt-s09.1, snutt-s10.3, three of snutt-s11, three of snutt-s12 |
+
+**Caveats** (from the metric report):
+
+- Blocks found, times and invented blocks on the 30 untuned pictures are test figures, though the re-read rule was set after this run's results.
+- Rooms, names, blocks all right and whole timetables are figures on pictures seen once in the check run, on the 40 and the 30 alike.
+- The cause of the provider failures is not established; another evaluation was calling the same provider from the same computer at the time, but the record does not confirm that this caused them.
+- The pictures are sent as the phone saved them; the app sends what the image picker gives, which a phone may re-encode.
+- Only the OpenRouter route is measured; Production's current provider setting cannot be read from the repository.
+- Ten timetables were captured in both apps, so their pictures are not independent, though the bootstrap draws by picture.
+
+### 3.9 Interest fit
+Each cell pairs a post with an interest: does the post fit it? Three methods were read on the held-out part: the old method (1 to 5 topic words of the model's own per post), the list method (0 to 3 of 22 list topics per post; a typed word becomes 1 or 2 topics) and, for comparison, a 0–100 score per interest, shown at 60 or above. They were chosen from five compared on the development part ([00378b482](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/00378b4829b04636082d7cd5ccab87d11c879329), 2026-12-04 00:51 KST; results in [2df38fc1d](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/2df38fc1d599876bffe5b08501276fd370f13407)); the score threshold of 60 was chosen there (best F1).
+
+#### Plan
+- **Set:** [main-server/eval/interests/](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/47e993ae216894a32da0dd2774dbfd242f14024a/main-server/eval/interests): 170 events (events.yaml, the events among collection's set C; 49 development, 121 held out) and 60 party posts (parties.yaml, written for the set; 20 development, 40 held out), against 42 interests (the 22 topics and 20 typed words, words.yaml): 9,660 cells. The held-out part was kept apart while methods and thresholds were chosen.
+- **Freezing:** sets, labels, scorer and thresholds committed in [a9ebb9c2b](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/a9ebb9c2ba6a99539d622460dbb4494ef0923dab) (2026-12-03 23:48 KST), on PR #1012's branch claude/interest-list; on 5.0/Main in the squash [47e993ae2](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/47e993ae216894a32da0dd2774dbfd242f14024a) (merged 2026-12-04 09:09 KST). From then on cases may only be added.
+- **Ground truth:** Claude Opus 5.5 agents labelled every cell twice, independently, with the same guide (GUIDE.md); the 37 cells where the passes differed were settled by a third reading. Agreement κ = 0.94 (events), 0.96 (parties). Labels in labels/events.gold.yaml and labels/parties.gold.yaml. 40 cells set aside for a person have not been checked.
+- **Assertion:** per cell, fits or not, against the label (a typed word against the word itself). Precision and recall pooled over a part and three runs, Wilson 95 % interval; N = cells in one run.
+- **Thresholds** (thresholds.yaml): list topics, precision floor 0.70 / target 0.85, recall floor 0.60 / target 0.80; typed words, precision and recall floor 0.60 / target 0.80 each. A method is adopted only if it reaches every floor that holds it on the held-out part. Written in a9ebb9c2b, before any result, marked "proposed". **Deviation:** on 2026-12-04, after the development results and before any held-out call, [89739c472](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/89739c4720e81fcaa621b2425d6bfc8fa7c8d9f3) (06:04 KST) ruled them unchanged, exempted the list method from the word precision floor (a typed word shows its whole topic, and broad matches were accepted for recommendations), and fixed the held-out read: three methods, k = 3, the score threshold 60 chosen on development data.
+- **Settings:** Claude Haiku 5.5 (anthropic/claude-haiku-5.5, no dated version recorded) through OpenRouter, as the server calls it; temperature and top-p at provider defaults, no seed; at most 4,000 output tokens and 30 s a call. Prompt version: at 0e988bb00, src/interests/topics.ts (blob 1381d8a9f, old method) and eval/interests/methods.ts (blob d220253dd, list and score); the list prompts were moved word for word into src/interests/topics.ts in 47e993ae2.
+- **Command**, in main-server/ with OPENROUTER_API_KEY: pnpm eval:interests (development), INTERESTS_PART=held-out pnpm eval:interests (held-out).
+
+#### Results
+Held-out part read once, 2026-12-04 07:19 KST, at [0e988bb00](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/0e988bb0099a0c7cf801650662b27b56596efd59) (06:44 KST, PR #1012's branch; 47e993ae2 on 5.0/Main): each method three times, no call failed. Nothing was changed after the read.
+
+| **Metric (floor; target)** | **Old method** | **List (shipped)** | **Score ≥ 60 (comparison)** |
+| --- | --- | --- | --- |
+| Topics: precision (0.70; 0.85) | 0.47 \\[0.40, 0.53\\], N = 232; ❌ floor | 0.75 \\[0.69, 0.81\\], N = 203; floor ✅, target ❌ | 0.97 \\[0.93, 0.99\\], N = 137; ✅ target |
+| Topics: recall (0.60; 0.80) | 0.69 \\[0.61, 0.76\\], N = 157; floor ✅, target ❌ | 0.97 \\[0.94, 0.99\\], N = 157; ✅ target | 0.85 \\[0.78, 0.90\\], N = 157; ✅ target |
+| Words: precision (0.60; 0.80) | 0.19 \\[0.14, 0.26\\], N = 154; ❌ floor | 0.12 \\[0.09, 0.17\\], N = 265; below the floor, exempt | 0.85 \\[0.71, 0.94\\], N = 36; ✅ target |
+| Words: recall (0.60; 0.80) | 0.85 \\[0.71, 0.94\\], N = 35; ✅ target | 0.94 \\[0.81, 0.98\\], N = 35; ✅ target | 0.89 \\[0.74, 0.95\\], N = 35; ✅ target |
+
+**Failure analysis** (cells wrong in all three runs):
+
+- List, topic precision: 친목·축제 for parties that just go somewhere together (precision 0.42, the lowest topic); topics named only in a title (AI·코딩 for a talk on gender in AI); 논문·연구, 역사·철학 or 사회·정치 for academic talks because they are talks.
+- List, topic recall: 2 cells missed (과학·공학, 외국어·교류).
+- List, word precision: a word shows every post of its topics: 노래방 → 공연·음악 (0.26); 영화 → 공연·음악 and 미술·사진 (0.10, recall 0.50); 코테 → AI·코딩 and 진로·취업 (0.02).
+- Score, recall: most misses scored 40–55 in all three runs.
+- Old method: words differ per reading (주식 read as 금융, 금융범죄, 투자유치) and fit no post.
+- Not measurable: 재즈, 전시, 베이킹, 축구 and 헬스 have no fitting held-out cell; 18 of 121 held-out events and 8 of 40 parties fit none of the 22 topics.
+
+**What changed as a result:** the list method shipped ([PR #1012](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1012), 윤유상) rather than the score, as it needs one call per post and stores topics, so new interests need no re-reading. Topics a user picks on the 관심 주제 card ([PR #1015](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1015)) are stored without a model call and get the topic figures (0.75 / 0.97); an interest typed to the Assistant takes the word path (0.12 / 0.94). [PR #1014](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1014) turned on TOPICS_RELIST in Production to re-read stored topics as list topics.
+
+**Caveats** (from the metric report):
+
+- The lower end of the list's precision interval, 0.69, lies just under the floor.
+- Labels and judging come from the same model family, and the score prompt uses the guide's words, so part of the figures may measure agreement between models.
+- Few cells fit (192 of 6,721 held out), and the words' N of 35 gives wide intervals.
+- The held-out part has been read once; anything changed with its help from now on makes its figures no longer test figures.
+- The party posts were written for the set and may read differently from real ones.
+- The figures come from the evaluation's 42 interests and posts; words users really type may differ.
+- The released app was not checked on a phone in Production.
+
+### 3.10 AI chat metric
 
 The Assistant takes what the User types on the map screen, calls tools, and answers on the map. This evaluation asks whether it behaves correctly for every feature in every situation: ten features (meals, restaurants and hours, study places, library booking, events, parties, Friends, the schedule, the shuttle, and refusals) in five situations (one question, a question from a card, a question naming Friends, several requests in one sentence, and a conversation of five to eight turns).
 
@@ -883,7 +1056,7 @@ These are development figures: the fixes were chosen from these cases' failures,
 - The phone check is one person's single pass.
 - Commands are in `main-server/eval/i5/README.md`; results and scorecards are in `main-server/eval/results/`.
 
-### 3.10 Next steps
+### 3.11 Next steps
 
 What came of Iteration 4's next steps:
 
@@ -900,11 +1073,68 @@ Open after this measurement:
 - Fix the scorer bug behind M2's equipment in `main-server/eval/library-card.ts`, and correct `p6-spaces-alias-imac` with a revision (3.6).
 - Freeze new sets with their thresholds before their first run: the 40 timetable pictures of [PR #1006](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1006) (bar: 90 % of blocks all right), needed because [PR #1005](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1005) has the server find the blocks, after which a run on the phone's saved grids no longer matches Production (both open at 0c7bd80f); and collection's set C, once a person has checked its labels and its proposed thresholds are ruled (3.5).
 
-## 4. Acceptance Testing
+## 4. Accuracy Metrics without AI
+Walking times and shuttle arrival times, shown in the app and in the Assistant's answers, come from two estimates without an AI model.
+
+### 4.1 Walking times
+- **Method:** a precomputed table of shortest paths on OpenStreetMap's footpaths at 1.397 m/s on the flat (fitted to 13 calibration walks), adjusted on slopes by Tobler's hiking function.
+- **Set and ground truth:** 30 walks timed with a stopwatch by one team member (김태현) on the night of 2026-11-01, 23:00–02:11, none of them calibration walks (main-server/eval/walking/pairs.json, walks.json).
+- **Judged by:** table time minus stopwatch time, within ±2 minutes; mean absolute error (MAE) against a straight-line baseline (distance × 1.2 + 60 m at 1.1 m/s).
+- **Thresholds:** ≥ 70 % within ±2 minutes and an MAE below the baseline's, committed on 2026-11-01 in [d0cb28d5](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/d0cb28d5) ([PR #139](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/139)), before the walks. A stricter tolerance (the smaller of 25 % and 2 minutes, set on 2026-11-05; 14/30, 47 %) was ruled a diagnostic on 2026-12-03, since paces differ and a walking time is read as an estimate.
+- **Runs** (in main-server, 2026-12-03): pnpm walking:score, the verdict, at [111ea0dcb](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/111ea0dcb) (eval/walking/results/2026-12-03-111ea0dcb.md); pnpm walking:compare, 95 % intervals from 10,000 bootstrap resamples, at branch commit 006f34b38 (results/walking-compare-2026-12-03-006f34b38.md, on 5.0/Main via [PR #1008](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1008), [7cccb3ca7](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/7cccb3ca7)).
+
+| **30 walks** | **MAE (95 % CI)** | **±2 min (95 % CI)** | **Verdict** |
+| --- | --- | --- | --- |
+| Threshold | below the baseline | ≥ 70 % | – |
+| Our table | 84.9 s (58–116) | 24/30, 80 % (63–93) | both met |
+| Straight line (baseline) | 124.6 s (89–176) | 60 % (43–77) | – |
+
+**Failure analysis.** Six walks fall outside ±2 minutes:
+
+- Walks 11 (+253 s), 20 (+165 s), 26 (+133 s) and 27 (+245 s): detours, as OpenStreetMap lacks some shortcuts, stairs and paths through buildings. Adding them is the most direct fix; it has no ticket yet.
+- Walk 22 (+313 s): the table overcounts a 135 m climb.
+- Walk 24 (−239 s, downhill): the only large error that makes a user late.
+
+Causes are inferred, as routes were not recorded. The table reads long on 25 of 30 walks; only 2 were shown over a minute short.
+
+**Limits.**
+
+- The 30 walks were used to choose the model (tolerance revisited 2026-11-05, eight climb models compared, Tobler chosen 2026-11-26): 80 % is a development figure.
+- Tobler's function made the MAE on these 30 walks worse (70.4 s → 84.9 s).
+- One walker, at night, on empty paths.
+- The 95 % interval of the ±2-minute share reaches down to 63 %, below the 70 % threshold.
+- On walks 8, 13 and 26 a late stopwatch start (95, 15 and 30 s) was subtracted.
+- The test set, 60 pairs in main-server/eval/walking/second-set.json (fixed seed, committed), is not yet walked; three walkers are to walk 20 each by day.
+
+### 4.2 Shuttle arrival times
+- **Judged by:** time shown for the next shuttle at a stop minus the car's first appearance there; early = more than a minute before (the user misses it), late = more than a minute after (the user waits).
+- **Method, P04-101:** the car's first report at its current stop plus the median logged ride, never earlier than now + ride − usual dwell; cars standing 10 minutes or more at 정문, 38동 or 신소재공동연구소 are left out. Without a known first report it falls back to P04-100: the 25th-percentile ride from the last reported stop, counted from now.
+- **Set and ground truth:** the operator's position screen, logged every 15 s and frozen in main-server/eval/shuttle-days/ ([PR #201](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/201)). Rides and dwells come from 2026-11-02 (08:00–21:00) alone; 2026-11-03 (08:00–19:03) is scored.
+- **Sample:** 738 estimates made 5 minutes before an arrival, when a user sets out (1,833 over the 10-, 5- and 2-minute leads).
+- **Thresholds:** ≥ 75 % within ±2 minutes and ≤ 12 % early, committed on 2026-12-03 in main-server/eval/shuttle-arrival/thresholds.yaml before 2026-11-03 was read, and unchanged since; derived from P04-100's 2026-11-02 figures (75.3 %, 10.2 %), not from a study of what users accept.
+- **Runs:** pnpm eval:shuttle-held-out in main-server, 95 % intervals from 2,000 bootstrap resamples of stop visits. P04-100: 2026-12-03, branch commit ade10983a (eval/shuttle-arrival/results/held-out-2026-11-03-ade10983a.md, on 5.0/Main via [PR #1008](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1008)). P04-101: 2026-12-04, branch commit 1178a4fb7 (held-out-2026-11-03-1178a4fb7.md, on 5.0/Main with P04-101 via [PR #1019](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1019), [01193f8a4](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/01193f8a4), released in snunow/all/26.12.04-4).
+
+| **5 minutes ahead, n = 738** | **MAE (95 % CI)** | **±2 min (95 % CI)** | **Early (95 % CI)** | **Late** |
+| --- | --- | --- | --- | --- |
+| Threshold | – | ≥ 75 % | ≤ 12 % | – |
+| P04-101, current | 81 s (73–89) | 85.1 % (82.5–87.7), met | 6.2 % (4.5–8.1), met | 27.0 % |
+| P04-100, first | 92 s (86–98) | 71.5 % (68.3–74.7), missed | 7.6 % (5.7–9.6), met | 37.7 % |
+
+**Failure analysis.** P04-100 missed because it counted cars standing at a stop as on their way (P04-98, found in the 2026-11-02 log). P04-101 (82.8 %, 6.5 % early on 2026-11-02, backlogged in c81ec98d5 on the PR #1008 branch) scored 85.1 % as a reference in the first held-out run, was adopted, and the day was measured again. Where it still errs: 10 minutes ahead, 9.7 % early (P04-100: 3.6 %); at 17:00–19:00, 14.8 % early (n = 115), above 12 %.
+
+**Limits.**
+
+- Two weekdays only, with no Friday, rain, exam period or vacation; 2026-11-03 ends at 19:03.
+- Both days were used to choose the method, so 85.1 % is not a figure from an untouched test.
+- The ground truth is the operator's screen at 15-second granularity, not observed arrivals.
+- After a deploy, a report gap over a minute, a Redis restart and each morning, the server falls back to P04-100 until a car reaches its next stop and cannot leave out cars parked since before; the replay does not show this loss.
+- Not covered: the average wait when no car is visible (P04-99), times after 19:00, the walk-or-shuttle choice and the arrival time at the destination ([PR #1011](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1011), P04-102).
+
+## 5. Acceptance Testing
 
 The user acceptance test (UAT) checks five user stories from end to end on the released app, the way a student uses it. Each UAT story gathers stories of the [Requirements and Specifications](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Requirements-and-Specifications) (Version 3.0) around one purpose; those stories hold the detailed scenarios. The five stories and their acceptance criteria are fixed at the end of Iteration 3 and are not changed after it. Stories added in later iterations are listed after them, each marked with the iteration it was added in.
 
-### 4.1 Plan
+### 5.1 Plan
 
 **Criteria state outcomes, not screens.** Each criterion says what the User achieves and can observe, not which screen shows it. The app's features and SNU Now AI's answers are planned to move onto the map as interactive results (Requirements and Specifications, section 5.3), and a story passes whether a result appears as a card in the chat, in a list or on the map. The procedures name today's screens only as a guide: if a screen changes, the tester reaches the same step through the screen that replaced it, and the criteria stay as written.
 
@@ -1035,7 +1265,7 @@ As an **SNU student**, I want SNU Now AI to tell me what I can do in a gap betwe
 6. A asks to have lunch with C today and checks that it says there is no shared free time and offers no restaurant.
 7. A and B end the parties made for the test, and A and C delete the test classes.
 
-### 4.2 Results
+### 5.2 Results
 
 UAT cycle 2 ran on 2026-11-23 on the Gwanak campus. All five stories passed. Of the 57 steps, 56 were run and all 56 were accepted (56/56, 100.0 %); one step was not tested. Mean User Satisfaction over the 56 steps run was 4.20 of 5. Each step's verdict, rating and comment is in [UAT Sheet Cycle 2 - Team 9](https://docs.google.com/spreadsheets/d/1yrxstY-ETLaspA5MHlqaKepBXGnE4rn9Rt0eZ9mVatw/edit), tab Tester 1.
 
@@ -1071,17 +1301,17 @@ UAT cycle 2 ran on 2026-11-23 on the Gwanak campus. All five stories passed. Of 
 - **Steps not tested in cycle 1.** An ended event (UAT-1 step 9) and leaving the campus (UAT-3 step 14) were tested in cycle 2; the walk (UAT-3 step 7) again was not.
 - **The run.** One tester instead of two, 57 steps instead of 83, on campus instead of in a classroom.
 
-## 5. Alpha & Beta Testing
+## 6. Alpha & Beta Testing
 
 The alpha test ran on 2026-11-30. The beta test runs from 2026-12-07 to 2026-12-11, after this iteration's deadline, so this section holds the beta plan only. The full beta plan, with every metric, method and procedure, is the wiki page [Beta Testing Plan](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Beta-Testing-Plan).
 
-### 5.1 Plan
+### 6.1 Plan
 
 #### Alpha
 
 - **Participants and setting:** four students of the course outside the team, assigned by the course. One in-person session in class on 2026-11-30, each tester on their own Android phone with the app installed before the session, in pairs for the stories with two Users. 김태현 ran and observed the session.
 - **Build:** Release snunow/all/26.11.30-22 (commit [2b7f94d1](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/2b7f94d1d3b11a6614cc2961854728cba6ea5ef7), app 1.0.5), released at 15:07 KST on the day, connected to Production. The team posted test parties and events and entered timetables beforehand.
-- **Scenarios:** the five UAT stories of section 4 (UAT-1 to UAT-5), as scenarios S1 to S5 of the [Alpha Testing Sheet – Team 9](https://docs.google.com/spreadsheets/d/1HC1FjTH6Xf6Fyitr28iKQyEQgWrXTxlR5ADFJGtXq80/edit), run in the order S3, S1, S2, S4, S5, with a target of 10 minutes each. S4 and S5 start with a given question, then the tester asks freely.
+- **Scenarios:** the five UAT stories of section 5 (UAT-1 to UAT-5), as scenarios S1 to S5 of the [Alpha Testing Sheet – Team 9](https://docs.google.com/spreadsheets/d/1HC1FjTH6Xf6Fyitr28iKQyEQgWrXTxlR5ADFJGtXq80/edit), run in the order S3, S1, S2, S4, S5, with a target of 10 minutes each. S4 and S5 start with a given question, then the tester asks freely.
 - **What is recorded:** each tester fills in a copy of the sheet's worksheet: completion of each scenario (success unaided, success with difficulty, or failure), where they got stuck, comments, the ten System Usability Scale (SUS) items, four questions on findability, location sharing, use against current apps and the most useful features, and free comments.
 
 #### Beta
@@ -1109,7 +1339,7 @@ The beta measures three objectives with usage data: first-time users finish setu
 - **Alpha:** feedback is the testers' worksheets in the sheet. The team reads them after the session and rates each issue by the beta's severity scale below. The team fixes an issue in a pull request that passes CI, checks the fix on a phone, and releases it.
 - **Beta:** feedback comes from an open chat room and a bug report form linked in the recruitment posts, a bug report button in 내 정보, Sentry and Slack alerts, and a survey on 2026-12-11. Each bug becomes one GitHub issue with a severity: 1 (a crash, a privacy leak, or a core flow that cannot be completed) is fixed within 24 hours, 2 (a core flow that needs a workaround, or a misleading answer) before the beta ends, 3 (minor) goes to the backlog. Within a severity, bugs affecting more testers come first. A fix is verified when CI passes, the fix is released, the reporter or a team member repeats the steps on the released build, and no new Sentry events follow; then the issue is closed. Details are in the Beta Testing Plan, section 5.
 
-### 5.2 Results
+### 6.2 Results
 
 Alpha only; beta results come after the beta.
 
@@ -1132,11 +1362,11 @@ Alpha only; beta results come after the beta.
 
 **Unresolved issues.** A2's approval/open mark, A8 and A9: the team judged each of these comments not needed, out of the app's scope, or a request for something the app already has but the tester did not find. Every change the team judged needed was made before the beta.
 
-## 6. Heuristic Evaluation
+## 7. Heuristic Evaluation
 
 Iteration 3 adds a heuristic evaluation of the current app. Evaluators from other teams and a TA rated SNU Now against the ten usability heuristics on the course's HE sheet, each with a severity from 0 to 4: 0 not a problem, 1 cosmetic, 2 minor, 3 major, and 4 catastrophe. Every evaluator's ratings and reasons are in `team9-iter3-he.xlsx`.
 
-### 6.1 Setting
+### 7.1 Setting
 
 - **When:** 2026-11-04, in the Week 10 class. Two rounds of 30 minutes each: 10 minutes of free use, then 20 minutes filling in the sheet.
 - **Build:** the HE APK built from `bfbf85b` on `3.0/P15-he`, a branch cut from `3.0/Main` for the evaluation. It took no over-the-air update, so every evaluator used the same build. It ran on a server of its own, with evaluator accounts that already had a Timetable, Friends, and recruiting Quests on the Boards (P15).
@@ -1152,7 +1382,7 @@ Iteration 3 adds a heuristic evaluation of the current app. Evaluators from othe
 
 The tab R2 - Evaluator 2 holds two ratings, both 0, with no name or reason, and is left out of the numbers below. R1 - Evaluator 3 and Additional Evaluators are empty.
 
-### 6.2 Results
+### 7.2 Results
 
 #### Ratings by heuristic
 
@@ -1198,7 +1428,7 @@ Four ratings came without a reason: Team 4's 1 for visibility, match, and aesthe
 
 Nobody gave a 4, and both evaluators who rated error prevention gave 0. Team 18 found that buttons respond at once with no waiting and met no errors. Team 4 liked that a problem can be solved by asking the Assistant.
 
-### 6.3 Areas for improvement
+### 7.3 Areas for improvement
 
 - **A join request from start to end (H1, H2, H11).** The two major problems. A request is made on one screen and shown on only one other, so the User loses track of it. A list of sent requests, with withdraw on each row, fixes both.
 - **Learning the app (H5, H7, H8, H9).** Three of the four evaluators said there is a lot to read or learn. A first-run tour explains the screens, and shorter Assistant replies with buttons cut the reading.
@@ -1207,7 +1437,7 @@ Nobody gave a 4, and both evaluators who rated error prevention gave 0. Team 18 
 
 The fixes go into rows already on the Iteration 4 schedule: P7 “Fix UI issues from HE” takes H1 to H4, H6, H7, H10, and H11; P8 “Fix AI issues from HE” takes H5 and H12; P9 “Write HE revision log” records each fix against these IDs. H1 and H2 come first, then the severity-2 issues, then the severity-1 issues if time allows.
 
-### 6.4 Changes in Iteration 4
+### 7.4 Changes in Iteration 4
 
 6.2 and 6.3 stay as submitted in Iteration 3. The work was one package, P06 in the team's tracker, which took the schedule's P7 and P9 rows; P8's two issues (H5 and H12) were deferred, as Unresolved issues explains. Status is as of dc4336b4 (2026-11-19), the commit measured in 2.2.
 
