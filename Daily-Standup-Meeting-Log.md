@@ -1647,9 +1647,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues: The registration failed: ONE store asks for a location-based service business report certificate (위치기반서비스사업 신고필증).
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: None
+- 🔧 Tomorrow: Review 김태현's P06 PRs.
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -1674,9 +1674,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Reviewed 김태현's P06 spec and fixes (#472, #475, #480, #489).
+- 🔧 Tomorrow: Take part in UAT cycle 2, and plan the app's telemetry (P08).
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -1702,9 +1702,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Ran UAT cycle 2 on the school server with fake accounts, planned P08's telemetry (Sentry for crashes, PostHog for usage), and reviewed A02 (#530–#532).
+- 🔧 Tomorrow: Write P08's spec and start the crash reports.
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -1731,9 +1731,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Wrote P08's spec and tickets (#539), and built the app's crash reports to Sentry (#541) with alerts to the team's Slack channel (P08-02, #543).
+- 🔧 Tomorrow: Finish the crash report tickets (P08-03 to 07).
+- 💬 Issues: The scope was narrowed to crash reports first, after a teammate's feedback.
 
 **윤유상**
 - ✅ Today:
@@ -1760,9 +1760,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Built P08-03 to 07: the User's id and an off switch (#546), source maps on Release (#547), and the privacy policy for crash reports (#548, #549); reviewed 김태현's #554–#556.
+- 🔧 Tomorrow: Check the crash reports on a phone, and write the usage data part of P08 (PostHog).
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -1789,9 +1789,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Closed the crash report tickets after a phone check (#606), wrote P08's usage data spec (tickets 10–16, #590), and built consent on the account (#599), the server's PostHog events (#601) and the consent screen's choice (#603).
+- 🔧 Tomorrow: Build the app's PostHog layer and its events.
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -1818,9 +1818,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Built the app's PostHog layer (P08-12, #659), its action and failure events (P08-13, #660), and the policy's PostHog part with the Beta dashboard (P08-15, 16, #664).
+- 🔧 Tomorrow: Fix the map markers and the 새내기 튜토리얼's design (P06).
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -1848,9 +1848,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Redrew the 새내기 튜토리얼 in the wireframe and built it (P06, #780), made map markers easier to see (P06-61, #779), and restyled 친구 추가 (#784).
+- 🔧 Tomorrow: Make the usage data choice required on the consent screen, and simplify the tutorial.
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -1878,9 +1878,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Made the usage data choice required on the consent screen (P08-17, #803), turned the tutorial into the information-only 새내기 가이드 (P06-75, 76, #817, #821), fixed the solo 퀘스트 marker (P06-71, #809), and reviewed 25 teammates' PRs.
+- 🔧 Tomorrow: Review 윤유상's PRs.
+- 💬 Issues: PostHog showed 2 daily users while 4 teammates used the app, because usage data was off by default; P08-17 fixes it.
 
 **윤유상**
 - ✅ Today:
@@ -1906,9 +1906,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Reviewed 윤유상's PRs (#826–#833).
+- 🔧 Tomorrow: Check which telemetry the Beta Testing Plan needs.
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -1934,9 +1934,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Listed the telemetry the Beta Testing Plan's metrics need but the app does not send yet (P08), and reviewed 17 PRs (#897–#972).
+- 🔧 Tomorrow: Write the spec for the beta's usage data.
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -1959,9 +1959,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Wrote the spec and ticket for the beta's usage data (P08-18, #989).
+- 🔧 Tomorrow: Build the frozen timetable test set.
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -1986,9 +1986,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Built and checked the frozen timetable test set of 40 pictures (P06-215, #1006).
+- 🔧 Tomorrow: Fix the misread rooms found by the test set, and build the beta's usage data.
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
@@ -2013,9 +2013,9 @@ The PM of the iteration has (PM) next to their name. Link related issues or pull
 - 💬 Issues:
 
 **안진영**
-- ✅ Today:
-- 🔧 Tomorrow:
-- 💬 Issues:
+- ✅ Today: Fixed 에브리타임 rooms read with "(무선랜제공)" (P06-216, #1007), built the beta's usage data with a context_id per flow (P08-18, #1020) and consent version 2 (#1021), added the dashboard's five sections, and reviewed 윤유상's PRs (#1005, #1016–#1023).
+- 🔧 Tomorrow: Release consent version 2 before the beta's recruiting, and add the remaining events (assistant_opened, onboarding_step).
+- 💬 Issues: None
 
 **윤유상**
 - ✅ Today:
