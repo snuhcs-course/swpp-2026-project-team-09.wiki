@@ -701,25 +701,20 @@ The schedule was confirmed on 11-10.
 <details>
 <summary><b>🏁 Iteration review (2026-12-04)</b></summary>
 
-**Agenda:**
+**Agenda:** Plan the beta test and the wrap-up of the project.
 
 **Attendees:** 김태현, 안진영, 윤유상, 함재현
 
 #### 📌 Decisions
 
-1. **Topic:**
+1. **Checking the app before the beta:** until the beta test starts, the team uses the app and looks for anything left to improve.
+2. **Finalizing the beta testing plan:** the telemetry and the schedule of the beta are finalized.
+3. **Finishing the metric:** the metric is completed.
+4. **Final update of the documents:** the documents get their final update, with the finished metric and as of the end of the project.
+5. **Poster presentation and final submission:** the team prepares the poster presentation and the final submission.
 
 #### 🗣️ Discussion
 
-- **Topic:**
-
-#### ❓ Open questions
-
-1. **Topic:**
-
-#### 📋 Action items
-
-| Owner | Action | Due |
-|---|---|---|
+- **Remaining issues:** checking the app before the beta, finalizing the beta testing plan, and preparing the poster presentation and the final submission are what is left for the last iteration.
 
 </details>
