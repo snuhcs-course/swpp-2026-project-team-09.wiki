@@ -2,9 +2,9 @@
 
 **Team 9, Bonnie and Claude:** 김태현 · 안진영 · 윤유상 · 함재현
 
-**Version:** 5.0 (Iteration 5) · **Last updated:** 2026-12-04
+**Version:** 5.0 (Iteration 5) · **Last updated:** 2026-12-09
 
-Unless a result names another commit, sections 1 to 3 describe 5.0/Main at commit [0c7bd80f](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/0c7bd80f9b311297b907a856803c595414f09948) (2026-12-04).
+Unless a result names another commit, sections 1 to 3 describe 5.0/Main at commit [0c7bd80f](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/0c7bd80f9b311297b907a856803c595414f09948) (2026-12-04). What changed after that measurement is under [State after the measurement](#state-after-the-measurement) in 2.2, at commit [d0176d10](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/d0176d10314e9cb23f260379ade6931ce513f602) on main (2026-12-09).
 
 ## 1. Test Responsibility & Schedule
 
@@ -39,7 +39,7 @@ The first four rows run in GitHub Actions (`.github/workflows/ci.yml`).
 | Every push to a working branch (so every PR) | For each component the change reaches: lint, format check, type check and unit tests (`pnpm test:unit`), plus the shell scripts' bats tests, the Terraform checks and the manifests check |
 | Merge queue, before each merge to 5.0/Main | The same checks, on the paths changed since the merge group's base |
 | Every push to the main line (5.0/Main), main or development, and every tag | Every CI job with all its tests, except the integration tests of main-server and mobile |
-| Nightly, from Iteration 5 | The same, plus the integration tests of main-server and mobile; started by workflow\_dispatch (`gh workflow run ci.yml --ref 5.0/Main`) |
+| Nightly, from Iteration 5 | The same, plus the integration tests of main-server and mobile. At the measurement it was started by hand (`gh workflow run ci.yml --ref 5.0/Main`); since [PR #1035](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1035) (2026-12-05) a schedule starts it on main each night (`.github/workflows/nightly.yml`, 03:00 KST) |
 | End of each iteration, by hand | Coverage of the servers, admin and mobile, the end-to-end, admin-site and device runs, the bats suites and the manifests check (commands and results in section 2) |
 | By hand, from Iteration 3 | AI evaluations (commands in section 3) |
 
@@ -313,6 +313,28 @@ adb emu kill
 
 **Outcome.** Every coverage target and every file-set goal is met on the whole suite, and the journeys A1, A2, A3, W1 and W2 pass; the device runs miss their goal. The details of the run are on [Testing Documentation – Iteration 5 Coverage Details](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details).
 
+#### State after the measurement
+
+The figures of this section are those of the measurement at 0c7bd80f and stay as recorded. After it, every known failure below was fixed, and the nightly level runs on a schedule.
+
+- **Fixes.** [PR #1032](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1032) (main-server's three files), [PR #1031](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1031) (the three device-run flows), [PR #1033](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1033) and [PR #1034](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1034) (mobile's twelve files), all merged on 2026-12-04.
+- **Nightly schedule.** [PR #1035](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1035) (2026-12-05) starts the nightly level on main each night, and [PR #1037](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1037) gives mobile's four shards the time they need.
+- **Latest nightly-level run.** Run [48218398154](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/48218398154) (2026-12-09 12:07 KST, at d0176d10 on main) passed all 15 jobs, with no failed and no skipped test:
+
+| Job | Tests passed | Test files |
+|---|---|---|
+| main-server (every Vitest test of the package) | 7528 of 7528 | 694 |
+| socket-server | 68 of 68 | 9 |
+| worker-server | 237 of 237 | 19 |
+| admin | 207 of 207 | 22 |
+| mobile, unit | 5125 of 5125 | 498 |
+| mobile, integration (four shards) | 3255 of 3255 | 449 |
+| flow-tests | 14 of 14 | 8 |
+| **Total** | 16434 of 16434 | 1699 |
+
+- **Runs on main so far.** Six nightly-level runs: [47583602029](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/47583602029) (2026-12-06, at 0814f638) passed. The next two, [47657069810](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/47657069810) and [47685564043](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/47685564043), each failed on one test, `error-reports-switch`, which a change of that day had left behind; [PR #1056](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1056) and [PR #1058](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1058) fixed it within the day. The three runs since passed: [47718218343](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/47718218343), [47998029824](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/47998029824) and [48218398154](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/48218398154).
+- **Not measured again.** Coverage and the bats suites on the Mac were not run again after the measurement, and the device runs are still started by hand: their last result is the three flows passing on the emulator for [PR #1031](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1031).
+
 #### Coverage against targets
 
 Whole suite, `pnpm test:cov` in the component's folder; mobile's logic and UI rows are file-set sums. The device runs (M1, M2) use `pnpm test:device` in `mobile/`, and the journeys `pnpm test` (A1–A3) and `pnpm test:admin-ui` (W1, W2) in `flow-tests/`.
@@ -326,7 +348,7 @@ Whole suite, `pnpm test:cov` in the component's folder; mobile's logic and UI ro
 | mobile: logic (`src/api`, `src/features`) | Jest, Istanbul | lines 80 % | 95.37 / 88.90 / 95.86 / 95.41 % | ✅ |
 | mobile: UI (`src/screens`, `src/design-system`) | Jest, Istanbul | lines 60 % | 95.83 / 89.96 / 95.06 / 95.92 % | ✅ |
 | mobile overall | Jest, Istanbul | lines 70 % | 95.55 / 89.63 / 95.32 / 95.67 % | ✅ |
-| mobile, device runs (M1, M2) | Maestro, Android emulator | every flow passes | 0 of 3 flows passed | ❌ |
+| mobile, device runs (M1, M2) | Maestro, Android emulator | every flow passes | 0 of 3 flows passed; 3 of 3 after [PR #1031](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1031) | ❌ at the measurement, ✅ after the fix |
 | flow-tests | Vitest, Docker Compose, Playwright | every flow passes | 12 of 12 (`pnpm test`) and 2 of 2 (`pnpm test:admin-ui`) passed | ✅ |
 
 Infra has no coverage goal; its result is under Known environment failure: infra on macOS.
@@ -391,9 +413,9 @@ Story IDs refer to [Requirements and Specifications](https://github.com/snuhcs-c
 | A3 | A Plan becomes a Quest; the invited Friend reads their own way and accepts | the agentic map's first path, steps 4 to 7 (no story yet) | ✅ passed |
 | W1 | An Administrator publishes a Draft on the admin site, and a connected User is told and sees it | US-ADMIN-01, 1 | ✅ passed |
 | W2 | A Draft without a start or a position cannot be published; the site names what is missing, and no User is told | US-ADMIN-01, 2 | ✅ passed |
-| M1 | First run, then a relaunch to the map | US-AUTH-01, 1 | ❌ failed; passed without the 학과 step |
-| M2, warm start | An Invite Link opened while the app runs shows the accept screen | US-FRIEND-01, 2 | ❌ failed; passed without the 학과 step |
-| M2, cold start | An Invite Link that starts the stopped app shows the accept screen | US-FRIEND-01, 2 | ❌ failed; passed without the 학과 step |
+| M1 | First run, then a relaunch to the map | US-AUTH-01, 1 | ❌ failed; passed without the 학과 step, and passed whole after [PR #1031](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1031) |
+| M2, warm start | An Invite Link opened while the app runs shows the accept screen | US-FRIEND-01, 2 | ❌ failed; passed without the 학과 step, and passed whole after [PR #1031](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1031) |
+| M2, cold start | An Invite Link that starts the stopped app shows the accept screen | US-FRIEND-01, 2 | ❌ failed; passed without the 학과 step, and passed whole after [PR #1031](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1031) |
 
 Each test's time: [Coverage Details, 5.6](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details#56-flow-tests) and [5.7](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details#57-mobile-device-runs).
 
@@ -437,7 +459,7 @@ Each test's time: [Coverage Details, 5.6](https://github.com/snuhcs-course/swpp-
 
 The six not traced fail the same way alone, so they are not flaky, but this measurement did not find the change behind each.
 
-**Action.** In a PR after this measurement, bring the 12 files in line with the app: for the six traced to a PR, change the expectation to what that PR made the app do; for the other six, first find the change behind each from the assertion, then do the same. Run them again alone, and the whole suite with coverage. **Follow-up, the same night:** every failure of this measurement was traced to its cause. All but two expected the app as it was before a deliberate change; one showed a real fault, a map card that read the Quests from the main server again each time it opened, which the same PR fixes, and one was a fault of the test harness. [PR #1032](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1032) fixed main-server's three files and [PR #1031](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1031) the three device-run flows, which all pass on the emulator. [PR #1033](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1033) brings the mobile files in line, each by the ticket that changed the app: eight of the twelve, the two not traced at the measurement among them, pass when run alone, and the other four follow.
+**Action.** In a PR after this measurement, bring the 12 files in line with the app: for the six traced to a PR, change the expectation to what that PR made the app do; for the other six, first find the change behind each from the assertion, then do the same. Run them again alone, and the whole suite with coverage. **Follow-up, the same night:** every failure of this measurement was traced to its cause. All but two expected the app as it was before a deliberate change; one showed a real fault, a map card that read the Quests from the main server again each time it opened, which the same PR fixes, and one was a fault of the test harness. [PR #1032](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1032) fixed main-server's three files and [PR #1031](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1031) the three device-run flows, which all pass on the emulator. [PR #1033](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1033) brings the mobile files in line, each by the ticket that changed the app: eight of the twelve, the two not traced at the measurement among them, pass when run alone. [PR #1034](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1034) (2026-12-04) brought the other four in line, and all twelve pass in the nightly-level runs on main (State after the measurement).
 
 #### Known environment failure: infra on macOS
 
@@ -449,7 +471,7 @@ The six not traced fail the same way alone, so they are not flaky, but this meas
 
 #### Why CI did not catch the known failures
 
-At 0c7bd80f, the main line's push run [47151221968](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/47151221968) passed all 15 jobs and the merge queue's run [47150738422](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/47150738422) passed, but at that level CI runs only the unit tests of main-server and mobile (3453 and 4903 tests, all passed, the same counts as this run's unit-only runs). Their integration tests run at the nightly level, which ran 11 times on 5.0/Main, each started by workflow\_dispatch, the first by github-actions\[bot\] (1 passed, 9 failed, 1 cancelled), last at [`fca2f511`](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/fca2f511) (run 46293300348 above), 156 commits before 0c7bd80f, and never on 0c7bd80f, so no CI run tested the three main-server files and the 12 mobile files after the changes that broke them.
+At 0c7bd80f, the main line's push run [47151221968](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/47151221968) passed all 15 jobs and the merge queue's run [47150738422](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/47150738422) passed, but at that level CI runs only the unit tests of main-server and mobile (3453 and 4903 tests, all passed, the same counts as this run's unit-only runs). Their integration tests run at the nightly level, which ran 11 times on 5.0/Main, each started by workflow\_dispatch, the first by github-actions\[bot\] (1 passed, 9 failed, 1 cancelled), last at [`fca2f511`](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/fca2f511) (run 46293300348 above), 156 commits before 0c7bd80f, and never on 0c7bd80f, so no CI run tested the three main-server files and the 12 mobile files after the changes that broke them. Since [PR #1035](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1035) (2026-12-05) a schedule starts the nightly level on main each night, so a test left behind by a change fails within a day; it did so once, on 2026-12-06, and the test was fixed that day (State after the measurement).
 
 #### Break checks
 
@@ -461,7 +483,7 @@ Besides the Actions above:
 
 - Raise branch coverage in `lobby`, `demo` and `push` (an Iteration 4 next step, not done).
 - Add a coverage job to CI at the nightly level. Iteration 4 planned it on the main line's full run, which no longer runs main-server's and mobile's integration tests; no CI job measures coverage yet.
-- Run the nightly level after these fixes, so that main-server's and mobile's integration tests have a recent result. Iteration 4's next step, to run the integration tests before a merge, was not done: they moved to the nightly level, after the merge.
+- Run the nightly level after these fixes, so that main-server's and mobile's integration tests have a recent result. **Done:** it runs each night on main and passed on 2026-12-09 (State after the measurement). Iteration 4's next step, to run the integration tests before a merge, was not done: they moved to the nightly level, after the merge.
 
 #### Supporting evidence
 
