@@ -1,8 +1,8 @@
 # SNU Now: Release Readiness Report
 
-**Team 9, Bonnie and Claude** · Software Development Principles and Practice, Fall 2026
+**Team 9, Bonnie and Claude:** 김태현 · 안진영 · 윤유상 · 함재현
 
-This report evaluates the app at commit [d0176d10](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/d0176d10314e9cb23f260379ade6931ce513f602) on main (merged 2026-12-07).
+**Evaluated build:** commit [d0176d10](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/d0176d10314e9cb23f260379ade6931ce513f602) on main (merged 2026-12-07) · **Last updated:** 2026-12-12
 
 **Contents**
 
