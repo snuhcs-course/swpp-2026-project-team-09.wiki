@@ -2,7 +2,7 @@
 
 **Team 9, Bonnie and Claude** · Software Development Principles and Practice, Fall 2026
 
-This document describes the app at commit [182df9ac](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/182df9acda77100a566aa3ecec6b4b30760628b8) on 5.0/Main (merged 2026-12-04).
+This document describes the app at commit [d0176d10](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/d0176d10314e9cb23f260379ade6931ce513f602) on main (merged 2026-12-07).
 
 **Contents**
 
@@ -26,6 +26,7 @@ This document describes the app at commit [182df9ac](https://github.com/snuhcs-c
 | 5.0 | 2026-12-01 | **Changed:** the project abstract, customer, and competitive landscape sections are rewritten to be shorter and clearer. |
 | 5.1 | 2026-12-02 | **Added:** usage data, sent only with the user's consent. **Changed:** the 새내기 튜토리얼 becomes the 새내기 가이드, with information only; the functional, non-functional, and user interface requirements are rewritten as twelve user stories, seven non-functional requirements, and twelve screen flows drawn on the app's screens. |
 | 5.2 | 2026-12-04 | **Changed:** the terms, user stories and screen flows follow the app at 182df9ac. Watched interests are matched by 22 interest topics (관심 주제), which can also be chosen on 관심사. A party is made in one Quest form with a month calendar. Timetable screenshots are read only by the server's AI. Friend requests can be answered on the map. Everyone is asked again for the usage data. |
+| 5.3 | 2026-12-12 | **Added:** the Tour (앱 둘러보기), a walk through the app on example screens after the profile is made, and a tour of each tab on its first visit, both of which can be replayed from 내 정보. **Changed:** the screen flows follow the app at d0176d10. The consent screen has a checkbox for each document and asks once about usage data if that box is left unticked. A new user is asked once whether to share their location. |
 
 ## 2. Project Abstract
 
@@ -439,7 +440,7 @@ Section 7.1 maps the whole app, and section 7.2 follows each flow on real screen
 
 The map shows the screens and the input that opens each one, from sign-in to the five tabs and beyond.
 
-![Map of the app](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-5/requirements-5.2/overview.png)
+![Map of the app](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-5/requirements-5.3/overview.png)
 
 These failures apply to all or most screens, and the flows do not repeat them:
 
@@ -454,9 +455,9 @@ These failures apply to all or most screens, and the flows do not repeat them:
 
 ##### UI-01 · Get started
 
-The first time the app opens, the user signs in with an SNU Google account, agrees to the terms, and makes a profile. Three optional setup cards and a short tour of the five tabs then lead to the map.
+The first time the app opens, the user signs in with an SNU Google account, agrees to the terms, and makes a profile. On the map, the app asks once whether to share the user's location, offers the Tour (a short walk through the app on example screens), and then shows three optional setup cards.
 
-![UI-01 flow](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-5/requirements-5.2/ui-01.png)
+![UI-01 flow](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-5/requirements-5.3/ui-01.png)
 
 #### A. Finding people to do things with
 
