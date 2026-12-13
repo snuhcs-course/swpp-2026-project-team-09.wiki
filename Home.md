@@ -1,6 +1,6 @@
 # SNU Now
 
-SNU Now is an AI-powered social map for SNU's Gwanak campus. Students use the map and chatbot to find event companions, plan private parties with friends, and access campus services.
+SNU Now is a social map of SNU's Gwanak campus with an AI assistant built into it. Students see where their Friends are, find campus events and people to go with, and ask the assistant to plan meals and meetups around everyone's timetable and walking time. Every answer is drawn on the map.
 
 **Team 9, Bonnie and Claude:** 김태현 · 안진영 · 윤유상 · 함재현
 
