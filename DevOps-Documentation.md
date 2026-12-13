@@ -2,18 +2,18 @@
 
 **Team 9, Bonnie and Claude:** 김태현 · 안진영 · 윤유상 · 함재현
 
-**Version:** 5.0 · **Describes:** commit [9b0206a3](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/9b0206a3f) on main · **Last updated:** 2026-12-13
+**Version: 6.0 ·** **Describes:** commit 472187c8 on main · **Last updated:** 2026-12-13
 
 **Contents**
 
-1. [Document Revision History](#1-document-revision-history)
-2. [Overview](#2-overview)
-3. [Production on AWS](#3-production-on-aws)
-4. [Availability](#4-availability)
-5. [Security and Secrets](#5-security-and-secrets)
-6. [Environments](#6-environments)
-7. [CI/CD Pipeline](#7-cicd-pipeline)
-8. [Monitoring and Operations](#8-monitoring-and-operations)
+1. [Document Revision History](#1-document-revision-history)  
+2. [Overview](#2-overview)  
+3. [Production on AWS](#3-production-on-aws)  
+4. [Availability](#4-availability)  
+5. [Security and Secrets](#5-security-and-secrets)  
+6. [Environments](#6-environments)  
+7. [CI/CD Pipeline](#7-cicd-pipeline)  
+8. [Monitoring and Operations](#8-monitoring-and-operations)  
 9. [Known Limits and Plans](#9-known-limits-and-plans)
 
 ## 1. Document Revision History
@@ -21,7 +21,7 @@
 | Version | Date | Key changes |
 | ----- | ----- | ----- |
 | 3.0 | 2026-11-06 | First version: the two environments, Production on AWS, availability, the CI/CD pipeline, security, and monitoring. |
-| 5.0 | 2026-12-13 | **Added:** the merge queue, three CI levels with a nightly run, server logs and crash alerts in Slack, crash reports in Sentry, and usage data in PostHog.<br>**Changed:** Production runs three servers and the admin site, Releases are tagged on commits of main, and the nodes' disks are 40 GiB.<br>**Retired:** the match server. |
+| 6.0 | 2026-12-13 | **Added:** the merge queue, three CI levels with a nightly run, server logs and crash alerts in Slack, crash reports in Sentry, and usage data in PostHog. **Changed:** Production runs three servers and the admin site, Releases are tagged on commits of main, and the nodes' disks are 40 GiB. **Retired:** the match server. |
 
 ## 2. Overview
 
@@ -29,19 +29,19 @@ SNU Now's Production is one Amazon EKS cluster of two small Arm nodes in two Ava
 
 ![Production on AWS: the admin site and the SNU Now app reach an Application Load Balancer over HTTPS, found through Route 53. In the Seoul Region a VPC spans Availability Zones a and c, whose public subnets hold the EKS cluster of two t4g.small nodes. Each node runs a main-server, a socket-server, and a Fluent Bit pod, and worker-server, admin, and Redis run one pod each on either node. The pods reach RDS for PostgreSQL in zone a and outside APIs. Fluent Bit sends server logs to Slack, and the app sends crashes to Sentry and usage to PostHog. GitHub Actions assumes an IAM role, pushes images to ECR, reads secrets from Parameter Store, and applies manifests. Team members run Terraform with its state in S3. The app takes OTA bundles from EAS Update and the APK from GitHub Releases](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/final/devops/fig1-aws-architecture.png)
 
-Figure 1. Where SNU Now runs: the clients, the parts in AWS, and the outside services.
+**Figure 1.** Where SNU Now runs: the clients, the parts in AWS, and the outside services.
 
 The design follows five choices:
 
-* **No downtime from a deploy or a single failure.** The servers that answer requests run two pods in two Availability Zones, and a rollout never removes the last healthy pod.
-* **No long-lived secrets.** People and the Release workflow reach AWS with short-lived credentials, and secret values live only in Parameter Store.
-* **Separate services, released one at a time.** The backend is three servers and the admin site, each with its own image, manifests, and Release tag. Each deploys alone, without touching the others, and only at a commit of main whose full CI run passed.
-* **App updates without a new APK.** JavaScript reaches phones over the air, and a fingerprint of the native part stops an update that the installed app cannot run.
+* **No downtime from a deploy or a single failure.** The servers that answer requests run two pods in two Availability Zones, and a rollout never removes the last healthy pod.  
+* **No long-lived secrets.** People and the Release workflow reach AWS with short-lived credentials, and secret values live only in Parameter Store.  
+* **Separate services, released one at a time.** The backend is three servers and the admin site, each with its own image, manifests, and Release tag. Each deploys alone, without touching the others, and only at a commit of main whose full CI run passed.  
+* **App updates without a new APK.** JavaScript reaches phones over the air, and a fingerprint of the native part stops an update that the installed app cannot run.  
 * **Low cost.** Two small Arm nodes, a Single-AZ database, and no NAT gateway keep Production within a team member's credits.
 
 Production has been running since 2026-10-22 at https://api.snunow.com and https://admin.snunow.com. As of 2026-12-13, the Release workflow has finished 245 runs, and 240 of them succeeded. The latest Releases went out on 2026-12-13 with native build 1.0.7 of the app, and the nightly CI run, which adds the slow integration tests, passed on each of its last six runs.
 
-This document describes the configuration at commit 9b0206a3 on main. The runbooks with every command are [infra/production/README.md](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/main/infra/production/README.md) for Production and [infra/deploy/README.md](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/main/infra/deploy/README.md) for the Dev Server.
+This document describes the configuration at commit 472187c8 on main. The runbooks with every command are [infra/production/README.md](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/main/infra/production/README.md) for Production and [infra/deploy/README.md](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/main/infra/deploy/README.md) for the Dev Server.
 
 ## 3. Production on AWS
 
@@ -112,7 +112,7 @@ No secret value is in the repository or in GitHub's logs. Values live in Paramet
 | Area | What is in place |
 | ----- | ----- |
 | Team members' access | Each team member has an IAM user with MFA. On a laptop, aws login gives short-lived credentials, so no access key is stored. Each user has a cluster-administrator access entry. |
-| The Release workflow's access | GitHub holds no AWS key. The workflow gets a short-lived token from GitHub's OIDC provider, and the deploy role trusts only this repository's snunow/* tags. It may push to ECR, look up the cluster, and read /snunow/production/, and in the cluster it administers the namespace snunow only. |
+| The Release workflow's access | GitHub holds no AWS key. The workflow gets a short-lived token from GitHub's OIDC provider, and the deploy role trusts only this repository's snunow/\* tags. It may push to ECR, look up the cluster, and read /snunow/production/, and in the cluster it administers the namespace snunow only. |
 | Secret values | Parameter Store under /snunow/production/: the database password, the access-token key pair, the worker's token, the Kakao REST API key, the OpenRouter API key, and the first Administrators' emails. Optional parameters add the crash-alert webhook and its Sentry secret, the PostHog token, and further AI keys. A value is rotated by overwriting it and pushing an all Release. |
 | Network | Only the load balancer faces the internet. The database has no public address and admits port 5432 only from the nodes. In snunow every pod starts with no traffic allowed in or out, and NetworkPolicies allow only the connections in 3.2, which CI checks. |
 | Encryption | HTTPS at the load balancer, and TLS to the database. The servers verify its certificate and host name, and migrations connect over TLS without that check. The database, the nodes' disks, the parameters, and the state bucket are encrypted at rest. Traffic between pods is plain HTTP. |
@@ -140,7 +140,7 @@ The course servers accept ssh only from the university's network, and their cont
 
 ![The path of a change in three rows. A, merge: a pull request runs basic CI, passes review, enters the merge queue, and main gets a full CI run, with a nightly run beside it. B, Release: a tag on a commit of main passes the CI gate, builds the image, deploys, and only that server's pods roll out in Production. C, app update: for app and all Releases a fingerprint check, an APK build only if the native part changed, EAS Update, and phones download the bundle at next start. The Dev Server pulls development beside the main line](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/final/devops/fig2-cicd-pipeline.png)
 
-Figure 2. The path of a change, from a pull request to Production and to phones.
+**Figure 2.** The path of a change, from a pull request to Production and to phones.
 
 ### 7.1 Branches and review
 
@@ -176,13 +176,13 @@ A systemd timer on the Dev Server deploys the tip of development once its server
 
 ### 7.4 Production Releases
 
-A Release is a tag `snunow/<target>/YY.MM.DD-N` on a commit of main whose full CI run passed. The target is one server (main-server, socket-server, or worker-server), admin for the admin site, app for the app's bundle, or all for the four and then the app. Pushing the tag starts [.github/workflows/release.yml](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/main/.github/workflows/release.yml):
+A Release is a tag snunow/&lt;target&gt;/YY.MM.DD-N on a commit of main whose full CI run passed. The target is one server (main-server, socket-server, or worker-server), admin for the admin site, app for the app's bundle, or all for the four and then the app. Pushing the tag starts [.github/workflows/release.yml](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/main/.github/workflows/release.yml):
 
-1. **CI gate.** It waits until every job has passed in the commit's full-level runs. A failed job fails the Release before any AWS step.
-2. **AWS sign-in.** It assumes the deploy role through GitHub's OIDC provider (Section 5).
-3. **Image.** It builds the server's arm64 image on an Arm runner and pushes it to ECR, tagged with the commit and the Release. An image already built for the commit is tagged again, not rebuilt.
-4. **Secret.** It reads /snunow/production/ from Parameter Store and writes the files from which Kustomize makes the Secret.
-5. **Deploy.** It applies the target with kubectl apply --server-side, waits up to 10 minutes for the rollout, and deletes the settings and Secrets that no pod uses anymore.
+1. **CI gate.** It waits until every job has passed in the commit's full-level runs. A failed job fails the Release before any AWS step.  
+2. **AWS sign-in.** It assumes the deploy role through GitHub's OIDC provider (Section 5).  
+3. **Image.** It builds the server's arm64 image on an Arm runner and pushes it to ECR, tagged with the commit and the Release. An image already built for the commit is tagged again, not rebuilt.  
+4. **Secret.** It reads /snunow/production/ from Parameter Store and writes the files from which Kustomize makes the Secret.  
+5. **Deploy.** It applies the target with kubectl apply --server-side, waits up to 10 minutes for the rollout, and deletes the settings and Secrets that no pod uses anymore.  
 6. **App.** For app and all, it publishes the app's bundle. For all, this starts only once every server has rolled out, so a new bundle never calls a server that is not there yet.
 
 A newer Release of a server cancels that server's running one, and Releases of different servers deploy in parallel. Merging never deploys Production by itself, so each Release is a chosen step on a chosen commit, and each server can be released alone.
@@ -195,8 +195,8 @@ The app takes its JavaScript from EAS Update on the production channel. An updat
 
 The release app job computes the Android and iOS fingerprints and compares them with app-version.json, a file on the GitHub Release app-version that describes the latest native build:
 
-* **Fingerprints unchanged.** It publishes the bundle for Android and iOS.
-* **Native part changed and version raised.** It builds the APK in CI, checks its fingerprint and signature, attaches it to the tag's GitHub Release, and replaces app-version.json. Then it publishes the bundle.
+* **Fingerprints unchanged.** It publishes the bundle for Android and iOS.  
+* **Native part changed and version raised.** It builds the APK in CI, checks its fingerprint and signature, attaches it to the tag's GitHub Release, and replaces app-version.json. Then it publishes the bundle.  
 * **Native part changed and version not raised.** It fails before publishing. CI's app-fingerprint job catches the same mistake on every push.
 
 A Release from a pushed tag never publishes a bundle older than the newest one already published, while a run started by hand always publishes, which serves as a rollback. After publishing, the job checks that EAS Update stored each platform under the computed fingerprint and uploads the bundle's source maps to Sentry. The app reads app-version.json at start and offers a newer APK when one exists.
@@ -205,8 +205,8 @@ A Release from a pushed tag never publishes a bundle older than the newest one a
 
 A bad Release is normally replaced by a new Release of a fixed commit. Going back is for emergencies and follows these rules.
 
-* **Inside Kubernetes.** A new version of main-server, socket-server, or the admin site that never becomes ready replaces nothing, and the old pods keep serving.
-* **Deploying an earlier Release again.** In an emergency, the Release workflow is run by hand on an earlier tag. It deploys that tag's target at its commit and, for app and all, publishes that commit's bundle again, within the current native build only.
+* **Inside Kubernetes.** A new version of main-server, socket-server, or the admin site that never becomes ready replaces nothing, and the old pods keep serving.  
+* **Deploying an earlier Release again.** In an emergency, the Release workflow is run by hand on an earlier tag. It deploys that tag's target at its commit and, for app and all, publishes that commit's bundle again, within the current native build only.  
 * **Never across a migration.** Migrations only move forward, so if one came in between the two tags, the fix is a new Release.
 
 ## 8. Monitoring and Operations
@@ -226,12 +226,12 @@ The manifests change only through a pull request and a Release, since a Release 
 
 The setup favors low cost over redundancy. These limits are known and accepted for the course:
 
-* The database is one instance in one zone, with no standby, and Redis is one pod without a volume.
-* The worker, the admin site, and the load balancer controller run one pod each, and nothing scales by itself.
-* Full logs last only as long as their pods, and nothing alerts on latency or downtime.
-* Traffic between pods is not encrypted.
-* Anyone who can push may push a Release tag, though the CI gate still applies, and a repository admin can bypass the ruleset on main.
-* The iOS build is made by hand and not distributed, and the APK is signed with a shared key rather than a release key.
+* The database is one instance in one zone, with no standby, and Redis is one pod without a volume.  
+* The worker, the admin site, and the load balancer controller run one pod each, and nothing scales by itself.  
+* Full logs last only as long as their pods, and nothing alerts on latency or downtime.  
+* Traffic between pods is not encrypted.  
+* Anyone who can push may push a Release tag, though the CI gate still applies, and a repository admin can bypass the ruleset on main.  
+* The iOS build is made by hand and not distributed, and the APK is signed with a shared key rather than a release key.  
 * The Dev Server has not followed main since 2026-11-30.
 
 Planned, not built, as the Production spec lists them: a ruleset or a reviewed environment that guards Release tags, larger nodes if memory runs short, and a Helm chart if a second Kubernetes environment is added.
