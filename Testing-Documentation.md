@@ -863,22 +863,6 @@ Released. The fixes of all three rounds were merged on 2026-12-04 and are in rel
 
 Command, in main-server/ with the model provider's key set: the commands in eval/i5/README.md. Results and scorecards are in main-server/eval/results/.
 
-### 3.11 Items left open
-
-The items below were recorded at the measurement of 2026-12-04. They were not tracked to completion afterward, so each is listed as it stood then. None changes a verdict reported above.
-
-* Commit Iteration 5's result files of 3.3–3.8 (nine screenshots), as [PR #376](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/376) did for Iteration 4, with scripts that print M1–M5 (3.6) and the benchmark rules (3.7).  
-* Restore parties-held-quests-busy as frozen in [d0cb28d5](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/d0cb28d5) and add its new answer as a revision.  
-* Add revisions for frozen answers a later rule contradicts: common-no-timetable-named-classes ([PR #890](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/890)), p6-tutorial-progress ([PR #817](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/817)).  
-* Decide how out-of-scope-library-seats is read: superseded in p6/suite.yaml, but counted by G1 and the free-time rule. The verdicts reported here stand.  
-* Fix the M2 equipment scorer bug in main-server/eval/library-card.ts. Correct p6-spaces-alias-imac with a revision.  
-* Set C: catch members-only team schedules with no selection word (c-167, c-300), and see why their Judgement answers did not parse. Read fixes 2b and 3 on a new sample frozen before it is read. Do the 30-post human check. Go through sessions with no Place or held by a check.  
-* Same-event choice: fill set D's 30-pair human calibration (labels/d.calibration.md). Improve the Judgement's reading of posts with several days (set D's 3 misses, set B's 6 queued pairs). Rule set D's thresholds. One label of b-117 and b-119 is wrong, recorded only, as set B is frozen.  
-* Build the location evaluation of the agentic map (planned in Iteration 4 in main-server/eval/location/, frozen by 2026-11-25, results due 2026-12-04: not built, as other Iteration 5 work took priority). Map answers have cases only outside the frozen sets (p4-answer, p6-answer), with no thresholds.  
-* Add English questions to the sets (H12 of the heuristic evaluation, section 7, left open with H5).  
-* Interest fit: have a person check the 40 set-aside cells and record agreement. Confirm in Production that the TOPICS_RELIST re-reading has finished. Decide whether to add the score method for typed words only (0.85 / 0.89 held out).  
-* Timetable reading: handle pictures without the day row (2 pictures, 32 blocks) and the 24 s deadline (2 readings, 14 blocks).
-
 ## 4. Accuracy Metrics without AI
 
 **In short:** Two estimates made without an AI model are checked against measurements. Walking times were within ±2 minutes on 24 of 30 timed walks (80 %, threshold 70 %), and both walking thresholds were met. Shuttle arrival times were within ±2 minutes for 85.1 % of estimates on the scored day (threshold 75 %), and both shuttle thresholds were met.
