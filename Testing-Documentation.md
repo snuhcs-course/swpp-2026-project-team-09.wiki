@@ -20,8 +20,16 @@
 * The Assistant's chat passed 89.5 % of 825 runs in the final evaluation, on the final commit, and met five of the six criteria declared before the beta. Long conversations were the hard part: the first 15 cases passed 42.2 % before any fix, the 19 cases 82.5 % after two rounds, and 86.0 % in the final run (3.10).  
 * A timetable screenshot is read with all 345 class times right on the nine screenshots, and 92.9 % of 376 blocks right on 40 pictures. The server finds the blocks from the pixels, and the model reads only their text (3.8).  
 * Walking times come from our own table, since Kakao's routes may not be stored. On 30 timed walks its mean error was 84.9 s against 124.6 s for a straight line (4.1).  
-* In the beta, 16 testers met 10 of the 16 targets, the SUS rose from 67.5 to 71.9, and none of the 26 defects was of severity 1 (6.2).  
+* In the beta, 16 testers found no defect of severity 1 among the 26, the SUS rose from 67.5 to 71.9, and 10 of the 16 targets were met (6.2).  
 * What missed is reported with its cause: answer time at a p95 of 8.9 s against 8 s, which follows the number of model calls, and the beta's setup, next-day return, and meeting targets.
+
+**Document history**
+
+* 2.0 (2026-10-23): first version, with the test levels, the coverage targets, and the first evaluation of the chat.
+* 3.0 (2026-11-06): the evaluations of free time, join or recruit, and library booking, the walking and shuttle accuracy, and the heuristic evaluation.
+* 4.0 (2026-11-20): UAT cycle 1, the collected-posts evaluation, and timetable reading on nine screenshots.
+* 5.0 (2026-12-04): UAT cycle 2, the alpha test, the Iteration 5 chat suite, interest fit, and timetable reading on 40 pictures.
+* 6.0 (2026-12-13): final version, with the final measurement and the final chat evaluation on the final commit, the beta results, and five figures of the metrics.
 
 ## 1. Test Responsibility & Schedule
 
