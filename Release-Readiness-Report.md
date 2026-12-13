@@ -120,10 +120,10 @@ Four findings came from outside the plan’s measures: the fresh-install fault a
 ### 3.1 Method
 The evaluation ran 275 cases three times each and scored them by rules in code.
 
-> * Of the 825 runs, 89.5% passed (Testing Documentation 3.10).  
+> * Of the 825 runs, 89.5% passed (Testing Documentation 3.10). The suite keeps cases whose expectation was later found wrong. In the campus world, 12 such cases passed 7 of 36 runs, and their corrected twins 35 of 36.  
 > * Plans passed at 91.4% and 87.9%, search at 94.7% and 94.2%, lookups from 80.8% to 96.7%, booking at 94.1%, and timetable reading at 345 of 345 (Testing Documentation 3.8).  
 > * One missed. Answer time had a p95 of 8.9 s and a median of 4.1 s. Study spaces, the lowest feature before the last fixes, passed at 82.4%.  
-> * Routes and 새내기 가이드 passed 5 of 6 and 9 of 15 runs, too few to read. They are not plan criteria.  
+> * Routes and 새내기 가이드 passed 5 of 6 and 9 of 15 runs, too few to read. They are not plan criteria. The 6 failed 새내기 가이드 runs are two cases with an outdated expectation, and their corrected twins passed 6 of 6.  
 > * A separate set of 30 cases, kept apart to test the fixes, passed 68.9% of its 90 runs when first run, before any fix.
 
 ### 3.2 Beta use

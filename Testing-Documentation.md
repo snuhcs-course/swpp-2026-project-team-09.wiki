@@ -1054,7 +1054,7 @@ Five of the six criteria are met. A criterion with several features is met only 
 
 **Figure 12.** *The chat evaluation of 2026-12-13 on the final commit, by feature, against the 80 % threshold, with the two other criteria. Five of six criteria are met.*
 
-**Other readings.** Refusals passed 100.0 % (57 of 57 runs). Routes (5 of 6 runs) and 새내기 가이드 (9 of 15 runs) have too few runs to read and are not plan criteria. By situation, the rates are 86.1 % for one question, 93.0 % for a question naming Friends, 92.6 % from a card, 99.0 % for several requests, and 86.0 % for long conversations.
+**Other readings.** Refusals passed 100.0 % (57 of 57 runs). Routes (5 of 6 runs) and 새내기 가이드 (9 of 15 runs) have too few runs to read and are not plan criteria. The 6 failed 새내기 가이드 runs are two cases with an outdated expectation, and their corrected twins passed 6 of 6. The suite keeps such cases: in the campus world, 12 of them passed 7 of 36 runs, and their corrected twins 35 of 36. By situation, the rates are 86.1 % for one question, 93.0 % for a question naming Friends, 92.6 % from a card, 99.0 % for several requests, and 86.0 % for long conversations.
 
 **Failure analysis.** Of the 275 cases, 18 passed some of their three runs, and 21 failed all three. By layer, turns were right in the action 97.7 %, the tools 98.0 %, the arguments 95.9 %, and the words 96.4 %. Study spaces failed most from one question (91 of 111 runs passed) and in long conversations (12 of 18).
 
