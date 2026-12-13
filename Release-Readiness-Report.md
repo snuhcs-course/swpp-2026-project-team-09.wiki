@@ -2,7 +2,7 @@
 
 **Team 9, Bonnie and Claude:** 김태현 · 안진영 · 윤유상 · 함재현
 
-**Version:** 6.0 · **Evaluated build:** commit d0176d10 on main · **Final commit:** a67c9817 · **Last updated:** 2026-12-13
+**Version:** 6.0 · **Evaluated build:** commit d0176d10 on main · **Final commit:** 06c27526 · **Last updated:** 2026-12-13
 
 **Contents**
 
@@ -21,7 +21,7 @@
 
 **Beta:** December 7 to 11, 2026 (KST), with 16 testers who opened the app (3 of the 4 in-class testers and 13 out-of-class testers) and 13 survey responses.
 
-**Final build:** APK 1.0.8 at commit a67c9817, released as snunow/app/26.12.13-5 on December 13. The AI evaluation and the tests of December 13 ran on commit 472187c8, and the only change since is the app’s version and its update setting.
+**Final build:** APK 1.0.8 at commit a67c9817, released as snunow/app/26.12.13-5 on December 13. The AI evaluation and the tests of December 13 ran on commit 472187c8, and the only changes since are the app’s version, its update setting, and the size of one map mark (commit 06c27526, sent as an update to the same APK).
 
 ### 1.2 Key findings
 The beta supported release on five points.

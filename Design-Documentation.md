@@ -2,7 +2,7 @@
 
 **Team 9, Bonnie and Claude:** 김태현 · 안진영 · 윤유상 · 함재현
 
-**Version:** 6.0 · **Describes:** commit a67c9817 on main · **Last updated:** 2026-12-13
+**Version:** 6.0 · **Describes:** commit 06c27526 on main · **Last updated:** 2026-12-13
 
 This page describes how the final SNU Now is built and why.
 
