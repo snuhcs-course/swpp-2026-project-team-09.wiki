@@ -2,15 +2,13 @@
 
 **Team 9, Bonnie and Claude** · Software Development Principles and Practice, Fall 2026
 
-This page is the proposal as the team submitted it on 2026-09-25, before any code was written. The app as built is described in the [Requirements and Specifications](Requirements-and-Specifications).
-
 **Contents**
 
 1. [Team Information](#1-team-information)
 2. [Project Name](#2-project-name)
 3. [Target Customers](#3-target-customers)
 4. [Motivation](#4-motivation)
-5. [Main Features and AI Utilization](#5-main-features-and-ai-utilization): [offline meetings](#51-offline-meetings), [event participation](#52-event-participation), [everyday convenience and AI chatbot](#53-everyday-convenience-and-ai-chatbot), [privacy and location-sharing controls](#54-privacy-and-location-sharing-controls)
+5. [Main Features and AI Utilization](#5-main-features-and-ai-utilization)
 6. [Initial Scope and Extensions](#6-initial-scope-and-extensions)
 7. [Devices Needed](#7-devices-needed)
 8. [Testing and Demo](#8-testing-and-demo)
