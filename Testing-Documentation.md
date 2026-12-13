@@ -173,55 +173,65 @@ Required environment, as measured on 2026-12-04 (mobile/README.md gives the Andr
 
 Get the measured commit and check the environment:
 
-setopt interactive_comments 2&gt;/dev/null \|\| true  
-# The measured commit. A fresh clone checks out main, which does not have the Iteration 5 code.  
-git clone https\://github.com/snuhcs-course/swpp-2026-project-team-09.git  
-cd swpp-2026-project-team-09  
-git checkout --detach 0c7bd80f9b311297b907a856803c595414f09948  # on 5.0/Main: the squash merge of PR #1007  
-nvm install      # reads .nvmrc  
-nvm use  
-node --version   # v24.14.0  
-pnpm --version   # 12.6.0; otherwise type npx pnpm@12.6.0 for pnpm below  
-docker version   # Docker Desktop, running  
-bats --version   # Bats 1.14.0  
-export ANDROID_HOME=\$HOME/Library/Android/sdk  
-export PATH=\$PATH:\$ANDROID_HOME/platform-tools:\$ANDROID_HOME/emulator  
-JAVA_HOME=\$(brew --prefix openjdk@17)/libexec/openjdk.jdk/Contents/Home ~/.maestro/bin/maestro --version  # 2.11.0
+```bash
+setopt interactive_comments 2>/dev/null || true
+# The measured commit. A fresh clone checks out main, which does not have the Iteration 5 code.
+git clone https://github.com/snuhcs-course/swpp-2026-project-team-09.git
+cd swpp-2026-project-team-09
+git checkout --detach 0c7bd80f9b311297b907a856803c595414f09948  # on 5.0/Main: the squash merge of PR #1007
+nvm install      # reads .nvmrc
+nvm use
+node --version   # v24.14.0
+pnpm --version   # 12.6.0; otherwise type npx pnpm@12.6.0 for pnpm below
+docker version   # Docker Desktop, running
+bats --version   # Bats 1.14.0
+export ANDROID_HOME=$HOME/Library/Android/sdk
+export PATH=$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator
+JAVA_HOME=$(brew --prefix openjdk@17)/libexec/openjdk.jdk/Contents/Home ~/.maestro/bin/maestro --version  # 2.11.0
+```
 
 Install, once:
 
-for p in admin flow-tests main-server mobile socket-server worker-server; do (cd "\$p" && pnpm install --frozen-lockfile); done
+```bash
+for p in admin flow-tests main-server mobile socket-server worker-server; do (cd "$p" && pnpm install --frozen-lockfile); done
 
 (cd flow-tests && pnpm exec playwright install chromium)  # Chromium for test:admin-ui, once
 
-cp mobile/.env.example mobile/.env && sed -i '' "s\|^KAKAO_NATIVE_APP_KEY=.\*\|KAKAO_NATIVE_APP_KEY=\$KAKAO_NATIVE_APP_KEY\|" mobile/.env
+cp mobile/.env.example mobile/.env && sed -i '' "s|^KAKAO_NATIVE_APP_KEY=.*|KAKAO_NATIVE_APP_KEY=$KAKAO_NATIVE_APP_KEY|" mobile/.env
+```
 
 Coverage of the servers and admin: each package's whole suite (pnpm test:cov), then its unit tests alone (pnpm test:cov:unit), each followed by its file-set table. At 0c7bd80f, main-server's pnpm test:cov exits 1 on the failing tests of 2.2.
 
-for p in main-server socket-server worker-server admin; do  
-  (cd "\$p" && pnpm test:cov; node ../scripts/coverage-by-file-set.ts coverage/coverage-summary.json)  
-  (cd "\$p" && pnpm test:cov:unit; node ../scripts/coverage-by-file-set.ts coverage/coverage-summary.json)  
+```bash
+for p in main-server socket-server worker-server admin; do
+  (cd "$p" && pnpm test:cov; node ../scripts/coverage-by-file-set.ts coverage/coverage-summary.json)
+  (cd "$p" && pnpm test:cov:unit; node ../scripts/coverage-by-file-set.ts coverage/coverage-summary.json)
 done
+```
 
 flow-tests, then the infra checks (on macOS, bats exits 1 and so does targets.sh, see 2.2):
 
-(cd flow-tests && pnpm test)  
-(cd flow-tests && pnpm test:admin-ui)  
-bats --recursive infra/deploy .github/release .github/ci infra/production/terraform/fluent-bit-pipeline  
+```bash
+(cd flow-tests && pnpm test)
+(cd flow-tests && pnpm test:admin-ui)
+bats --recursive infra/deploy .github/release .github/ci infra/production/terraform/fluent-bit-pipeline
 infra/production/k8s/test/targets.sh
+```
 
 mobile: its unit tests alone, the device runs on the Android emulator, then its whole suite. --maxWorkers=4, as in the measurement, limits how many test files run at once and changes no figure.
 
-(cd mobile && pnpm test:cov:unit --maxWorkers=4; node ../scripts/coverage-by-file-set.ts coverage/coverage-summary.json)  
-(cd mobile && pnpm build:mock-apk)  # stops while KAKAO_NATIVE_APP_KEY is empty in mobile/.env  
-\$ANDROID_HOME/emulator/emulator -avd Medium_Phone -no-snapshot-load -no-audio &  
-until \[ "\$(adb shell getprop sys.boot_completed \| tr -d '\\r')" = 1 \]; do sleep 2; done  
-# test:device stops unless exactly one device is connected, arm64-v8a on API 36, and Maestro is 2.11.0.  
-(cd mobile && pnpm test:device)  # exits 1 at 0c7bd80f: every flow stops at the 학과 step (see 2.2)  
-# The diagnostic run of 2.2, in the working copy only: the 학과 step (lines 28–41) taken out, run again, restored.  
-(cd mobile && sed -i '' '28,41d' maestro/subflows/sign-in.yaml && pnpm test:device; git checkout -- maestro/subflows/sign-in.yaml)  
-adb emu kill  
+```bash
+(cd mobile && pnpm test:cov:unit --maxWorkers=4; node ../scripts/coverage-by-file-set.ts coverage/coverage-summary.json)
+(cd mobile && pnpm build:mock-apk)  # stops while KAKAO_NATIVE_APP_KEY is empty in mobile/.env
+$ANDROID_HOME/emulator/emulator -avd Medium_Phone -no-snapshot-load -no-audio &
+until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; do sleep 2; done
+# test:device stops unless exactly one device is connected, arm64-v8a on API 36, and Maestro is 2.11.0.
+(cd mobile && pnpm test:device)  # exits 1 at 0c7bd80f: every flow stops at the 학과 step (see 2.2)
+# The diagnostic run of 2.2, in the working copy only: the 학과 step (lines 28–41) taken out, run again, restored.
+(cd mobile && sed -i '' '28,41d' maestro/subflows/sign-in.yaml && pnpm test:device; git checkout -- maestro/subflows/sign-in.yaml)
+adb emu kill
 (cd mobile && pnpm test:cov --maxWorkers=4; node ../scripts/coverage-by-file-set.ts coverage/coverage-summary.json)
+```
 
 **Reports.** Each coverage run writes its report to coverage/ in its package (index.html, coverage-summary.json, lcov.info), and the next run writes over it. pnpm test:admin-ui writes flow-tests/admin-ui-results/junit.xml. pnpm test:device writes mobile/device-results/&lt;date&gt;T&lt;time&gt;-&lt;commit&gt;/report.xml and Maestro's screenshots. Each flow's logs/ folder there holds the logcat, which contains the Kakao key, so share the report and the screenshots, not the logs.
 
