@@ -27,7 +27,7 @@
 The beta supported release on five points.
 
 * Testers **acted on answers** from SNU Now AI. Eight of 12 survey respondents did so in the real world: 7 ate at a suggested restaurant, and 3 studied at a suggested place. In the app, 3 of 15 traced conversations ended in a completed action.  
-* SNU Now AI answered **all 26** of the testers’ questions, and 10 of 12 survey respondents rated its accuracy 4 or 5 of 5.  
+* SNU Now AI answered **all 26** of the testers’ questions, and 10 of 12 survey respondents rated its accuracy 4 or 5 out of 5.  
 * The server and the app were **stable**. The load balancer counted no server errors in 18,427 requests, with a p95 of 301 ms (limit 500 ms), and the app had no crashes or freezes (ANRs) in 226 sessions.  
 * **All 16,434 tests passed** on the evaluated commit, and no release-blocking defect is open.  
 * Testers found the app **usable**. Its usability score (SUS) was 71.9 against a usual average of 68, and 10 of 13 respondents found it easy to use.
@@ -81,19 +81,19 @@ Another tester reached a plan on the third turn and saved it 162 s after the fir
 ### 2.5 What worked
 Most of the 5 new testers reached the core features. Four used SNU Now AI on 7 of their 12 active days, 4 used friends, and 3 used location sharing, and 3 of 5 used at least three of the four core features (target 50%). Every core action requested was completed: 26 AI answers, 1 party creation, 3 friendships, and 1 seat booking.
 
-Testers acted on the answers. In the survey, 8 of 12 respondents acted on an answer in the real world. Two of the 4 tester accounts given an answer they could act on completed the action in the app (target 25%). One of 8 tester accounts with usage data created or joined a public party (target 10%). The System Usability Scale (SUS) score was 71.9, above the usual average of 68, and the mean answer accuracy rating was 4.33 out of 5.
+Testers acted on the answers. In the survey, 8 of 12 respondents acted on an answer in the real world. Two of the 4 tester accounts that were given an answer they could act on completed the action in the app (target 25%). One of 8 tester accounts with usage data created or joined a public party (target 10%). The System Usability Scale (SUS) score was 71.9, above the usual average of 68, and the mean answer accuracy rating was 4.33 out of 5.
 
-Respondents also liked the app as a whole. Ten of 13 agreed that it is easy to use, 8 of 13 wanted to use it often, and the mean likelihood of recommending it to a friend was 7.7 of 10. Usefulness was spread across five features, led by friends’ locations on the map and the event tab (6 of 13 each) and SNU Now AI (5).
+Respondents also liked the app as a whole. Ten of 13 agreed that it is easy to use, 8 of 13 wanted to use it often, and the mean likelihood of recommending it to a friend was 7.7 out of 10. Usefulness was spread across five features, led by friends’ locations on the map and the event tab (6 of 13 each) and SNU Now AI (5).
 
 ### 2.6 What did not
 Timetable setup, next-day return, and party use missed their targets. All 12 counted testers finished onboarding, but 4 added a class, the plan’s measure of setup (target 70%). Four of 12 came back the day after their first day (target 80%). One of 5 new testers asked SNU Now AI on every day they opened the app (target 50%), and 1 of 5 opened all eight main screens, which are the five tabs, the event sheet, party creation, and a party room (target 60%).
 
-Nine of 13 respondents neither made nor joined a party. Their reasons were that no party appealed to them, that they were uneasy about strangers, and that their friends were not on the app. One of the 3 active parties brought together non-friends (target 3). No respondent reported meeting a new person (target 3 meetings). Asked whether they would have joined more parties outside the exam period, respondents gave a mean of 3.38 of 5.
+Nine of 13 respondents neither made nor joined a party. Their reasons were that no party appealed to them, that they were uneasy about strangers, and that their friends were not on the app. One of the 3 active parties brought together non-friends (target 3). No respondent reported meeting a new person (target 3 meetings). When asked whether they would have joined more parties outside the exam period, respondents gave a mean of 3.38 out of 5.
 
 ### 2.7 Limitations
 The beta was small. It ran in final exam week and needed an SNU account, an Android phone, and an APK installed by hand. There were 16 testers. The 12 active by December 9 are counted, and 4 joined later. On the five days, 8, 6, 5, 7, and 8 testers were active.
 
-Usage data is opt-in, and 8 of the 16 opted in (50%). When the evaluated build asked again, noting the beta, 4 of the 11 testers who answered still declined. Testers who opened a fresh install only once are missing too. The one party with non-friends was the private party of 2.4, which a tester made from an answer and one person who was not a friend joined.
+Usage data is opt-in, and 8 of the 16 opted in (50%). When the evaluated build asked again, noting the beta, 4 of the 11 testers who answered still declined. Testers who opened a fresh install only once are missing too. The one party with non-friends was the private party of 2.4, which a tester made from an answer, and one person who was not a friend joined.
 
 One of the 4 in-class testers was active by December 9, so the two groups are reported together. Many testers came from the team’s own networks. The survey received 13 responses, all from testers, a response rate of 13 of 16 (81%).
 
@@ -103,7 +103,7 @@ The beta departed from the plan in five ways.
 * A Google Form replaced the planned in-app survey and bug-report button.  
 * The AI evaluation was run on the final commit on December 13, not on the beta build (Section 3).  
 * Bugs were not tracked as GitHub issues.  
-* Usage rates count only opted-in accounts, tab and feature rates are divided by the 5 new testers among them, and retention is read from the database.  
+* Usage rates count only opted-in accounts. Tab and feature rates are divided by the 5 new testers among them, and retention is read from the database.  
 * Rates are given as counts, not with 95% Wilson intervals, because the groups are small, and in-class and out-of-class testers are reported together (2.7).
 
 ### 2.9 Unplanned findings
@@ -130,26 +130,26 @@ The evaluation ran 275 cases three times each and scored them by rules in code.
 All 26 questions from testers were answered (target 95%). Answer time had a median of 4.3 s and a p95 of 8.4 s, against the plan’s beta target of 20 s. The 8 s threshold applies to the controlled evaluation. Of the 14 answers that showed an action button, 4 had it pressed, and 3 led to a completed action (2.4). The one timetable import succeeded.
 
 ### 3.3 Successes
-Compound requests and long conversations went well, and testers found the answers accurate. Messages with several requests passed 99.0% of runs. Long conversations rose from 42.2% to 82.5% after two rounds of fixes on December 4, and passed 86.0% on the final commit. In the survey, 10 of 12 respondents rated answer accuracy 4 or 5 of 5.
+Compound requests and long conversations went well, and testers found the answers accurate. Messages with several requests passed 99.0% of runs. Long conversations rose from 42.2% to 82.5% after two rounds of fixes on December 4, and passed 86.0% on the final commit. In the survey, 10 of 12 respondents rated answer accuracy 4 or 5 out of 5.
 
 ### 3.4 Failure modes
 Answer time missed its controlled threshold, and the AI occasionally refused a request it should have answered. In the survey, two respondents were given a wrong place or route, two said a request was misunderstood, and three said the AI refused something they expected it to do. One refusal, about a convenience store, was right, since stores are outside the app’s data. A tester also reported that the AI did not find the dormitory restaurant by its everyday name.
 
 Slow answers follow the number of model calls. Model calls take 95% of an answer’s time, at a median of 1.7 s each. An answer of two calls took a median of 3.5 s, and every answer of five calls passed 8 s. These are requests that need several tools, such as a friend’s free time and the events in it, or two requests in one message (804 turns of the final run).
 
-Some failures were intermittent. In the evaluation, 18 of 275 cases passed some of their three runs and failed others. In the beta, asked for events in tomorrow’s free time, the AI first showed a refusal card and answered when asked again. The same request passed 9 of 9 runs afterward.
+Some failures were intermittent. In the evaluation, 18 of 275 cases passed some of their three runs and failed others. In the beta, when asked for events in tomorrow’s free time, the AI first showed a refusal card and answered when asked again. The same request passed 9 of 9 runs afterward.
 
 ### 3.5 Reliability
 The AI is reliable enough for a release limited to campus data. It met both of the plan’s beta targets and five of six controlled criteria. The failures differ in what they cost a user. A wrong place or route, which 2 of 12 respondents reported, can send a student to the wrong place. A refusal or a slow answer costs a retry and does not mislead. Every fix made after the beta is in the evaluated commit. A run that morning, before the day’s last six fixes, passed 88.1% of 813 runs, a difference within the margin of error. Answer time was measured on a development machine under load.
 
 ## 4. Defects, Regression Evidence, and Test Readiness
 
-**In short:** No severity 1 defect was found, the two defects that the beta found are of severity 3, and all tests passed on the evaluated commit.
+**In short:** No severity 1 defect was found. The two defects that the beta found are of severity 3, and all tests passed on the evaluated commit.
 
 ![Defects by severity and status: none of severity 1, 9 of severity 2, and 17 of severity 3](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/final/release-readiness/figure-05.png)
 
 ### 4.1 Scope
-Twenty-six defects were found, 24 before the beta and 2 in it. The 24 came from the alpha test of November 30 and the team’s own use up to December 7. In all, 14 are fixed and 2 are fixed in part. Five are known minor issues of severity 3, left open because they do not block a release. Five were declined: one works as the requirements specify, three ask for new features, and one was expected behavior. Fixes are linked by pull request, since bugs were not tracked as GitHub issues (2.8).
+Twenty-six defects were found, 24 before the beta and 2 in it. The 24 came from the alpha test of November 30 and the team’s own use up to December 7. In all, 14 are fixed, and 2 are fixed in part. Five are known minor issues of severity 3, left open because they do not block a release. Five were declined: one works as the requirements specify, three ask for new features, and one was expected behavior. Fixes are linked by pull request, since bugs were not tracked as GitHub issues (2.8).
 
 ### 4.2 Release blockers
 There are none. No severity 1 defect was found, and Sentry shows no crashes in the beta.
@@ -176,7 +176,7 @@ All tests passed. The nightly run on the evaluated commit passed 16,434 of 16,43
 
 With additional time, in priority order:
 
-1. **Cut the model calls in a slow answer. Have the model call independent tools in the same step, merge tools that always run in a row, and time answers on a server, not on a loaded development machine. Verified by a p95 under 8 s, with every AI criterion passing in one run on the release commit.**  
+1. **Cut the model calls in a slow answer.** Have the model call independent tools in the same step, merge tools that always run in a row, and time answers on a server, not on a loaded development machine. Verified by a p95 under 8 s, with every AI criterion passing in one run on the release commit.  
 2. **Widen what the AI knows.** It should also cover convenience stores, printers, shower rooms, cafés, and restaurants that publish no daily menu. Verified by new cases for these places and for the beta’s failures passing at 80%.  
 3. **Make parties easier to start and to join.** Adding a friend by QR code or link would address the barrier that friends were not on the app. Verified by at least 3 connected parties and 3 meetings in a two-week beta.  
 4. **Run a larger beta outside exams.** Verified by at least 30 opted-in testers, with team accounts marked, and by setup of 70% and next-day return of 80%.  
