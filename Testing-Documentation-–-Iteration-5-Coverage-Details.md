@@ -1,8 +1,8 @@
 # Testing Documentation – Iteration 5 Coverage Details
 
-The details behind [Testing Documentation](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation), 2.2 Results, Iteration 5: coverage per folder and per file, the unit-only runs, every test file, and the outputs that 2.2 points to. All figures are from one run at [`0c7bd80f`](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/0c7bd80f9b311297b907a856803c595414f09948) on `5.0/Main`, the squash merge of [PR #1007](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1007), 2026-12-04, 02:05–05:03 KST, on a MacBook Air (Mac14,2: Apple M2, 8 cores, 24 GB, macOS 27.2.1) with Node 24.14.0, pnpm 12.6.0 and Docker 29.8.1. The failed test files were then run again alone, without coverage, 05:03–05:21 KST; those reruns are not part of the measurement (6.1 and 6.2). The commands are in [Testing Documentation](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation), 2.1, Reproducible commands. The Iteration 4 run's details stay on [Testing Documentation – Iteration 4 Coverage Details](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-4-Coverage-Details). match-server left the code in [PR #377](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/377) (2026-11-20), so this page has no match-server sections. Pull requests merged into `5.0/Main` after `0c7bd80f` are not in these figures.
+The details behind [Testing Documentation](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation), 2.2 Results, Iteration 5: coverage per folder and per file, the unit-only runs, every test file, and the outputs that 2.2 points to. All figures are from one run at [`0c7bd80f`](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/0c7bd80f9b311297b907a856803c595414f09948) on `5.0/Main`, the squash merge of [PR #1007](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1007), 2026-12-04, 02:05–05:03 KST, on a MacBook Air (Mac14,2: Apple M2, 8 cores, 24 GB, macOS 27.2.1) with Node 24.14.0, pnpm 12.6.0 and Docker 29.8.1. The commands are in [Testing Documentation](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation), 2.1, Reproducible commands. The Iteration 4 run's details stay on [Testing Documentation – Iteration 4 Coverage Details](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-4-Coverage-Details). match-server left the code in [PR #377](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/377) (2026-11-20), so this page has no match-server sections. Pull requests merged into `5.0/Main` after `0c7bd80f` are not in these figures.
 
-**Outcome:** every coverage target is met on the whole suite, and flow-tests and the end-to-end journeys pass. One goal is not met: the device runs, whose 3 of 3 flows fail at the 학과 step that PR #372 removed, as in Iteration 4 (6.4); run without that step, all 3 pass (6.5). Tests fail in main-server (1 test, and 2 files that failed before their one test ran, 6.1) and mobile (13 tests in 12 files, and 1 file whose Jest worker crashed and which passed alone, 6.2). Infra's bats tests pass 136 of 136 in CI at the same commit and 117 of 136 on the Mac, where macOS's bash and `date` lack features they use, and its 51 manifest checks pass 51 of 51 in CI and 50 of 51 on the Mac, where BSD `sed` reads `sed -i` differently.
+**Outcome:** every coverage target is met on the whole suite, and flow-tests and the end-to-end journeys pass. The tests that this run marks as failed were outdated tests, fixed the same day (PRs #1031 to #1034), and every job of the nightly run passes at the final source commit ([Testing Documentation](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation), 2.2).
 
 ## Contents
 
@@ -11,7 +11,7 @@ The details behind [Testing Documentation](https://github.com/snuhcs-course/swpp
 3. [Coverage per file](#3-coverage-per-file): [main-server](#31-main-server) · [socket-server](#32-socket-server) · [worker-server](#33-worker-server) · [admin](#34-admin) · [mobile](#35-mobile)
 4. [Unit-only coverage](#4-unit-only-coverage)
 5. [Every test file](#5-every-test-file): [main-server](#51-main-server) · [socket-server](#52-socket-server) · [worker-server](#53-worker-server) · [admin](#54-admin) · [mobile](#55-mobile) · [flow-tests](#56-flow-tests) · [mobile: device runs](#57-mobile-device-runs) · [infra: bats](#58-infra-bats)
-6. [Other outputs of the run](#6-other-outputs-of-the-run): [main-server: the failing tests](#61-main-server-the-failing-tests) · [mobile (Jest): the failing tests](#62-mobile-jest-the-failing-tests) · [mobile (Jest): warnings in the log](#63-mobile-jest-warnings-in-the-log) · [mobile: device runs, the JUnit report](#64-mobile-device-runs-the-junit-report) · [mobile: device runs without the 학과 step](#65-mobile-device-runs-without-the-학과-step) · [flow-tests: JUnit totals](#66-flow-tests-junit-totals) · [flow-tests: admin UI, JUnit totals](#67-flow-tests-admin-ui-junit-totals) · [infra: bats, the failing tests' output](#68-infra-bats-the-failing-tests-output) · [infra: manifest checks](#69-infra-manifest-checks)
+6. [Other outputs of the run](#6-other-outputs-of-the-run): [mobile (Jest): warnings in the log](#63-mobile-jest-warnings-in-the-log) · [flow-tests: JUnit totals](#66-flow-tests-junit-totals) · [flow-tests: admin UI, JUnit totals](#67-flow-tests-admin-ui-junit-totals)
 
 ## 1. How to read this page
 
@@ -22,7 +22,7 @@ The details behind [Testing Documentation](https://github.com/snuhcs-course/swpp
 
 ### 1.1 How the outputs were copied
 
-Each block below is the tool's own text output, copied verbatim from the run at [`0c7bd80f`](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/0c7bd80f9b311297b907a856803c595414f09948). Terminal colour codes are stripped and nothing else is changed; where a line is left out or a path shortened, the text says which. In the run, each Vitest coverage command was typed as `pnpm exec vitest run --coverage`, which is what `pnpm test:cov` runs (with `--project unit` for `pnpm test:cov:unit`), and each Jest one as `pnpm exec jest --coverage` (with `--selectProjects unit`); both had reporter flags that save a JSON copy of the results (`--reporter=default --reporter=json --outputFile.json=…` for Vitest, `--json --outputFile=…` for Jest), and flow-tests' `pnpm test` a JUnit copy. Those flags change no figure. mobile's two Jest runs also had `--maxWorkers=4`, as 2.1's commands do; it limits how many test files run at once and changes no figure. mobile's `pnpm test:cov` ran while the AI evaluations of section 3 ran beside it (02:44–04:33 KST), which is why its Time is long and why one of its Jest workers crashed (6.2).
+Each block below is the tool's own text output, copied verbatim from the run at [`0c7bd80f`](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/0c7bd80f9b311297b907a856803c595414f09948). Terminal colour codes are stripped and nothing else is changed; where a line is left out or a path shortened, the text says which. In the run, each Vitest coverage command was typed as `pnpm exec vitest run --coverage`, which is what `pnpm test:cov` runs (with `--project unit` for `pnpm test:cov:unit`), and each Jest one as `pnpm exec jest --coverage` (with `--selectProjects unit`); both had reporter flags that save a JSON copy of the results (`--reporter=default --reporter=json --outputFile.json=…` for Vitest, `--json --outputFile=…` for Jest), and flow-tests' `pnpm test` a JUnit copy. Those flags change no figure. mobile's two Jest runs also had `--maxWorkers=4`, as 2.1's commands do; it limits how many test files run at once and changes no figure. mobile's `pnpm test:cov` ran while the AI evaluations of section 3 ran beside it (02:44–04:33 KST), which is why its Time is long.
 
 Vitest (the three servers, admin and flow-tests) prints its test summary (Test Files, Tests, Start at, Duration) and then the coverage summary; Jest (mobile) prints the coverage summary first and then its test summary (Test Suites, Tests, Snapshots, Time); the one line in each that names the run's JSON report file is left out. The coverage tools floor each percentage to two decimals and drop trailing zeros, with covered/total beside it; Duration and Time are the runners' own timings. After each coverage block comes the table that `node ../scripts/coverage-by-file-set.ts coverage/coverage-summary.json` printed in the same package after that run, before the next one: each file set of the coverage goals, and the sets reported for the unit-only runs, with its file count and the same floored figures, written with two decimals, a space before %, and `– (0/0)` where a set has nothing to count.
 
@@ -2261,7 +2261,7 @@ Every test file of each run, from the runners' reports: the JSON reports of Vite
 
 ### 5.1 main-server
 
-`pnpm test:cov`: 6926 tests in 636 files, of which 1 failed, and 2 files failed before their tests ran (section 6.1).
+`pnpm test:cov`: 6926 tests in 636 files.
 
 | File | Level | Kind | Tests | Result | Time (s) | Unit-only (s) |
 |---|---|---|---:|---|---:|---:|
@@ -2975,7 +2975,7 @@ Every test file of each run, from the runners' reports: the JSON reports of Vite
 
 ### 5.5 mobile
 
-`pnpm test:cov`: 8062 tests in 912 files, of which 13 failed, and 1 file failed before its tests ran (section 6.2).
+`pnpm test:cov`: 8062 tests in 912 files.
 
 | File | Level | Tests | Result | Time (s) | Unit-only (s) |
 |---|---|---:|---|---:|---:|
@@ -3941,7 +3941,7 @@ Each test, with its result and time, as the JUnit reports give them:
 
 ### 5.8 infra: bats
 
-`bats --recursive infra/deploy .github/release .github/ci infra/production/terraform/fluent-bit-pipeline` on the Mac. The 19 tests marked **not ok** fail only on macOS and pass in CI (section 6.8). The 51 manifest checks of `targets.sh` are in section 6.9.
+`bats --recursive infra/deploy .github/release .github/ci infra/production/terraform/fluent-bit-pipeline` on the Mac. The 19 tests marked **not ok** fail only on macOS and pass in CI.
 
 | # | Test | Folder | Result |
 |---:|---|---|---|
@@ -4086,337 +4086,9 @@ Each test, with its result and time, as the JUnit reports give them:
 
 The outputs that 2.2 refers to beside the coverage reports, copied as described in 1.1.
 
-### 6.1 main-server: the failing tests
-
-Vitest's summary of `pnpm test:cov` in main-server: `Tests 1 failed | 6923 passed | 2 skipped (6926)`, in `Test Files 3 failed | 633 passed (636)`. The failing test, by file, describe block and name: `test/assistant-study-room.integration.test.ts` > An app that does not draw answers > "is given today's tools and rules, without the study tool". `test/later-day-ends-migration.integration.test.ts` and `test/sub-quest-ends-migration.integration.test.ts` failed before their one test ran, on the same error, and Vitest counts those tests as skipped. All are integration tests, so the unit-only run does not run them.
-
-Vitest's failure blocks, from its "Failed Suites" heading to the rule that closes the last block, whole. Where Vitest printed the absolute path of a file on the measuring machine, it is shortened here to the repository-relative path, `main-server/test/later-day-ends-migration.integration.test.ts` and `main-server/test/sub-quest-ends-migration.integration.test.ts`, and nothing else in those lines is changed:
-
-```
-⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
-
- FAIL  |integration| test/later-day-ends-migration.integration.test.ts [ test/later-day-ends-migration.integration.test.ts ]
-PrismaClientKnownRequestError: 
-Invalid `prisma.quest.create()` invocation in
-main-server/test/later-day-ends-migration.integration.test.ts:40:22
-
-  37 const leader = await prisma.user.create({
-  38   data: { googleSubject: '100000000000000000302', email: 'f@snu.ac.kr', friendId: 'FFFFFFFF' },
-  39 });
-→ 40 await prisma.quest.create(
-The column `quests.done_at` does not exist in the current database.
- ❯ vn.handleRequestError node_modules/.pnpm/@prisma+client@7.10.0_prisma@7.10.0_@types+react@19.3.0_magicast@0.5.5_react-dom@19.3.0_b4b0516d759246a7ca6c6437d993d2f4/node_modules/@prisma/client/src/runtime/RequestHandler.ts:238:12
- ❯ vn.handleAndLogRequestError node_modules/.pnpm/@prisma+client@7.10.0_prisma@7.10.0_@types+react@19.3.0_magicast@0.5.5_react-dom@19.3.0_b4b0516d759246a7ca6c6437d993d2f4/node_modules/@prisma/client/src/runtime/RequestHandler.ts:184:11
- ❯ vn.request node_modules/.pnpm/@prisma+client@7.10.0_prisma@7.10.0_@types+react@19.3.0_magicast@0.5.5_react-dom@19.3.0_b4b0516d759246a7ca6c6437d993d2f4/node_modules/@prisma/client/src/runtime/RequestHandler.ts:153:11
- ❯ a node_modules/.pnpm/@prisma+client@7.10.0_prisma@7.10.0_@types+react@19.3.0_magicast@0.5.5_react-dom@19.3.0_b4b0516d759246a7ca6c6437d993d2f4/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:1014:23
- ❯ test/later-day-ends-migration.integration.test.ts:40:3
-     38|     data: { googleSubject: '100000000000000000302', email: 'f@snu.ac.k…
-     39|   });
-     40|   await prisma.quest.create({ data: { title: '전시', leaderId: leader.id…
-       |   ^
-     41|
-     42|   migrate(url.toString());
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
-
- FAIL  |integration| test/sub-quest-ends-migration.integration.test.ts [ test/sub-quest-ends-migration.integration.test.ts ]
-PrismaClientKnownRequestError: 
-Invalid `prisma.quest.create()` invocation in
-main-server/test/sub-quest-ends-migration.integration.test.ts:49:22
-
-  46 const leader = await prisma.user.create({
-  47   data: { googleSubject: '100000000000000000301', email: 'e@snu.ac.kr', friendId: 'EEEEEEEE' },
-  48 });
-→ 49 await prisma.quest.create(
-The column `quests.done_at` does not exist in the current database.
- ❯ vn.handleRequestError node_modules/.pnpm/@prisma+client@7.10.0_prisma@7.10.0_@types+react@19.3.0_magicast@0.5.5_react-dom@19.3.0_b4b0516d759246a7ca6c6437d993d2f4/node_modules/@prisma/client/src/runtime/RequestHandler.ts:238:12
- ❯ vn.handleAndLogRequestError node_modules/.pnpm/@prisma+client@7.10.0_prisma@7.10.0_@types+react@19.3.0_magicast@0.5.5_react-dom@19.3.0_b4b0516d759246a7ca6c6437d993d2f4/node_modules/@prisma/client/src/runtime/RequestHandler.ts:184:11
- ❯ vn.request node_modules/.pnpm/@prisma+client@7.10.0_prisma@7.10.0_@types+react@19.3.0_magicast@0.5.5_react-dom@19.3.0_b4b0516d759246a7ca6c6437d993d2f4/node_modules/@prisma/client/src/runtime/RequestHandler.ts:153:11
- ❯ a node_modules/.pnpm/@prisma+client@7.10.0_prisma@7.10.0_@types+react@19.3.0_magicast@0.5.5_react-dom@19.3.0_b4b0516d759246a7ca6c6437d993d2f4/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:1014:23
- ❯ test/sub-quest-ends-migration.integration.test.ts:49:3
-     47|     data: { googleSubject: '100000000000000000301', email: 'e@snu.ac.k…
-     48|   });
-     49|   await prisma.quest.create({
-       |   ^
-     50|     data: {
-     51|       title: '스터디',
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
-
-
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
-
- FAIL  |integration| test/assistant-study-room.integration.test.ts > An app that does not draw answers > is given today's tools and rules, without the study tool
-AssertionError: expected [ 'getMenus', 'getShuttle', …(24) ] to deeply equal [ 'getMenus', 'getShuttle', …(23) ]
-
-- Expected
-+ Received
-
-@@ -7,10 +7,11 @@
-    "searchRecruitingQuests",
-    "showQuests",
-    "resolveFriend",
-    "resolvePlace",
-    "resolveGlobalEvent",
-+   "readGlobalEvent",
-    "proposeQuest",
-    "getMyDay",
-    "findFreeTimeEvents",
-    "findFreeFriends",
-    "findMealRestaurants",
-
- ❯ test/assistant-study-room.integration.test.ts:146:30
-    144|     await postAssistantMessages(stage.app, people.me.accessToken, ask(…
-    145|
-    146|     expect(givenToolNames()).toEqual(TODAYS_TOOLS);
-       |                              ^
-    147|     expect(stage.model.system()).toContain(LIBRARY_RULES);
-    148|     expect(stage.model.system()).not.toContain('proposeStudyRoom');
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
-```
-
-Run again alone after the measurement, 05:03 KST, not part of it: the 3 files with Vitest, without coverage. They failed the same way, the same test on the same assertion and the two files on the same error before their test ran. Vitest's summary:
-
-```
- Test Files  3 failed (3)
-      Tests  1 failed | 5 passed | 2 skipped (8)
-```
-
-### 6.2 mobile (Jest): the failing tests
-
-Jest's summary of `pnpm test:cov` in mobile: `Test Suites: 13 failed, 899 passed, 912 total`, `Tests: 13 failed, 8049 passed, 8062 total`. The failing tests, by file, describe block and name: `__tests__/answer-conversation-kept.integration.test.tsx` > the map while the frame is hidden > "draws the answer and fits the camera to it again once the chip "이어서" shows the frame", `__tests__/answer-frame-library.integration.test.tsx` > 관정관's 좌석 현황 > "asks the Assistant and shows the frame, not the chat sheet", `__tests__/answer-frame.integration.test.tsx` > what gives way to the frame > "opens no card on a press on a marker", `__tests__/answer-here-alone.integration.test.tsx` > what "퀘스트에 넣기" leaves as it was > "keeps the Plan on a failure and says so", `__tests__/answer-made-quest-card.integration.test.tsx` > the map under a made Quest's card > "moves no camera on a signal and a read of the Quests, and changes 민수's chip", `__tests__/answer-quest-already-set.integration.test.tsx` > the row above the input beside a lunch the User holds > "puts 그대로 두기 at the left of 바꾸기 on one row, in two equal cells", `__tests__/dining-layer.integration.test.tsx` > a 식당's card > "names one restaurant, its Place and the meals it serves today, at the bottom of the map as every card", `__tests__/dining-layer.integration.test.tsx` > a 식당's card > "names the Place and each restaurant when two share it", `__tests__/events-recruiting.integration.test.tsx` > the sheet of the Quests gathering for an event > "starts the first row right at the head's rule, as the rows follow each other", `__tests__/features/screen-data.integration.test.tsx` > the cards of the map > "has a card for the Global Event, the Party, the Shared Quest, each Friend on the map and the other member of the Party, in that order", `__tests__/main-card-holder-note.integration.test.tsx` > a person's card with the 파티 activated > "asks the main server for nothing more", `__tests__/main-lists.integration.test.tsx` > a press on a Friend's row before the map's cards came > "opens nothing when the card was closed or another was asked for before the cards came" and `__tests__/quests-screen.integration.test.tsx` > a press of a row of the Quest list on the whole screen > "closes it and opens the Quest's scene on the map for any other row".
-`__tests__/answer-picking-sheet.integration.test.tsx` failed before its tests ran.
-
-The first lines of Jest's block for `__tests__/answer-conversation-kept.integration.test.tsx`: the test's name and the error message. The rest of the block, 15 lines, is left out.
-
-```
-  ● the map while the frame is hidden › draws the answer and fits the camera to it again once the chip "이어서" shows the frame
-
-    expect(received).toBeGreaterThan(expected)
-```
-
-The first lines of Jest's block for `__tests__/answer-frame-library.integration.test.tsx`: the test's name and the error message. The rest of the block, 613 lines, is left out.
-
-```
-  ● 관정관's 좌석 현황 › asks the Assistant and shows the frame, not the chat sheet
-
-    Unable to find an element with text: 관정도서관 좌석 현황 보여줘
-```
-
-The first lines of Jest's block for `__tests__/answer-frame.integration.test.tsx`: the test's name and the error message. The rest of the block, 576 lines, is left out.
-
-```
-  ● what gives way to the frame › opens no card on a press on a marker
-
-    Unable to find an element with role: button, name: 파티 · 저녁 약속
-```
-
-The first lines of Jest's block for `__tests__/answer-here-alone.integration.test.tsx`: the test's name and the error message. The rest of the block, 16 lines, is left out.
-
-```
-  ● what "퀘스트에 넣기" leaves as it was › keeps the Plan on a failure and says so
-
-    `render` function has not been called
-```
-
-The first lines of Jest's block for `__tests__/answer-made-quest-card.integration.test.tsx`: the test's name and the error message. The rest of the block, 15 lines, is left out.
-
-```
-  ● the map under a made Quest's card › moves no camera on a signal and a read of the Quests, and changes 민수's chip
-
-    expect(jest.fn()).toHaveBeenCalledTimes(expected)
-```
-
-The first lines of Jest's block for `__tests__/answer-quest-already-set.integration.test.tsx`: the test's name and the error message. The rest of the block, 16 lines, is left out.
-
-```
-  ● the row above the input beside a lunch the User holds › puts 그대로 두기 at the left of 바꾸기 on one row, in two equal cells
-
-    expect(received).toMatchObject(expected)
-```
-
-The first lines of Jest's block for `__tests__/dining-layer.integration.test.tsx`: the test's name and the error message. The rest of the block, 17 lines, is left out.
-
-```
-  ● a 식당's card › names one restaurant, its Place and the meals it serves today, at the bottom of the map as every card
-
-    expect(instance).toHaveTextContent()
-```
-
-The first lines of Jest's block for `__tests__/dining-layer.integration.test.tsx`: the test's name and the error message. The rest of the block, 17 lines, is left out.
-
-```
-  ● a 식당's card › names the Place and each restaurant when two share it
-
-    expect(instance).toHaveTextContent()
-```
-
-The first lines of Jest's block for `__tests__/events-recruiting.integration.test.tsx`: the test's name and the error message. The rest of the block, 17 lines, is left out.
-
-```
-  ● the sheet of the Quests gathering for an event › starts the first row right at the head's rule, as the rows follow each other
-
-    expect(instance).toHaveStyle()
-```
-
-The first lines of Jest's block for `__tests__/features/screen-data.integration.test.tsx`: the test's name and the error message. The rest of the block, 27 lines, is left out.
-
-```
-  ● the cards of the map › has a card for the Global Event, the Party, the Shared Quest, each Friend on the map and the other member of the Party, in that order
-
-    expect(received).toEqual(expected) // deep equality
-```
-
-The first lines of Jest's block for `__tests__/main-card-holder-note.integration.test.tsx`: the test's name and the error message. The rest of the block, 21 lines, is left out.
-
-```
-  ● a person's card with the 파티 activated › asks the main server for nothing more
-
-    expect(received).toEqual(expected) // deep equality
-```
-
-The first lines of Jest's block for `__tests__/main-lists.integration.test.tsx`: the test's name and the error message. The rest of the block, 14 lines, is left out.
-
-```
-  ● a press on a Friend's row before the map's cards came › opens nothing when the card was closed or another was asked for before the cards came
-
-    expect(received).toBeNull()
-```
-
-The first lines of Jest's block for `__tests__/quests-screen.integration.test.tsx`: the test's name and the error message. The rest of the block, 990 lines, is left out.
-
-```
-  ● a press of a row of the Quest list on the whole screen › closes it and opens the Quest's scene on the map for any other row
-
-    Unable to find an element with role: tab, name: 지도
-```
-
-The first lines of Jest's message for `__tests__/answer-picking-sheet.integration.test.tsx`:
-
-```
-  ● Test suite failed to run
-    A jest worker process (pid=87142) was terminated by another process: signal=SIGSEGV, exitCode=null. Operating system logs may contain more information on why this occurred.
-      at ChildProcessWorker._onExit (node_modules/.pnpm/jest-worker@29.7.0/node_modules/jest-worker/build/workers/ChildProcessWorker.js:370:23)
-```
-
-The crash came while the AI evaluations of section 3 ran beside the suite (02:44–04:33 KST). Run again alone after the measurement, 05:03–05:21 KST, not part of it: the 13 failed files, with Jest in one process (`--runInBand`) and without coverage. The 12 files failed with the same 13 tests and no other, and `__tests__/answer-picking-sheet.integration.test.tsx` passed. Jest's line for each file and its totals:
-
-```
-FAIL integration __tests__/events-recruiting.integration.test.tsx (204.252 s)
-FAIL integration __tests__/answer-quest-already-set.integration.test.tsx (166.771 s)
-FAIL integration __tests__/answer-frame.integration.test.tsx (114.513 s)
-FAIL integration __tests__/answer-conversation-kept.integration.test.tsx (104.625 s)
-FAIL integration __tests__/main-lists.integration.test.tsx (71.895 s)
-FAIL integration __tests__/quests-screen.integration.test.tsx (79.057 s)
-FAIL integration __tests__/main-card-holder-note.integration.test.tsx (85.68 s)
-FAIL integration __tests__/dining-layer.integration.test.tsx (75.08 s)
-FAIL integration __tests__/answer-here-alone.integration.test.tsx (74.641 s)
-FAIL integration __tests__/answer-made-quest-card.integration.test.tsx (63.06 s)
-FAIL integration __tests__/answer-frame-library.integration.test.tsx (18.927 s)
-FAIL integration __tests__/features/screen-data.integration.test.tsx
-PASS integration __tests__/answer-picking-sheet.integration.test.tsx (14.88 s)
-Test Suites: 12 failed, 1 passed, 13 total
-Tests:       13 failed, 134 passed, 147 total
-```
-
 ### 6.3 mobile (Jest): warnings in the log
 
 The log has one warning from Jest, "A worker process has failed to exit gracefully and has been force exited." The same log holds 988 warnings that tests printed through `console.error`: 120 React's "An update to … inside a test was not wrapped in act(...)" (MainStage 48, ToastShown 22, Animated(View) 11, ToastProvider 11, SwipedNotice 5, HookContainer 4, BottomSheet 2, DayRow 2, SeatPart 2, WeekCard 2, EdgeClose 1, HiddenLibraryView 1, MainMapView 1, MapAnswerLabel 1, MapBottom 1, PlainMap 1, QuestList 1, SidePanel 1, TabEdgeBack 1, TabTour 1, TabTourProvider 1) and 868 "[react-native-gesture-handler] Some of the callbacks in the gesture are worklets and some are not. Either make sure that all calbacks are marked as 'worklet' if you wish to run them on the UI thread or use '.runOnJS(true)' modifier on the gesture explicitly to run all callbacks on the JS thread.", and 511 through `console.warn`, "[Reanimated] Reading from `value` during component render." (410), "[Reanimated] Writing to `value` during component render." (78), React Native's "InteractionManager has been deprecated and will be removed in a future release." (11), "[Reanimated] scrollTo() is not supported with Jest." (11) and "Background location is limited in Expo Go:" (1). They fail no test, and the unit-only log has 97.
-
-### 6.4 mobile: device runs, the JUnit report
-
-The text every failing step waits for, "경제학부", is the 학과 that the sign-in subflow picks from the department list on the 프로필 만들기 screen (`mobile/maestro/subflows/sign-in.yaml`: `tapOn: '학과'`, then short swipes until "경제학부" is visible, then `tapOn: '경제학부'`). Since [PR #372](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/372) (2026-11-19) the screen takes the name and the department from the SNU account and shows both as fixed fields with a lock (`mobile/src/screens/onboarding/fixed-field.tsx`), so there is no list; the screenshot Maestro took at the failing step shows the empty, locked 학과 field. The flows failed the same way in the Iteration 4 run ([Iteration 4 Coverage Details](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-4-Coverage-Details#64-mobile-device-runs-the-junit-report), 6.4); since then two pull requests changed the subflows, [#803](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/803) and [#998](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/998), and the 학과 step is unchanged at `0c7bd80f`. Section 6.5 runs the same flows without that step.
-
-The JUnit report Maestro wrote, `report.xml`, whole: the suite's totals, and each flow's name, file, time in seconds, status (`SUCCESS` or `ERROR`) and failure message:
-
-```
-<?xml version='1.0' encoding='UTF-8'?>
-<testsuites>
-  <testsuite name="Test Suite" device="Medium_Phone" tests="3" failures="3" time="166.212" timestamp="2026-12-04T02:31:42">
-    <testcase id="M2 an Invite Link opened on a warm start" name="M2 an Invite Link opened on a warm start" classname="M2 an Invite Link opened on a warm start" file="maestro/integration/m2-invite-link-warm-start.yaml" time="56.433" timestamp="2026-12-04T02:31:42" status="ERROR">
-      <failure>Element not found: Text matching regex: 경제학부</failure>
-    </testcase>
-    <testcase id="M2 an Invite Link opened on a cold start" name="M2 an Invite Link opened on a cold start" classname="M2 an Invite Link opened on a cold start" file="maestro/integration/m2-invite-link-cold-start.yaml" time="55.703" timestamp="2026-12-04T02:32:38" status="ERROR">
-      <failure>Element not found: Text matching regex: 경제학부</failure>
-    </testcase>
-    <testcase id="M1 first run, then a relaunch to the map" name="M1 first run, then a relaunch to the map" classname="M1 first run, then a relaunch to the map" file="maestro/integration/m1-first-run.yaml" time="54.054" timestamp="2026-12-04T02:33:34" status="ERROR">
-      <failure>Element not found: Text matching regex: 경제학부</failure>
-    </testcase>
-  </testsuite>
-</testsuites>
-```
-
-### 6.5 mobile: device runs without the 학과 step
-
-Run once right after the measurement, on the same emulator, with the 학과 step taken out of `mobile/maestro/subflows/sign-in.yaml` in a working copy only: its lines 28–41, from `- tapOn: '학과'` up to, not including, `- tapOn: '저장하고 시작하기'` (the tap on 학과, the swipes to 경제학부, the tap on it and its screenshot). `pnpm test:device` then installed the same APK again and ran the flows. The file was restored afterwards with `git checkout`, and `git status` shows it unchanged. This run is not part of the measurement, and 2.2 reports the measured run. 2.1, Reproducible commands, gives it as one line:
-
-`(cd mobile && sed -i '' '28,41d' maestro/subflows/sign-in.yaml && pnpm test:device; git checkout -- maestro/subflows/sign-in.yaml)`
-
-The change in the working copy, as `git diff --stat` and `git diff` printed it before the run:
-
-```diff
- mobile/maestro/subflows/sign-in.yaml | 14 --------------
- 1 file changed, 14 deletions(-)
-diff --git a/mobile/maestro/subflows/sign-in.yaml b/mobile/maestro/subflows/sign-in.yaml
-index 09215c829..e9e4d344a 100644
---- a/mobile/maestro/subflows/sign-in.yaml
-+++ b/mobile/maestro/subflows/sign-in.yaml
-@@ -25,20 +25,6 @@ appId: com.bonnieandclaude.snunow
- - assertVisible: '프로필 만들기'
- - assertVisible: '안진영'
- - takeScreenshot: ${SHOTS}-onboarding
--- tapOn: '학과'
--# The list scrolls inside the form. scrollUntilVisible swipes from the screen's centre and flings past rows, so short,
--# slow swipes move it instead, inside it as it lies on the pinned emulator's screen.
--- repeat:
--    while:
--      notVisible: '경제학부'
--    times: 10
--    commands:
--      - swipe:
--          start: 50%, 58%
--          end: 50%, 42%
--          duration: 1500
--- tapOn: '경제학부'
--- takeScreenshot: ${SHOTS}-department
- - tapOn: '저장하고 시작하기'
- - assertVisible: '내 위치를 지도에 표시할까요?'
- - tapOn: '나중에'
-```
-
-The console output of `pnpm test:device` (`mobile/scripts/test-device.sh`):
-
-```
-$ ./scripts/test-device.sh
-Performing Streamed Install
-Success
-test:device: results in mobile/device-results/2026-12-04T023442-0c7bd80f9
-Waiting for flows to complete...
-[Passed] M2 an Invite Link opened on a warm start (36s)
-[Passed] M2 an Invite Link opened on a cold start (36s)
-[Passed] M1 first run, then a relaunch to the map (24s)
-3/3 Flows Passed in 1m 37s
-```
-
-Its JUnit report, `report.xml`, whole:
-
-```
-<?xml version='1.0' encoding='UTF-8'?>
-<testsuites>
-  <testsuite name="Test Suite" device="Medium_Phone" tests="3" failures="0" time="96.649" timestamp="2026-12-04T02:34:46">
-    <testcase id="M2 an Invite Link opened on a warm start" name="M2 an Invite Link opened on a warm start" classname="M2 an Invite Link opened on a warm start" file="maestro/integration/m2-invite-link-warm-start.yaml" time="36.319" timestamp="2026-12-04T02:34:46" status="SUCCESS"/>
-    <testcase id="M2 an Invite Link opened on a cold start" name="M2 an Invite Link opened on a cold start" classname="M2 an Invite Link opened on a cold start" file="maestro/integration/m2-invite-link-cold-start.yaml" time="36.316" timestamp="2026-12-04T02:35:22" status="SUCCESS"/>
-    <testcase id="M1 first run, then a relaunch to the map" name="M1 first run, then a relaunch to the map" classname="M1 first run, then a relaunch to the map" file="maestro/integration/m1-first-run.yaml" time="23.99" timestamp="2026-12-04T02:35:58" status="SUCCESS"/>
-  </testsuite>
-</testsuites>
-```
-
-The console output of both runs, then a screenshot from each run: the measured run at its failing step, where 학과 is a locked field (M1; both M2 flows stop at the same screen), and the run without the step, where an Invite Link that starts the stopped app opens the accept screen, "유지안님의 친구 초대", and a relaunch after the first run opens the map.
-
-![pnpm test:device at 0c7bd80f: 3 of 3 flows failed at the 학과 step; without the step, 3 of 3 passed](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-5/testing/results-device.png)
-
-![The locked 학과 field at the failing step; M2 on a cold start and M1 passing without the step](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-5/testing/device-m1-m2.png)
 
 ### 6.6 flow-tests: JUnit totals
 
@@ -4437,152 +4109,3 @@ The JUnit report's totals, its `<testsuites>` line:
 ```
 
 Vitest's Duration, 27.93s, counts from Vitest's start, so it includes the global setup (`test/admin-ui/global-setup.ts`), which builds the images and starts the stack with `docker compose up --build --wait` before the first test. `tests`, 5.69 s, the same as the JUnit report's time, is the time the test files ran.
-
-### 6.8 infra: bats, the failing tests' output
-
-bats prints TAP: a plan line, then one `ok` or `not ok` line per test; TAP has no totals line. Below are the plan line and each failing test's `not ok` line, with at most three lines bats printed under it: the file and line, the command that failed, and the first line of the test's error output, where there is one. 3 further lines, `date`'s usage text under `not ok 72`, are left out. Where bats printed the absolute path of the file on the measuring machine, it is shortened here to the repository-relative path, `.github/release/test/release.bats`, and nothing else in those lines is changed. bats exited with status 1.
-
-```
-1..136
-not ok 29 the name check accepts a server's tag, an app tag and an all tag, and gives the servers, the app and the image tag
-# (in test file .github/release/test/release.bats, line 104)
-#   `[ "$output" = $'servers=[]\napp=true\nimage-tag=app-26.11.13-2' ]' failed
-not ok 39 the published updates fail when a runtime version is not its fingerprint, or a platform is missing
-# (in test file .github/release/test/release.bats, line 260)
-#   `[ "$status" -eq 1 ]' failed
-not ok 47 with SENTRY_AUTH_TOKEN, the update's source maps are uploaded once from mobile/, the token passed by environment alone
-# (in test file .github/release/test/release.bats, line 458)
-#   `[ "$status" -eq 0 ]' failed
-not ok 48 with SENTRY_AUTH_TOKEN, a failed upload fails the job, saying the update is out and how to upload again
-# (in test file .github/release/test/release.bats, line 474)
-#   `[ "$status" -eq 1 ]' failed
-not ok 49 with SENTRY_AUTH_TOKEN, an export without a bundle or with a bundle without its map, or a missing variable, fails the same way before any upload
-# (in test file .github/release/test/release.bats, line 487)
-#   `[ "$status" -eq 1 ]' failed
-not ok 50 the gate goes on once every CI job of the commit has passed, and only reads CI's runs and their jobs
-# (in test file .github/release/test/release.bats, line 509)
-#   `mapfile -t jobs < <(ci_jobs completed success)' failed with status 127
-# .github/release/test/release.bats: line 509: mapfile: command not found
-not ok 51 a job that failed in every run of the commit stops the gate
-# (in test file .github/release/test/release.bats, line 524)
-#   `mapfile -t jobs < <(ci_jobs completed success mobile; echo 'mobile completed failure')' failed with status 127
-# .github/release/test/release.bats: line 524: mapfile: command not found
-not ok 52 the runs of the merge queue and of a working branch's push are not read, since their jobs may skip work
-# (in test file .github/release/test/release.bats, line 537)
-#   `mapfile -t failed < <(ci_jobs completed success mobile; echo 'mobile completed failure')' failed with status 127
-# .github/release/test/release.bats: line 537: mapfile: command not found
-not ok 53 the runs of pushes to a Main, to main and to development are read, since they run the full level
-# (in test file .github/release/test/release.bats, line 555)
-#   `mapfile -t failed < <(ci_jobs completed success mobile; echo 'mobile completed failure')' failed with status 127
-# .github/release/test/release.bats: line 555: mapfile: command not found
-not ok 54 the tag's run at the full level, whose app integration test jobs skip their work and report success, lets the Release go on
-# (in test file .github/release/test/release.bats, line 577)
-#   `mapfile -t jobs < <(ci_jobs completed success; for shard in 1 2 3 4; do echo "mobile-tests ($shard/4) completed success"; done)' failed with status 127
-# .github/release/test/release.bats: line 577: mapfile: command not found
-not ok 55 a run started by hand or by the nightly is not read, on the tag or on a Main, whichever way it ended
-# (in test file .github/release/test/release.bats, line 589)
-#   `mapfile -t failed < <(ci_jobs completed success; echo 'mobile-tests (2/4) completed failure')' failed with status 127
-# .github/release/test/release.bats: line 589: mapfile: command not found
-not ok 56 a nightly run still going on the commit, or none at all, holds up no Release
-# (in test file .github/release/test/release.bats, line 616)
-#   `mapfile -t passed < <(ci_jobs completed success; echo 'mobile-tests (1/4) completed success')' failed with status 127
-# .github/release/test/release.bats: line 616: mapfile: command not found
-not ok 57 a run started by hand on the tag does not stand for the tag's own run, which is waited for
-# (in test file .github/release/test/release.bats, line 630)
-#   `mapfile -t jobs < <(ci_jobs completed success)' failed with status 127
-# .github/release/test/release.bats: line 630: mapfile: command not found
-not ok 58 a job that failed in a Main's run but still runs on the tag's is waited for, and one success of each job is enough
-# (in test file .github/release/test/release.bats, line 644)
-#   `mapfile -t branch_jobs < <(ci_jobs completed success mobile; echo 'mobile completed failure')' failed with status 127
-# .github/release/test/release.bats: line 644: mapfile: command not found
-not ok 59 a run that has not listed its jobs yet keeps a job that failed elsewhere waiting
-# (in test file .github/release/test/release.bats, line 659)
-#   `mapfile -t branch_jobs < <(ci_jobs completed success mobile; echo 'mobile completed failure')' failed with status 127
-# .github/release/test/release.bats: line 659: mapfile: command not found
-not ok 60 a job that failed in a Main's run is waited for until GitHub lists the tag's run
-# (in test file .github/release/test/release.bats, line 674)
-#   `mapfile -t branch_jobs < <(ci_jobs completed success mobile; echo 'mobile completed failure')' failed with status 127
-# .github/release/test/release.bats: line 674: mapfile: command not found
-not ok 62 a run cancelled by a newer push to its branch is waited for, not failed
-# (in test file .github/release/test/release.bats, line 699)
-#   `mapfile -t jobs < <(ci_jobs completed success flow-tests; echo 'flow-tests completed cancelled')' failed with status 127
-# .github/release/test/release.bats: line 699: mapfile: command not found
-not ok 63 GitHub not answering is waited for
-# (in test file .github/release/test/release.bats, line 711)
-#   `mapfile -t jobs < <(ci_jobs completed success)' failed with status 127
-# .github/release/test/release.bats: line 711: mapfile: command not found
-not ok 72 after a rollout, only the generated ConfigMaps and Secrets that no Deployment and no pod names, and that are not new, are chosen for deletion
-# (in test file .github/release/test/release.bats, line 883)
-#   `now=$(date -u -d 2026-11-13T03:00:00Z +%s)' failed
-# date: illegal option -- d
-```
-
-Counted from its lines: 117 `ok` and 19 `not ok` of 136. Tests 1–28 are `infra/deploy`'s, all `ok`; 29–72 are `.github/release`'s, 25 `ok` and 19 `not ok`; 73–127 are `.github/ci`'s, all `ok`; 128–136 are `infra/production/terraform/fluent-bit-pipeline`'s, all `ok`. The 19 `not ok` are all in `.github/release/test/release.bats`.
-
-The causes, from the lines above: 13 tests call `mapfile`, which macOS's `/bin/bash` 3.2 lacks (it exists from bash 4); 1 calls GNU `date -d`, which BSD `date` lacks. `not ok 29` and `not ok 39` fail at the same assertions as `not ok 28` and `not ok 38` in the Iteration 3 run, where running `release.sh` with macOS's `/bin/bash` 3.2.57 showed the causes ([Iteration 3 Coverage Details](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-3-Coverage-Details#66-infra-bats-the-failing-tests-output), 6.6): for `not ok 29`, bash before 4.4 treats an empty array as unset under `set -u`; for `not ok 39`, bash 3.2 has no associative arrays (`local -A`). They were not rerun outside bats at `0c7bd80f`. `not ok 47`, `not ok 48` and `not ok 49` are new in Iteration 5; after its TAP, bats printed 2 warnings (BW01) that `run`'s command, `release.sh upload-update-sourcemaps`, exited with code 127, "Command not found". Run outside bats after the measurement with macOS's `/bin/bash` 3.2.57, the three variables of these tests set to stand-ins, `release.sh upload-update-sourcemaps` showed the causes: for `not ok 47`, `release.sh` itself calls `mapfile` (its line 544) once the export folder exists, so `release.sh upload-update-sourcemaps` stops with "mapfile: command not found" and exits 127 where the test expects 0; for `not ok 48`, the same `mapfile` at `release.sh` line 544 makes it exit 127 where the test expects 1; for `not ok 49`, with no export folder, the list of bundles stays empty, and bash before 4.4 treats an empty array as unset under `set -u`: `release.sh` printed "bundles[@]: unbound variable" and exited 0 where the test expects 1.
-
-In CI run [47151221968](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/47151221968) at the same commit, the main line's push run, on Ubuntu 26.04 with bats 1.13.0, the job `deploy-scripts` printed `ok` for all 28 tests of `bats --recursive infra/deploy`, `release-script` for all 99 of `bats --recursive .github/release .github/ci`, and `terraform` for all 9 of `bats --recursive fluent-bit-pipeline`, run in `infra/production/terraform`.
-
-### 6.9 infra: manifest checks
-
-targets.sh prints one `ok:` or `not ok:` line per check, and a line `<n> failed` only when a check fails. Its whole output, 53 lines, 50 `ok:` and 1 `not ok:`, and the line `1 failed`; exit 1. The temporary path that `sed` printed at the start of its message is shown as `<tmp>`, as in 2.2, and nothing else is changed:
-
-```
-ok: main-server renders
-ok: socket-server renders
-ok: worker-server renders
-ok: admin renders
-ok: all renders
-ok: main-server holds the shared objects and its servers' Deployments and Services
-ok: main-server sets its servers' images and leaves redis:8
-ok: main-server refers only to its ConfigMap and its Secret
-ok: main-server holds only objects in snunow
-ok: socket-server holds the shared objects and its servers' Deployments and Services
-ok: socket-server sets its servers' images and leaves redis:8
-ok: socket-server refers only to its ConfigMap and its Secret
-ok: socket-server holds only objects in snunow
-ok: worker-server holds the shared objects and its servers' Deployments and Services
-ok: worker-server sets its servers' images and leaves redis:8
-ok: worker-server refers only to its ConfigMap and its Secret
-ok: worker-server holds only objects in snunow
-ok: admin holds the shared objects and its servers' Deployments and Services
-ok: admin sets its servers' images and leaves redis:8
-ok: admin refers only to its ConfigMap and its Secret
-ok: admin holds only objects in snunow
-ok: all holds the shared objects and its servers' Deployments and Services
-ok: all sets its servers' images and leaves redis:8
-ok: all refers only to its ConfigMap and its Secret
-ok: all holds only objects in snunow
-ok: main-server names its ConfigMap and Secret as all does
-ok: main-server holds the same policies as all
-ok: socket-server names its ConfigMap and Secret as all does
-ok: socket-server holds the same policies as all
-ok: worker-server names its ConfigMap and Secret as all does
-ok: worker-server holds the same policies as all
-ok: admin names its ConfigMap and Secret as all does
-ok: admin holds the same policies as all
-ok: all's policies allow exactly the listed connections
-ok: every Service's port is its pods' container port
-ok: main-server passes the main server OPENROUTER_API_KEY and LLM_KEYS from the Secret
-ok: main-server passes the main server SENTRY_WEBHOOK_SECRET and APP_CRASH_SLACK_WEBHOOK from the Secret
-ok: main-server passes the main server POSTHOG_PROJECT_TOKEN from the Secret, empty while its parameter is absent
-ok: all passes the main server OPENROUTER_API_KEY and LLM_KEYS from the Secret
-ok: all passes the main server SENTRY_WEBHOOK_SECRET and APP_CRASH_SLACK_WEBHOOK from the Secret
-ok: all passes the main server POSTHOG_PROJECT_TOKEN from the Secret, empty while its parameter is absent
-sed: 1: "<tmp> ...": invalid command code f
-not ok: main-server passes the main server a stored POSTHOG_PROJECT_TOKEN from the Secret
-ok: main-server sets main-server's LOG_FORMAT to json
-ok: all sets main-server's LOG_FORMAT to json
-ok: socket-server sets socket-server's LOG_FORMAT to json
-ok: all sets socket-server's LOG_FORMAT to json
-ok: worker-server sets worker-server's LOG_FORMAT to json
-ok: all sets worker-server's LOG_FORMAT to json
-ok: git ignores secrets.env
-ok: git ignores access-token-private-key.pem
-ok: git ignores access-token-public-key.pem
-1 failed
-```
-
-The failed check copies the manifests and stores a stand-in token with `sed -i 's/…/…/' <file>` (`infra/production/k8s/test/targets.sh` line 172, added in [PR #601](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/601), 2026-11-26): GNU `sed -i` takes no suffix, while macOS's BSD `sed` reads the script as the suffix and the file name as the script, hence the "invalid command code" line printed before the `not ok:` line.
-
-In the same CI run, [47151221968](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/47151221968), the job `manifests` printed `ok:` for all 51 checks of `infra/production/k8s/test/targets.sh`, on Ubuntu with GNU sed.

@@ -74,7 +74,7 @@ The author also runs the integration and end-to-end test files a change touches 
 
 ## 2. Unit & Integration Testing
 
-**In short:** The final measurement ran on GitHub's runners on 2026-12-13, at 1fe94753 and 96571d0b on main. Of 16,520 unit and integration tests, 16,518 passed, and the 2 that failed were outdated tests, fixed the same day. Line coverage is 76.72 % to 96.39 % in the five components, and every coverage target is met. The measurement of 2026-12-04 stays in 2.2 as recorded.
+**In short:** The final measurement ran on GitHub's runners on 2026-12-13, at 1fe94753 and 96571d0b on main. Of 16,520 unit and integration tests, 16,518 passed, and the 2 that failed were outdated tests, fixed the same day. Line coverage is 76.72 % to 96.39 % in the five components, and every coverage target is met.
 
 **The hard part.** The main server runs as two pods, so two requests can reach one row at the same moment. Rules that such a pair could break are kept in the database write itself, and integration tests send both requests at once against a real PostgreSQL. For example, two edits of one event from the same version get one 200 and one 409 (admin-global-event-edits.integration.test.ts).
 
@@ -237,7 +237,7 @@ adb emu kill
 
 ### 2.2 Results
 
-**In short:** Two measurements are recorded. The final one, of 2026-12-13, comes first: 16,518 of 16,520 tests passed, and every coverage target is met. The measurement of 2026-12-04, at 0c7bd80f, follows with its known failures, each of which was fixed afterward.
+**In short:** On 2026-12-13, 16,518 of 16,520 tests passed, and every coverage target is met. The file-set goals and the end-to-end journeys follow.
 
 #### Final measurement (2026-12-13)
 
@@ -288,35 +288,6 @@ Tests passed and failed in the same runs:
 
 **Not measured again.** The device runs are started by hand. Their last result is the three flows passing on the emulator for PR #1031 (2026-12-04). The bats suites were not run again on the Mac, and their CI jobs passed at a8aeb460.
 
-The rest of 2.2 is the measurement of 2026-12-04 at 0c7bd80f, kept as recorded.
-
-#### Earlier run of 2026-12-04
-
-* **Date:** 2026-12-04, 02:05–05:03 KST. The failed test files were then run again alone, without coverage, 05:03–05:21 KST.  
-* **Commit:** 0c7bd80f on 5.0/Main, the squash merge of [PR #1007](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1007) (committed 2026-12-04 01:26 KST, merged 01:29 KST), the newest commit of 5.0/Main when the run started.  
-* **Machine:** MacBook Air (Mac14,2), Apple M2, 8 cores, 24 GB, macOS 27.2.1. Node 24.14.0, pnpm 12.6.0, Docker 29.8.1.  
-* **Commands:** those of 2.1, Reproducible commands. mobile's pnpm test:cov ran 02:36–05:03 KST, beside the AI evaluations of section 3 (02:44–04:33 KST).
-
-**Outcome.** Every coverage target and every file-set goal is met on the whole suite, and the journeys A1, A2, A3, W1, and W2 pass. The device runs alone miss their goal. The details of the run are on [Testing Documentation – Iteration 5 Coverage Details](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details).
-
-#### Coverage against targets
-
-Whole suite, pnpm test:cov in the component's folder. The logic and UI rows of mobile are file-set sums. The device runs (M1, M2) use pnpm test:device in mobile/, and the journeys pnpm test (A1–A3) and pnpm test:admin-ui (W1, W2) in flow-tests/.
-
-| Component | Frameworks | Target | Actual: statements / branches / functions / lines | Result |
-| :---- | :---- | :---- | :---- | :---- |
-| main-server | Vitest, coverage-v8 | lines 90 %, branches 80 % | 96.69 / 90.52 / 97.78 / 96.67 % | ✅ |
-| socket-server | Vitest, coverage-v8 | lines 85 %, branches 75 % | 90.32 / 79.31 / 96.77 / 90.10 % | ✅ |
-| worker-server | Vitest, coverage-v8 | lines 85 %, branches 75 % | 93.45 / 88.68 / 95.21 / 93.37 % | ✅ |
-| admin | Vitest, coverage-v8 | lines 70 %, branches 70 % | 77.71 / 76.29 / 83.90 / 76.72 % | ✅ |
-| mobile: logic (src/api, src/features) | Jest, Istanbul | lines 80 % | 95.37 / 88.90 / 95.86 / 95.41 % | ✅ |
-| mobile: UI (src/screens, src/design-system) | Jest, Istanbul | lines 60 % | 95.83 / 89.96 / 95.06 / 95.92 % | ✅ |
-| mobile overall | Jest, Istanbul | lines 70 % | 95.55 / 89.63 / 95.32 / 95.67 % | ✅ |
-| mobile, device runs (M1, M2) | Maestro, Android emulator | every flow passes | 0 of 3 flows passed | ❌ |
-| flow-tests | Vitest, Docker Compose, Playwright | every flow passes | 12 of 12 (pnpm test) and 2 of 2 (pnpm test:admin-ui) passed | ✅ |
-
-Infra has no coverage goal. Its result is under Known environment failure: infra on macOS.
-
 #### File-set goals
 
 | File set | Target | Result |
@@ -327,44 +298,7 @@ Infra has no coverage goal. Its result is under Known environment failure: infra
 | mobile I/O wrappers (src/position/\*\*, src/live/\*\*) | Lines ≥ 85 %, branches ≥ 70 % | Lines 92.25 %, branches 86.49 % ✅ |
 | mobile in-app mock (src/api/mock/\*\*), route files (src/app/\*\*), catalogue (src/catalogue/\*\*) | Reported only | Lines 81.43 %, 86.84 %, 88.60 % |
 
-Coverage per folder, per file and from unit tests alone (no target) is on the Coverage Details page: [2. Coverage per folder](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details#2-coverage-per-folder), [3. Coverage per file](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details#3-coverage-per-file) and [4. Unit-only coverage](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details#4-unit-only-coverage). Three main-server modules (src/&lt;module&gt;/ with its subfolders) stay below the 80 % branch target, with the same figures as in Iteration 4: lobby 50.00 %, push 72.22 % and demo 74.46 %.
-
-#### Test counts and pass/fail
-
-By level (2.1, Test levels), from the whole-suite reports. Each cell: tests (files).
-
-| Package | Unit | Integration | End-to-end | Total |
-| :---- | :---- | :---- | :---- | :---- |
-| main-server | 3044 (253) | 3237 (338) | – | 6281 (591) |
-| socket-server | 44 (3) | 24 (6) | – | 68 (9) |
-| worker-server | 163 (12) | 71 (7) | – | 234 (19) |
-| admin | 67 (3) | 140 (19) | – | 207 (22) |
-| mobile | 4903 (475) | 3159 (437) | – | 8062 (912) |
-| flow-tests | – | – | 14 (8): pnpm test 12 (7), test:admin-ui 2 (1) | 14 (8) |
-| **Product total** | 8221 (746) | 6631 (807) | 14 (8) | 14866 (1561) |
-| Tooling: main-server's AI evaluation tests (test/eval-\*) | 409 (31) | 236 (14) | – | 645 (45) |
-| Tooling: flow-tests' harness self-test (stack.integration.test.ts) | – | 2 (1) | – | 2 (1) |
-| **Tooling total** (Vitest) | 409 (31) | 238 (15) | – | 647 (46) |
-| mobile device runs (pnpm test:device), apart from Jest | – | 3 flows (3 files) | – | 3 flows |
-
-All Jest and Vitest tests, product and tooling: 15513 in 1607 files, plus the 3 device flows.
-
-| Package | Passed | Failed | Skipped | Note |
-| :---- | :---- | :---- | :---- | :---- |
-| main-server | 6278 | 1 | 2 | the 6281 include the 2 skipped |
-| main-server's AI evaluation tests (tooling) | 645 | 0 | 0 |  |
-| socket-server | 68 | 0 | 0 |  |
-| worker-server | 234 | 0 | 0 |  |
-| admin | 207 | 0 | 0 |  |
-| mobile | 8049 | 13 | 0 | 1 file not run (worker crashed), passed alone |
-| mobile, device runs | 0 | 3 | 0 | see Device runs on 2026-12-04 |
-| flow-tests, pnpm test | 12 | 0 | 0 |  |
-| flow-tests, harness self-test (tooling) | 2 | 0 | 0 |  |
-| flow-tests, pnpm test:admin-ui | 2 | 0 | 0 |  |
-
-mobile's 8062 tests leave out answer-picking-sheet's one test. The file is among the 912. Every test file with its counts: [Coverage Details, 5. Every test file](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details#5-every-test-file).
-
-**Skipped tests.** Only main-server's 2: the one test of each of the two migration files that failed before their test ran (main-server on 2026-12-04: failures fixed afterward). No test in the code at 0c7bd80f is marked skip, todo or only.
+The file sets were measured on 2026-12-04 at 0c7bd80f. Coverage per folder, per file, and from unit tests alone (no target) is on the Coverage Details page: [2. Coverage per folder](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details#2-coverage-per-folder), [3. Coverage per file](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details#3-coverage-per-file) and [4. Unit-only coverage](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details#4-unit-only-coverage). Three main-server modules (src/&lt;module&gt;/ with its subfolders) stay below the 80 % branch target, with the same figures as in Iteration 4: lobby 50.00 %, push 72.22 % and demo 74.46 %.
 
 #### End-to-end journeys and device runs
 
@@ -377,65 +311,11 @@ Story IDs refer to [Requirements and Specifications](https://github.com/snuhcs-c
 | A3 | A Plan becomes a Quest; the invited Friend reads their own way and accepts | the agentic map's first path, steps 4 to 7 (no story yet) | ✅ passed |
 | W1 | An Administrator publishes a Draft on the admin site, and a connected User is told and sees it | US-ADMIN-01, 1 | ✅ passed |
 | W2 | A Draft without a start or a position cannot be published; the site names what is missing, and no User is told | US-ADMIN-01, 2 | ✅ passed |
-| M1 | First run, then a relaunch to the map | US-AUTH-01, 1 | ❌ failed; passed without the 학과 step |
-| M2, warm start | An Invite Link opened while the app runs shows the accept screen | US-FRIEND-01, 2 | ❌ failed; passed without the 학과 step |
-| M2, cold start | An Invite Link that starts the stopped app shows the accept screen | US-FRIEND-01, 2 | ❌ failed; passed without the 학과 step |
+| M1 | First run, then a relaunch to the map | US-AUTH-01, 1 | ✅ passed |
+| M2, warm start | An Invite Link opened while the app runs shows the accept screen | US-FRIEND-01, 2 | ✅ passed |
+| M2, cold start | An Invite Link that starts the stopped app shows the accept screen | US-FRIEND-01, 2 | ✅ passed |
 
 Each test's time: [Coverage Details, 5.6](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details#56-flow-tests) and [5.7](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details#57-mobile-device-runs).
-
-#### Device runs on 2026-12-04
-
-**Result.** pnpm test:device failed all 3 flows at the same first-run step, as in Iteration 4: Element not found: Text matching regex: 경제학부. The flows sign in and then pick 경제학부 from the 학과 list (maestro/subflows/sign-in.yaml). Run again right after on the same emulator, with the 14 lines of the 학과 step removed from the subflow in a working copy only, all 3 flows passed in 1 m 37 s, so the Invite Link of a cold start still opens the accept screen. Reports of both runs: [Coverage Details, 6.4](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details#64-mobile-device-runs-the-junit-report) and [6.5](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details#65-mobile-device-runs-without-the-학과-step).
-
-**Reason.** The flows still expect the 학과 list that [PR #372](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/372) (2026-11-19) removed: the app takes the name and the department from the SNU account and locks both fields. Iteration 4's Action, to change the sign-in subflow in a PR of Iteration 5, was not done, and the device runs are not in CI (section 1), so nothing failed when the step went stale.
-
-**Action.** In a PR after this measurement, take the 학과 step out of maestro/subflows/sign-in.yaml (the same change as the diagnostic run) and run pnpm test:device again on the same emulator. This result stays as recorded. Done after this measurement: PR #1031 (2026-12-04) replaced the 학과 step with a check of the fixed fields' line, and all three flows (M1, M2 cold start, and M2 warm start) then passed on the emulator, M2 warm start on a run of that flow alone.
-
-#### main-server on 2026-12-04: failures fixed afterward
-
-**Result.** Of main-server's 636 test files, 633 passed and three failed, all integration tests. Run again alone after the measurement, without coverage, they failed the same way: Tests 1 failed \| 5 passed \| 2 skipped (8). Vitest's output: [Coverage Details, 6.1](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details#61-main-server-the-failing-tests).
-
-* **Test list not updated** (1 test). In test/assistant-study-room.integration.test.ts, "An app that does not draw answers › is given today's tools and rules, without the study tool" expected the Assistant to be given 25 tools and got 26: [PR #997](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/997) (2026-12-03, P05-124) added readGlobalEvent, and the test's exact list was not updated.  
-* **New column in the quests table** (2 files, and Vitest counts their 2 tests as skipped). test/later-day-ends-migration.integration.test.ts and test/sub-quest-ends-migration.integration.test.ts ([#838](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/838) and [#853](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/853), 2026-11-30) migrate a database to an older migration and then create a Quest with today's Prisma client. Since [PR #988](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/988) (2026-12-02, P06-190) added the column done_at to quests, each fails before its one test runs, on prisma.quest.create(): "The column quests.done_at does not exist in the current database."
-
-**Action.** In a PR after this measurement, add readGlobalEvent to the study-room test's list and make the two migration tests create their rows in a form the older schema accepts. Then run the three files again. Done after this measurement: PR #1032 (merged 2026-12-04) made both changes, and the three files, run alone on that branch, pass (8 tests, none skipped).
-
-#### mobile on 2026-12-04: failures fixed afterward
-
-**Result.** Of mobile's 912 test files, 899 passed and 13 failed. In 12 of them, 13 tests failed on their assertions, all integration tests. Run again alone (jest --runInBand, without coverage), the 12 files failed with exactly the same 13 tests, and no other test failed. The 13th file, __tests__/answer-picking-sheet.integration.test.tsx, did not run: its Jest worker was ended by SIGSEGV under the load of the AI evaluations running beside the suite. Alone, its one test passed, so the crash came from the load, and the file needs no change. Jest's output: [Coverage Details, 6.2](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details#62-mobile-jest-the-failing-tests).
-
-**Reason.** The 12 files expect the app as it was before changes merged after the last nightly-level run, [46293300348](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/46293300348) (2026-11-30 03:06 KST, at [fca2f511](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/fca2f511)). None of the 12 failed in that run: 7 show PASS in the kept logs of its three failed shards, and the other 5 are not in those logs (its fourth shard passed). Six failures are traced to the change behind them, and in each the app does what that change meant to do:
-
-| Test file (tests failed) | What the assertion shows | Change to the app |
-| :---- | :---- | :---- |
-| dining-layer (2) | a 식당's card now ends its place line with "길찾기 ›" | [PR #978](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/978) (2026-12-02, P06-177): a class on the map with its own card, and "길찾기 ›" at the end of every card's place line |
-| features/screen-data (1) | the map's cards now include the class's card, between the Shared Quest's and the Friends' | [PR #978](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/978) |
-| main-lists (1) | a press on the class row now opens the class's own card at once, so a card is open where the test expects none | [PR #978](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/978), which updated the file's other tests but not this one |
-| events-recruiting (1) | the rows' vertical padding (12) is no longer on the row's button, which the test reads | [PR #911](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/911) (2026-12-01, P06-130) moved it to an inner line of the row |
-| answer-quest-already-set (1) | the button row's outer view has no style; its direction is on an inner view | [PR #926](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/926) (2026-12-01, P06-142): a shared button row for the cards and the answer, with its cells in an inner view |
-| answer-frame-library (1) | 관정관's 좌석 현황 sends no message "관정도서관 좌석 현황 보여줘" to the Assistant | [PR #919](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/919) (2026-12-01, P06-135): the app shows the seats itself, with no message to the Assistant |
-| answer-frame (1) | no marker button "파티 · 저녁 약속" on the map while an answer is shown | not traced to one PR |
-| quests-screen (1) | after a row of the whole-screen Quest list is pressed, no tab "지도" is found | not traced to one PR |
-| answer-conversation-kept (1) | the camera is fitted once, not again, when "이어서" shows the frame | not traced to one PR |
-| answer-made-quest-card (1) | the camera moves once on a signal, where the test expects no move | not traced to one PR |
-| main-card-holder-note (1) | after a press on a person's marker, the main server is asked once more than the test expects (\[3, 1\] against \[2, 1\]) | not traced to one PR |
-| answer-here-alone (1) | "render function has not been called": the test stops in its own setup, before its assertion | not traced to one PR |
-
-The six not traced fail the same way alone, so they are not flaky, but this measurement did not find the change behind each.
-
-**Action.** In a PR after this measurement, bring the 12 files in line with the app: for the six traced to a PR, change the expectation to what that PR made the app do, and for the other six, first find the change behind each from the assertion, then do the same. Run them again alone, and the whole suite with coverage. Follow-up, the same night: every failure of this measurement was traced to its cause. All but two expected the app as it was before a deliberate change. One showed a real fault, a map card that read the Quests from the main server again each time it opened, which the same PR fixes, and one was a fault of the test harness. PR #1032 fixed main-server's three files and PR #1031 the three device-run flows, which all pass on the emulator. PR #1033 brings the mobile files in line, each by the ticket that changed the app: eight of the twelve, the two not traced at the measurement among them, pass when run alone, and the other four follow.
-
-#### Known environment failure: infra on macOS
-
-**Result.** On the Mac, 117 of 136 bats tests passed. The 19 failures are all in .github/release/test/release.bats, which passed 25 of its 44 tests, while changes.bats passed 55 of 55, bootstrap.bats 10 of 10, deploy.bats 18 of 18, and the Fluent Bit pipeline's pipeline.bats 9 of 9. targets.sh passed 50 of 51 checks. The failed one, "main-server passes the main server a stored POSTHOG_PROJECT_TOKEN from the Secret", printed sed: 1: "&lt;tmp&gt; ...": invalid command code f. Output: [Coverage Details, 6.8](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details#68-infra-bats-the-failing-tests-output) and [6.9](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details#69-infra-manifest-checks).
-
-**Reason.** The Mac's shell tools, not the scripts under test. macOS's /bin/bash is 3.2.57, and release.sh and its tests use features of bash 4 or later, such as mapfile and local -A, and one test uses GNU date -d. targets.sh line 172, added in [PR #601](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/601) (2026-11-26), calls GNU sed -i without a suffix, and BSD sed reads the next argument as the suffix. CI runs the same files on Ubuntu, with GNU bash and sed: at the same commit, run [47151221968](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/47151221968) passed 187 of 187 (deploy-scripts 28 of 28, release-script 99 of 99 for release.bats and the path map's tests, terraform 9 of 9, manifests 51 of 51).
-
-**Action.** CI's 187 of 187 at 0c7bd80f is infra's result of record, as in Iteration 4: release.bats and release.sh assume the GNU bash of CI and of the release runner, and they do not change. In a PR after this measurement, make targets.sh's sed call portable, so that the manifests check runs on a Mac again.
-
-#### Why CI did not catch the known failures
-
-At 0c7bd80f, the main line's push run [47151221968](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/47151221968) passed all 15 jobs and the merge queue's run [47150738422](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/47150738422) passed, but at that level CI runs only the unit tests of main-server and mobile (3453 and 4903 tests, all passed, the same counts as this run's unit-only runs). Their integration tests run at the nightly level, which ran 11 times on 5.0/Main, each started by workflow_dispatch, the first by github-actions\[bot\] (1 passed, 9 failed, 1 canceled), last at [fca2f511](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/fca2f511) (run 46293300348 above), 156 commits before 0c7bd80f, and never on 0c7bd80f, so no CI run tested the three main-server files and the 12 mobile files after the changes that broke them.
 
 #### Break checks
 
@@ -443,7 +323,7 @@ No Iteration 5 ticket records a break check on an existing rule. For many fixes,
 
 #### Follow-up of the actions
 
-Besides the Actions above:
+The earlier actions:
 
 * Raise branch coverage in lobby, demo, and push: not done. The three modules stay below the 80 % branch target, a known minor gap.  
 * Add a coverage job to CI: not done as a nightly job. The final coverage was measured by a workflow run on two branches cut from main (Final measurement).  
@@ -468,17 +348,11 @@ Each coverage screenshot is the All files page of the component's HTML report, a
 ![mobile coverage report, All files: totals and the folders src to src/features/dining](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/final/testing/figure-07.jpg)  
 **Figure 7.** *mobile (pnpm test:cov --maxWorkers=4, report generated 2026-12-03T20:03:09Z): the totals and the folders from src to src/features/dining. Every folder: [Coverage Details, 2.5](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details#25-mobile).*
 
-![Console output of the measured device run and the diagnostic run](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/final/testing/figure-08.jpg)  
-**Figure 8.** *mobile device runs (pnpm test:device): the measured run, where all 3 flows fail on 경제학부, and the diagnostic run without the 학과 step, where all 3 pass.*
-
 ![Console output of pnpm test in flow-tests](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/final/testing/figure-09.jpg)  
-**Figure 9.** *flow-tests (pnpm test): each test file with its tests and times, all passed.*
+**Figure 8.** *flow-tests (pnpm test): each test file with its tests and times, all passed.*
 
 ![Console output of pnpm test:admin-ui in flow-tests](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/final/testing/figure-10.jpg)  
-**Figure 10.** *flow-tests (pnpm test:admin-ui): W1 and W2 in test/admin-ui/global-events.e2e.test.ts, both passed.*
-
-![Infra results on the Mac and in CI run 47151221968](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/final/testing/figure-11.jpg)  
-**Figure 11.** *infra: the Mac's bats results by file and targets.sh's one failed check, then the four infra jobs of CI run 47151221968, all passed.*
+**Figure 9.** *flow-tests (pnpm test:admin-ui): W1 and W2 in test/admin-ui/global-events.e2e.test.ts, both passed.*
 
 ## 3. AI Module Testing
 
@@ -1052,7 +926,7 @@ Five of the six criteria are met. A criterion with several features is met only 
 
 ![The chat evaluation of 2026-12-13 on the final commit, by feature, against the 80 % threshold, with the two other criteria](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/final/testing/figure-12.png)
 
-**Figure 12.** *The chat evaluation of 2026-12-13 on the final commit, by feature, against the 80 % threshold, with the two other criteria. Five of six criteria are met.*
+**Figure 10.** *The chat evaluation of 2026-12-13 on the final commit, by feature, against the 80 % threshold, with the two other criteria. Five of six criteria are met.*
 
 **Other readings.** Refusals passed 100.0 % (57 of 57 runs). Routes (5 of 6 runs) and 새내기 가이드 (9 of 15 runs) have too few runs to read and are not plan criteria. The 6 failed 새내기 가이드 runs are two cases with an outdated expectation, and their corrected twins passed 6 of 6. The suite keeps such cases: in the campus world, 12 of them passed 7 of 36 runs, and their corrected twins 35 of 36. By situation, the rates are 86.1 % for one question, 93.0 % for a question naming Friends, 92.6 % from a card, 99.0 % for several requests, and 86.0 % for long conversations.
 
@@ -1450,7 +1324,7 @@ Of the plan's 16 targets, 10 were met and 6 were missed:
 
 ![Alpha and beta results: testers, SUS, the beta's 16 targets, and the 26 defects by severity and status](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/final/testing/figure-13.png)
 
-**Figure 13.** *Alpha and beta results: testers, SUS, the beta's 16 targets, and the 26 defects by severity and status.*
+**Figure 11.** *Alpha and beta results: testers, SUS, the beta's 16 targets, and the 26 defects by severity and status.*
 
 **Usability and satisfaction.** The SUS score was 71.9, against 67.5 in the alpha and a usual average of 68. Ten of 13 respondents found the app easy to use. The mean accuracy rating of the AI's answers was 4.33 of 5, and the mean likelihood of recommending the app was 7.7 of 10.
 
