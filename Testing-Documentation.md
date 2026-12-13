@@ -226,9 +226,9 @@ mobile: its unit tests alone, the device runs on the Android emulator, then its 
 $ANDROID_HOME/emulator/emulator -avd Medium_Phone -no-snapshot-load -no-audio &
 until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; do sleep 2; done
 # test:device stops unless exactly one device is connected, arm64-v8a on API 36, and Maestro is 2.11.0.
-(cd mobile && pnpm test:device)  # exits 1 at 0c7bd80f: every flow stops at the 학과 step (see 2.2)
-# The diagnostic run of 2.2, in the working copy only: the 학과 step (lines 28–41) taken out, run again, restored.
-(cd mobile && sed -i '' '28,41d' maestro/subflows/sign-in.yaml && pnpm test:device; git checkout -- maestro/subflows/sign-in.yaml)
+(cd mobile && pnpm test:device)  # all three flows pass
+# The run writes its JUnit report under mobile/device-results/.
+ls mobile/device-results
 adb emu kill
 (cd mobile && pnpm test:cov --maxWorkers=4; node ../scripts/coverage-by-file-set.ts coverage/coverage-summary.json)
 ```
@@ -286,7 +286,7 @@ Tests passed and failed in the same runs:
 
 **The beta build.** On 2026-12-09, the nightly run 48218398154 at d0176d10, the build the beta evaluated, passed all 15 jobs: 16,434 of 16,434 tests in 1,699 files, with none skipped. That is main-server 7,528, socket-server 68, worker-server 237, admin 207, mobile 5,125 unit and 3,255 integration, and the 14 end-to-end tests.
 
-**Not measured again.** The device runs are started by hand. Their last result is the three flows passing on the emulator for PR #1031 (2026-12-04). The bats suites were not run again on the Mac, and their CI jobs passed at a8aeb460.
+**Not measured again.** The device runs are started by hand. All three flows passed on the emulator in their last run, for PR #1031 (2026-12-04). The bats suites were not run again on the Mac, and their CI jobs passed at a8aeb460.
 
 #### File-set goals
 
@@ -805,7 +805,7 @@ The Assistant takes what the User types on the map screen, calls tools, and answ
 
 #### Results: final evaluation (2026-12-13)
 
-* **Date and commits:** 2026-12-13, at c7075503, whose main-server folder is the same as that of the final commit 472187c8.  
+* **Date and commits:** 2026-12-13, at c7075503, whose main-server folder is the same as that of the final commit 06c27526.  
 * **Runs:** the 275 suite cases three times each (N = 825), with the settings of the Plan. No run met an error of the harness or the provider. The separate set of 30 was not run.  
 * **Headline:** pass rate 89.5 % \[87.2, 91.4\], pass@3 92.4 % \[88.6, 95.0\], and pass^3 85.8 % \[81.2, 89.4\].
 
