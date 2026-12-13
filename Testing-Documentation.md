@@ -156,7 +156,7 @@ Of the clients, only admin has a branch target for the whole component: its rule
 
 #### Reproducible commands
 
-The figures in 2.2 come from the blocks below, each run once, in this order, pasted into one zsh or bash shell. Run as written, they give the same reports apart from timings and one difference in mobile: in the measurement, one test file's Jest worker crashed under load (2.2, mobile on 2026-12-04: failures fixed afterward). Without that load, the file's one test passes and the suite reports 8063 tests and 12 failed files.
+The figures in 2.2 come from the blocks below, each run once, in this order, pasted into one zsh or bash shell. Run as written, they give the same reports apart from timings and one difference in mobile: in the measurement, one test file's Jest worker crashed under load. Without that load, the file's one test passes and the suite reports 8063 tests and 12 failed files.
 
 Required environment, as measured on 2026-12-04 (mobile/README.md gives the Android and Maestro steps):
 
