@@ -79,9 +79,9 @@ One conversation shows the whole flow. On December 8, a tester asked one questio
 Another tester reached a plan on the third turn and saved it 162 s after the first question. The ID ends at the action, so what followed the party is linked by that tester’s later events.
 
 ### 2.5 What worked
-Most of the 5 new testers reached the core features. Four used SNU Now AI, on 7 of their 12 active days, 4 used friends, and 3 used location sharing, and 3 of 5 used at least three of the four core features (target 50%). Every core action requested was completed: 26 AI answers, 1 party creation, 3 friendships, and 1 seat booking.
+Most of the 5 new testers reached the core features. Four used SNU Now AI on 7 of their 12 active days, 4 used friends, and 3 used location sharing, and 3 of 5 used at least three of the four core features (target 50%). Every core action requested was completed: 26 AI answers, 1 party creation, 3 friendships, and 1 seat booking.
 
-Testers acted on the answers. In the survey, 8 of 12 respondents acted on an answer in the real world. Two of the 4 tester accounts given an answer they could act on completed the action in the app (target 25%). One of 8 tester accounts with usage data created or joined a public party (target 10%). The System Usability Scale (SUS) score was 71.9, above the usual average of 68, and the mean answer accuracy rating was 4.33 of 5.
+Testers acted on the answers. In the survey, 8 of 12 respondents acted on an answer in the real world. Two of the 4 tester accounts given an answer they could act on completed the action in the app (target 25%). One of 8 tester accounts with usage data created or joined a public party (target 10%). The System Usability Scale (SUS) score was 71.9, above the usual average of 68, and the mean answer accuracy rating was 4.33 out of 5.
 
 Respondents also liked the app as a whole. Ten of 13 agreed that it is easy to use, 8 of 13 wanted to use it often, and the mean likelihood of recommending it to a friend was 7.7 of 10. Usefulness was spread across five features, led by friends’ locations on the map and the event tab (6 of 13 each) and SNU Now AI (5).
 
@@ -120,11 +120,11 @@ Four findings came from outside the plan’s measures: the fresh-install fault a
 ### 3.1 Method
 The evaluation ran 275 cases three times each and scored them by rules in code.
 
-> * Of the 825 runs, 89.5% passed (Testing Documentation 3.10). The suite keeps cases whose expectation was later found wrong. In the campus world, 12 such cases passed 7 of 36 runs, and their corrected twins 35 of 36.  
+> * Of the 825 runs, 89.5% passed (Testing Documentation 3.10).  
 > * Plans passed at 91.4% and 87.9%, search at 94.7% and 94.2%, lookups from 80.8% to 96.7%, booking at 94.1%, and timetable reading at 345 of 345 (Testing Documentation 3.8).  
 > * One missed. Answer time had a p95 of 8.9 s and a median of 4.1 s. Study spaces, the lowest feature before the last fixes, passed at 82.4%.  
-> * Routes and 새내기 가이드 passed 5 of 6 and 9 of 15 runs, too few to read. They are not plan criteria. The 6 failed 새내기 가이드 runs are two cases with an outdated expectation, and their corrected twins passed 6 of 6.  
-> * A separate set of 30 cases, kept apart to test the fixes, passed 68.9% of its 90 runs when first run, before any fix.
+> * Routes and 새내기 가이드 passed 5 of 6 and 9 of 15 runs, too few to read. They are not plan criteria. The 6 failed 새내기 가이드 runs come from two cases with an outdated expectation, and their corrected twins passed 6 of 6.  
+> * The suite keeps cases whose expectation was later found wrong. In the campus world, 12 such cases passed 7 of 36 runs, and their corrected twins passed 35 of 36.
 
 ### 3.2 Beta use
 All 26 questions from testers were answered (target 95%). Answer time had a median of 4.3 s and a p95 of 8.4 s, against the plan’s beta target of 20 s. The 8 s threshold applies to the controlled evaluation. Of the 14 answers that showed an action button, 4 had it pressed, and 3 led to a completed action (2.4). The one timetable import succeeded.
@@ -137,7 +137,7 @@ Answer time missed its controlled threshold, and the AI occasionally refused a r
 
 Slow answers follow the number of model calls. Model calls take 95% of an answer’s time, at a median of 1.7 s each. An answer of two calls took a median of 3.5 s, and every answer of five calls passed 8 s. These are requests that need several tools, such as a friend’s free time and the events in it, or two requests in one message (804 turns of the final run).
 
-Some failures were intermittent. In the evaluation, 39 of 275 cases failed at least one of three runs. In the beta, asked for events in tomorrow’s free time, the AI first showed a refusal card and answered when asked again. The same request passed 9 of 9 runs afterward.
+Some failures were intermittent. In the evaluation, 18 of 275 cases passed some of their three runs and failed others. In the beta, asked for events in tomorrow’s free time, the AI first showed a refusal card and answered when asked again. The same request passed 9 of 9 runs afterward.
 
 ### 3.5 Reliability
 The AI is reliable enough for a release limited to campus data. It met both of the plan’s beta targets and five of six controlled criteria. The failures differ in what they cost a user. A wrong place or route, which 2 of 12 respondents reported, can send a student to the wrong place. A refusal or a slow answer costs a retry and does not mislead. Every fix made after the beta is in the evaluated commit. A run that morning, before the day’s last six fixes, passed 88.1% of 813 runs, a difference within the margin of error. Answer time was measured on a development machine under load.
@@ -167,7 +167,7 @@ All tests passed. The nightly run on the evaluated commit passed 16,434 of 16,43
 **In short:** The app is ready as an AI campus assistant. Its social side, parties, still needs a larger beta outside exams to prove itself.
 
 > * **Social value (high risk):** Few testers used parties. Nine of 13 respondents neither made nor joined one, and 1 party brought together non-friends (target 3).  
-> * **AI quality (medium risk):** One criterion, answer time, was missed.  
+> * **AI quality (medium risk):** Five of six criteria passed, and answer time alone was missed.  
 > * **Usability (medium risk):** The usability score is above average, but class setup (4 of 12) and next-day return (4 of 12) missed their targets.  
 > * **Stability (low risk):** The beta had no server errors, crashes, or ANRs.  
 > * **Core functionality (low risk):** Every core action requested in the beta was completed, though the counts are small outside AI answers.  
