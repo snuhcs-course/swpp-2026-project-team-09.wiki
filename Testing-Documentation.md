@@ -356,7 +356,7 @@ Each coverage screenshot is the All files page of the component's HTML report, a
 
 ## 3. AI Module Testing
 
-**In short:** Four AI modules are evaluated on frozen sets, judged by rules in code, and each result names its commit and date. The chat evaluation of 2026-12-13 passed 89.5 % of 825 runs on the final commit and met five of the six criteria set in the Beta Testing Plan. Answer time alone (p95 8.9 s against 8 s) missed. The earlier frozen sets (3.3 to 3.9) were last run on 2026-12-04, so they are results of that date and not of the final commit, and each lists what it met and missed.
+**In short:** Four AI modules are evaluated on frozen sets, judged by rules in code, and each result names its commit and date. The chat evaluation of 2026-12-13 passed 89.5 % of 825 runs on the final commit and met five of the six criteria set in the Beta Testing Plan. Answer time alone (p95 8.9 s against 8 s) missed. The earlier frozen sets (3.3 to 3.9) were last run on 2026-12-04, before the last fixes. They are results of that date, and the final evaluation covers the same chat features on the final commit (3.10).
 
 Four AI modules are evaluated, all on Claude Haiku 5.5: the Assistant (the chat), collection (the Judgement and the same-event choice), timetable reading, and interest fit. The match server's AI matching was removed in [PR #377](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/377) (2026-11-20). Links point at [0c7bd80f](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/0c7bd80f9b311297b907a856803c595414f09948), the measured commit, except in 3.5 ([dc4336b4](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/dc4336b491979781ae5f19b86240fd43c1f67a1a) for sets A and B, [c38562be3](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/c38562be30c034f569ba5e2e5b7ada8cadc5903c) for C and D) and where 3.8 and 3.9 name another commit.
 
@@ -417,7 +417,7 @@ pnpm eval:collection --run ai-choice --part held-out --from eval/results/collect
 
 ### 3.3 Free time for meals and parties
 
-**In short:** Last run on 2026-12-04 at 0c7bd80f (an earlier commit, not the final one), on 40 frozen cases run three times each. Two of five thresholds were met. The overall rate, parties, and the benchmark rule were missed.
+**In short:** Last run on 2026-12-04 at 0c7bd80f (an earlier commit, not the final one), on 40 frozen cases run three times each. It met two of five thresholds and missed the overall rate, parties, and the benchmark rule. On the final commit, the final evaluation passed meal plans at 91.4 % and party search at 94.2 % (3.10).
 
 The Assistant finds parties, events, free friends, and restaurants for the gaps between a user's classes, and makes the meal party.
 
@@ -456,7 +456,7 @@ Scored as edited (how pnpm eval:score at 0c7bd80f reads it), the case passes 1 o
 
 ### 3.4 Join or recruit, and finding
 
-**In short:** Last run on 2026-12-04 at 0c7bd80f (an earlier commit, not the final one), on 100 frozen cases and 80 at scale. Of 26 thresholds, 21 were met. J3b, J9, J10, G1, and E9 at scale were missed.
+**In short:** Last run on 2026-12-04 at 0c7bd80f (an earlier commit, not the final one), on 100 frozen cases and 80 at scale. Of 26 thresholds, 21 were met, and J3b, J9, J10, G1, and E9 at scale were missed. On the final commit, the final evaluation passed party search at 94.2 % and event search at 94.7 % (3.10).
 
 Asked to make a party, the Assistant should first look for one to join and recruit only if none fits (J1–J10). Asked for events or parties, it should find every one that fits and nothing else (E1–E9).
 
@@ -666,7 +666,7 @@ Run once, three runs, 2026-12-04, at 3a315895f (on 5.0/Main in [9d6e5b9ef](https
 
 ### 3.6 Booking at Kwanjeong Library, and the freshman tutorial
 
-**In short:** Last run on 2026-12-04 at 0c7bd80f (an earlier commit, not the final one), on 64 frozen cases run three times each. Five of ten thresholds were met. M2 (equipment), M3, M5, the overall rate, and the per-category rate were missed.
+**In short:** Last run on 2026-12-04 at 0c7bd80f (an earlier commit, not the final one), on 64 frozen cases run three times each. Five of ten thresholds were met, and M2 (equipment), M3, M5, the overall rate, and the per-category rate were missed. On the final commit, the final evaluation passed booking at 94.1 % (3.10).
 
 The Assistant books study spaces at Kwanjeong Library from the chat and answers questions about the freshman tutorial (since [PR #817](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/817), the 새내기 가이드, information only).
 
