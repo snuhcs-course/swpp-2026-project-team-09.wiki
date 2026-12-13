@@ -26,17 +26,17 @@
 ### 1.2 Key findings
 The beta supported release on five points.
 
-> * Testers **acted on answers** from SNU Now AI. Eight of 12 survey respondents did so in the real world: 7 ate at a suggested restaurant, and 3 studied at a suggested place. In the app, 3 of 15 traced conversations ended in a completed action.  
-> * SNU Now AI answered **all 26** of the testers’ questions, and 10 of 12 survey respondents rated its accuracy 4 or 5 of 5.  
-> * The server and the app were **stable**. The load balancer counted no server errors in 18,427 requests, with a p95 of 301 ms (limit 500 ms), and the app had no crashes or freezes (ANRs) in 226 sessions.  
-> * **All 16,434 tests passed** on the evaluated commit, and no release-blocking defect is open.  
-> * Testers found the app **usable**. Its usability score (SUS) was 71.9 against a usual average of 68, and 10 of 13 respondents found it easy to use.
+* Testers **acted on answers** from SNU Now AI. Eight of 12 survey respondents did so in the real world: 7 ate at a suggested restaurant, and 3 studied at a suggested place. In the app, 3 of 15 traced conversations ended in a completed action.  
+* SNU Now AI answered **all 26** of the testers’ questions, and 10 of 12 survey respondents rated its accuracy 4 or 5 of 5.  
+* The server and the app were **stable**. The load balancer counted no server errors in 18,427 requests, with a p95 of 301 ms (limit 500 ms), and the app had no crashes or freezes (ANRs) in 226 sessions.  
+* **All 16,434 tests passed** on the evaluated commit, and no release-blocking defect is open.  
+* Testers found the app **usable**. Its usability score (SUS) was 71.9 against a usual average of 68, and 10 of 13 respondents found it easy to use.
 
 It fell short on three points.
 
-> * Parties were **little used**. Nine of 13 survey respondents neither made nor joined one.  
-> * Setup and return **fell short**: 4 of 12 added a class, and 4 of 12 came back the next day.  
-> * The beta found two minor defects, and both are now fixed. A fresh install ran the APK’s older code on its first start, and SNU Now AI found the dormitory restaurant only under its official name.
+* Parties were **little used**. Nine of 13 survey respondents neither made nor joined one.  
+* Setup and return **fell short**: 4 of 12 added a class, and 4 of 12 came back the next day.  
+* The beta found two minor defects, and both are now fixed. A fresh install ran the APK’s older code on its first start, and SNU Now AI found the dormitory restaurant only under its official name.
 
 ### 1.3 Release condition
 One condition remains. Answer time must meet its threshold in the controlled evaluation. The evaluation was run on the final commit on December 13 (Testing Documentation 3.10). It passed 89.5% of 825 runs and met five of six criteria. Answer time had a p95 of 8.9 s against 8 s. The slow answers are requests that take four or more model calls (3.4), and cutting those calls is the first action in Section 5.
@@ -54,12 +54,12 @@ The misses in setup, return, and parties (1.2) are not conditions. With 12 teste
 ### 2.1 Sources and definitions
 All figures come from five sources and cover December 7 to 11 (KST). The survey was answered on December 11 and 12.
 
-> * Sentry gives crashes and ANRs, and AWS CloudWatch gives the server’s figures over every request at the load balancer.  
-> * PostHog gives usage from 7 of 8 opted-in testers with events. Figures marked “new testers” count the 5 who first opened the app from December 7 to 9.  
-> * A survey gives real-world action and meetings.  
-> * The main server’s database gives tester counts, setup, and retention. A sign-in or a token refresh counts as opening the app.  
-> * Usage figures leave out the in-app tour’s practice actions and activity only among the team’s own accounts.  
-> * Core actions are AI answers, party creation, party joins, friendships, and seat bookings.
+* Sentry gives crashes and ANRs, and AWS CloudWatch gives the server’s figures over every request at the load balancer.  
+* PostHog gives usage from 7 of 8 opted-in testers with events. Figures marked “new testers” count the 5 who first opened the app from December 7 to 9.  
+* A survey gives real-world action and meetings.  
+* The main server’s database gives tester counts, setup, and retention. A sign-in or a token refresh counts as opening the app.  
+* Usage figures leave out the in-app tour’s practice actions and activity only among the team’s own accounts.  
+* Core actions are AI answers, party creation, party joins, friendships, and seat bookings.
 
 ### 2.2 Reliability and performance
 Every target was met. Server response time had a median of 19 ms, a p95 of 301 ms, and a p99 of 414 ms. Of all requests, 99.42% finished within the course’s limit of 500 ms. The daily p95 stayed between 210 ms and 341 ms, against the plan’s limit of 1 s. The load balancer counted no server errors in 18,427 requests.
@@ -70,9 +70,9 @@ The app had no crashes and no ANRs. Sentry recorded 226 sessions from 19 users, 
 ### 2.4 Conversations traced end to end
 Following whole conversations shows that testers went from a question to a finished action. Each conversation carries one ID, made on the phone and passed to the server, so its questions, answers, button presses, and actions read as one flow across turns, the app, and the server.
 
-> * The 26 questions came in 15 conversations from 4 testers. Ten had one turn, and five had two to five.  
-> * Of the 15 conversations, 10 offered an action button, 4 had it pressed, and 3 ended in a completed action: a party, a library seat, and a personal plan. None failed.  
-> * Every completed action with a recorded start began from an answer. One account has server events only, so the start of its two parties and one join is unknown.
+* The 26 questions came in 15 conversations from 4 testers. Ten had one turn, and five had two to five.  
+* Of the 15 conversations, 10 offered an action button, 4 had it pressed, and 3 ended in a completed action: a party, a library seat, and a personal plan. None failed.  
+* Every completed action with a recorded start began from an answer. One account has server events only, so the start of its two parties and one join is unknown.
 
 One conversation shows the whole flow. On December 8, a tester asked one question, got a plan in 5 s, changed its conditions five times, and pressed its button. The party was created 84 s after the question, and the server recorded it under the same ID. The invited person took part, the party became active with two people about 2 minutes later, and it ran for 2 hours and 38 minutes.
 
@@ -100,11 +100,11 @@ One of the 4 in-class testers was active by December 9, so the two groups are re
 ### 2.8 Departures from the plan
 The beta departed from the plan in five ways.
 
-> * A Google Form replaced the planned in-app survey and bug-report button.  
-> * The AI evaluation was run on the final commit on December 13, not on the beta build (Section 3).  
-> * Bugs were not tracked as GitHub issues.  
-> * Usage rates count only opted-in accounts, tab and feature rates are divided by the 5 new testers among them, and retention is read from the database.  
-> * Rates are given as counts, not with 95% Wilson intervals, because the groups are small, and in-class and out-of-class testers are reported together (2.7).
+* A Google Form replaced the planned in-app survey and bug-report button.  
+* The AI evaluation was run on the final commit on December 13, not on the beta build (Section 3).  
+* Bugs were not tracked as GitHub issues.  
+* Usage rates count only opted-in accounts, tab and feature rates are divided by the 5 new testers among them, and retention is read from the database.  
+* Rates are given as counts, not with 95% Wilson intervals, because the groups are small, and in-class and out-of-class testers are reported together (2.7).
 
 ### 2.9 Unplanned findings
 Four findings came from outside the plan’s measures: the fresh-install fault and the missed restaurant names (1.2), the 4 of 11 who declined usage data when asked again (2.7), and the survey’s usability, recommendation, and feature ratings (2.5).
@@ -120,11 +120,11 @@ Four findings came from outside the plan’s measures: the fresh-install fault a
 ### 3.1 Method
 The evaluation ran 275 cases three times each and scored them by rules in code.
 
-> * Of the 825 runs, 89.5% passed (Testing Documentation 3.10).  
-> * Plans passed at 91.4% and 87.9%, search at 94.7% and 94.2%, lookups from 80.8% to 96.7%, booking at 94.1%, and timetable reading at 345 of 345 (Testing Documentation 3.8).  
-> * One missed. Answer time had a p95 of 8.9 s and a median of 4.1 s. Study spaces, the lowest feature before the last fixes, passed at 82.4%.  
-> * Routes and 새내기 가이드 passed 5 of 6 and 9 of 15 runs, too few to read. They are not plan criteria. The 6 failed 새내기 가이드 runs come from two cases with an outdated expectation, and their corrected twins passed 6 of 6.  
-> * The suite keeps cases whose expectation was later found wrong. In the campus world, 12 such cases passed 7 of 36 runs, and their corrected twins passed 35 of 36.
+* Of the 825 runs, 89.5% passed (Testing Documentation 3.10).  
+* Plans passed at 91.4% and 87.9%, search at 94.7% and 94.2%, lookups from 80.8% to 96.7%, booking at 94.1%, and timetable reading at 345 of 345 (Testing Documentation 3.8).  
+* One missed. Answer time had a p95 of 8.9 s and a median of 4.1 s. Study spaces, the lowest feature before the last fixes, passed at 82.4%.  
+* Routes and 새내기 가이드 passed 5 of 6 and 9 of 15 runs, too few to read. They are not plan criteria. The 6 failed 새내기 가이드 runs come from two cases with an outdated expectation, and their corrected twins passed 6 of 6.  
+* The suite keeps cases whose expectation was later found wrong. In the campus world, 12 such cases passed 7 of 36 runs, and their corrected twins passed 35 of 36.
 
 ### 3.2 Beta use
 All 26 questions from testers were answered (target 95%). Answer time had a median of 4.3 s and a p95 of 8.4 s, against the plan’s beta target of 20 s. The 8 s threshold applies to the controlled evaluation. Of the 14 answers that showed an action button, 4 had it pressed, and 3 led to a completed action (2.4). The one timetable import succeeded.
@@ -166,13 +166,13 @@ All tests passed. The nightly run on the evaluated commit passed 16,434 of 16,43
 
 **In short:** The app is ready as an AI campus assistant. Its social side, parties, still needs a larger beta outside exams to prove itself.
 
-> * **Social value (high risk):** Few testers used parties. Nine of 13 respondents neither made nor joined one, and 1 party brought together non-friends (target 3).  
-> * **AI quality (medium risk):** Five of six criteria passed, and answer time alone was missed.  
-> * **Usability (medium risk):** The usability score is above average, but class setup (4 of 12) and next-day return (4 of 12) missed their targets.  
-> * **Stability (low risk):** The beta had no server errors, crashes, or ANRs.  
-> * **Core functionality (low risk):** Every core action requested in the beta was completed, though the counts are small outside AI answers.  
-> * **Deployment (low risk):** The app runs on Android only and installs from an APK, not from a store. Updates reach installed apps over the air.  
-> * **Privacy and security (low risk):** No privacy or security defect was reported, and 9 of 13 respondents felt that they shared their location only as much as they wanted. Five of the 9 who limited sharing were still uneasy about being located.
+* **Social value (high risk):** Few testers used parties. Nine of 13 respondents neither made nor joined one, and 1 party brought together non-friends (target 3).  
+* **AI quality (medium risk):** Five of six criteria passed, and answer time alone was missed.  
+* **Usability (medium risk):** The usability score is above average, but class setup (4 of 12) and next-day return (4 of 12) missed their targets.  
+* **Stability (low risk):** The beta had no server errors, crashes, or ANRs.  
+* **Core functionality (low risk):** Every core action requested in the beta was completed, though the counts are small outside AI answers.  
+* **Deployment (low risk):** The app runs on Android only and installs from an APK, not from a store. Updates reach installed apps over the air.  
+* **Privacy and security (low risk):** No privacy or security defect was reported, and 9 of 13 respondents felt that they shared their location only as much as they wanted. Five of the 9 who limited sharing were still uneasy about being located.
 
 With additional time, in priority order:
 
