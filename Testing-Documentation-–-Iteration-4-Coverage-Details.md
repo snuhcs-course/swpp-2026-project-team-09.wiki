@@ -11,7 +11,7 @@ The details behind [Testing Documentation](https://github.com/snuhcs-course/swpp
 3. [Coverage per file](#3-coverage-per-file): [main-server](#31-main-server) · [match-server](#32-match-server) · [socket-server](#33-socket-server) · [worker-server](#34-worker-server) · [admin](#35-admin) · [mobile](#36-mobile)
 4. [Unit-only coverage](#4-unit-only-coverage)
 5. [Every test file](#5-every-test-file): [main-server](#51-main-server) · [match-server](#52-match-server) · [socket-server](#53-socket-server) · [worker-server](#54-worker-server) · [admin](#55-admin) · [mobile](#56-mobile) · [flow-tests](#57-flow-tests) · [mobile: device runs](#58-mobile-device-runs) · [infra: bats](#59-infra-bats)
-6. [Other outputs of the run](#6-other-outputs-of-the-run): [main-server: the failing test](#61-main-server-the-failing-test) · [mobile (Jest): the failing tests](#62-mobile-jest-the-failing-tests) · [mobile (Jest): warnings in the log](#63-mobile-jest-warnings-in-the-log) · [mobile: device runs, the JUnit report](#64-mobile-device-runs-the-junit-report) · [mobile: device runs without the 학과 step](#65-mobile-device-runs-without-the-학과-step) · [flow-tests: JUnit totals](#66-flow-tests-junit-totals) · [flow-tests: admin UI, JUnit totals](#67-flow-tests-admin-ui-junit-totals) · [infra: bats, the failing tests' output](#68-infra-bats-the-failing-tests-output) · [infra: manifest checks](#69-infra-manifest-checks) · [match-server: one line that varies between runs](#610-match-server-one-line-that-varies-between-runs)
+6. [Other outputs of the run](#6-other-outputs-of-the-run): [mobile (Jest): warnings in the log](#61-mobile-jest-warnings-in-the-log) · [flow-tests: JUnit totals](#62-flow-tests-junit-totals) · [flow-tests: admin UI, JUnit totals](#63-flow-tests-admin-ui-junit-totals) · [infra: manifest checks](#64-infra-manifest-checks) · [match-server: one line that varies between runs](#65-match-server-one-line-that-varies-between-runs)
 
 ## 1. How to read this page
 
@@ -2836,7 +2836,7 @@ Each test, with its result and time, as the JUnit reports give them:
 
 ### 5.9 infra: bats
 
-`bats --recursive infra/deploy .github/release .github/ci`, as in CI. The 47 manifest checks of `targets.sh` are in section 6.9.
+`bats --recursive infra/deploy .github/release .github/ci`, as in CI. The 47 manifest checks of `targets.sh` are in section 6.4.
 
 | # | Test | Folder | Result |
 |---:|---|---|---|
@@ -2959,142 +2959,11 @@ Each test, with its result and time, as the JUnit reports give them:
 
 The outputs that 2.2 refers to beside the coverage reports, copied as described in 1.1.
 
-### 6.1 main-server: the failing test
-
-Vitest's summary of `pnpm test:cov` in main-server: `Tests 1 failed | 5101 passed (5102)`, in `Test Files 1 failed | 411 passed (412)`. The failing test, by file, describe block and name: `test/quest-drop.integration.test.ts` > quests-changed > "goes to every Holder when a Sub Quest is added, edited or cancelled, and when a Holder drops the Quest". It is an integration test, so the unit-only run does not run it.
-
-Vitest's failure block, from its "Failed Tests" heading to the rule that closes it, whole:
-
-```
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
-
- FAIL  |integration| test/quest-drop.integration.test.ts > quests-changed > goes to every Holder when a Sub Quest is added, edited or cancelled, and when a Holder drops the Quest
-AssertionError: expected [ 'quests-changed', …(6) ] to have a length of 5 but got 7
-
-- Expected
-+ Received
-
-- 5
-+ 7
-
- ❯ test/quest-drop.integration.test.ts:158:31
-    156|     // Attending, adding, editing, cancelling and dropping for the Use…
-    157|     await vi.waitFor(() => {
-    158|       expect(signalsTo(user)).toHaveLength(5);
-       |                               ^
-    159|       expect(signalsTo(other)).toHaveLength(4);
-    160|     });
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
-```
-
-### 6.2 mobile (Jest): the failing tests
-
-Jest's summary of `pnpm test:cov` in mobile: `Test Suites: 3 failed, 443 passed, 446 total`, `Tests: 1 failed, 4 skipped, 1 todo, 4800 passed, 4806 total`. The failing test, by file, describe block and name: `__tests__/room-keyboard.integration.test.tsx` > 파티 채팅 with the keyboard up > "stands right above the keyboard, the footer giving way, and comes back down with it".
-`__tests__/study-layer.integration.test.tsx` failed before its tests ran.
-`__tests__/main-controls.integration.test.tsx` failed before its tests ran.
-
-The first lines of Jest's block for `__tests__/room-keyboard.integration.test.tsx`: the test's name and the error message. The rest of the block, 1290 lines, is left out.
-
-```
-  ● 파티 채팅 with the keyboard up › stands right above the keyboard, the footer giving way, and comes back down with it
-
-    Unable to find an element with accessibility label: 파티 채팅
-```
-
-The first lines of Jest's message for `__tests__/study-layer.integration.test.tsx`:
-
-```
-  ● Test suite failed to run
-    A jest worker process (pid=83006) was terminated by another process: signal=SIGSEGV, exitCode=null. Operating system logs may contain more information on why this occurred.
-      at ChildProcessWorker._onExit (node_modules/.pnpm/jest-worker@29.7.0/node_modules/jest-worker/build/workers/ChildProcessWorker.js:370:23)
-```
-
-The first lines of Jest's message for `__tests__/main-controls.integration.test.tsx`:
-
-```
-  ● Test suite failed to run
-    A jest worker process (pid=83005) was terminated by another process: signal=SIGSEGV, exitCode=null. Operating system logs may contain more information on why this occurred.
-      at ChildProcessWorker._onExit (node_modules/.pnpm/jest-worker@29.7.0/node_modules/jest-worker/build/workers/ChildProcessWorker.js:370:23)
-```
-
-Both crashes came while the machine was short of memory. Run alone right after the measurement, not part of it, both files passed:
-
-`(cd mobile && ./node_modules/.bin/jest __tests__/study-layer.integration.test.tsx __tests__/main-controls.integration.test.tsx)   # exits 0`
-
-```
-PASS integration __tests__/main-controls.integration.test.tsx (67.179 s)
-PASS integration __tests__/study-layer.integration.test.tsx (99.622 s)
-Test Suites: 2 passed, 2 total
-Tests:       29 passed, 29 total
-```
-
-### 6.3 mobile (Jest): warnings in the log
+### 6.1 mobile (Jest): warnings in the log
 
 The log holds 36 warnings that tests printed through `console.error`, all React's "An update to … inside a test was not wrapped in act(...)" (MainScreen 8, ToastProvider 6, WeekCard 4, OverlayHost 3, QuestList 3, AboveTabs 2, EdgeClose 2, TabTourProvider 2, WeekGrid 2, BottomSheet 1, HiddenLibraryView 1, LibrarySessionProvider 1, SidePanel 1), and 9 through `console.warn`, React Native's "InteractionManager has been deprecated and will be removed in a future release." They fail no test, and the unit-only log has none.
 
-### 6.4 mobile: device runs, the JUnit report
-
-The text every failing step waits for, "경제학부", is the 학과 that the sign-in subflow picks from the department list on the 프로필 만들기 screen (`mobile/maestro/subflows/sign-in.yaml`: `tapOn: '학과'`, then short swipes until "경제학부" is visible, then `tapOn: '경제학부'`). Since [PR #372](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/372) (2026-11-19) the screen takes the name and the department from the SNU account and shows both as fixed fields with a lock (`mobile/src/screens/onboarding/fixed-field.tsx`), so there is no list; the screenshot Maestro took at the failing step shows the empty, locked 학과 field. Section 6.5 runs the same flows without that step.
-
-The JUnit report Maestro wrote, `report.xml`, whole: the suite's totals, and each flow's name, file, time in seconds, status (`SUCCESS` or `ERROR`) and failure message:
-
-```
-<?xml version='1.0' encoding='UTF-8'?>
-<testsuites>
-  <testsuite name="Test Suite" device="Medium_Phone" tests="3" failures="3" time="154.019" timestamp="2026-11-20T20:24:22">
-    <testcase id="M2 an Invite Link opened on a warm start" name="M2 an Invite Link opened on a warm start" classname="M2 an Invite Link opened on a warm start" file="maestro/integration/m2-invite-link-warm-start.yaml" time="52.239" timestamp="2026-11-20T20:24:22" status="ERROR">
-      <failure>Element not found: Text matching regex: 경제학부</failure>
-    </testcase>
-    <testcase id="M2 an Invite Link opened on a cold start" name="M2 an Invite Link opened on a cold start" classname="M2 an Invite Link opened on a cold start" file="maestro/integration/m2-invite-link-cold-start.yaml" time="51.083" timestamp="2026-11-20T20:25:14" status="ERROR">
-      <failure>Element not found: Text matching regex: 경제학부</failure>
-    </testcase>
-    <testcase id="M1 first run, then a relaunch to the map" name="M1 first run, then a relaunch to the map" classname="M1 first run, then a relaunch to the map" file="maestro/integration/m1-first-run.yaml" time="50.675" timestamp="2026-11-20T20:26:05" status="ERROR">
-      <failure>Element not found: Text matching regex: 경제학부</failure>
-    </testcase>
-  </testsuite>
-</testsuites>
-```
-
-### 6.5 mobile: device runs without the 학과 step
-
-Run once right after the measurement, on the same emulator and the same installed APK, with the 학과 step taken out of `mobile/maestro/subflows/sign-in.yaml` in a working copy only: the lines from `- tapOn: '학과'` up to, not including, `- tapOn: '저장하고 시작하기'` (the tap on 학과, the swipes to 경제학부, the tap on it and its screenshot). The file was restored afterwards, and `git diff` printed nothing. The command is the one `mobile/scripts/test-device.sh` runs after it installs the APK; this run is not part of the measurement, and 2.2 reports the measured run.
-
-`(cd mobile && JAVA_HOME=$(brew --prefix openjdk@17)/libexec/openjdk.jdk/Contents/Home PATH=$HOME/.maestro/bin:$PATH maestro test --format junit --output device-results/diag-no-department/report.xml --test-output-dir device-results/diag-no-department maestro/integration)   # exits 0`
-
-Maestro's console output:
-
-```
-Waiting for flows to complete...
-[Passed] M2 an Invite Link opened on a warm start (30s)
-[Passed] M2 an Invite Link opened on a cold start (29s)
-[Passed] M1 first run, then a relaunch to the map (19s)
-
-3/3 Flows Passed in 1m 17s
-
-exit 0
-```
-
-Its JUnit report, `report.xml`, whole:
-
-```
-<?xml version='1.0' encoding='UTF-8'?>
-<testsuites>
-  <testsuite name="Test Suite" device="Medium_Phone" tests="3" failures="0" time="77.277" timestamp="2026-11-20T20:27:39">
-    <testcase id="M2 an Invite Link opened on a warm start" name="M2 an Invite Link opened on a warm start" classname="M2 an Invite Link opened on a warm start" file="maestro/integration/m2-invite-link-warm-start.yaml" time="29.682" timestamp="2026-11-20T20:27:39" status="SUCCESS"/>
-    <testcase id="M2 an Invite Link opened on a cold start" name="M2 an Invite Link opened on a cold start" classname="M2 an Invite Link opened on a cold start" file="maestro/integration/m2-invite-link-cold-start.yaml" time="29.047" timestamp="2026-11-20T20:28:08" status="SUCCESS"/>
-    <testcase id="M1 first run, then a relaunch to the map" name="M1 first run, then a relaunch to the map" classname="M1 first run, then a relaunch to the map" file="maestro/integration/m1-first-run.yaml" time="18.528" timestamp="2026-11-20T20:28:37" status="SUCCESS"/>
-  </testsuite>
-</testsuites>
-```
-
-The measured run's console output, then a screenshot from each run: the measured run at its failing step, where 학과 is a locked field (M1; both M2 flows stop at the same screen), and the run without the step, where an Invite Link that starts the stopped app opens the accept screen, "유지안님의 친구 초대", and a relaunch after the first run opens the map.
-
-![pnpm test:device at dc4336b4: 3 of 3 flows failed at the 학과 step](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-4/testing/results-device.png)
-
-![The locked 학과 field at the failing step; M2 on a cold start and M1 passing without the step](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/iteration-4/testing/device-m1-m2.png)
-
-### 6.6 flow-tests: JUnit totals
+### 6.2 flow-tests: JUnit totals
 
 The JUnit report's totals, its `<testsuites>` line:
 
@@ -3104,7 +2973,7 @@ The JUnit report's totals, its `<testsuites>` line:
 
 Vitest's Duration, 81.45s, counts from Vitest's start, so it includes the global setup (`test/global-setup.ts`), which builds the images and starts the stack with `docker compose up --build --wait` before the first test. `tests`, 27.83 s, the same as the JUnit report's time, is the time the test files ran. The 14 tests in 8 files include the harness self-test (`test/stack.integration.test.ts`, 2 tests in 1 file), tooling that 2.2, Test counts, counts apart from the 12 end-to-end tests in 7 files.
 
-### 6.7 flow-tests: admin UI, JUnit totals
+### 6.3 flow-tests: admin UI, JUnit totals
 
 The JUnit report's totals, its `<testsuites>` line:
 
@@ -3114,67 +2983,7 @@ The JUnit report's totals, its `<testsuites>` line:
 
 Vitest's Duration, 26.40s, counts from Vitest's start, so it includes the global setup (`test/admin-ui/global-setup.ts`), which builds the images and starts the stack with `docker compose up --build --wait` before the first test. `tests`, 4.96 s, the same as the JUnit report's time, is the time the test files ran.
 
-### 6.8 infra: bats, the failing tests' output
-
-bats prints TAP: a plan line, then one `ok` or `not ok` line per test; TAP has no totals line. Below are the plan line and each failing test's `not ok` line, with at most three lines bats printed under it: the file and line, the command that failed, and the first line of the test's error output, where there is one. 3 further lines, `date`'s usage text under `not ok 59`, are left out. Where bats printed the absolute path of the file on the measuring machine, it is shortened here to the repository-relative path, `.github/release/test/release.bats`, and nothing else in those lines is changed. bats exited with status 1.
-
-```
-1..114
-not ok 29 the name check accepts a server's tag, an app tag and an all tag, and gives the servers, the app and the image tag
-# (in test file .github/release/test/release.bats, line 95)
-#   `[ "$output" = $'servers=[]\napp=true\nimage-tag=app-26.11.13-2' ]' failed
-not ok 39 the published updates fail when a runtime version is not its fingerprint, or a platform is missing
-# (in test file .github/release/test/release.bats, line 251)
-#   `[ "$status" -eq 1 ]' failed
-not ok 45 the gate goes on once every CI job of the commit has passed, and only reads CI's runs and their jobs
-# (in test file .github/release/test/release.bats, line 365)
-#   `mapfile -t jobs < <(ci_jobs completed success)' failed with status 127
-# .github/release/test/release.bats: line 365: mapfile: command not found
-not ok 46 a job that failed in every run of the commit stops the gate
-# (in test file .github/release/test/release.bats, line 380)
-#   `mapfile -t jobs < <(ci_jobs completed success mobile; echo 'mobile completed failure')' failed with status 127
-# .github/release/test/release.bats: line 380: mapfile: command not found
-not ok 47 the runs of the merge queue and of a working branch's push are not read, since their jobs may skip work
-# (in test file .github/release/test/release.bats, line 393)
-#   `mapfile -t failed < <(ci_jobs completed success mobile; echo 'mobile completed failure')' failed with status 127
-# .github/release/test/release.bats: line 393: mapfile: command not found
-not ok 48 the runs of pushes to a Main, to main and to development are read, since they do every job
-# (in test file .github/release/test/release.bats, line 411)
-#   `mapfile -t failed < <(ci_jobs completed success mobile; echo 'mobile completed failure')' failed with status 127
-# .github/release/test/release.bats: line 411: mapfile: command not found
-not ok 49 a job that failed in a Main's run but still runs on the tag's is waited for, and one success of each job is enough
-# (in test file .github/release/test/release.bats, line 433)
-#   `mapfile -t branch_jobs < <(ci_jobs completed success mobile; echo 'mobile completed failure')' failed with status 127
-# .github/release/test/release.bats: line 433: mapfile: command not found
-not ok 50 a run that has not listed its jobs yet keeps a job that failed elsewhere waiting
-# (in test file .github/release/test/release.bats, line 448)
-#   `mapfile -t branch_jobs < <(ci_jobs completed success mobile; echo 'mobile completed failure')' failed with status 127
-# .github/release/test/release.bats: line 448: mapfile: command not found
-not ok 51 a job that failed in a Main's run is waited for until GitHub lists the tag's run
-# (in test file .github/release/test/release.bats, line 463)
-#   `mapfile -t branch_jobs < <(ci_jobs completed success mobile; echo 'mobile completed failure')' failed with status 127
-# .github/release/test/release.bats: line 463: mapfile: command not found
-not ok 53 a run cancelled by a newer push to its branch is waited for, not failed
-# (in test file .github/release/test/release.bats, line 488)
-#   `mapfile -t jobs < <(ci_jobs completed success flow-tests; echo 'flow-tests completed cancelled')' failed with status 127
-# .github/release/test/release.bats: line 488: mapfile: command not found
-not ok 54 GitHub not answering is waited for
-# (in test file .github/release/test/release.bats, line 500)
-#   `mapfile -t jobs < <(ci_jobs completed success)' failed with status 127
-# .github/release/test/release.bats: line 500: mapfile: command not found
-not ok 59 after a rollout, only the generated ConfigMaps and Secrets that no Deployment and no pod names, and that are not new, are chosen for deletion
-# (in test file .github/release/test/release.bats, line 626)
-#   `now=$(date -u -d 2026-11-13T03:00:00Z +%s)' failed
-# date: illegal option -- d
-```
-
-Counted from its lines: 102 `ok` and 12 `not ok` of 114. Tests 1–28 are `infra/deploy`'s, all `ok`; 29–59 are `.github/release`'s, 19 `ok` and 12 `not ok`; 60–114 are `.github/ci`'s, all `ok`. The 12 `not ok` are all in `.github/release/test/release.bats`.
-
-The causes, from the lines above: 9 tests call `mapfile`, which macOS's `/bin/bash` 3.2 lacks (it exists from bash 4); 1 calls GNU `date -d`, which BSD `date` lacks. `not ok 29` and `not ok 39` fail at the same assertions as `not ok 28` and `not ok 38` in the Iteration 3 run, where running `release.sh` with macOS's `/bin/bash` 3.2.57 showed the causes ([Iteration 3 Coverage Details](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-3-Coverage-Details#66-infra-bats-the-failing-tests-output), 6.6): for `not ok 29`, bash before 4.4 treats an empty array as unset under `set -u`; for `not ok 39`, bash 3.2 has no associative arrays (`local -A`). They were not rerun outside bats at `dc4336b4`.
-
-In CI run [44485169564](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/44485169564) at the same commit, on Ubuntu 26.04 with bats 1.13.0, the job `release-script` printed `ok` for all 86 tests of `bats --recursive .github/release .github/ci`, and `deploy-scripts` for all 28 of `bats --recursive infra/deploy`.
-
-### 6.9 infra: manifest checks
+### 6.4 infra: manifest checks
 
 targets.sh prints one `ok:` or `not ok:` line per check, and a line `<n> failed` only when a check fails. Its whole output, 47 lines, all `ok:`, with no failure line; exit 0:
 
@@ -3228,6 +3037,6 @@ ok: git ignores access-token-private-key.pem
 ok: git ignores access-token-public-key.pem
 ```
 
-### 6.10 match-server: one line that varies between runs
+### 6.5 match-server: one line that varies between runs
 
 **match-server varies by one line between runs.** `src/matching/round.service.ts` line 72, the round timer's error handler, runs only when a round the timer started fails during the tests. It did not run in this run, which gives 95.66 / 84.72 / 95.94 / 95.79 %. It ran in the Iteration 3 run, which gave 96.06 / 84.72 / 97.29 / 96.21 %; match-server's totals of statements, branches, functions and lines, 254, 72, 74, 238, are the same in both runs. Every target is met either way.

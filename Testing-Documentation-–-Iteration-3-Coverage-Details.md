@@ -11,7 +11,7 @@ The details behind [Testing Documentation](https://github.com/snuhcs-course/swpp
 3. [Coverage per file](#3-coverage-per-file): [main-server](#31-main-server) · [match-server](#32-match-server) · [socket-server](#33-socket-server) · [worker-server](#34-worker-server) · [admin](#35-admin) · [mobile](#36-mobile)
 4. [Unit-only coverage](#4-unit-only-coverage)
 5. [Every test file](#5-every-test-file): [main-server](#51-main-server) · [match-server](#52-match-server) · [socket-server](#53-socket-server) · [worker-server](#54-worker-server) · [admin](#55-admin) · [mobile](#56-mobile) · [flow-tests](#57-flow-tests) · [mobile: device runs](#58-mobile-device-runs) · [infra: bats](#59-infra-bats)
-6. [Other outputs of the run](#6-other-outputs-of-the-run): [mobile (Jest): warnings in the log](#61-mobile-jest-warnings-in-the-log) · [mobile: device runs, the JUnit report](#62-mobile-device-runs-the-junit-report) · [M2 on a cold start: rerun and adb check](#63-m2-on-a-cold-start-rerun-and-adb-check) · [flow-tests: JUnit totals](#64-flow-tests-junit-totals) · [flow-tests: admin UI, JUnit totals](#65-flow-tests-admin-ui-junit-totals) · [infra: bats, the failing tests' output](#66-infra-bats-the-failing-tests-output) · [infra: manifest checks](#67-infra-manifest-checks) · [match-server: one line that varies between runs](#68-match-server-one-line-that-varies-between-runs)
+6. [Other outputs of the run](#6-other-outputs-of-the-run): [mobile (Jest): warnings in the log](#61-mobile-jest-warnings-in-the-log) · [mobile: device runs, the JUnit report](#62-mobile-device-runs-the-junit-report) · [M2 on a cold start: rerun and adb check](#63-m2-on-a-cold-start-rerun-and-adb-check) · [flow-tests: JUnit totals](#64-flow-tests-junit-totals) · [flow-tests: admin UI, JUnit totals](#65-flow-tests-admin-ui-junit-totals) · [infra: manifest checks](#66-infra-manifest-checks) · [match-server: one line that varies between runs](#67-match-server-one-line-that-varies-between-runs)
 
 ## 1. How to read this page
 
@@ -1962,7 +1962,7 @@ Each test, with its result and time, as the JUnit reports give them:
 
 ### 5.9 infra: bats
 
-`bats --recursive infra/deploy .github/release`, as in CI. The 45 manifest checks of `targets.sh` are in section 6.7.
+`bats --recursive infra/deploy .github/release`, as in CI. The 45 manifest checks of `targets.sh` are in section 6.6.
 
 | # | Test | Folder | Result |
 |---:|---|---|---|
@@ -2108,77 +2108,7 @@ The JUnit report's totals, its `<testsuites>` line:
 
 Vitest's Duration, 30.59s, counts from Vitest's start, so it includes the global setup (`test/admin-ui/global-setup.ts`), which builds the images and starts the stack with `docker compose up --build --wait` before the first test. `tests`, 4.48 s, the same as the JUnit report's time, is the time the test files ran.
 
-### 6.6 infra: bats, the failing tests' output
-
-bats prints TAP: a plan line, then one `ok` or `not ok` line per test; TAP has no totals line. Below are the plan line and each failing test's `not ok` line, with at most three lines bats printed under it: the file and line, the command that failed, and the first line of the test's error output, where there is one. 3 further lines, `date`'s usage text under the last failure, are left out. Where bats printed the absolute path of the file on the measuring machine, it is shortened here to the repository-relative path, `.github/release/test/release.bats`, and nothing else in those lines is changed.
-
-```
-1..54
-not ok 28 the name check accepts a server's tag, an app tag and an all tag, and gives the servers, the app and the image tag
-# (in test file .github/release/test/release.bats, line 89)
-#   `[ "$output" = $'servers=[]\napp=true\nimage-tag=app-26.11.13-2' ]' failed
-not ok 38 the published updates fail when a runtime version is not its fingerprint, or a platform is missing
-# (in test file .github/release/test/release.bats, line 245)
-#   `[ "$status" -eq 1 ]' failed
-not ok 44 the gate goes on once every CI job of the commit has passed, and only reads CI's runs and their jobs
-# (in test file .github/release/test/release.bats, line 359)
-#   `mapfile -t jobs < <(ci_jobs completed success)' failed with status 127
-# .github/release/test/release.bats: line 359: mapfile: command not found
-not ok 45 a job that failed in every run of the commit stops the gate
-# (in test file .github/release/test/release.bats, line 374)
-#   `mapfile -t jobs < <(ci_jobs completed success mobile; echo 'mobile completed failure')' failed with status 127
-# .github/release/test/release.bats: line 374: mapfile: command not found
-not ok 46 a job that failed on the branch's push but still runs on the tag's is waited for, and one success of each job is enough
-# (in test file .github/release/test/release.bats, line 387)
-#   `mapfile -t branch_jobs < <(ci_jobs completed success mobile; echo 'mobile completed failure')' failed with status 127
-# .github/release/test/release.bats: line 387: mapfile: command not found
-not ok 47 a run that has not listed its jobs yet keeps a job that failed elsewhere waiting
-# (in test file .github/release/test/release.bats, line 402)
-#   `mapfile -t branch_jobs < <(ci_jobs completed success mobile; echo 'mobile completed failure')' failed with status 127
-# .github/release/test/release.bats: line 402: mapfile: command not found
-not ok 48 a job that failed on the branch's push is waited for until GitHub lists the tag's run
-# (in test file .github/release/test/release.bats, line 417)
-#   `mapfile -t branch_jobs < <(ci_jobs completed success mobile; echo 'mobile completed failure')' failed with status 127
-# .github/release/test/release.bats: line 417: mapfile: command not found
-not ok 50 a run cancelled by a newer push to its branch is waited for, not failed
-# (in test file .github/release/test/release.bats, line 442)
-#   `mapfile -t jobs < <(ci_jobs completed success flow-tests; echo 'flow-tests completed cancelled')' failed with status 127
-# .github/release/test/release.bats: line 442: mapfile: command not found
-not ok 51 GitHub not answering is waited for
-# (in test file .github/release/test/release.bats, line 454)
-#   `mapfile -t jobs < <(ci_jobs completed success)' failed with status 127
-# .github/release/test/release.bats: line 454: mapfile: command not found
-not ok 54 after a rollout, only the generated ConfigMaps and Secrets that no Deployment and no pod names, and that are not new, are chosen for deletion
-# (in test file .github/release/test/release.bats, line 545)
-#   `now=$(date -u -d 2026-11-13T03:00:00Z +%s)' failed
-# date: illegal option -- d
-```
-
-Counted from its lines: 44 `ok` and 10 `not ok` of 54. The first 27 are `infra/deploy`'s, all `ok`; the 10 `not ok` are all in `.github/release/test/release.bats`. Rerun alone after the measurement, `release.bats` printed `1..27`, 17 `ok` and the same 10 `not ok`.
-
-The causes, from the lines above and from running `release.sh` with macOS's `/bin/bash` 3.2.57 (below): 7 tests call `mapfile`, which bash 3.2 lacks (it exists from bash 4); 1 calls GNU `date -d`, which BSD `date` lacks; the name check (`not ok 28`) stops at `servers[@]: unbound variable`, because bash before 4.4 treats an empty array as unset under `set -u`; and the check of the published updates (`not ok 38`) stops at `local -A`: bash 3.2 has no associative arrays, so `[android]` is read as an unset variable. In CI run [42060503843](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/42060503843) at the same commit, on Ubuntu 26.04 with bats 1.13.0, the job `release-script` printed `1..27` and 27 `ok`, and the job `deploy-scripts` printed `1..27` and 27 `ok`.
-
-The two new failures run as follows with `/bin/bash` alone, outside bats, after the measurement (`release-sh-bash32.log`); `release.sh` still exits 0 in both, and the bats assertions then fail on the output (`not ok 28`) and on the exit status (`not ok 38`):
-
-```
-$ /bin/bash --version | head -1
-GNU bash, version 3.2.57(1)-release (arm64-apple-darwin25)
-$ /bin/bash .github/release/release.sh check-name refs/tags/snunow/app/26.11.13-2
-.github/release/release.sh: line 42: servers[@]: unbound variable
-servers=
-app=true
-image-tag=app-26.11.13-2
-exit 0
-$ jq -nc '[{platform:"android",runtimeVersion:"a",group:"g"},{platform:"ios",runtimeVersion:"c",group:"g"}]' | /bin/bash .github/release/release.sh check-published a b
-.github/release/release.sh: line 135: android: unbound variable
-exit 0
-```
-
-release.bats alone, after the measurement:
-
-`bats .github/release/test/release.bats   # exits 1 on macOS: the same 10 of 27 fail`
-
-### 6.7 infra: manifest checks
+### 6.6 infra: manifest checks
 
 targets.sh prints one `ok:` or `not ok:` line per check, and a line `<n> failed` only when a check fails. Its whole output, 45 lines, all `ok:`, with no failure line; exit 0:
 
@@ -2230,6 +2160,6 @@ ok: git ignores access-token-private-key.pem
 ok: git ignores access-token-public-key.pem
 ```
 
-### 6.8 match-server: one line that varies between runs
+### 6.7 match-server: one line that varies between runs
 
 **match-server varies by one line between runs.** `src/matching/round.service.ts` line 72, the round timer's error handler, runs only when a round the timer started fails during the tests. It ran in this run, which gives 96.06 / 84.72 / 97.29 / 96.21 %. It did not run in the Iteration 2 run of the same match-server code, which gave 95.66 / 84.72 / 95.94 / 95.79 %; match-server's `src/` is unchanged since `3cc027d4`. Every target is met either way.
