@@ -156,7 +156,7 @@ Of the clients, only admin has a branch target for the whole component: its rule
 
 #### Reproducible commands
 
-The figures in 2.2 come from the blocks below, each run once, in this order, pasted into one zsh or bash shell. Run as written, they give the same reports apart from timings and one difference in mobile: in the measurement, one test file's Jest worker crashed under load (2.2, Known failures: mobile). Without that load, the file's one test passes and the suite reports 8063 tests and 12 failed files.
+The figures in 2.2 come from the blocks below, each run once, in this order, pasted into one zsh or bash shell. Run as written, they give the same reports apart from timings and one difference in mobile: in the measurement, one test file's Jest worker crashed under load (2.2, mobile on 2026-12-04: failures fixed afterward). Without that load, the file's one test passes and the suite reports 8063 tests and 12 failed files.
 
 Required environment, as measured on 2026-12-04 (mobile/README.md gives the Android and Maestro steps):
 
@@ -282,7 +282,7 @@ Tests passed and failed in the same runs:
 
 **CI at a8aeb460.** The full run on the push (49095065211) passed. In the nightly run (49095141970), the servers, admin, mobile's unit tests, the end-to-end journeys (flow-tests), and the four infra jobs passed. Mobile's integration tests passed in their four shards, so all 15 jobs of the nightly run passed.
 
-**The final commits.** At 472187c8, the full run on the push (49099998042) passed. After 1fe94753 and 96571d0b, the only source change is one rule file of main-server (src/assistant/refusals/refusal-tools.ts), with one unit test added. Coverage was therefore not measured again, and the app and the other servers are unchanged since a8aeb460. The last commit, a67c9817, changes only the app’s version and update setting, and its full run (49107912640) passed.
+**The final commits. At 472187c8,** the full run on the push (49099998042) passed. After 1fe94753 and 96571d0b, the only source change is one rule file of main-server (src/assistant/refusals/refusal-tools.ts), with one unit test added. Coverage was therefore not measured again, and the app and the other servers are unchanged since a8aeb460. The last commit, a67c9817, changes only the app’s version and update setting, and its full run (49107912640) passed.
 
 **The beta build.** On 2026-12-09, the nightly run 48218398154 at d0176d10, the build the beta evaluated, passed all 15 jobs: 16,434 of 16,434 tests in 1,699 files, with none skipped. That is main-server 7,528, socket-server 68, worker-server 237, admin 207, mobile 5,125 unit and 3,255 integration, and the 14 end-to-end tests.
 
@@ -290,14 +290,14 @@ Tests passed and failed in the same runs:
 
 The rest of 2.2 is the measurement of 2026-12-04 at 0c7bd80f, kept as recorded.
 
-#### Run of 2026-12-04
+#### Earlier run of 2026-12-04
 
 * **Date:** 2026-12-04, 02:05–05:03 KST. The failed test files were then run again alone, without coverage, 05:03–05:21 KST.  
 * **Commit:** 0c7bd80f on 5.0/Main, the squash merge of [PR #1007](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1007) (committed 2026-12-04 01:26 KST, merged 01:29 KST), the newest commit of 5.0/Main when the run started.  
 * **Machine:** MacBook Air (Mac14,2), Apple M2, 8 cores, 24 GB, macOS 27.2.1. Node 24.14.0, pnpm 12.6.0, Docker 29.8.1.  
 * **Commands:** those of 2.1, Reproducible commands. mobile's pnpm test:cov ran 02:36–05:03 KST, beside the AI evaluations of section 3 (02:44–04:33 KST).
 
-**Outcome.** Every coverage target and every file-set goal is met on the whole suite, and the journeys A1, A2, A3, W1, and W2 pass, but the device runs miss their goal. The details of the run are on [Testing Documentation – Iteration 5 Coverage Details](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details).
+**Outcome.** Every coverage target and every file-set goal is met on the whole suite, and the journeys A1, A2, A3, W1, and W2 pass. The device runs alone miss their goal. The details of the run are on [Testing Documentation – Iteration 5 Coverage Details](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details).
 
 #### Coverage against targets
 
@@ -357,14 +357,14 @@ All Jest and Vitest tests, product and tooling: 15513 in 1607 files, plus the 3 
 | worker-server | 234 | 0 | 0 |  |
 | admin | 207 | 0 | 0 |  |
 | mobile | 8049 | 13 | 0 | 1 file not run (worker crashed), passed alone |
-| mobile, device runs | 0 | 3 | 0 | see Short of target: device runs |
+| mobile, device runs | 0 | 3 | 0 | see Device runs on 2026-12-04 |
 | flow-tests, pnpm test | 12 | 0 | 0 |  |
 | flow-tests, harness self-test (tooling) | 2 | 0 | 0 |  |
 | flow-tests, pnpm test:admin-ui | 2 | 0 | 0 |  |
 
 mobile's 8062 tests leave out answer-picking-sheet's one test. The file is among the 912. Every test file with its counts: [Coverage Details, 5. Every test file](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details#5-every-test-file).
 
-**Skipped tests.** Only main-server's 2: the one test of each of the two migration files that failed before their test ran (Known failures: main-server). No test in the code at 0c7bd80f is marked skip, todo or only.
+**Skipped tests.** Only main-server's 2: the one test of each of the two migration files that failed before their test ran (main-server on 2026-12-04: failures fixed afterward). No test in the code at 0c7bd80f is marked skip, todo or only.
 
 #### End-to-end journeys and device runs
 
@@ -383,7 +383,7 @@ Story IDs refer to [Requirements and Specifications](https://github.com/snuhcs-c
 
 Each test's time: [Coverage Details, 5.6](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details#56-flow-tests) and [5.7](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details#57-mobile-device-runs).
 
-#### Short of target: device runs
+#### Device runs on 2026-12-04
 
 **Result.** pnpm test:device failed all 3 flows at the same first-run step, as in Iteration 4: Element not found: Text matching regex: 경제학부. The flows sign in and then pick 경제학부 from the 학과 list (maestro/subflows/sign-in.yaml). Run again right after on the same emulator, with the 14 lines of the 학과 step removed from the subflow in a working copy only, all 3 flows passed in 1 m 37 s, so the Invite Link of a cold start still opens the accept screen. Reports of both runs: [Coverage Details, 6.4](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details#64-mobile-device-runs-the-junit-report) and [6.5](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details#65-mobile-device-runs-without-the-학과-step).
 
@@ -391,18 +391,18 @@ Each test's time: [Coverage Details, 5.6](https://github.com/snuhcs-course/swpp-
 
 **Action.** In a PR after this measurement, take the 학과 step out of maestro/subflows/sign-in.yaml (the same change as the diagnostic run) and run pnpm test:device again on the same emulator. This result stays as recorded. Done after this measurement: PR #1031 (2026-12-04) replaced the 학과 step with a check of the fixed fields' line, and all three flows (M1, M2 cold start, and M2 warm start) then passed on the emulator, M2 warm start on a run of that flow alone.
 
-#### Known failures: main-server
+#### main-server on 2026-12-04: failures fixed afterward
 
-**Result.** Three of main-server's 636 test files failed, all integration tests. Run again alone after the measurement, without coverage, they failed the same way: Tests 1 failed \| 5 passed \| 2 skipped (8). Vitest's output: [Coverage Details, 6.1](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details#61-main-server-the-failing-tests).
+**Result.** Of main-server's 636 test files, 633 passed and three failed, all integration tests. Run again alone after the measurement, without coverage, they failed the same way: Tests 1 failed \| 5 passed \| 2 skipped (8). Vitest's output: [Coverage Details, 6.1](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details#61-main-server-the-failing-tests).
 
 * **Test list not updated** (1 test). In test/assistant-study-room.integration.test.ts, "An app that does not draw answers › is given today's tools and rules, without the study tool" expected the Assistant to be given 25 tools and got 26: [PR #997](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/997) (2026-12-03, P05-124) added readGlobalEvent, and the test's exact list was not updated.  
 * **New column in the quests table** (2 files, and Vitest counts their 2 tests as skipped). test/later-day-ends-migration.integration.test.ts and test/sub-quest-ends-migration.integration.test.ts ([#838](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/838) and [#853](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/853), 2026-11-30) migrate a database to an older migration and then create a Quest with today's Prisma client. Since [PR #988](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/988) (2026-12-02, P06-190) added the column done_at to quests, each fails before its one test runs, on prisma.quest.create(): "The column quests.done_at does not exist in the current database."
 
 **Action.** In a PR after this measurement, add readGlobalEvent to the study-room test's list and make the two migration tests create their rows in a form the older schema accepts. Then run the three files again. Done after this measurement: PR #1032 (merged 2026-12-04) made both changes, and the three files, run alone on that branch, pass (8 tests, none skipped).
 
-#### Known failures: mobile
+#### mobile on 2026-12-04: failures fixed afterward
 
-**Result.** 13 of mobile's 912 test files failed. In 12 of them, 13 tests failed on their assertions, all integration tests. Run again alone (jest --runInBand, without coverage), the 12 files failed with exactly the same 13 tests, and no other test failed. The 13th file, __tests__/answer-picking-sheet.integration.test.tsx, did not run: its Jest worker was ended by SIGSEGV under the load of the AI evaluations running beside the suite. Alone, its one test passed, so the crash came from the load, and the file needs no change. Jest's output: [Coverage Details, 6.2](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details#62-mobile-jest-the-failing-tests).
+**Result.** Of mobile's 912 test files, 899 passed and 13 failed. In 12 of them, 13 tests failed on their assertions, all integration tests. Run again alone (jest --runInBand, without coverage), the 12 files failed with exactly the same 13 tests, and no other test failed. The 13th file, __tests__/answer-picking-sheet.integration.test.tsx, did not run: its Jest worker was ended by SIGSEGV under the load of the AI evaluations running beside the suite. Alone, its one test passed, so the crash came from the load, and the file needs no change. Jest's output: [Coverage Details, 6.2](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-5-Coverage-Details#62-mobile-jest-the-failing-tests).
 
 **Reason.** The 12 files expect the app as it was before changes merged after the last nightly-level run, [46293300348](https://github.com/snuhcs-course/swpp-2026-project-team-09/actions/runs/46293300348) (2026-11-30 03:06 KST, at [fca2f511](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/fca2f511)). None of the 12 failed in that run: 7 show PASS in the kept logs of its three failed shards, and the other 5 are not in those logs (its fourth shard passed). Six failures are traced to the change behind them, and in each the app does what that change meant to do:
 
@@ -482,7 +482,7 @@ Each coverage screenshot is the All files page of the component's HTML report, a
 
 ## 3. AI Module Testing
 
-**In short:** Four AI modules are evaluated on frozen sets, judged by rules in code, and each result names its commit and date. The chat evaluation of 2026-12-13 passed 89.5 % of 825 runs on the final commit and met five of the six criteria set in the Beta Testing Plan. Answer time (p95 8.9 s against 8 s) missed. The earlier frozen sets (3.3 to 3.9) were last run on 2026-12-04, and each lists its misses.
+**In short:** Four AI modules are evaluated on frozen sets, judged by rules in code, and each result names its commit and date. The chat evaluation of 2026-12-13 passed 89.5 % of 825 runs on the final commit and met five of the six criteria set in the Beta Testing Plan. Answer time alone (p95 8.9 s against 8 s) missed. The earlier frozen sets (3.3 to 3.9) were last run on 2026-12-04, so they are results of that date and not of the final commit, and each lists what it met and missed.
 
 Four AI modules are evaluated, all on Claude Haiku 5.5: the Assistant (the chat), collection (the Judgement and the same-event choice), timetable reading, and interest fit. The match server's AI matching was removed in [PR #377](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/377) (2026-11-20). Links point at [0c7bd80f](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/0c7bd80f9b311297b907a856803c595414f09948), the measured commit, except in 3.5 ([dc4336b4](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/dc4336b491979781ae5f19b86240fd43c1f67a1a) for sets A and B, [c38562be3](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/c38562be30c034f569ba5e2e5b7ada8cadc5903c) for C and D) and where 3.8 and 3.9 name another commit.
 
@@ -543,7 +543,7 @@ pnpm eval:collection --run ai-choice --part held-out --from eval/results/collect
 
 ### 3.3 Free time for meals and parties
 
-**In short:** Last run on 2026-12-04 at 0c7bd80f, on 40 frozen cases run three times each. Two of five thresholds were met. The overall rate, parties, and the benchmark rule were missed.
+**In short:** Last run on 2026-12-04 at 0c7bd80f (an earlier commit, not the final one), on 40 frozen cases run three times each. Two of five thresholds were met. The overall rate, parties, and the benchmark rule were missed.
 
 The Assistant finds parties, events, free friends, and restaurants for the gaps between a user's classes, and makes the meal party.
 
@@ -582,7 +582,7 @@ Scored as edited (how pnpm eval:score at 0c7bd80f reads it), the case passes 1 o
 
 ### 3.4 Join or recruit, and finding
 
-**In short:** Last run on 2026-12-04 at 0c7bd80f, on 100 frozen cases and 80 at scale. Of 26 thresholds, 21 were met. J3b, J9, J10, G1, and E9 at scale were missed.
+**In short:** Last run on 2026-12-04 at 0c7bd80f (an earlier commit, not the final one), on 100 frozen cases and 80 at scale. Of 26 thresholds, 21 were met. J3b, J9, J10, G1, and E9 at scale were missed.
 
 Asked to make a party, the Assistant should first look for one to join and recruit only if none fits (J1–J10). Asked for events or parties, it should find every one that fits and nothing else (E1–E9).
 
@@ -792,7 +792,7 @@ Run once, three runs, 2026-12-04, at 3a315895f (on 5.0/Main in [9d6e5b9ef](https
 
 ### 3.6 Booking at Kwanjeong Library, and the freshman tutorial
 
-**In short:** Last run on 2026-12-04 at 0c7bd80f, on 64 frozen cases run three times each. Five of ten thresholds were met. M2 (equipment), M3, M5, the overall rate, and the per-category rate were missed.
+**In short:** Last run on 2026-12-04 at 0c7bd80f (an earlier commit, not the final one), on 64 frozen cases run three times each. Five of ten thresholds were met. M2 (equipment), M3, M5, the overall rate, and the per-category rate were missed.
 
 The Assistant books study spaces at Kwanjeong Library from the chat and answers questions about the freshman tutorial (since [PR #817](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/817), the 새내기 가이드, information only).
 
@@ -838,7 +838,7 @@ M2: date, start, and minutes 50/54 each (92.6 %), space 53/57, companions 14/15 
 
 ### 3.7 Regression benchmark
 
-**In short:** Last run on 2026-12-04 at 0c7bd80f, three runs of 62 cases. G1 is 3 against a floor of at most 2. Six cases newly fail against R0, and none against R1.
+**In short:** Last run on 2026-12-04 at 0c7bd80f (an earlier commit, not the final one), three runs of 62 cases. No case newly fails against R1. Six newly fail against R0, and G1 is 3 against a floor of at most 2.
 
 The Assistant's benchmark from Iteration 2. It has no thresholds of its own. Each later evaluation reads it by its own rule.
 
@@ -1056,7 +1056,7 @@ Five of the six criteria are met. A criterion with several features is met only 
 
 **Other readings.** Refusals passed 100.0 % (57 of 57 runs). Routes (5 of 6 runs) and 새내기 가이드 (9 of 15 runs) have too few runs to read and are not plan criteria. The 6 failed 새내기 가이드 runs are two cases with an outdated expectation, and their corrected twins passed 6 of 6. The suite keeps such cases: in the campus world, 12 of them passed 7 of 36 runs, and their corrected twins 35 of 36. By situation, the rates are 86.1 % for one question, 93.0 % for a question naming Friends, 92.6 % from a card, 99.0 % for several requests, and 86.0 % for long conversations.
 
-**Failure analysis.** Of the 275 cases, 18 passed some of their three runs, and 21 failed all three. By layer, turns were right in the action 97.7 %, the tools 98.0 %, the arguments 95.9 %, and the words 96.4 %. Study spaces failed most from one question (91 of 111 runs passed) and in long conversations (12 of 18).
+**Failure analysis.** Of the 275 cases, 18 passed some of their three runs, and 21 failed all three. The 21 include the frozen cases with an outdated expectation named above, which fail by design beside their corrected twins. By layer, turns were right in the action 97.7 %, the tools 98.0 %, the arguments 95.9 %, and the words 96.4 %. Study spaces failed most from one question (91 of 111 runs passed) and in long conversations (12 of 18).
 
 **Answer time.** The p95 of 8.9 s (median 4.1 s) is over the run's 1,152 turns, made on a development Mac under load. Answer time follows the number of model calls. Model calls take 95 % of an answer's time, at a median of 1.7 s each. An answer of two calls takes a median of 3.5 s, and 3 % of them pass 8 s. An answer of five calls always does. These are requests that need several tools, such as a Friend's free time and the events in it, or two requests in one sentence. The threshold was set before any run was timed, and it fits a single lookup, not a plan of several steps (804 turns of the campus world).
 
@@ -1067,7 +1067,7 @@ Five of the six criteria are met. A criterion with several features is met only 
 * Seats asked of another library. Before pull request 1073, such a question was planned with the study tool instead of refused. Over six sources, the refusal was called in 1 of 36 runs. With the fix, the corrected case passes 5 of 6 runs, and it remains unstable in about one run of four.  
 * A forbidden word that was too wide. Two cases failed right replies that said no seat was found ("자리를 찾을 수 없어요"). The reply held a word meant to catch a refusal to leave a Class out. A second corrected case forbids only those words and passes 3 of 3 runs.
 
-#### Results: development rounds (2026-12-04)
+#### Results: development rounds (2026-12-04, before the final fixes)
 
 The original 236 cases, by round of fixes (every case three times, N = 708 runs):
 
@@ -1182,7 +1182,7 @@ Causes are inferred, as routes were not recorded. The table reads long on 25 of 
 
 ## 5. Acceptance Testing
 
-**In short:** Five user stories were tested in two cycles. Cycle 1 (2026-11-16) passed three of the five stories. Cycle 2 (2026-11-23), after the fixes, passed all five: 56 of 56 steps run were accepted, with a mean satisfaction of 4.20 of 5.
+**In short:** Five user stories were tested in two cycles. The final cycle, Cycle 2 (2026-11-23), passed all five: 56 of 56 steps run were accepted, with a mean satisfaction of 4.20 of 5. Cycle 1 (2026-11-16), before the fixes, had passed three of the five.
 
 ### 5.1 Plan
 
@@ -1350,7 +1350,7 @@ Cycle 2 ran on 2026-11-23 on the Gwanak campus. Of its 57 steps, 56 were run and
 
 ## 6. Alpha & Beta Testing
 
-**In short:** The alpha (2026-11-30, four in-class testers) completed 20 of 20 scenario runs, with a mean SUS of 67.5 and no severity 1 issue. The beta (2026-12-07 to 2026-12-11, 16 testers, 13 survey responses) met 10 of its 16 targets. Stability, AI answers, and action on answers were met. Setup, next-day return, and meetings through parties were missed. The SUS rose to 71.9. In all, 26 defects were found, none of severity 1.
+**In short:** The alpha (2026-11-30, four in-class testers) completed 20 of 20 scenario runs, with a mean SUS of 67.5 and no severity 1 issue. The beta (2026-12-07 to 2026-12-11, 16 testers, 13 survey responses) met 10 of its 16 targets, and the SUS rose to 71.9. Stability, AI answers, and action on answers were met, while setup, next-day return, and meetings through parties were missed. In all, 26 defects were found, none of severity 1.
 
 The beta's plan sets three objectives with 16 targets, a severity scale, and six AI criteria. It is the wiki page [Beta Testing Plan](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Beta-Testing-Plan).
 
