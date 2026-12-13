@@ -2,7 +2,7 @@
 
 **Team 9, Bonnie and Claude:** 김태현 · 안진영 · 윤유상 · 함재현
 
-**Version:** 6.0 · **Evaluated build:** commit d0176d10 on main · **Final commit:** 06c27526 · **Last updated:** 2026-12-13
+**Version:** 6.0 · **Evaluated build:** commit d0176d10 on main · **Final commit:** a0a76474 · **Last updated:** 2026-12-13
 
 **Contents**
 

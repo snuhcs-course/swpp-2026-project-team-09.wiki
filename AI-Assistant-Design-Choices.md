@@ -2,7 +2,7 @@
 
 **Team 9, Bonnie and Claude:** 김태현 · 안진영 · 윤유상 · 함재현
 
-**Version: 6.0 ·** **Describes:** commit [06c27526](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/06c27526) on main · **Last updated:** 2026-12-13
+**Version: 6.0 ·** **Describes:** commit [a0a76474](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/a0a76474) on main · **Last updated:** 2026-12-13
 
 **Contents**
 
