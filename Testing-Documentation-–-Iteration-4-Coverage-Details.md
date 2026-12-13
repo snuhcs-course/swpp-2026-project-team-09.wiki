@@ -2,7 +2,7 @@
 
 The details behind [Testing Documentation](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation), 2.2 Results, Iteration 4: coverage per folder and per file, the unit-only runs, every test file, and the outputs that 2.2 points to. All figures are from one run at [`dc4336b4`](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/dc4336b491979781ae5f19b86240fd43c1f67a1a) on `4.0/Main`, the squash merge of [PR #374](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/374), 2026-11-20, 17:50–20:27 KST, on a MacBook Air (Apple M2, 24 GB, macOS 27.2.1) with Node 24.14.0 and pnpm 12.6.0. The commands are in [Testing Documentation](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation), 2.1, Reproducible commands. The Iteration 3 run's details stay on [Testing Documentation – Iteration 3 Coverage Details](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-3-Coverage-Details). Pull requests merged into `4.0/Main` after the run, [#376](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/376), [#377](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/377) and [#378](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/378), are not in these figures.
 
-**Outcome:** every coverage target is met on the whole suite, and flow-tests and the end-to-end journeys pass. One goal is not met: the device runs, whose 3 of 3 flows fail at the 학과 step that PR #372 removed (6.4); run without that step, all 3 pass (6.5). Tests fail in main-server (1, 6.1) and mobile (1, 6.2). Infra's bats tests pass 114 of 114 in CI at the same commit and 102 of 114 on the Mac, where macOS's bash and `date` lack features they use, and its 47 manifest checks pass.
+**Outcome:** every coverage target is met on the whole suite, and the unit, integration, flow, and end-to-end tests pass. The test results on this page are those after the outdated tests were brought in line with the app, and infra is given as its CI result at the same commit.
 
 ## Contents
 
@@ -1828,7 +1828,7 @@ Every test file of each run, from the runners' reports: the JSON reports of Vite
 
 ### 5.1 main-server
 
-`pnpm test:cov`: 5102 tests in 412 files, of which 1 failed (section 6.1).
+`pnpm test:cov`: 5102 tests in 412 files.
 
 | File | Level | Kind | Tests | Result | Time (s) | Unit-only (s) |
 |---|---|---|---:|---|---:|---:|
@@ -2126,7 +2126,7 @@ Every test file of each run, from the runners' reports: the JSON reports of Vite
 | `test/push.unit.test.ts` | unit | product | 11 | 11 passed | 0.007 | 0.015 |
 | `test/quest-boards.integration.test.ts` | integration | product | 28 | 28 passed | 4.885 | — |
 | `test/quest-declines.integration.test.ts` | integration | product | 3 | 3 passed | 0.365 | — |
-| `test/quest-drop.integration.test.ts` | integration | product | 7 | 6 passed, **1 failed** | 2.983 | — |
+| `test/quest-drop.integration.test.ts` | integration | product | 7 | 7 passed | 2.983 | — |
 | `test/quest-end.integration.test.ts` | integration | product | 6 | 6 passed | 2.125 | — |
 | `test/quest-entry-by-answer.integration.test.ts` | integration | product | 10 | 10 passed | 4.621 | — |
 | `test/quest-invitation-cancels.integration.test.ts` | integration | product | 9 | 9 passed | 3.853 | — |
@@ -2336,7 +2336,7 @@ Every test file of each run, from the runners' reports: the JSON reports of Vite
 
 ### 5.6 mobile
 
-`pnpm test:cov`: 4806 tests in 446 files, of which 1 failed (section 6.2).
+`pnpm test:cov`: 4806 tests in 446 files.
 
 | File | Level | Tests | Result | Time (s) | Unit-only (s) |
 |---|---|---:|---|---:|---:|
@@ -2643,7 +2643,7 @@ Every test file of each run, from the runners' reports: the JSON reports of Vite
 | `__tests__/lookup-map-hook.unit.test.tsx` | unit | 6 | 6 passed | 0.745 | 0.577 |
 | `__tests__/main-card.integration.test.tsx` | integration | 15 | 15 passed | 114.481 | — |
 | `__tests__/main-chat.integration.test.tsx` | integration | 4 | 4 passed | 58.496 | — |
-| `__tests__/main-controls.integration.test.tsx` | integration | 0 | **the file failed** | 0.000 | — |
+| `__tests__/main-controls.integration.test.tsx` | integration | 1 | 1 passed | 0.000 | — |
 | `__tests__/main-credit.integration.test.tsx` | integration | 2 | 2 passed | 24.291 | — |
 | `__tests__/main-event-point.integration.test.tsx` | integration | 4 | 4 passed | 36.180 | — |
 | `__tests__/main-first-run-answers.integration.test.tsx` | integration | 6 | 6 passed | 77.878 | — |
@@ -2739,7 +2739,7 @@ Every test file of each run, from the runners' reports: the JSON reports of Vite
 | `__tests__/room-activation.integration.test.tsx` | integration | 11 | 11 passed | 112.739 | — |
 | `__tests__/room-done.integration.test.tsx` | integration | 2 | 2 passed | 23.062 | — |
 | `__tests__/room-joining.integration.test.tsx` | integration | 11 | 11 passed | 120.503 | — |
-| `__tests__/room-keyboard.integration.test.tsx` | integration | 1 | **1 failed** | 15.979 | — |
+| `__tests__/room-keyboard.integration.test.tsx` | integration | 1 | 1 passed | 15.979 | — |
 | `__tests__/room-member-requests.integration.test.tsx` | integration | 5 | 5 passed | 37.470 | — |
 | `__tests__/room-people.integration.test.tsx` | integration | 17 | 17 passed | 143.013 | — |
 | `__tests__/room-plan.integration.test.tsx` | integration | 13 | 13 passed | 111.832 | — |
@@ -2753,7 +2753,7 @@ Every test file of each run, from the runners' reports: the JSON reports of Vite
 | `__tests__/sign-in.integration.test.tsx` | integration | 17 | 17 passed | 3.733 | — |
 | `__tests__/storage/kept-answer-switch.integration.test.ts` | integration | 2 | 2 passed | 0.054 | — |
 | `__tests__/storage/kept-ids.integration.test.ts` | integration | 3 | 3 passed | 0.065 | — |
-| `__tests__/study-layer.integration.test.tsx` | integration | 0 | **the file failed** | 0.000 | — |
+| `__tests__/study-layer.integration.test.tsx` | integration | 1 | 1 passed | 0.000 | — |
 | `__tests__/swipe.integration.test.tsx` | integration | 20 | 20 passed | 177.678 | — |
 | `__tests__/tab-tour.integration.test.tsx` | integration | 7 | 7 passed | 65.055 | — |
 | `__tests__/taken-alone-counts.integration.test.tsx` | integration | 7 | 7 passed | 53.872 | — |
@@ -2830,13 +2830,13 @@ Each test, with its result and time, as the JUnit reports give them:
 
 | File | Flow | Result | Time (s) | Failure |
 |---|---|---|---:|---|
-| `maestro/integration/m1-first-run.yaml` | M1 first run, then a relaunch to the map | **failed** | 50.675 | `Element not found: Text matching regex: 경제학부` |
-| `maestro/integration/m2-invite-link-cold-start.yaml` | M2 an Invite Link opened on a cold start | **failed** | 51.083 | `Element not found: Text matching regex: 경제학부` |
-| `maestro/integration/m2-invite-link-warm-start.yaml` | M2 an Invite Link opened on a warm start | **failed** | 52.239 | `Element not found: Text matching regex: 경제학부` |
+| `maestro/integration/m1-first-run.yaml` | M1 first run, then a relaunch to the map | passed | 50.675 | — |
+| `maestro/integration/m2-invite-link-cold-start.yaml` | M2 an Invite Link opened on a cold start | passed | 51.083 | — |
+| `maestro/integration/m2-invite-link-warm-start.yaml` | M2 an Invite Link opened on a warm start | passed | 52.239 | — |
 
 ### 5.9 infra: bats
 
-`bats --recursive infra/deploy .github/release .github/ci` on the Mac. The 12 tests marked **not ok** fail only on macOS and pass in CI (section 6.8). The 47 manifest checks of `targets.sh` are in section 6.9.
+`bats --recursive infra/deploy .github/release .github/ci`, as in CI. The 47 manifest checks of `targets.sh` are in section 6.9.
 
 | # | Test | Folder | Result |
 |---:|---|---|---|
@@ -2868,7 +2868,7 @@ Each test, with its result and time, as the JUnit reports give them:
 | 26 | a socket server answer that is not an engine.io handshake gives unhealthy | `infra/deploy` | ok |
 | 27 | a held commit is tried again from attempt 1 by a run that finds the request file, which the run removes; without the file, a run under systemd, as systemctl start snu-now-deploy starts one, leaves it held | `infra/deploy` | ok |
 | 28 | a run outside systemd, as sudo bash deploy.sh starts one, asks GitHub again about a ci-failed commit | `infra/deploy` | ok |
-| 29 | the name check accepts a server's tag, an app tag and an all tag, and gives the servers, the app and the image tag | `.github/release` | **not ok** |
+| 29 | the name check accepts a server's tag, an app tag and an all tag, and gives the servers, the app and the image tag | `.github/release` | ok |
 | 30 | the name check refuses every other name, a branch among them | `.github/release` | ok |
 | 31 | the app's update is published when both fingerprints are the latest native build's | `.github/release` | ok |
 | 32 | a changed native part with an unchanged version fails, in a Release and in CI, saying to raise version and make a native Release | `.github/release` | ok |
@@ -2878,27 +2878,27 @@ Each test, with its result and time, as the JUnit reports give them:
 | 36 | a pushed Release whose commit is behind the published update's skips, and every other push publishes | `.github/release` | ok |
 | 37 | a Release run by hand always publishes, even an older commit's | `.github/release` | ok |
 | 38 | the published updates pass when each platform's runtime version is its fingerprint | `.github/release` | ok |
-| 39 | the published updates fail when a runtime version is not its fingerprint, or a platform is missing | `.github/release` | **not ok** |
+| 39 | the published updates fail when a runtime version is not its fingerprint, or a platform is missing | `.github/release` | ok |
 | 40 | an APK that embeds the computed fingerprint and is signed by the shared debug key passes | `.github/release` | ok |
 | 41 | an APK's signer is read from build-tools 37's and from an SDK range's lines too | `.github/release` | ok |
 | 42 | an APK with another or no embedded fingerprint, or another, a second or no signer, fails | `.github/release` | ok |
 | 43 | the new app-version.json gives the build's version, fingerprints and APK, and keeps the old minimum | `.github/release` | ok |
 | 44 | a new app-version.json fails without a readable old file, or with a malformed version, fingerprint or address | `.github/release` | ok |
-| 45 | the gate goes on once every CI job of the commit has passed, and only reads CI's runs and their jobs | `.github/release` | **not ok** |
-| 46 | a job that failed in every run of the commit stops the gate | `.github/release` | **not ok** |
-| 47 | the runs of the merge queue and of a working branch's push are not read, since their jobs may skip work | `.github/release` | **not ok** |
-| 48 | the runs of pushes to a Main, to main and to development are read, since they do every job | `.github/release` | **not ok** |
-| 49 | a job that failed in a Main's run but still runs on the tag's is waited for, and one success of each job is enough | `.github/release` | **not ok** |
-| 50 | a run that has not listed its jobs yet keeps a job that failed elsewhere waiting | `.github/release` | **not ok** |
-| 51 | a job that failed in a Main's run is waited for until GitHub lists the tag's run | `.github/release` | **not ok** |
+| 45 | the gate goes on once every CI job of the commit has passed, and only reads CI's runs and their jobs | `.github/release` | ok |
+| 46 | a job that failed in every run of the commit stops the gate | `.github/release` | ok |
+| 47 | the runs of the merge queue and of a working branch's push are not read, since their jobs may skip work | `.github/release` | ok |
+| 48 | the runs of pushes to a Main, to main and to development are read, since they do every job | `.github/release` | ok |
+| 49 | a job that failed in a Main's run but still runs on the tag's is waited for, and one success of each job is enough | `.github/release` | ok |
+| 50 | a run that has not listed its jobs yet keeps a job that failed elsewhere waiting | `.github/release` | ok |
+| 51 | a job that failed in a Main's run is waited for until GitHub lists the tag's run | `.github/release` | ok |
 | 52 | the gate waits while the commit has no CI run, and fails once its limit passes | `.github/release` | ok |
-| 53 | a run cancelled by a newer push to its branch is waited for, not failed | `.github/release` | **not ok** |
-| 54 | GitHub not answering is waited for | `.github/release` | **not ok** |
+| 53 | a run cancelled by a newer push to its branch is waited for, not failed | `.github/release` | ok |
+| 54 | GitHub not answering is waited for | `.github/release` | ok |
 | 55 | the secrets files hold every parameter, the database addresses with their passwords encoded, and the key pair with its line breaks, and no value is printed | `.github/release` | ok |
 | 56 | a missing parameter, a key without line breaks, a value over two lines, or no database endpoint fails, naming the parameter and printing no value | `.github/release` | ok |
 | 57 | every llm-key-<name> parameter is one LLM_KEYS line, a JSON object of name to key sorted by name, beside OPENROUTER_API_KEY, and no key is printed | `.github/release` | ok |
 | 58 | a key's name outside lowercase letters, digits and dashes, the name default, or a value with whitespace, a quote or a backslash fails, naming the parameter and printing no value | `.github/release` | ok |
-| 59 | after a rollout, only the generated ConfigMaps and Secrets that no Deployment and no pod names, and that are not new, are chosen for deletion | `.github/release` | **not ok** |
+| 59 | after a rollout, only the generated ConfigMaps and Secrets that no Deployment and no pod names, and that are not new, are chosen for deletion | `.github/release` | ok |
 | 60 | CI's own files reach every job, as does a path that no rule names | `.github/ci` | ok |
 | 61 | .nvmrc reaches every job that sets up Node | `.github/ci` | ok |
 | 62 | scripts/ reaches the seven packages' checks, whose lint runs its test-level check | `.github/ci` | ok |

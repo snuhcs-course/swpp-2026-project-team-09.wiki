@@ -501,6 +501,10 @@ Not rerun at 0c7bd80f: the sets, scorer, runner, and every file a run executes a
 
 These posts shaped the fixes of Iteration 3's improvement round, so the values are a development reading, not a held-out result. **Changes since Iteration 4:** none up to 0c7bd80f. Later on 2026-12-04, PRs [#1009](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1009), [#1010](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1010), [#1023](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1023) and [#1027](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1027) changed both steps, and set A was not read again.
 
+![The same-event choice on set B’s 32 true pairs, before and after the change of PR #1009. Pairs merged or queued rose from 10 to 28.](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/final/testing/metric-same-event.png)
+
+**Figure 10.** *The same-event choice on set B’s 32 true pairs, before and after the change of PR #1009. Pairs merged or queued rose from 10 to 28.*
+
 **Set B again, a development reading.** After [PR #1009](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1009) changed the same-event method on set B's misses (Drafts a Judgement read become candidates, a session read over a period meets events on its days, new AI instructions), set B was read again, k = 3, on 2026-12-03–04. Result at [cf16301c2](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/cf16301c2c60f2e7f9a193cb1278a0016286765b) (2026-12-04), against the 2026-10-31 thresholds. Unlike Iteration 4's single run, it runs the same-event choice three times and reuses Judgements saved from the Anthropic path (A02's baseline, 2026-11-15) instead of calling them:
 
 | Metric | Runs 1, 2, 3 | Floor; target | Verdict |
@@ -690,6 +694,10 @@ Synthetic check (no bar): 59 of 60 class times right where no end is hidden. Of 
 
 One metric run on 2026-12-04 at [21ed4b02](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/21ed4b0298d3b4ab9fdf18b8fac42b07c7301599) (16:48 KST), with first-pass answers in [953aefe6](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/953aefe6863008c064240e5dc4318d8f614bbded), a re-read at [f13cc26b](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/f13cc26b43d14e11858afbbca1e82b85566a9fca) (adds only the re-read option and a record of each call's platform), and results at [3e6f1db6](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/3e6f1db6812edfe4f3fc672f6fa2d456e2bf28d1). These, and the amendment 48b48215a, are on 5.0/timetable-metric-run and reached 5.0/Main in [386996e71](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/386996e715280a7af57691a9ed8748bdbabddf25) ([PR #1018](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1018), 윤유상, merged 2026-12-04).
 
+![Timetable reading: class times right on the nine screenshots, and blocks right on the 40 pictures and on the 30 untouched ones, with 95 % intervals.](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/final/testing/metric-timetable.png)
+
+**Figure 11.** *Timetable reading: class times right on the nine screenshots, and blocks right on the 40 pictures and on the 30 untouched ones, with 95 % intervals.*
+
 **Two figures.** Under the rule declared before the run (every block of a failed reading is missed), the first pass gave 86.2 % on 40 pictures (95 % interval 76.2–94.2 %), below the pass mark, and 91.7 % on the 30 untuned, and 10 of 120 readings failed, 8 on a provider call with no HTTP status and 2 at the 24 s deadline. After this was seen, the rule was changed: a reading stopped by a call with no HTTP status is read again once. All 8 completed, giving the official 92.9 % (93.9 % on the 30). The change came after the result and raises it, so both are reported. Ticket P06-217 records it as an amendment ([48b48215a](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/48b48215a4fab4c1850adff8cf99789d7e32502f), 17:57 KST).
 
 | Measure | Metric, 40 pictures | Metric, 30 untuned | First pass, 40 / 30 |
@@ -743,6 +751,10 @@ Each cell pairs a post with an interest: does the post fit it? Three methods wer
 * **Command**, in main-server/ with OPENROUTER_API_KEY: pnpm eval:interests (development), INTERESTS_PART=held-out pnpm eval:interests (held-out).
 
 #### Results
+
+![Interest fit on the held-out part: precision and recall of topics under the old method and the list method.](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/final/testing/metric-interest.png)
+
+**Figure 12.** *Interest fit on the held-out part: precision and recall of topics under the old method and the list method.*
 
 Held-out part read once, 2026-12-04 07:19 KST, at [0e988bb00](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/0e988bb0099a0c7cf801650662b27b56596efd59) (06:44 KST, PR #1012's branch, and 47e993ae2 on 5.0/Main): each method three times, no call failed. Nothing was changed after the read.
 
@@ -815,7 +827,7 @@ Five of the six criteria are met. A criterion with several features is met only 
 
 ![The chat evaluation of 2026-12-13 on the final commit, by feature, against the 80 % threshold, with the two other criteria](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/final/testing/figure-12.png)
 
-**Figure 10.** *The chat evaluation of 2026-12-13 on the final commit, by feature, against the 80 % threshold, with the two other criteria. Five of six criteria are met.*
+**Figure 13.** *The chat evaluation of 2026-12-13 on the final commit, by feature, against the 80 % threshold, with the two other criteria. Five of six criteria are met.*
 
 **Other readings.** Refusals passed 100.0 % (57 of 57 runs). Routes (5 of 6 runs) and 새내기 가이드 (9 of 15 runs) have too few runs to read and are not plan criteria. The 6 failed 새내기 가이드 runs are two cases with an outdated expectation, and their corrected twins passed 6 of 6. The suite keeps such cases: in the campus world, 12 of them passed 7 of 36 runs, and their corrected twins 35 of 36. By situation, the rates are 86.1 % for one question, 93.0 % for a question naming Friends, 92.6 % from a card, 99.0 % for several requests, and 86.0 % for long conversations.
 
@@ -885,6 +897,10 @@ Walking times and shuttle arrival times, shown in the app and in the Assistant's
 | Our table | 84.9 s (58–116) | 24/30, 80 % (63–93) | both met |
 | Straight line (baseline) | 124.6 s (89–176) | 60 % (43–77) | – |
 
+![Share of the 30 timed walks within each error limit, for our table and three other estimates.](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/final/testing/metric-walking.png)
+
+**Figure 14.** *Share of the 30 timed walks within each error limit, for our table and three other estimates.*
+
 **Failure analysis.** Six walks fall outside ±2 minutes:
 
 * Walks 11 (+253 s), 20 (+165 s), 26 (+133 s), and 27 (+245 s): detours, as OpenStreetMap lacks some shortcuts, stairs, and paths through buildings. Adding them is the most direct fix, but it has no ticket yet.  
@@ -916,6 +932,10 @@ Causes are inferred, as routes were not recorded. The table reads long on 25 of 
 | Threshold | – | ≥ 75 % | ≤ 12 % | – |
 | P04-101, current | 81 s (73–89) | 85.1 % (82.5–87.7), met | 6.2 % (4.5–8.1), met | 27.0 % |
 | P04-100, first | 92 s (86–98) | 71.5 % (68.3–74.7), missed | 7.6 % (5.7–9.6), met | 37.7 % |
+
+![Share of arrival estimates within each error limit, five minutes ahead, for the current method and the first one.](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/final/testing/metric-shuttle.png)
+
+**Figure 15.** *Share of arrival estimates within each error limit, five minutes ahead, for the current method and the first one.*
 
 **Failure analysis.** P04-100 missed because it counted cars standing at a stop as on their way (P04-98, found in the 2026-11-02 log). P04-101 (82.8 %, 6.5 % early on 2026-11-02, backlogged in c81ec98d5 on the PR #1008 branch) scored 85.1 % as a reference in the first held-out run, was adopted, and the day was measured again. Where it still errs: 10 minutes ahead, 9.7 % early (P04-100: 3.6 %), and at 17:00–19:00, 14.8 % early (n = 115), above 12 %.
 
@@ -1197,7 +1217,7 @@ Of the plan's 16 targets, 10 were met and 6 were missed:
 
 ![Alpha and beta results: testers, SUS, the beta's 16 targets, and the 26 defects by severity and status](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/final/testing/figure-13.png)
 
-**Figure 11.** *Alpha and beta results: testers, SUS, the beta's 16 targets, and the 26 defects by severity and status.*
+**Figure 16.** *Alpha and beta results: testers, SUS, the beta's 16 targets, and the 26 defects by severity and status.*
 
 **Usability and satisfaction.** The SUS score was 71.9, against 67.5 in the alpha and a usual average of 68. Ten of 13 respondents found the app easy to use. The mean accuracy rating of the AI's answers was 4.33 of 5, and the mean likelihood of recommending the app was 7.7 of 10.
 

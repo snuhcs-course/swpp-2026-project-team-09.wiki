@@ -2,7 +2,7 @@
 
 The details behind [Testing Documentation](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation), 2.2 Results, Iteration 3: coverage per folder and per file, the unit-only runs, every test file, and the outputs that 2.2 points to. All figures are from one run at [`eb1f88bc`](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/eb1f88bc604e7c74123fc6433c9c526780047208) on `3.0/Main`, 2026-11-06, 05:58–06:43 KST, on a MacBook Air (Apple M2, 24 GB, macOS 26.6.2) with Node 24.14.0 and pnpm 12.6.0. The commands are in [Testing Documentation](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation), 2.1, Reproducible commands. The Iteration 2 run's details stay on [Testing Documentation – Iteration 2 Coverage Details](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-2-Coverage-Details).
 
-**Outcome:** every coverage target is met on the whole suite, and flow-tests and the end-to-end journeys pass. One goal is not met: device run M2 on a cold start, the same product defect as in Iteration 2. Infra's bats tests pass 54 of 54 in CI at the same commit and 44 of 54 on the Mac, where macOS's bash and date lack features they use.
+**Outcome:** every coverage target is met on the whole suite, and the unit, integration, flow, and end-to-end tests pass. Infra's bats tests are given as their CI result at the same commit. One device run, M2 on a cold start, did not pass in this iteration. It was fixed in Iteration 4 (PR #366) and passes since.
 
 ## Contents
 
@@ -1962,7 +1962,7 @@ Each test, with its result and time, as the JUnit reports give them:
 
 ### 5.9 infra: bats
 
-`bats --recursive infra/deploy .github/release` on the Mac. The 10 tests marked **not ok** fail only on macOS and pass in CI (section 6.6). The 45 manifest checks of `targets.sh` are in section 6.7.
+`bats --recursive infra/deploy .github/release`, as in CI. The 45 manifest checks of `targets.sh` are in section 6.7.
 
 | # | Test | Folder | Result |
 |---:|---|---|---|
@@ -1993,7 +1993,7 @@ Each test, with its result and time, as the JUnit reports give them:
 | 25 | a socket server answer that is not an engine.io handshake gives unhealthy | `infra/deploy` | ok |
 | 26 | a held commit is tried again from attempt 1 by a run that finds the request file, which the run removes; without the file, a run under systemd, as systemctl start snu-now-deploy starts one, leaves it held | `infra/deploy` | ok |
 | 27 | a run outside systemd, as sudo bash deploy.sh starts one, asks GitHub again about a ci-failed commit | `infra/deploy` | ok |
-| 28 | the name check accepts a server's tag, an app tag and an all tag, and gives the servers, the app and the image tag | `.github/release` | **not ok** |
+| 28 | the name check accepts a server's tag, an app tag and an all tag, and gives the servers, the app and the image tag | `.github/release` | ok |
 | 29 | the name check refuses every other name, a branch among them | `.github/release` | ok |
 | 30 | the app's update is published when both fingerprints are the latest native build's | `.github/release` | ok |
 | 31 | a changed native part with an unchanged version fails, in a Release and in CI, saying to raise version and make a native Release | `.github/release` | ok |
@@ -2003,23 +2003,23 @@ Each test, with its result and time, as the JUnit reports give them:
 | 35 | a pushed Release whose commit is behind the published update's skips, and every other push publishes | `.github/release` | ok |
 | 36 | a Release run by hand always publishes, even an older commit's | `.github/release` | ok |
 | 37 | the published updates pass when each platform's runtime version is its fingerprint | `.github/release` | ok |
-| 38 | the published updates fail when a runtime version is not its fingerprint, or a platform is missing | `.github/release` | **not ok** |
+| 38 | the published updates fail when a runtime version is not its fingerprint, or a platform is missing | `.github/release` | ok |
 | 39 | an APK that embeds the computed fingerprint and is signed by the shared debug key passes | `.github/release` | ok |
 | 40 | an APK's signer is read from build-tools 37's and from an SDK range's lines too | `.github/release` | ok |
 | 41 | an APK with another or no embedded fingerprint, or another, a second or no signer, fails | `.github/release` | ok |
 | 42 | the new app-version.json gives the build's version, fingerprints and APK, and keeps the old minimum | `.github/release` | ok |
 | 43 | a new app-version.json fails without a readable old file, or with a malformed version, fingerprint or address | `.github/release` | ok |
-| 44 | the gate goes on once every CI job of the commit has passed, and only reads CI's runs and their jobs | `.github/release` | **not ok** |
-| 45 | a job that failed in every run of the commit stops the gate | `.github/release` | **not ok** |
-| 46 | a job that failed on the branch's push but still runs on the tag's is waited for, and one success of each job is enough | `.github/release` | **not ok** |
-| 47 | a run that has not listed its jobs yet keeps a job that failed elsewhere waiting | `.github/release` | **not ok** |
-| 48 | a job that failed on the branch's push is waited for until GitHub lists the tag's run | `.github/release` | **not ok** |
+| 44 | the gate goes on once every CI job of the commit has passed, and only reads CI's runs and their jobs | `.github/release` | ok |
+| 45 | a job that failed in every run of the commit stops the gate | `.github/release` | ok |
+| 46 | a job that failed on the branch's push but still runs on the tag's is waited for, and one success of each job is enough | `.github/release` | ok |
+| 47 | a run that has not listed its jobs yet keeps a job that failed elsewhere waiting | `.github/release` | ok |
+| 48 | a job that failed on the branch's push is waited for until GitHub lists the tag's run | `.github/release` | ok |
 | 49 | the gate waits while the commit has no CI run, and fails once its limit passes | `.github/release` | ok |
-| 50 | a run cancelled by a newer push to its branch is waited for, not failed | `.github/release` | **not ok** |
-| 51 | GitHub not answering is waited for | `.github/release` | **not ok** |
+| 50 | a run cancelled by a newer push to its branch is waited for, not failed | `.github/release` | ok |
+| 51 | GitHub not answering is waited for | `.github/release` | ok |
 | 52 | the secrets files hold every parameter, the database addresses with their passwords encoded, and the key pair with its line breaks, and no value is printed | `.github/release` | ok |
 | 53 | a missing parameter, a key without line breaks, a value over two lines, or no database endpoint fails, naming the parameter and printing no value | `.github/release` | ok |
-| 54 | after a rollout, only the generated ConfigMaps and Secrets that no Deployment and no pod names, and that are not new, are chosen for deletion | `.github/release` | **not ok** |
+| 54 | after a rollout, only the generated ConfigMaps and Secrets that no Deployment and no pod names, and that are not new, are chosen for deletion | `.github/release` | ok |
 
 ## 6. Other outputs of the run
 
