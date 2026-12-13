@@ -4,6 +4,16 @@ SNU Now is a social map of SNU's Gwanak campus with an AI assistant built into i
 
 **Team 9, Bonnie and Claude:** 김태현 · 안진영 · 윤유상 · 함재현
 
+## Final submission
+
+| | |
+|---|---|
+| Poster | [team9-poster](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/final/poster.png) (below) |
+| Teaser video | [SNU Now teaser, 2 min 27 s](https://drive.google.com/drive/folders/1gmlefIWvElK5x01b9vGwzi9q4Mm8JvHq) on Google Drive |
+| App | [snunow-app-26.12.13-5.apk](https://github.com/snuhcs-course/swpp-2026-project-team-09/releases/download/snunow/app/26.12.13-5/snunow-app-26.12.13-5.apk), app version 1.0.8 |
+
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/final/poster.png"><img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/final/poster.png" width="560" alt="The SNU Now poster: motivation, key features, technical depth, system architecture, testing and evaluation, and project management"></a>
+
 ## Documents
 
 | Document | Status |
