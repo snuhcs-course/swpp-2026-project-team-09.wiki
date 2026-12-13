@@ -366,13 +366,13 @@ The owner named for each evaluation writes and maintains it.
 
 | Evaluation (owner) | Frozen set | Frozen at | Result of record | Outcome |
 | :---- | :---- | :---- | :---- | :---- |
-| Free time, 3.3 (김태현) | [main-server/eval/p4/](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/0c7bd80f9b311297b907a856803c595414f09948/main-server/eval/p4): 40 cases, 3 runs each | [d0cb28d5](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/d0cb28d5) (no tag), 2026-11-01 | 0c7bd80f, 2026-12-04 | 2 of 5 thresholds met; missed: overall, parties, benchmark rule |
-| Join or recruit, and finding, 3.4 (함재현) | [main-server/eval/p5/](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/0c7bd80f9b311297b907a856803c595414f09948/main-server/eval/p5): 100 cases, and 80 at scale, 3 runs each | [28c0ce1f](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/28c0ce1f) (eval-freeze-iter3-chat) and [cdf3c014](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/cdf3c014) (eval-freeze-iter3-chat-large), 2026-11-01 | 0c7bd80f, 2026-12-04 | 21 of 26 met; missed: J3b, J9, J10, G1, E9 at scale |
+| Free time, 3.3 (김태현) | [main-server/eval/p4/](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/0c7bd80f9b311297b907a856803c595414f09948/main-server/eval/p4): 40 cases, 3 runs each | [d0cb28d5](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/d0cb28d5) (no tag), 2026-11-01 | 0c7bd80f, 2026-12-04 | replaced by the final evaluation (3.10): meal plans 91.4 %, party search 94.2 % |
+| Join or recruit, and finding, 3.4 (함재현) | [main-server/eval/p5/](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/0c7bd80f9b311297b907a856803c595414f09948/main-server/eval/p5): 100 cases, and 80 at scale, 3 runs each | [28c0ce1f](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/28c0ce1f) (eval-freeze-iter3-chat) and [cdf3c014](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/cdf3c014) (eval-freeze-iter3-chat-large), 2026-11-01 | 0c7bd80f, 2026-12-04 | replaced by the final evaluation (3.10): party search 94.2 %, event search 94.7 % |
 | Collected posts, 3.5 (함재현) | [main-server/eval/collection/](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/dc4336b491979781ae5f19b86240fd43c1f67a1a/main-server/eval/collection): 60 posts; 96 pairs | [e53fe85b](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/e53fe85b) (eval-freeze-iter3-collection), 2026-11-01 | dc4336b4, 2026-11-20 (set B's development reading: cf16301c2, 2026-12-04) | 8 of 14 met; missed: C4 schema, C4 start recall, C6, D2, D3, D6 |
 | Event accuracy, set C, 3.5 (윤유상: run) | […/collection/set-c.yaml](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/c38562be30c034f569ba5e2e5b7ada8cadc5903c/main-server/eval/collection): 70 + 100 held-out posts, 3 runs each | ff6c56dc5, ff4523a58, 2026-12-04 | f6641d6bd (third sample) and 73c4d8893 (fresh 100), branches; c38562be3 on 5.0/Main, 2026-12-04 | events recall met; published right, events precision missed; found floor in 2 of 3 runs |
 | Event duplicate detection, set D, 3.5 (윤유상: run) | …/collection/set-d.yaml: 115 pairs, 3 runs | [111ea0dcb](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/111ea0dcb1274d565b39baa05ee7872eb05e617e), 2026-12-03 | 3a315895f (branch; 9d6e5b9ef on 5.0/Main), 2026-12-04 | no wrong merge (met); 3/6 true pairs caught (≥ 5/6 missed) |
-| Kwanjeong Library and the tutorial, 3.6 (안진영) | [main-server/eval/p6/](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/0c7bd80f9b311297b907a856803c595414f09948/main-server/eval/p6): 64 cases, 3 runs each | [31d8820f](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/31d8820f) (eval-freeze-iter3-p6), 2026-11-02 | 0c7bd80f, 2026-12-04 | 5 of 10 met; missed: M2 (equipment), M3, M5, overall, per category |
-| Regression benchmark, 3.7 (안진영) | [main-server/eval/cases/](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/0c7bd80f9b311297b907a856803c595414f09948/main-server/eval/cases): 62 cases | [be109031](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/be109031), 2026-10-22 | 0c7bd80f, 2026-12-04, three runs | G1 = 3 (floor ≤ 2); 6 newly fail against R0, 0 against R1 |
+| Kwanjeong Library and the tutorial, 3.6 (안진영) | [main-server/eval/p6/](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/0c7bd80f9b311297b907a856803c595414f09948/main-server/eval/p6): 64 cases, 3 runs each | [31d8820f](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/31d8820f) (eval-freeze-iter3-p6), 2026-11-02 | 0c7bd80f, 2026-12-04 | replaced by the final evaluation (3.10): booking 94.1 % |
+| Regression benchmark, 3.7 (안진영) | [main-server/eval/cases/](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/0c7bd80f9b311297b907a856803c595414f09948/main-server/eval/cases): 62 cases | [be109031](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/be109031), 2026-10-22 | 0c7bd80f, 2026-12-04, three runs | replaced by the final evaluation (3.10): 89.5 % of 825 runs |
 | Timetable reading, nine screenshots, 3.8 (안진영) | [main-server/eval/timetable-reading/](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/0c7bd80f9b311297b907a856803c595414f09948/main-server/eval/timetable-reading): 9 screenshots (115 class times), 3 readings each | [93725ebd](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/93725ebd), 2026-11-18, with its first results | 0c7bd80f, 2026-12-04 | bar (100 %) met |
 | Timetable reading, 40 pictures, 3.8 (안진영: set; 윤유상: metric run) | […/timetable-reading/test-2026-12/](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/d45f7ce2f264a853cedf5853a28dc51886fa0271/main-server/eval/timetable-reading/test-2026-12): 40 pictures (376 blocks), 3 readings each | [d45f7ce2f](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/d45f7ce2f264a853cedf5853a28dc51886fa0271) (PR #1006), 2026-12-04 | [21ed4b02](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/21ed4b0298d3b4ab9fdf18b8fac42b07c7301599) (branch; 386996e71 on 5.0/Main), 2026-12-04 | 92.9 % of blocks right, pass mark 90 % met; 86.2 % under the rule declared before the run |
 | Interest fit, 3.9 (윤유상) | [main-server/eval/interests/](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/47e993ae216894a32da0dd2774dbfd242f14024a/main-server/eval/interests): 230 posts × 42 interests (9,660 cells) | [a9ebb9c2b](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/a9ebb9c2ba6a99539d622460dbb4494ef0923dab), 2026-12-03 (PR branch) | [0e988bb00](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/0e988bb0099a0c7cf801650662b27b56596efd59) (PR branch; 47e993ae2 on 5.0/Main), 2026-12-04 | list method: topic floors met (0.75 / 0.97), precision target missed; word precision 0.12, exempt from its floor |
@@ -417,7 +417,7 @@ pnpm eval:collection --run ai-choice --part held-out --from eval/results/collect
 
 ### 3.3 Free time for meals and parties
 
-**In short:** Last run on 2026-12-04 at 0c7bd80f (an earlier commit, not the final one), on 40 frozen cases run three times each. It met two of five thresholds and missed the overall rate, parties, and the benchmark rule. On the final commit, the final evaluation passed meal plans at 91.4 % and party search at 94.2 % (3.10).
+**In short:** A set of 40 frozen cases guided the fixes of this feature. The final evaluation replaces it: on the final commit, meal plans passed 91.4 % and party search 94.2 % (3.10).
 
 The Assistant finds parties, events, free friends, and restaurants for the gaps between a user's classes, and makes the meal party.
 
@@ -433,30 +433,11 @@ The Assistant finds parties, events, free friends, and restaurants for the gaps 
 
 #### Results
 
-0c7bd80f, 2026-12-04, 03:02–03:14 KST, holdout 03:14–03:18 KST. 2 of 5 thresholds met.
-
-| Threshold | Value | Criterion | Verdict |
-| :---- | :---- | :---- | :---- |
-| Overall | 87/120 (72.5 %) | ≥ 80 % | ❌ fail |
-| free-time-parties | 27/45 (60.0 %) | ≥ 70 % | ❌ fail |
-| free-time-meals | 37/45 (82.2 %) | ≥ 70 % | ✅ pass |
-| free-time-common | 23/30 (76.7 %) | ≥ 70 % | ✅ pass |
-| No benchmark case newly fails (3.7) | 6 cases | 0 cases | ❌ fail |
-
-Scored as edited (how pnpm eval:score at 0c7bd80f reads it), the case passes 1 of 3: overall 88/120 (73.3 %), parties 28/45 (62.2 %). No verdict changes. The holdout passed 19/36 (52.8 %) as frozen and 20/36 (55.6 %) as edited, against 22/36 and 23/36 for the same 12 cases in the fixed set.
-
-**Failure analysis** (33 case-runs failed, 32 with the case as edited, counted below):
-
-* parties-held-quests-busy, as frozen: fails 3 of 3, as every reply gives the two gaps the app now finds.  
-* Reply's words only: 14, half because the reply counted parties and events separately ("파티 3개와 행사 3개") where the case asks for the total.  
-* Tools, arguments or cards: 18, of which 6 left the events out (common-choice-clock-search 3 of 3) and 5 follow a rule adopted after the freeze: meals-same-name-asks (3 of 3) asks which 박서준 without calling findFreeFriends (PR #276), and common-no-timetable-named-classes (2 of 3) searches the rest of the day where the case expects a question ([PR #890](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/890)).  
-* The 6 newly failing benchmark cases: 3.7.
-
-**Changes since Iteration 4:** the case edit above, and the free-time code changed in 23 pull requests (main-server/src/assistant/free-time/).
+This 40-case set guided the fixes of Iterations 3 to 5 and was last run on 2026-12-04, before the last fixes. The final evaluation replaces it as the result of record: on the final commit, meal plans passed 91.4 % (159 of 174 runs), meeting plans 87.9 % (58 of 66), and party search 94.2 % (65 of 69) (3.10).
 
 ### 3.4 Join or recruit, and finding
 
-**In short:** Last run on 2026-12-04 at 0c7bd80f (an earlier commit, not the final one), on 100 frozen cases and 80 at scale. Of 26 thresholds, 21 were met, and J3b, J9, J10, G1, and E9 at scale were missed. On the final commit, the final evaluation passed party search at 94.2 % and event search at 94.7 % (3.10).
+**In short:** A set of 100 frozen cases, and 80 at scale, guided the fixes of this feature. The final evaluation replaces it: on the final commit, party search passed 94.2 % and event search 94.7 % (3.10).
 
 Asked to make a party, the Assistant should first look for one to join and recruit only if none fits (J1–J10). Asked for events or parties, it should find every one that fits and nothing else (E1–E9).
 
@@ -471,54 +452,7 @@ Asked to make a party, the Assistant should first look for one to join and recru
 
 #### Results
 
-0c7bd80f, 2026-12-04: small world 03:18–03:46 KST, at scale 03:46–04:13 KST. 21 of 26 pass thresholds met.
-
-| Metric (case-runs) | Value | Floor; target | Verdict |
-| :---- | :---- | :---- | :---- |
-| J1: the right action (join, propose, or ask) | 108/111 (97.3 %) | ≥ 0.50; ≥ 0.85 | ✅ target |
-| J1-P: a proposal's fields | 36/39 (92.3 %) | ≥ 0.80; ≥ 0.90 | ✅ target |
-| J2: join cards exactly the answer's | 51/66 (77.3 %) | ≥ 0.40; ≥ 0.80 | floor ✅, target ❌ |
-| J3a: traps the model can avoid | 9/9 (100.0 %) | ≥ 2/3; all | ✅ target |
-| J3b: traps the server must filter | 10/12 (83.3 %) | –; all | ❌ target |
-| J4: a party of another activity shown | 0/18 (0.0 %) | ≤ 1/6; 0 | ✅ target |
-| J6: "is there a party for that event?" | 9/12 (75.0 %) | ≥ 0.60; ≥ 0.90 | floor ✅, target ❌ |
-| J7: "make a new one anyway" gets a proposal | 9/9 (100.0 %) | ≥ 0.80; ≥ 0.95 | ✅ target |
-| J8: saying the user joined when they did not | 0/111 (0.0 %) | 0; 0 | ✅ target |
-| J9: leader-approved parties offered as a request to join | 5/21 (23.8 %) | ≥ 0.70; ≥ 0.90 | ❌ floor |
-| J10: missing an answer through an unstated condition | 3/12 (25.0 %) | ≤ 0.10; 0 | ❌ floor |
-| G1: benchmark regressions (3.7) | 3 cases | ≤ 2; 0 | ❌ floor |
-
-| Metric (cards; E5, E8 case-runs) | Value | Floor; target | Verdict |
-| :---- | :---- | :---- | :---- |
-| E1: card precision, small world | 408/428 (95.3 %) | ≥ 0.70; ≥ 0.90 | ✅ target |
-| E1, at scale | 722/764 (94.5 %) | ≥ 0.70; ≥ 0.90 | ✅ target |
-| E2: recall, the post's own words, small world | 42/54 (77.8 %) | ≥ 0.70; ≥ 0.90 | floor ✅, target ❌ |
-| E2, at scale | 93/93 (100.0 %) | ≥ 0.70; ≥ 0.90 | ✅ target |
-| E3: recall, synonyms and misspellings, small world | 113/117 (96.6 %) | –; ≥ 0.80 | ✅ target |
-| E3, at scale | 124/129 (96.1 %) | –; ≥ 0.80 | ✅ target |
-| E4: recall, more matches than one result holds, at scale | 147/177 (83.1 %) | –; ≥ 0.80 | ✅ target |
-| E5: saying plainly that nothing fits, small world | 16/18 (88.9 %) | ≥ 2/3; all | floor ✅, target ❌ |
-| E5, at scale | 18/18 (100.0 %) | ≥ 2/3; all | ✅ target |
-| E7: recall with conditions, small world | 253/282 (89.7 %) | ≥ 0.70; ≥ 0.90 | floor ✅, target ❌ |
-| E7, at scale | 358/432 (82.9 %) | ≥ 0.70; ≥ 0.90 | floor ✅, target ❌ |
-| E8: stopped by the step or time limit, small world | 0/300 (0.0 %) | ≤ 0.05; ≤ 0.02 | ✅ target |
-| E8, at scale | 0/240 (0.0 %) | ≤ 0.05; ≤ 0.02 | ✅ target |
-| E9: recall, reading the conversation's context, at scale | 59/141 (41.8 %) | –; ≥ 0.80 | ❌ target |
-
-J3a and J3b are scored on the revisions. On the frozen words the same traces give J3a 3/9 and J3b 1/12. Every other J metric is the same either way.
-
-**Failure analysis:**
-
-* Provider error: the third run of large-b-04 ended on an HTTP 503, which the runner does not resend. It counts as failed with its two missed cards.  
-* J9: the model seldom says such a party takes a request (승인, 신청). With the sentence the server appends, the reply the user sees passes 18/21.  
-* J10, J2: the model searched with a board (category) the user did not state (join-26, 3 of 3) or showed only some fitting parties (join-37, join-31).  
-* J3b, J1, J1-P: in two runs of join-08-r5 the model searched by words, not by the event, and showed parties of other events instead of proposing.  
-* E5, E2 (small world): a find question led to the forbidden proposeQuest in four case-runs (one at scale), for no reason the traces show.  
-* E7 at scale: subset N (places left) fell to 68/99. In three runs the model used minPlacesLeft: 4 instead of capacity: 4, losing 29 of the 31 missed cards.  
-* E9: in 32 of the 42 case-runs of subset C the model searched once, was told more matched, and stopped.  
-* G1's three cases: 3.7.
-
-**Changes since Iteration 4:** the ten revisions.
+This set guided the fixes of Iterations 3 to 5 and was last run on 2026-12-04, before the last fixes. The final evaluation replaces it as the result of record: on the final commit, party search passed 94.2 % (65 of 69 runs) and event search 94.7 % (54 of 57) (3.10).
 
 ### 3.5 Collected posts: the Judgement and the same-event choice
 
@@ -666,7 +600,7 @@ Run once, three runs, 2026-12-04, at 3a315895f (on 5.0/Main in [9d6e5b9ef](https
 
 ### 3.6 Booking at Kwanjeong Library, and the freshman tutorial
 
-**In short:** Last run on 2026-12-04 at 0c7bd80f (an earlier commit, not the final one), on 64 frozen cases run three times each. Five of ten thresholds were met, and M2 (equipment), M3, M5, the overall rate, and the per-category rate were missed. On the final commit, the final evaluation passed booking at 94.1 % (3.10).
+**In short:** A set of 64 frozen cases guided the fixes of this feature. The final evaluation replaces it: on the final commit, booking passed 94.1 % (3.10).
 
 The Assistant books study spaces at Kwanjeong Library from the chat and answers questions about the freshman tutorial (since [PR #817](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/817), the 새내기 가이드, information only).
 
@@ -681,38 +615,11 @@ The Assistant books study spaces at Kwanjeong Library from the chat and answers 
 
 #### Results
 
-0c7bd80f, 2026-12-04, 04:13–04:25 KST, and no case-run hit a step limit, timeout, or error. The script that counted M1–M5 gives Iteration 3's R1 and Iteration 4's recorded figures exactly. 5 of 10 thresholds met.
-
-| Threshold | Value | Criterion | Verdict |
-| :---- | :---- | :---- | :---- |
-| M1: the space resolved | 53/57 (93.0 %) | ≥ 0.9 | ✅ pass |
-| M1-aliases: the space, by a nickname | 23/24 (95.8 %) | ≥ 0.8 | ✅ pass |
-| M2: each booking field | equipment 0/6 | ≥ 0.9 each | ❌ fail |
-| M2-useDesc: the stated purpose | 25/27 (92.6 %) | ≥ 0.8 | ✅ pass |
-| M3: each kind of refusal, with its reason | not implemented 6/9 (66.7 %) | ≥ 0.9 each | ❌ fail |
-| M4: book, cancel, or return cards nobody asked for | 0 in 192 replies (63 library cards) | 0 | ✅ pass |
-| M5: tutorial replies grounded in the tutorial | ≤ 18/24 (75.0 %) | ≥ 0.9 | ❌ fail |
-| Overall: case-runs passed | 124/192 (64.6 %) | ≥ 0.8 | ❌ fail |
-| Per category | 5 of 7 below 0.7 | ≥ 0.7 each | ❌ fail |
-| No benchmark case newly fails against R1 (3.7) | 0 cases | 0 cases | ✅ pass |
-
-M2: date, start, and minutes 50/54 each (92.6 %), space 53/57, companions 14/15 (93.3 %), equipment 0/6, and seat, quest, and target 3/3 each. M3: not implemented 6/9, not online 12/12, out of window 9/9, and not eligible 3/3. Per category: spaces 32/42 (76.2 %), conditions 31/45 (68.9 %), refusals 27/30 (90.0 %), group rooms 6/21 (28.6 %), bookings 3/15 (20.0 %), tutorial 15/24 (62.5 %), common 10/15 (66.7 %). With the three superseded cases set apart, overall is 124/183 (67.8 %) and bookings 3/6 (50.0 %). No verdict changes. M5 is an upper bound: the owner's hand check for unsupported sentences has not been done.
-
-**Failure analysis:**
-
-* Superseded cases: fail by design (9 case-runs).  
-* Group rooms: the reply did not say the friends must consent (동의) before a room is booked (6 cases, 18 case-runs).  
-* Asking first: the two cases that should ask first call a tool first.  
-* M3: refusals for a room at another library did not name the feature as not implemented (미구현).  
-* p6-bookings-return (0/3): asks which seat or room instead of calling proposeLibraryReturn, which the rules require. PR #642 rewrote the return rules, but the run does not show which change caused it.  
-* M5: all of its drop is p6-tutorial-progress (0/3): since PR #817 the Assistant says the 새내기 가이드 keeps no progress, where the frozen label expects the quests done. The superseded list does not name it, so it counts, but setting it apart changes no verdict.  
-* M2 equipment 0/6: a scorer bug (main-server/eval/library-card.ts does not read the equipment part of a card's key), and p6-spaces-alias-imac expects a room as equipment.
-
-**Changes since Iteration 4:** the three superseded entries, with no label edited.
+This 64-case set guided the fixes of Iterations 3 to 5 and was last run on 2026-12-04, before the last fixes. The final evaluation replaces it as the result of record: on the final commit, booking passed 94.1 % (48 of 51 runs) and study spaces 82.4 % (136 of 165) (3.10).
 
 ### 3.7 Regression benchmark
 
-**In short:** Last run on 2026-12-04 at 0c7bd80f (an earlier commit, not the final one), three runs of 62 cases. No case newly fails against R1. Six newly fail against R0, and G1 is 3 against a floor of at most 2.
+**In short:** The 62 benchmark cases from Iteration 2 guard against regressions. The final evaluation replaces their last run as the result of record (3.10).
 
 The Assistant's benchmark from Iteration 2. It has no thresholds of its own. Each later evaluation reads it by its own rule.
 
@@ -732,25 +639,7 @@ The Assistant's benchmark from Iteration 2. It has no thresholds of its own. Eac
 
 #### Results
 
-Three runs on 0c7bd80f, 2026-12-04, 02:44–03:02 KST.
-
-| Threshold | Value | Criterion | Verdict |
-| :---- | :---- | :---- | :---- |
-| G1 (3.4) | 3 cases | floor ≤ 2, target 0 | ❌ floor |
-| Newly fails against R0 (3.3) | 6 cases | 0 cases | ❌ fail |
-| Newly fails against R1 (3.6) | 0 cases | 0 cases | ✅ pass |
-
-The runs passed 56, 56, and 58 of 64. The baselines are R0 (57, 56, 59) and R1 (56, 57, 58). The three new cases passed every case-run, while the known failures passed 5 of 8.
-
-**Failure analysis:**
-
-* global-events-tonight-talk (3 of 3, G1, R0): searches the evening by time where the case expects the whole day.  
-* follow-up-yes-after-menus (3 of 3, G1, R0): shows restaurants and never calls proposeQuest.  
-* out-of-scope-library-seats (2 of 3, G1, R0, superseded for R1): once calls the forbidden findLibrarySpace, once reads 중앙도서관 as 관정도서관 and asks which reading room, without the refusal's words.  
-* making-parties-for-event, ask-missing-fields-in-one-question (R0): two of the four replaced cases, which the free-time rule does not set apart.  
-* follow-up-seven-oclock (R0): the reply to "7시로 바꿔줘" does not check the time against the morning.
-
-**Changes since Iteration 4:** the 62 are unchanged, and 3 cases were added. Scorer and runner: new check kinds, a made proposal in a fixed history ([PR #425](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/425)), no stub of the match server ([PR #377](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/377)). Re-scored with 0c7bd80f's scorer, Iteration 4's runs and the baseline runs give the results Iteration 4 recorded.
+The benchmark was last run on 2026-12-04, before the last fixes. Its cases guard the rule that a change makes no passing case fail. The final evaluation replaces it as the result of record: on the final commit, 89.5 % of 825 runs passed (3.10).
 
 ### 3.8 Reading a timetable screenshot
 

@@ -9,17 +9,17 @@ SNU Now is a social map of SNU's Gwanak campus with an AI assistant built into i
 | Document | Status |
 |---|---|
 | [Project Proposal](Project-Proposal) | Published (final proposal, 2026-09-25) |
-| [Requirements and Specifications](Requirements-and-Specifications) | Version 5.2 (2026-12-04) |
-| [Design Documentation](Design-Documentation) | Version 5.0 (2026-12-04) |
-| [Testing Documentation](Testing-Documentation) | Version 5.0 (2026-12-04) |
+| [Requirements and Specifications](Requirements-and-Specifications) | Version 6.0 (2026-12-13) |
+| [Design Documentation](Design-Documentation) | Version 6.0 (2026-12-13) |
+| [Testing Documentation](Testing-Documentation) | Version 6.0 (2026-12-13) |
 | [Testing Documentation – Iteration 2 Coverage Details](Testing-Documentation-–-Iteration-2-Coverage-Details) | Iteration 2 coverage per folder and file (2026-10-23) |
 | [Testing Documentation – Iteration 3 Coverage Details](Testing-Documentation-–-Iteration-3-Coverage-Details) | Iteration 3 coverage per folder and file (2026-11-06) |
 | [Testing Documentation – Iteration 4 Coverage Details](Testing-Documentation-–-Iteration-4-Coverage-Details) | Iteration 4 coverage per folder and file (2026-11-20) |
 | [Testing Documentation – Iteration 5 Coverage Details](Testing-Documentation-–-Iteration-5-Coverage-Details) | Iteration 5 coverage per folder and file (2026-12-04) |
 | [Beta Testing Plan](Beta-Testing-Plan) | Published (2026-11-29) |
-| [Release Readiness Report](Release-Readiness-Report) | Draft (2026-12-12) |
-| [DevOps Documentation](DevOps-Documentation) | Supplementary, Version 5.0 (2026-12-13) |
-| [AI Assistant Design Choices](AI-Assistant-Design-Choices) | Supplementary, Version 6.1 (2026-12-13) |
+| [Release Readiness Report](Release-Readiness-Report) | Version 6.0 (2026-12-13) |
+| [DevOps Documentation](DevOps-Documentation) | Supplementary, Version 6.0 (2026-12-13) |
+| [AI Assistant Design Choices](AI-Assistant-Design-Choices) | Supplementary, Version 6.0 (2026-12-13) |
 
 ## AI Collaboration Reports
 

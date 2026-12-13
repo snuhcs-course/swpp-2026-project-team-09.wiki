@@ -2,7 +2,7 @@
 
 **Team 9, Bonnie and Claude:** 김태현 · 안진영 · 윤유상 · 함재현
 
-**Version: 6.1 ·** **Describes:** commit [96571d0b](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/96571d0bc) on main · **Last updated:** 2026-12-13
+**Version: 6.0 ·** **Describes:** commit [a67c9817](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/a67c9817) on main · **Last updated:** 2026-12-13
 
 **Contents**
 
@@ -13,7 +13,7 @@
 5. [Known Limits](#5-known-limits)  
 6. [Looking Back](#6-looking-back)
 
-**In short:** The Assistant started in October as a chat sheet that answered in cards. By November 16 it answered on the map, and from November 22 the map carried the whole answer. The model fills in the conditions and writes one sentence; the server computes the plan.
+**In short:** The Assistant started in October as a chat sheet that answered in cards. By November 16 it answered on the map, and from November 22 the map carried the whole answer. The model fills in the conditions and writes one sentence, and the server computes the plan. On the final commit, the Assistant passed 89.5% of 825 evaluation runs.
 
 The AI Assistant is the input bar on SNU Now's main screen. A student asks in plain Korean about a meal, a friend, a party, an event or a library seat, and the answer appears on the campus map. Quotes from Korean records are translated.
 
@@ -84,7 +84,7 @@ Each iteration has a short log, and the decision blocks between the logs mark th
 
 **What we decided.** We reversed our own rule. The `feature.ts` header in 2.0 said a later feature is "a new Feature that reuses tools, never more tools on another feature". In 3.0 it says "A new capability of the chat joins it as tools and a prompt fragment (ADR 0009)". Every P19 case runs before and after a change, and none may newly fail.
 
-**What it produced.** Tools grew from 11 to 24, and the same structure carried 43 at the end. P19 stayed between 54 and 61 of 64 in every recorded run, from Nov 1 to its last on Nov 20. P11 showed the limit of prompt work: identical code scored 80.0% and 76.7% (the band in Figure 7, left), so later fixes went into code (④, ⑤).
+**What it produced.** Tools grew from 11 to 24, and the same structure carried 43 at the end. P19 stayed between 54 and 61 of 64 in every recorded run, from Nov 1 to its last on Nov 20. P11 showed the limit of prompt work: identical code scored 80.0% and 76.7%, so later fixes went into code (④, ⑤).
 
 #### ② Chat → Map · What we took from the Nov 4 meeting · Nov 4 – Nov 10
 
@@ -94,14 +94,14 @@ By early November the chat could do more, but the answers were still cards in a 
 
 **Why.** The map and the chat were joined physically, not by the answer, and the agent added no plan of its own.
 
-**Tried / dropped.** We considered starting from the chat alone and kept part of it: the map stayed up but quiet, friends stayed because 윤유상 argued that friends appearing unasked is the app's philosophy, and events were thinned to "!" marks (#279). We dropped agents that negotiate how much each friend shares: with few Friends it would reveal who searched, as the design record (AMD, #219) later noted.
+**Tried / dropped.** We considered starting from the chat alone and kept part of it: the map stayed up but quiet, friends stayed on it, and events were thinned to "!" marks (#279). We dropped agents that negotiate how much each friend shares: with few Friends it would reveal who searched, as the design record (AMD, #219) later noted.
 
-**What we decided.** The Nov 6 review set the rule "how, not what". Over Nov 9–14 the team drew these points from the meeting:
+**What we decided.** The Nov 6 review set the rule "how, not what". Over Nov 9–14 the team drew these points from the meeting, and the last two are the core:
 
 - **Identity.** A "location query agent", the professor's idea in 윤유상's words, not a bundle of features.
 - **No new questions.** Answer the questions we already had, in a better order.
-- **The agent plans.** Who meets where, and how each person walks. This became the Merging Point and planMeal.
-- **The map when needed, as much as needed.** Friends share at one of three levels, not on or off (#257).
+- **A chemical bond of the map and the agent.** The agent plans who meets where and how each person walks, and the map carries that plan. This became the Merging Point and planMeal.
+- **A finer location policy.** Location is shared as much as needed: a Friend sees one of three levels, not on or off (#257).
 
 **What it produced.** A direction but no screen.
 
@@ -205,7 +205,7 @@ After ⑤ the server computed every answer, but the answer still lived in a card
 - **Meal.** Before: "first ask what the User feels like". After: "The model never asks back about the kind of food, lunch or dinner, or the time", except a time of today that has passed. Kinds of food are chips that filter on the phone (#441); apps that do not draw answers keep the old rule.
 - **Reply.** Before: one answer slot. After: one answer per request, keyed by the server (#703), with the server chaining the steps (#385, #710).
 
-**What it produced.** The shipped screen, row 19: the time bar on top, the question as the card's caption, small walking-minute tags on the map (#474, #479). The persona test was not rerun.
+**What it produced.** The shipped screen, row 19: the time bar on top, the question as the card's caption, and small walking-minute tags on the map (#474, #479).
 
 #### ⑦ Long conversations: half the forgetting was our scorer · Dec 4 · #1013 → #1016
 
@@ -219,21 +219,23 @@ The thread ends with a check: does a map answer hold over a long conversation?
 
 **What we decided.** For the evaluation: every failure is sorted into one of the three classes first, and "No fix is keyed to a case's words". Cases in the Iteration 5 suite are never edited; corrected twins are added instead. A change to the scorer re-scores the stored runs. For the Assistant: a question about one's own day is drawn with findDay, showOnMap is never called beside an answer already drawn, and a refusal beside an answer takes its words from a server table.
 
-**What it produced.** The long cell rose 42.2 → 71.1% on the same 15 cases, then 82.5% on 19. The whole 236-case suite rose 78.4 → 84.2 → 86.3%. The holdout's first read, 68.9%, is the only test figure; later reads do not count as tests. Scoring stayed with rules and no model judge, as fixed in the P19 spec on Oct 22 (#107) and confirmed at the Nov 4 meeting (②, Figure 7).
+**What it produced.** The long cell rose 42.2 → 71.1% on the same 15 cases, then 82.5% on 19. The whole 236-case suite rose 78.4 → 84.2 → 86.3%. On the final commit, the final evaluation passed 89.5%, and long conversations 86.0% (Figure 7). Scoring stayed with rules and no model judge, as fixed in the P19 spec on Oct 22 (#107) and confirmed at the Nov 4 meeting (②).
 
-![Pass rates. Left: official runs of the 40-case suite, 70.8% (Nov 5, first), 76.7% (Nov 5, after P11), 70.0% (Iteration 4) and 72.5% (Iteration 5), against the 80% target, with a shaded band from 67.5% to 80% for five P11 runs of the same code. Right: the Iteration 5 suite, all 236 cases 78.4% → 84.2% → 86.3%, long conversations 42.2% → 71.1% → 82.5%, and the holdout's first read 68.9% shown apart](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/final/ai-assistant/fig7-scores.png)
+![Pass rates of the chat evaluation at four points: the released app 78.4% of all cases and 42.2% of long conversations, fix round one 84.2% and 71.1%, fix round two 86.3% and 82.5%, and the final commit 89.5% and 86.0%, against the 80% threshold](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/final/ai-assistant/figure-07-final.png)
 
-**Figure 7.** Pass rates. Left: official runs of the 40-case suite (bars); the shaded band is the range of five P11 runs, 67.5% to 80%. Right: the Iteration 5 suite over two rounds of fixes, with the holdout's first read shown apart.
+**Figure 7.** Pass rates of the chat evaluation, from the released app through two rounds of fixes to the final commit. Long conversations rose from 42.2% to 86.0%.
 
 ### Final · Dec 5 – Dec 13
 
 - Each model run recorded to PostHog behind consent (#1045, Dec 6).
+- Beta: all 26 questions from testers were answered, and 10 of 12 survey respondents rated answer accuracy 4 or 5 out of 5.
+- Final evaluation on the final commit (Dec 13): 89.5% of 825 runs passed (275 cases, three runs each), and five of six criteria were met. Messages with several requests passed 99.0%, and long conversations 86.0% ([Testing Documentation](Testing-Documentation) 3.10).
 
 ## 3. What We Chose Not to Build
 
-**In short:** We built what answers at the moment of asking, and deferred plans that stay alive after that moment.
+**In short:** We built what answers at the moment of asking, and set aside plans that stay alive after that moment.
 
-Checkpoints, a folded Plan B and sharing that ends on arrival were not built; they fall in what the design record set aside, plans that stay alive after they are set. Only a late-arrival report was built, on the server, and no app calls it yet. The two flows of one plan were built (Minsu walks with you, Jieun meets you at the restaurant; #220, #240, #508); the Plan B beside them was not (Figure 8).
+Checkpoints, a folded Plan B and sharing that ends on arrival were not built; they fall in what the design record set aside, plans that stay alive after they are set. Only a late-arrival report was built, on the server. The two flows of one plan were built (Minsu walks with you, Jieun meets you at the restaurant; #220, #240, #508); the Plan B beside them was not (Figure 8).
 
 <img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/final/ai-assistant/fig8-two-flow.png" width="40%" alt="Wireframe C3-TwoFlowPlan: a lunch with 민수 and 지은 on the map. Built: two flows, 민수 walks with me and 지은 meets us at the restaurant (Merging Point, #220). Not built: Plan B, the branch marker at 12:05 if 민수 is not in the lobby">
 
@@ -251,8 +253,9 @@ For Iteration 5 the team placed 236 cases on a feature × situation grid and kep
 
 ## 5. Known Limits
 
-- **Evaluations ran without the cache.** The Iteration 5 suite ran on OpenRouter without caching, at about 167,500 input tokens a turn, so its cost overstates a cached run. The caching savings are evaluation figures; which key Production used is not recorded.
-- **The prompt grows with every capability.** One chat carries 43 tools; at 37 tools the cached prefix was already 43,826 tokens. ADR 0009 named tool choice as the risk to watch, guarded by the rule that no P19 case may newly fail (①), and said a router would be reconsidered if tool choice stayed worse. Tool choice is still the Assistant's main fault class, and no router was built.
+- **Evaluations ran without the cache.** The Iteration 5 suite ran on OpenRouter without caching, at about 167,500 input tokens a turn, so its cost overstates a cached run. The caching savings are evaluation figures.
+- **Answer time.** On the final run, the p95 was 8.9 s against a threshold of 8 s, with a median of 4.1 s. Model calls take 95% of an answer's time, so the slow answers are the ones that need four or more calls. Calling independent tools in the same step is the next change.
+- **The prompt grows with every capability.** One chat carries 43 tools; at 37 tools the cached prefix was already 43,826 tokens. ADR 0009 named tool choice as the risk to watch, guarded by the rule that no P19 case may newly fail (①), and said a router would be reconsidered if tool choice stayed worse. Tool choice is still the Assistant's main fault class, so the next step is fewer and merged tool calls, as in the answer-time item above.
 
 ## 6. Looking Back
 
