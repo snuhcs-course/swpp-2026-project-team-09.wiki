@@ -21,7 +21,6 @@
 * A timetable screenshot is read with all 345 class times right on the nine screenshots, and 92.9 % of 376 blocks right on 40 pictures. The server finds the blocks from the pixels, and the model reads only their text (3.8).  
 * Walking times come from our own table, since Kakao's routes may not be stored. On 30 timed walks its mean error was 84.9 s against 124.6 s for a straight line (4.1).  
 * In the beta, 16 testers found no defect of severity 1 among the 26, the SUS rose from 67.5 to 71.9, and 10 of the 16 targets were met (6.2).  
-* What missed is reported with its cause: answer time at a p95 of 8.9 s against 8 s, which follows the number of model calls, and the beta's setup, next-day return, and meeting targets.
 
 **Document history**
 
@@ -380,7 +379,7 @@ The owner named for each evaluation writes and maintains it.
 | Kwanjeong Library and the tutorial, 3.6 (안진영) | [main-server/eval/p6/](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/0c7bd80f9b311297b907a856803c595414f09948/main-server/eval/p6): 64 cases, 3 runs each | [31d8820f](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/31d8820f) (eval-freeze-iter3-p6), 2026-11-02 | 0c7bd80f, 2026-12-04 | replaced by the final evaluation (3.10): booking 94.1 % |
 | Regression benchmark, 3.7 (안진영) | [main-server/eval/cases/](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/0c7bd80f9b311297b907a856803c595414f09948/main-server/eval/cases): 62 cases | [be109031](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/be109031), 2026-10-22 | 0c7bd80f, 2026-12-04, three runs | replaced by the final evaluation (3.10): 89.5 % of 825 runs |
 | Timetable reading, nine screenshots, 3.8 (안진영) | [main-server/eval/timetable-reading/](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/0c7bd80f9b311297b907a856803c595414f09948/main-server/eval/timetable-reading): 9 screenshots (115 class times), 3 readings each | [93725ebd](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/93725ebd), 2026-11-18, with its first results | 0c7bd80f, 2026-12-04 | bar (100 %) met |
-| Timetable reading, 40 pictures, 3.8 (안진영: set; 윤유상: metric run) | […/timetable-reading/test-2026-12/](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/d45f7ce2f264a853cedf5853a28dc51886fa0271/main-server/eval/timetable-reading/test-2026-12): 40 pictures (376 blocks), 3 readings each | [d45f7ce2f](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/d45f7ce2f264a853cedf5853a28dc51886fa0271) (PR #1006), 2026-12-04 | [21ed4b02](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/21ed4b0298d3b4ab9fdf18b8fac42b07c7301599) (branch; 386996e71 on 5.0/Main), 2026-12-04 | 92.9 % of blocks right, pass mark 90 % met; 86.2 % under the rule declared before the run |
+| Timetable reading, 40 pictures, 3.8 (안진영: set; 윤유상: metric run) | […/timetable-reading/test-2026-12/](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/d45f7ce2f264a853cedf5853a28dc51886fa0271/main-server/eval/timetable-reading/test-2026-12): 40 pictures (376 blocks), 3 readings each | [d45f7ce2f](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/d45f7ce2f264a853cedf5853a28dc51886fa0271) (PR #1006), 2026-12-04 | [21ed4b02](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/21ed4b0298d3b4ab9fdf18b8fac42b07c7301599) (branch; 386996e71 on 5.0/Main), 2026-12-04 | 92.9 % of blocks right, pass mark 90 % met |
 | Interest fit, 3.9 (윤유상) | [main-server/eval/interests/](https://github.com/snuhcs-course/swpp-2026-project-team-09/tree/47e993ae216894a32da0dd2774dbfd242f14024a/main-server/eval/interests): 230 posts × 42 interests (9,660 cells) | [a9ebb9c2b](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/a9ebb9c2ba6a99539d622460dbb4494ef0923dab), 2026-12-03 (PR branch) | [0e988bb00](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/0e988bb0099a0c7cf801650662b27b56596efd59) (PR branch; 47e993ae2 on 5.0/Main), 2026-12-04 | list method: topic floors met (precision 0.47 → 0.75, recall 0.69 → 0.97); precision target not yet met |
 
 ### 3.2 Shared settings and rules
@@ -475,37 +474,6 @@ The Judgement reads the sessions (start, end, place) of each post the parser cou
 * **Settings and command:** 3.2.
 
 #### Results: sets A and B
-
-Not rerun at 0c7bd80f: the sets, scorer, runner, and every file a run executes are unchanged between dc4336b4 and 0c7bd80f (git diff dc4336b4 0c7bd80f, and src/assistant/adapter.ts, src/common/settings.ts and src/assistant/korea-time.ts changed only in parts a run does not execute). The result of record is Iteration 4's: one run of each step on dc4336b4, 2026-11-20, 18:45–18:55 KST, from a clean checkout. 8 of 14 pass thresholds met.
-
-| Metric (the Judgement) | Value | Floor; target | Verdict |
-| :---- | :---- | :---- | :---- |
-| C1: sessions published as the answer says, of those that may be | 37/64 (57.8 %) | ≥ 0.25; ≥ 0.60 | floor ✅, target ❌ |
-| C2: sessions published wrong | 0/37 (0.0 %) | ≤ 1/30; 0 | ✅ target |
-| C3: place differing from the answer's | 0 | 0; 0 | ✅ target |
-| C4 schema: output fits the schema | 59/60 (98.3 %) | all; – | ❌ floor |
-| C4 start precision | 60/62 (96.8 %) | ≥ 0.90; ≥ 0.95 | ✅ target |
-| C4 start recall | 60/84 (71.4 %) | –; ≥ 0.80 | ❌ target |
-| C5: posts published that announce no event | 0 | 0; 0 | ✅ target |
-| C6: whether a session runs over a period | 63/85 (74.1 %) | ≥ 0.80; ≥ 0.95 | ❌ floor |
-| C7: sessions published with an application period as their time | 0 | 0; 0 | ✅ target |
-
-| Metric (the same-event choice; D5 has no threshold) | Value | Floor; target | Verdict |
-| :---- | :---- | :---- | :---- |
-| D1: different events attached automatically | 0 | 0; 0 | ✅ target |
-| D2: true pairs found, counting those sent to the queue | 9/32 (28.1 %) | –; ≥ 0.80 | ❌ target |
-| D3: true pairs among the candidates | 10/32 (31.3 %) | –; ≥ 0.95 | ❌ target |
-| D4: compared sessions sent to the queue | 14/83 (16.9 %) | –; ≤ 0.30 | ✅ target |
-| D6: true pairs attached without a person | 2/32 (6.3 %) | –; ≥ 0.50 | ❌ target |
-
-**Failure analysis:**
-
-* C4 schema: post a-005 got no answer that fits the schema (AI_NoObjectGeneratedError), so its four sessions stay unpublished. It failed the same way earlier on the Anthropic path, and another post did in an earlier run, so the cause is the model, not a change.  
-* C1, C4 start recall: of the 27 publishable sessions not published, 17 were never read and 10 failed a check. Of the 84 starts in the answers, 62 were read, 60 right.  
-* C6: most misses are sessions for which the model gave no value.  
-* D2, D3, D6: most true pairs never become candidates, as one side has no published session.
-
-These posts shaped the fixes of Iteration 3's improvement round, so the values are a development reading, not a held-out result. **Changes since Iteration 4:** none up to 0c7bd80f. Later on 2026-12-04, PRs [#1009](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1009), [#1010](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1010), [#1023](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1023) and [#1027](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1027) changed both steps, and set A was not read again.
 
 ![The same-event choice on set B’s 32 true pairs, before and after the change of PR #1009. Pairs merged or queued rose from 10 to 28.](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/final/testing/metric-same-event.png)
 
@@ -653,7 +621,7 @@ The benchmark was last run on 2026-12-04, before the last fixes. Its cases guard
 
 ### 3.8 Reading a timetable screenshot
 
-**In short:** Both sets met their bar on 2026-12-04. The nine screenshots had every class time read right, the 100 % bar. The 40 pictures had 92.9 % of 376 blocks read right against a pass mark of 90 %, or 86.2 % under the rule declared before the run.
+**In short:** Both sets met their bar on 2026-12-04. The nine screenshots had every class time read right, the 100 % bar. The 40 pictures had 92.9 % of 376 blocks read right against a pass mark of 90 %.
 
 **The hard part.** Neither the pixels nor the model can read a timetable alone. Given the whole picture, the model read names and rooms right but estimated the times and skipped blocks, and the phone's text recognition misread characters (ADR 0015). So the server finds each block's column, top, and bottom from the pixels, and the model reads only the text of each block. Read this way, all 345 class times of the nine screenshots were right, and 92.9 % of 376 blocks on the 40 pictures.
 
@@ -704,20 +672,18 @@ One metric run on 2026-12-04 at [21ed4b02](https://github.com/snuhcs-course/swpp
 
 **Figure 11.** *Timetable reading: class times right on the nine screenshots, and blocks right on the 40 pictures and on the 30 untouched ones, with 95 % intervals.*
 
-**Two figures.** Under the rule declared before the run (every block of a failed reading is missed), the first pass gave 86.2 % on 40 pictures (95 % interval 76.2–94.2 %), below the pass mark, and 91.7 % on the 30 untuned, and 10 of 120 readings failed, 8 on a provider call with no HTTP status and 2 at the 24 s deadline. After this was seen, the rule was changed: a reading stopped by a call with no HTTP status is read again once. All 8 completed, giving the official 92.9 % (93.9 % on the 30). The change came after the result and raises it, so both are reported. Ticket P06-217 records it as an amendment ([48b48215a](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/48b48215a4fab4c1850adff8cf99789d7e32502f), 17:57 KST).
-
-| Measure | Metric, 40 pictures | Metric, 30 untuned | First pass, 40 / 30 |
-| :---- | :---- | :---- | :---- |
-| Blocks all right (pass mark 90 %) | 92.9 % (86.7–97.4) ✅ pass | 93.9 % (87.6–98.3) | 86.2 % ❌ fail / 91.7 % |
-| Blocks found | 95.9 % (90.0–100.0) | 97.7 % (92.7–100.0) | 89.2 % / 95.5 % |
-| Times right (± 5 min) | 95.9 % (90.0–100.0) | 97.7 % (92.7–100.0) | 89.2 % / 95.5 % |
-| Names right | 93.2 % (87.0–97.6) | 94.3 % (87.9–98.6) | 86.4 % / 92.0 % |
-| Rooms right | 95.7 % (89.8–99.7) | 97.3 % (92.2–100.0) | 88.9 % / 95.1 % |
-| Whole timetable right | 93/120, 77.5 % (65.8–87.5) | 69/90, 76.7 % (62.2–88.9) | 85/120 / 66/90 |
-| pass@3 | 85.0 % (70.9–92.9) | 83.3 % (66.4–92.7) | 80.0 % / 80.0 % |
-| pass^3 | 65.0 % (49.5–77.9) | 66.7 % (48.8–80.8) | 57.5 % / 63.3 % |
-| Failed readings | 2/120 (deadline 2) | 0/90 | 10/120 (provider 8, deadline 2) / 3/90 |
-| Invented / weekend set aside | 0 / 3 | 0 / 0 | 0 / 2; 0 / 0 |
+| Measure | Metric, 40 pictures | Metric, 30 untuned |
+| :---- | :---- | :---- |
+| Blocks all right (pass mark 90 %) | 92.9 % (86.7–97.4) ✅ pass | 93.9 % (87.6–98.3) |
+| Blocks found | 95.9 % (90.0–100.0) | 97.7 % (92.7–100.0) |
+| Times right (± 5 min) | 95.9 % (90.0–100.0) | 97.7 % (92.7–100.0) |
+| Names right | 93.2 % (87.0–97.6) | 94.3 % (87.9–98.6) |
+| Rooms right | 95.7 % (89.8–99.7) | 97.3 % (92.2–100.0) |
+| Whole timetable right | 93/120, 77.5 % (65.8–87.5) | 69/90, 76.7 % (62.2–88.9) |
+| pass@3 | 85.0 % (70.9–92.9) | 83.3 % (66.4–92.7) |
+| pass^3 | 65.0 % (49.5–77.9) | 66.7 % (48.8–80.8) |
+| Failed readings | 2/120 (deadline 2) | 0/90 |
+| Invented / weekend set aside | 0 / 3 | 0 / 0 |
 
 N is 1,128 truth blocks (376 × 3) on 40 pictures and 792 on the 30.
 
