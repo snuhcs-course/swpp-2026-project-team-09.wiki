@@ -15,6 +15,7 @@
 - [Beta Testing Plan](Beta-Testing-Plan)
 - [Release Readiness Report](Release-Readiness-Report)
 - [DevOps Documentation](DevOps-Documentation)
+- [AI Assistant Design Choices](AI-Assistant-Design-Choices)
 
 **AI Collaboration Reports**
 

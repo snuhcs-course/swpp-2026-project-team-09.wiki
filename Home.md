@@ -19,6 +19,7 @@ SNU Now is a social map of SNU's Gwanak campus with an AI assistant built into i
 | [Beta Testing Plan](Beta-Testing-Plan) | Published (2026-11-29) |
 | [Release Readiness Report](Release-Readiness-Report) | Draft (2026-12-12) |
 | [DevOps Documentation](DevOps-Documentation) | Supplementary, Version 5.0 (2026-12-13) |
+| [AI Assistant Design Choices](AI-Assistant-Design-Choices) | Supplementary, Version 6.1 (2026-12-13) |
 
 ## AI Collaboration Reports
 
