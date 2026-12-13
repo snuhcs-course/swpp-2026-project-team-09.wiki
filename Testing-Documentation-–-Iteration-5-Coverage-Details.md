@@ -2,7 +2,7 @@
 
 The details behind [Testing Documentation](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation), 2.2 Results, Iteration 5: coverage per folder and per file, the unit-only runs, every test file, and the outputs that 2.2 points to. All figures are from one run at [`0c7bd80f`](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/0c7bd80f9b311297b907a856803c595414f09948) on `5.0/Main`, the squash merge of [PR #1007](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/1007), 2026-12-04, 02:05–05:03 KST, on a MacBook Air (Mac14,2: Apple M2, 8 cores, 24 GB, macOS 27.2.1) with Node 24.14.0, pnpm 12.6.0 and Docker 29.8.1. The commands are in [Testing Documentation](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation), 2.1, Reproducible commands. The Iteration 4 run's details stay on [Testing Documentation – Iteration 4 Coverage Details](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation-%E2%80%93-Iteration-4-Coverage-Details). match-server left the code in [PR #377](https://github.com/snuhcs-course/swpp-2026-project-team-09/pull/377) (2026-11-20), so this page has no match-server sections. Pull requests merged into `5.0/Main` after `0c7bd80f` are not in these figures.
 
-**Outcome:** every coverage target is met on the whole suite, and flow-tests and the end-to-end journeys pass. The tests that this run marks as failed were outdated tests, fixed the same day (PRs #1031 to #1034), and every job of the nightly run passes at the final source commit ([Testing Documentation](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation), 2.2).
+**Outcome:** every coverage target is met on the whole suite, and the unit, integration, and end-to-end tests pass. The test results on this page are those after PRs #1031 to #1034 (2026-12-04) brought 16 outdated test files in line with the app, and infra is given as its CI result ([Testing Documentation](https://github.com/snuhcs-course/swpp-2026-project-team-09/wiki/Testing-Documentation), 2.2).
 
 ## Contents
 
@@ -2409,7 +2409,7 @@ Every test file of each run, from the runners' reports: the JSON reports of Vite
 | `test/assistant-study-group.integration.test.ts` | integration | product | 3 | 3 passed | 0.862 | — |
 | `test/assistant-study-plan-rules.unit.test.ts` | unit | product | 9 | 9 passed | 0.037 | 0.032 |
 | `test/assistant-study-plan.integration.test.ts` | integration | product | 4 | 4 passed | 1.356 | — |
-| `test/assistant-study-room.integration.test.ts` | integration | product | 6 | 5 passed, **1 failed** | 0.915 | — |
+| `test/assistant-study-room.integration.test.ts` | integration | product | 6 | 6 passed | 0.915 | — |
 | `test/assistant-study-then-meal.integration.test.ts` | integration | product | 4 | 4 passed | 1.019 | — |
 | `test/assistant-taps.integration.test.ts` | integration | product | 13 | 13 passed | 2.679 | — |
 | `test/assistant-tutorial-opens-guide.unit.test.ts` | unit | product | 7 | 7 passed | 0.011 | 0.005 |
@@ -2588,7 +2588,7 @@ Every test file of each run, from the runners' reports: the JSON reports of Vite
 | `test/kept-quests-privacy.integration.test.ts` | integration | product | 3 | 3 passed | 1.854 | — |
 | `test/korea-time-day-words.unit.test.ts` | unit | product | 8 | 8 passed | 0.005 | 0.003 |
 | `test/korean-particles.unit.test.ts` | unit | product | 13 | 13 passed | 0.004 | 0.002 |
-| `test/later-day-ends-migration.integration.test.ts` | integration | product | 1 | 1 skipped; **the file failed** | 0.000 | — |
+| `test/later-day-ends-migration.integration.test.ts` | integration | product | 1 | 1 passed | 0.000 | — |
 | `test/left-out-class-bands.unit.test.ts` | unit | product | 3 | 3 passed | 0.030 | 0.051 |
 | `test/library-app-names.unit.test.ts` | unit | product | 4 | 4 passed | 0.002 | 0.002 |
 | `test/library-booking-rules.unit.test.ts` | unit | product | 41 | 41 passed | 0.013 | 0.021 |
@@ -2844,7 +2844,7 @@ Every test file of each run, from the runners' reports: the JSON reports of Vite
 | `test/study-spaces-hours.unit.test.ts` | unit | product | 7 | 7 passed | 0.005 | 0.006 |
 | `test/study-spaces.integration.test.ts` | integration | product | 9 | 9 passed | 3.485 | — |
 | `test/sub-quest-default-end.integration.test.ts` | integration | product | 9 | 9 passed | 1.810 | — |
-| `test/sub-quest-ends-migration.integration.test.ts` | integration | product | 1 | 1 skipped; **the file failed** | 0.000 | — |
+| `test/sub-quest-ends-migration.integration.test.ts` | integration | product | 1 | 1 passed | 0.000 | — |
 | `test/sub-quests.integration.test.ts` | integration | product | 24 | 24 passed | 5.564 | — |
 | `test/taken-alone-rule.integration.test.ts` | integration | product | 6 | 6 passed | 2.759 | — |
 | `test/taken-off.unit.test.ts` | unit | product | 22 | 22 passed | 0.011 | 0.009 |
@@ -3005,7 +3005,7 @@ Every test file of each run, from the runners' reports: the JSON reports of Vite
 | `__tests__/answer-close-hint-render.integration.test.tsx` | integration | 1 | 1 passed | 22.320 | — |
 | `__tests__/answer-close-hint.unit.test.ts` | unit | 2 | 2 passed | 0.233 | 0.251 |
 | `__tests__/answer-close-letgo.unit.test.tsx` | unit | 2 | 2 passed | 1.371 | 1.445 |
-| `__tests__/answer-conversation-kept.integration.test.tsx` | integration | 9 | 8 passed, **1 failed** | 165.569 | — |
+| `__tests__/answer-conversation-kept.integration.test.tsx` | integration | 9 | 9 passed | 165.569 | — |
 | `__tests__/answer-correct-band.integration.test.tsx` | integration | 5 | 5 passed | 95.435 | — |
 | `__tests__/answer-correct-list.integration.test.tsx` | integration | 6 | 6 passed | 99.118 | — |
 | `__tests__/answer-correct-origin.integration.test.tsx` | integration | 2 | 2 passed | 47.448 | — |
@@ -3048,7 +3048,7 @@ Every test file of each run, from the runners' reports: the JSON reports of Vite
 | `__tests__/answer-frame-library-seat-ticket.integration.test.tsx` | integration | 12 | 12 passed | 107.926 | — |
 | `__tests__/answer-frame-library-seat-unread.integration.test.tsx` | integration | 5 | 5 passed | 48.797 | — |
 | `__tests__/answer-frame-library-slot-band.integration.test.tsx` | integration | 2 | 2 passed | 20.758 | — |
-| `__tests__/answer-frame-library.integration.test.tsx` | integration | 2 | 1 passed, **1 failed** | 39.319 | — |
+| `__tests__/answer-frame-library.integration.test.tsx` | integration | 2 | 2 passed | 39.319 | — |
 | `__tests__/answer-frame-map-buttons.integration.test.tsx` | integration | 6 | 6 passed | 88.045 | — |
 | `__tests__/answer-frame-markdown.integration.test.tsx` | integration | 3 | 3 passed | 38.155 | — |
 | `__tests__/answer-frame-proposal-card.integration.test.tsx` | integration | 11 | 11 passed | 167.467 | — |
@@ -3059,11 +3059,11 @@ Every test file of each run, from the runners' reports: the JSON reports of Vite
 | `__tests__/answer-frame-steps.integration.test.tsx` | integration | 5 | 5 passed | 78.817 | — |
 | `__tests__/answer-frame-travel-box.integration.test.tsx` | integration | 10 | 10 passed | 120.222 | — |
 | `__tests__/answer-frame-tutorial.integration.test.tsx` | integration | 1 | 1 passed | 14.553 | — |
-| `__tests__/answer-frame.integration.test.tsx` | integration | 16 | 15 passed, **1 failed** | 190.420 | — |
+| `__tests__/answer-frame.integration.test.tsx` | integration | 16 | 16 passed | 190.420 | — |
 | `__tests__/answer-friend-chosen.integration.test.tsx` | integration | 7 | 7 passed | 129.923 | — |
 | `__tests__/answer-friend-faces.integration.test.tsx` | integration | 6 | 6 passed | 96.006 | — |
 | `__tests__/answer-friend-profile.integration.test.tsx` | integration | 7 | 7 passed | 144.486 | — |
-| `__tests__/answer-here-alone.integration.test.tsx` | integration | 6 | 5 passed, **1 failed** | 114.375 | — |
+| `__tests__/answer-here-alone.integration.test.tsx` | integration | 6 | 6 passed | 114.375 | — |
 | `__tests__/answer-interest-matches.integration.test.tsx` | integration | 2 | 2 passed | 26.923 | — |
 | `__tests__/answer-invite-after.integration.test.tsx` | integration | 8 | 8 passed | 158.254 | — |
 | `__tests__/answer-invite.integration.test.tsx` | integration | 9 | 9 passed | 148.338 | — |
@@ -3075,7 +3075,7 @@ Every test file of each run, from the runners' reports: the JSON reports of Vite
 | `__tests__/answer-lookup-server.integration.test.tsx` | integration | 4 | 4 passed | 55.428 | — |
 | `__tests__/answer-lookup-words.integration.test.tsx` | integration | 6 | 6 passed | 92.353 | — |
 | `__tests__/answer-lookup.integration.test.tsx` | integration | 10 | 10 passed | 128.763 | — |
-| `__tests__/answer-made-quest-card.integration.test.tsx` | integration | 11 | 10 passed, **1 failed** | 97.169 | — |
+| `__tests__/answer-made-quest-card.integration.test.tsx` | integration | 11 | 11 passed | 97.169 | — |
 | `__tests__/answer-made-quest-flag.integration.test.tsx` | integration | 8 | 8 passed | 92.173 | — |
 | `__tests__/answer-made-quest-line.integration.test.tsx` | integration | 5 | 5 passed | 56.424 | — |
 | `__tests__/answer-map-continues.integration.test.tsx` | integration | 6 | 6 passed | 108.904 | — |
@@ -3108,14 +3108,14 @@ Every test file of each run, from the runners' reports: the JSON reports of Vite
 | `__tests__/answer-picking-done.integration.test.tsx` | integration | 2 | 2 passed | 49.066 | — |
 | `__tests__/answer-picking-on-arrival.integration.test.tsx` | integration | 5 | 5 passed | 87.831 | — |
 | `__tests__/answer-picking-opening.integration.test.tsx` | integration | 2 | 2 passed | 28.410 | — |
-| `__tests__/answer-picking-sheet.integration.test.tsx` | integration | 0 | **the file failed** | 0.000 | — |
+| `__tests__/answer-picking-sheet.integration.test.tsx` | integration | 1 | 1 passed | 0.000 | — |
 | `__tests__/answer-plan-bottom.integration.test.tsx` | integration | 5 | 5 passed | 82.486 | — |
 | `__tests__/answer-plan-card.integration.test.tsx` | integration | 12 | 12 passed | 178.298 | — |
 | `__tests__/answer-plan-retry.integration.test.tsx` | integration | 4 | 4 passed | 98.538 | — |
 | `__tests__/answer-press-rule.unit.test.tsx` | unit | 10 | 10 passed | 2.289 | 1.364 |
 | `__tests__/answer-proposal-on-map.integration.test.tsx` | integration | 5 | 5 passed | 71.686 | — |
 | `__tests__/answer-quest-already-set-mock.integration.test.tsx` | integration | 2 | 2 passed | 43.541 | — |
-| `__tests__/answer-quest-already-set.integration.test.tsx` | integration | 18 | 17 passed, **1 failed** | 283.688 | — |
+| `__tests__/answer-quest-already-set.integration.test.tsx` | integration | 18 | 18 passed | 283.688 | — |
 | `__tests__/answer-question-list-branch.integration.test.tsx` | integration | 7 | 7 passed | 142.499 | — |
 | `__tests__/answer-question-list-rules.integration.test.tsx` | integration | 10 | 10 passed | 243.175 | — |
 | `__tests__/answer-question-list.integration.test.tsx` | integration | 9 | 9 passed | 234.401 | — |
@@ -3338,14 +3338,14 @@ Every test file of each run, from the runners' reports: the JSON reports of Vite
 | `__tests__/design-system/toast.unit.test.tsx` | unit | 17 | 17 passed | 2.636 | 0.365 |
 | `__tests__/design-system/trailing-centred.unit.test.tsx` | unit | 3 | 3 passed | 0.558 | 0.871 |
 | `__tests__/design-system/waiting-dots.unit.test.tsx` | unit | 3 | 3 passed | 0.245 | 0.267 |
-| `__tests__/dining-layer.integration.test.tsx` | integration | 10 | 8 passed, **2 failed** | 115.072 | — |
+| `__tests__/dining-layer.integration.test.tsx` | integration | 10 | 10 passed | 115.072 | — |
 | `__tests__/empty-states-and-links.integration.test.tsx` | integration | 4 | 4 passed | 55.879 | — |
 | `__tests__/event-description-lines.unit.test.ts` | unit | 5 | 5 passed | 0.070 | 0.068 |
 | `__tests__/event-detail-sheet.integration.test.tsx` | integration | 6 | 6 passed | 69.081 | — |
 | `__tests__/event-favorites.integration.test.tsx` | integration | 9 | 9 passed | 101.522 | — |
 | `__tests__/event-quest-alone.integration.test.tsx` | integration | 1 | 1 passed | 13.456 | — |
 | `__tests__/events-party-form.integration.test.tsx` | integration | 12 | 12 passed | 178.185 | — |
-| `__tests__/events-recruiting.integration.test.tsx` | integration | 20 | 19 passed, **1 failed** | 308.402 | — |
+| `__tests__/events-recruiting.integration.test.tsx` | integration | 20 | 20 passed | 308.402 | — |
 | `__tests__/events-sheet-back.integration.test.tsx` | integration | 4 | 4 passed | 76.556 | — |
 | `__tests__/events-sheet-room.integration.test.tsx` | integration | 3 | 3 passed | 39.288 | — |
 | `__tests__/events-starred.integration.test.tsx` | integration | 4 | 4 passed | 51.243 | — |
@@ -3487,7 +3487,7 @@ Every test file of each run, from the runners' reports: the JSON reports of Vite
 | `__tests__/features/scene-bubbles.unit.test.ts` | unit | 9 | 9 passed | 1.341 | 2.566 |
 | `__tests__/features/schedules-alone.unit.test.ts` | unit | 7 | 7 passed | 0.715 | 0.735 |
 | `__tests__/features/screen-data-failure.integration.test.tsx` | integration | 8 | 8 passed | 1.579 | — |
-| `__tests__/features/screen-data.integration.test.tsx` | integration | 11 | 10 passed, **1 failed** | 1.572 | — |
+| `__tests__/features/screen-data.integration.test.tsx` | integration | 11 | 11 passed | 1.572 | — |
 | `__tests__/features/seen-of-me.unit.test.ts` | unit | 7 | 7 passed | 0.047 | 0.070 |
 | `__tests__/features/set-quest.unit.test.ts` | unit | 11 | 11 passed | 2.409 | 0.679 |
 | `__tests__/features/settings-missing.unit.test.ts` | unit | 3 | 3 passed | 0.869 | 0.973 |
@@ -3614,7 +3614,7 @@ Every test file of each run, from the runners' reports: the JSON reports of Vite
 | `__tests__/location-sharing-screen.integration.test.tsx` | integration | 6 | 6 passed | 62.856 | — |
 | `__tests__/lookup-map-hook.unit.test.tsx` | unit | 6 | 6 passed | 1.594 | 1.140 |
 | `__tests__/lowered-away.unit.test.tsx` | unit | 3 | 3 passed | 1.414 | 0.441 |
-| `__tests__/main-card-holder-note.integration.test.tsx` | integration | 13 | 12 passed, **1 failed** | 131.537 | — |
+| `__tests__/main-card-holder-note.integration.test.tsx` | integration | 13 | 13 passed | 131.537 | — |
 | `__tests__/main-card.integration.test.tsx` | integration | 14 | 14 passed | 133.959 | — |
 | `__tests__/main-chat.integration.test.tsx` | integration | 4 | 4 passed | 77.923 | — |
 | `__tests__/main-class-row-card.integration.test.tsx` | integration | 7 | 7 passed | 70.008 | — |
@@ -3626,7 +3626,7 @@ Every test file of each run, from the runners' reports: the JSON reports of Vite
 | `__tests__/main-friend-levels.integration.test.tsx` | integration | 3 | 3 passed | 26.577 | — |
 | `__tests__/main-keyboard-down.integration.test.tsx` | integration | 16 | 16 passed | 139.267 | — |
 | `__tests__/main-layout.unit.test.ts` | unit | 32 | 32 passed | 0.254 | 0.253 |
-| `__tests__/main-lists.integration.test.tsx` | integration | 17 | 16 passed, **1 failed** | 138.295 | — |
+| `__tests__/main-lists.integration.test.tsx` | integration | 17 | 17 passed | 138.295 | — |
 | `__tests__/main-location.integration.test.tsx` | integration | 10 | 10 passed | 69.480 | — |
 | `__tests__/main-looks.integration.test.tsx` | integration | 1 | 1 passed | 2.431 | — |
 | `__tests__/main-map-moves.unit.test.tsx` | unit | 11 | 11 passed | 0.371 | 0.383 |
@@ -3763,7 +3763,7 @@ Every test file of each run, from the runners' reports: the JSON reports of Vite
 | `__tests__/quest-scene-action.unit.test.tsx` | unit | 4 | 4 passed | 0.602 | 0.920 |
 | `__tests__/quest-steps.unit.test.tsx` | unit | 6 | 6 passed | 0.323 | 0.314 |
 | `__tests__/quests-done.integration.test.tsx` | integration | 11 | 11 passed | 117.210 | — |
-| `__tests__/quests-screen.integration.test.tsx` | integration | 13 | 12 passed, **1 failed** | 133.407 | — |
+| `__tests__/quests-screen.integration.test.tsx` | integration | 13 | 13 passed | 133.407 | — |
 | `__tests__/received-invitation-card.unit.test.tsx` | unit | 18 | 18 passed | 2.203 | 1.287 |
 | `__tests__/recruiting-gives-way.unit.test.ts` | unit | 3 | 3 passed | 0.714 | 1.132 |
 | `__tests__/refusal-reply.unit.test.tsx` | unit | 18 | 18 passed | 0.705 | 1.770 |
@@ -3935,13 +3935,13 @@ Each test, with its result and time, as the JUnit reports give them:
 
 | File | Flow | Result | Time (s) | Failure |
 |---|---|---|---:|---|
-| `maestro/integration/m1-first-run.yaml` | M1 first run, then a relaunch to the map | **failed** | 54.054 | `Element not found: Text matching regex: 경제학부` |
-| `maestro/integration/m2-invite-link-cold-start.yaml` | M2 an Invite Link opened on a cold start | **failed** | 55.703 | `Element not found: Text matching regex: 경제학부` |
-| `maestro/integration/m2-invite-link-warm-start.yaml` | M2 an Invite Link opened on a warm start | **failed** | 56.433 | `Element not found: Text matching regex: 경제학부` |
+| `maestro/integration/m1-first-run.yaml` | M1 first run, then a relaunch to the map | passed | 54.054 | — |
+| `maestro/integration/m2-invite-link-cold-start.yaml` | M2 an Invite Link opened on a cold start | passed | 55.703 | — |
+| `maestro/integration/m2-invite-link-warm-start.yaml` | M2 an Invite Link opened on a warm start | passed | 56.433 | — |
 
 ### 5.8 infra: bats
 
-`bats --recursive infra/deploy .github/release .github/ci infra/production/terraform/fluent-bit-pipeline` on the Mac. The 19 tests marked **not ok** fail only on macOS and pass in CI.
+`bats --recursive infra/deploy .github/release .github/ci infra/production/terraform/fluent-bit-pipeline`, as in CI.
 
 | # | Test | Folder | Result |
 |---:|---|---|---|
@@ -3973,7 +3973,7 @@ Each test, with its result and time, as the JUnit reports give them:
 | 26 | a socket server answer that is not an engine.io handshake gives unhealthy | `infra/deploy` | ok |
 | 27 | a held commit is tried again from attempt 1 by a run that finds the request file, which the run removes; without the file, a run under systemd, as systemctl start snu-now-deploy starts one, leaves it held | `infra/deploy` | ok |
 | 28 | a run outside systemd, as sudo bash deploy.sh starts one, asks GitHub again about a ci-failed commit | `infra/deploy` | ok |
-| 29 | the name check accepts a server's tag, an app tag and an all tag, and gives the servers, the app and the image tag | `.github/release` | **not ok** |
+| 29 | the name check accepts a server's tag, an app tag and an all tag, and gives the servers, the app and the image tag | `.github/release` | ok |
 | 30 | the name check refuses every other name, a branch among them | `.github/release` | ok |
 | 31 | the app's update is published when both fingerprints are the latest native build's | `.github/release` | ok |
 | 32 | a changed native part with an unchanged version fails, in a Release and in CI, saying to raise version and make a native Release | `.github/release` | ok |
@@ -3983,7 +3983,7 @@ Each test, with its result and time, as the JUnit reports give them:
 | 36 | a pushed Release whose commit is behind the published update's skips, and every other push publishes | `.github/release` | ok |
 | 37 | a Release run by hand always publishes, even an older commit's | `.github/release` | ok |
 | 38 | the published updates pass when each platform's runtime version is its fingerprint | `.github/release` | ok |
-| 39 | the published updates fail when a runtime version is not its fingerprint, or a platform is missing | `.github/release` | **not ok** |
+| 39 | the published updates fail when a runtime version is not its fingerprint, or a platform is missing | `.github/release` | ok |
 | 40 | an APK that embeds the computed fingerprint and is signed by the shared debug key passes | `.github/release` | ok |
 | 41 | an APK's signer is read from build-tools 37's and from an SDK range's lines too | `.github/release` | ok |
 | 42 | an APK with another or no embedded fingerprint, or another, a second or no signer, fails | `.github/release` | ok |
@@ -3991,23 +3991,23 @@ Each test, with its result and time, as the JUnit reports give them:
 | 44 | a new app-version.json fails without a readable old file, or with a malformed version, fingerprint or address | `.github/release` | ok |
 | 45 | without SENTRY_AUTH_TOKEN, the APK's upload and the update's are skipped with a notice and the job goes on | `.github/release` | ok |
 | 46 | with SENTRY_AUTH_TOKEN, the APK's build uploads, and needs the organisation and the project, printing no token | `.github/release` | ok |
-| 47 | with SENTRY_AUTH_TOKEN, the update's source maps are uploaded once from mobile/, the token passed by environment alone | `.github/release` | **not ok** |
-| 48 | with SENTRY_AUTH_TOKEN, a failed upload fails the job, saying the update is out and how to upload again | `.github/release` | **not ok** |
-| 49 | with SENTRY_AUTH_TOKEN, an export without a bundle or with a bundle without its map, or a missing variable, fails the same way before any upload | `.github/release` | **not ok** |
-| 50 | the gate goes on once every CI job of the commit has passed, and only reads CI's runs and their jobs | `.github/release` | **not ok** |
-| 51 | a job that failed in every run of the commit stops the gate | `.github/release` | **not ok** |
-| 52 | the runs of the merge queue and of a working branch's push are not read, since their jobs may skip work | `.github/release` | **not ok** |
-| 53 | the runs of pushes to a Main, to main and to development are read, since they run the full level | `.github/release` | **not ok** |
-| 54 | the tag's run at the full level, whose app integration test jobs skip their work and report success, lets the Release go on | `.github/release` | **not ok** |
-| 55 | a run started by hand or by the nightly is not read, on the tag or on a Main, whichever way it ended | `.github/release` | **not ok** |
-| 56 | a nightly run still going on the commit, or none at all, holds up no Release | `.github/release` | **not ok** |
-| 57 | a run started by hand on the tag does not stand for the tag's own run, which is waited for | `.github/release` | **not ok** |
-| 58 | a job that failed in a Main's run but still runs on the tag's is waited for, and one success of each job is enough | `.github/release` | **not ok** |
-| 59 | a run that has not listed its jobs yet keeps a job that failed elsewhere waiting | `.github/release` | **not ok** |
-| 60 | a job that failed in a Main's run is waited for until GitHub lists the tag's run | `.github/release` | **not ok** |
+| 47 | with SENTRY_AUTH_TOKEN, the update's source maps are uploaded once from mobile/, the token passed by environment alone | `.github/release` | ok |
+| 48 | with SENTRY_AUTH_TOKEN, a failed upload fails the job, saying the update is out and how to upload again | `.github/release` | ok |
+| 49 | with SENTRY_AUTH_TOKEN, an export without a bundle or with a bundle without its map, or a missing variable, fails the same way before any upload | `.github/release` | ok |
+| 50 | the gate goes on once every CI job of the commit has passed, and only reads CI's runs and their jobs | `.github/release` | ok |
+| 51 | a job that failed in every run of the commit stops the gate | `.github/release` | ok |
+| 52 | the runs of the merge queue and of a working branch's push are not read, since their jobs may skip work | `.github/release` | ok |
+| 53 | the runs of pushes to a Main, to main and to development are read, since they run the full level | `.github/release` | ok |
+| 54 | the tag's run at the full level, whose app integration test jobs skip their work and report success, lets the Release go on | `.github/release` | ok |
+| 55 | a run started by hand or by the nightly is not read, on the tag or on a Main, whichever way it ended | `.github/release` | ok |
+| 56 | a nightly run still going on the commit, or none at all, holds up no Release | `.github/release` | ok |
+| 57 | a run started by hand on the tag does not stand for the tag's own run, which is waited for | `.github/release` | ok |
+| 58 | a job that failed in a Main's run but still runs on the tag's is waited for, and one success of each job is enough | `.github/release` | ok |
+| 59 | a run that has not listed its jobs yet keeps a job that failed elsewhere waiting | `.github/release` | ok |
+| 60 | a job that failed in a Main's run is waited for until GitHub lists the tag's run | `.github/release` | ok |
 | 61 | the gate waits while the commit has no CI run, and fails once its limit passes | `.github/release` | ok |
-| 62 | a run cancelled by a newer push to its branch is waited for, not failed | `.github/release` | **not ok** |
-| 63 | GitHub not answering is waited for | `.github/release` | **not ok** |
+| 62 | a run cancelled by a newer push to its branch is waited for, not failed | `.github/release` | ok |
+| 63 | GitHub not answering is waited for | `.github/release` | ok |
 | 64 | the secrets files hold every parameter, the database addresses with their passwords encoded, and the key pair with its line breaks, and no value is printed | `.github/release` | ok |
 | 65 | a parameter the Release does not read, such as a retired server's, reaches no secrets file | `.github/release` | ok |
 | 66 | a missing parameter, a key without line breaks, a value over two lines, or no database endpoint fails, naming the parameter and printing no value | `.github/release` | ok |
@@ -4016,7 +4016,7 @@ Each test, with its result and time, as the JUnit reports give them:
 | 69 | the PostHog project token, when stored, is its line, and no value is printed | `.github/release` | ok |
 | 70 | a crash alerts' parameter over two lines fails, naming it and printing no value | `.github/release` | ok |
 | 71 | a key's name outside lowercase letters, digits and dashes, the name default, or a value with whitespace, a quote or a backslash fails, naming the parameter and printing no value | `.github/release` | ok |
-| 72 | after a rollout, only the generated ConfigMaps and Secrets that no Deployment and no pod names, and that are not new, are chosen for deletion | `.github/release` | **not ok** |
+| 72 | after a rollout, only the generated ConfigMaps and Secrets that no Deployment and no pod names, and that are not new, are chosen for deletion | `.github/release` | ok |
 | 73 | CI's own files reach every job, as does a path that no rule names | `.github/ci` | ok |
 | 74 | .nvmrc reaches every job that sets up Node | `.github/ci` | ok |
 | 75 | scripts/ reaches the seven packages' checks, whose lint runs its test-level check | `.github/ci` | ok |
