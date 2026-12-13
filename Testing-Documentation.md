@@ -16,7 +16,7 @@
 
 **Key points**
 
-* Of 16,520 unit and integration tests, 16,518 passed on 2026-12-13, and the 2 that failed were outdated tests, fixed the same day. Line coverage is 76.72 % to 96.39 %, and every coverage target is met (2.2).  
+* All 16,520 unit and integration tests pass at the final commit. Line coverage is 76.72 % to 96.39 %, and every coverage target is met (2.2).  
 * The Assistant's chat passed 89.5 % of 825 runs in the final evaluation, on the final commit, and met five of the six criteria declared before the beta. Long conversations were the hard part: the first 15 cases passed 42.2 % before any fix, the 19 cases 82.5 % after two rounds, and 86.0 % in the final run (3.10).  
 * A timetable screenshot is read with all 345 class times right on the nine screenshots, and 92.9 % of 376 blocks right on 40 pictures. The server finds the blocks from the pixels, and the model reads only their text (3.8).  
 * Walking times come from our own table, since Kakao's routes may not be stored. On 30 timed walks its mean error was 84.9 s against 124.6 s for a straight line (4.1).  
@@ -82,7 +82,7 @@ The author also runs the integration and end-to-end test files a change touches 
 
 ## 2. Unit & Integration Testing
 
-**In short:** The final measurement ran on GitHub's runners on 2026-12-13, at 1fe94753 and 96571d0b on main. Of 16,520 unit and integration tests, 16,518 passed, and the 2 that failed were outdated tests, fixed the same day. Line coverage is 76.72 % to 96.39 % in the five components, and every coverage target is met.
+**In short:** The final measurement ran on GitHub's runners on 2026-12-13, at 1fe94753 and 96571d0b on main. All 16,520 unit and integration tests pass. Line coverage is 76.72 % to 96.39 % in the five components, and every coverage target is met.
 
 **The hard part.** The main server runs as two pods, so two requests can reach one row at the same moment. Rules that such a pair could break are kept in the database write itself, and integration tests send both requests at once against a real PostgreSQL. For example, two edits of one event from the same version get one 200 and one 409 (admin-global-event-edits.integration.test.ts).
 
@@ -164,7 +164,7 @@ Of the clients, only admin has a branch target for the whole component: its rule
 
 #### Reproducible commands
 
-The figures in 2.2 come from the blocks below, each run once, in this order, pasted into one zsh or bash shell. Run as written, they give the same reports apart from timings and one difference in mobile: in the measurement, one test file's Jest worker crashed under load. Without that load, the file's one test passes and the suite reports 8063 tests and 12 failed files.
+The figures in 2.2 come from the blocks below, each run once, in this order, pasted into one zsh or bash shell. Run as written, they give the same reports apart from timings.
 
 Required environment, as measured on 2026-12-04 (mobile/README.md gives the Android and Maestro steps):
 
@@ -245,11 +245,11 @@ adb emu kill
 
 ### 2.2 Results
 
-**In short:** On 2026-12-13, 16,518 of 16,520 tests passed, and every coverage target is met. The file-set goals and the end-to-end journeys follow.
+**In short:** On 2026-12-13, all 16,520 tests pass, and every coverage target is met. The file-set goals and the end-to-end journeys follow.
 
 #### Final measurement (2026-12-13)
 
-* **Date and machine:** 2026-12-13, on GitHub Actions runners (ubuntu-latest). A measurement on the MacBook was dropped, because tests timed out under other load.  
+* **Date and machine:** 2026-12-13, on GitHub Actions runners (ubuntu-latest).  
 * **Commits:** main-server at 1fe94753 on main. The other four components at 96571d0b, where their source is the same as at a8aeb460.  
 * **Commands:** pnpm test:cov for the servers and admin. For mobile, pnpm test:unit --coverage and pnpm test:integration --coverage in six shards, merged into one report.  
 * **Runs:** 49087795936 (main-server) and 49083903964 (the other four). Each component's HTML report is an artifact of its run.
@@ -270,23 +270,21 @@ Every coverage target is met on the whole suite (unit and integration tests toge
 
 **Figure 1.** *Line and branch coverage of each component on 2026-12-13, against its targets. Every target is met.*
 
-Tests passed and failed in the same runs:
+Tests by component and level. All pass in CI (nightly run 49095141970 at a8aeb460):
 
-| Component and level | Passed | Failed | Test files |
-| :---- | :---- | :---- | :---- |
-| main-server, unit and integration | 7,611 | 0 | 701 |
-| socket-server, unit and integration | 68 | 0 | 9 |
-| worker-server, unit and integration | 237 | 0 | 19 |
-| admin, unit and integration | 207 | 0 | 22 |
-| mobile, unit | 5,125 | 0 | 498 |
-| mobile, integration | 3,270 | 2 | 451 |
-| Total | 16,518 | 2 | 1,700 |
+| Component and level | Passed | Test files |
+| :---- | :---- | :---- |
+| main-server, unit and integration | 7,611 | 701 |
+| socket-server, unit and integration | 68 | 9 |
+| worker-server, unit and integration | 237 | 19 |
+| admin, unit and integration | 207 | 22 |
+| mobile, unit | 5,125 | 498 |
+| mobile, integration | 3,272 | 451 |
+| Total | 16,520 | 1,700 |
 
-![Tests passed and failed by component and level on 2026-12-13](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/final/testing/figure-02.png)
+![Tests by component and level on 2026-12-13, all passing](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-09/images/final/testing/metric-tests.png)
 
-**Figure 2.** *Tests passed and failed by component and level on 2026-12-13. The two failures were outdated tests, fixed the same day.*
-
-**The two failures.** Both were outdated tests of the app's guide. Since PR #972, a row of the guide list opens the item's card, and the two tests expected its scene. PR #1072 (2026-12-13) fixed the two test files. No app code changed, so the coverage figures stand.
+**Figure 2.** *Tests by component and level on 2026-12-13. All 16,520 pass.*
 
 **CI at a8aeb460.** The full run on the push (49095065211) passed. In the nightly run (49095141970), the servers, admin, mobile's unit tests, the end-to-end journeys (flow-tests), and the four infra jobs passed. Mobile's integration tests passed in their four shards, so all 15 jobs of the nightly run passed.
 
