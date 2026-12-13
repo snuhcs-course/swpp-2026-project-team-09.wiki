@@ -2,7 +2,7 @@
 
 **Team 9, Bonnie and Claude:** 김태현 · 안진영 · 윤유상 · 함재현
 
-**Version: 6.0 ·** **Describes:** commit 472187c8 on main · **Last updated:** 2026-12-13
+**Version: 6.0 ·** **Describes:** commit a67c9817 on main · **Last updated:** 2026-12-13
 
 **Contents**
 
@@ -41,7 +41,7 @@ The design follows five choices:
 
 Production has been running since 2026-10-22 at https://api.snunow.com and https://admin.snunow.com. As of 2026-12-13, the Release workflow has finished 245 runs, and 240 of them succeeded. The latest Releases went out on 2026-12-13 with native build 1.0.7 of the app, and the nightly CI run, which adds the slow integration tests, passed on each of its last six runs.
 
-This document describes the configuration at commit 472187c8 on main. The runbooks with every command are [infra/production/README.md](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/main/infra/production/README.md) for Production and [infra/deploy/README.md](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/main/infra/deploy/README.md) for the Dev Server.
+This document describes the configuration at commit a67c9817 on main. The runbooks with every command are [infra/production/README.md](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/main/infra/production/README.md) for Production and [infra/deploy/README.md](https://github.com/snuhcs-course/swpp-2026-project-team-09/blob/main/infra/deploy/README.md) for the Dev Server.
 
 ## 3. Production on AWS
 

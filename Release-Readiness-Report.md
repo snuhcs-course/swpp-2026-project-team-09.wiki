@@ -2,7 +2,7 @@
 
 **Team 9, Bonnie and Claude:** 김태현 · 안진영 · 윤유상 · 함재현
 
-**Version:** 6.0 · **Evaluated build:** commit d0176d10 on main · **Last updated:** 2026-12-13
+**Version:** 6.0 · **Evaluated build:** commit d0176d10 on main · **Final commit:** a67c9817 · **Last updated:** 2026-12-13
 
 **Contents**
 
@@ -20,6 +20,8 @@
 **Evaluated build:** APK 1.0.5 with update snunow/app/26.12.07-6, commit [d0176d10](https://github.com/snuhcs-course/swpp-2026-project-team-09/commit/d0176d10314e9cb23f260379ade6931ce513f602).
 
 **Beta:** December 7 to 11, 2026 (KST), with 16 testers who opened the app (3 of the 4 in-class testers and 13 out-of-class testers) and 13 survey responses.
+
+**Final build:** APK 1.0.8 at commit a67c9817, released as snunow/app/26.12.13-5 on December 13. The AI evaluation and the tests of December 13 ran on commit 472187c8, and the only change since is the app’s version and its update setting.
 
 ### 1.2 Key findings
 The beta supported release on five points.
@@ -152,7 +154,7 @@ Twenty-six defects were found, 24 before the beta and 2 in it. The 24 came from 
 ### 4.2 Release blockers
 There are none. No severity 1 defect was found, and Sentry shows no crashes in the beta.
 
-The beta found two defects, both of severity 3 and both reported by out-of-class testers. A fresh install showed an older consent screen and tutorial at its first start and the current ones at its second. A new APK, 1.0.6, fixed it. SNU Now AI also did not find a restaurant by its everyday name, and the fix was released on December 13.
+The beta found two defects, both of severity 3 and both reported by out-of-class testers. A fresh install showed an older consent screen and tutorial at its first start and the current ones at its second. Later APKs carry the current screens, and from APK 1.0.8 the app waits up to 10 s for a published update at its start, so a fresh install runs the newest code. SNU Now AI also did not find a restaurant by its everyday name, and the fix was released on December 13.
 
 ### 4.3 Fix verification
 Every fix but one carried a test in its pull request and passed CI. The exception is the in-app tour on iPhone. All but two of the alpha fixes were also checked on a phone. Each alpha finding is listed with its pull request or its reason in Testing Documentation 6.2.
