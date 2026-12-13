@@ -25,11 +25,11 @@
 
 **Document history**
 
-* 2.0 (2026-10-23): first version, with the test levels, the coverage targets, and the first evaluation of the chat.
-* 3.0 (2026-11-06): the evaluations of free time, join or recruit, and library booking, the walking and shuttle accuracy, and the heuristic evaluation.
-* 4.0 (2026-11-20): UAT cycle 1, the collected-posts evaluation, and timetable reading on nine screenshots.
-* 5.0 (2026-12-04): UAT cycle 2, the alpha test, the Iteration 5 chat suite, interest fit, and timetable reading on 40 pictures.
-* 6.0 (2026-12-13): final version, with the final measurement and the final chat evaluation on the final commit, the beta results, and five figures of the metrics.
+* 2.0 (2026-10-23): test levels, coverage targets, and the first chat evaluation.
+* 3.0 (2026-11-06): more AI evaluations, walking and shuttle accuracy, and the heuristic evaluation.
+* 4.0 (2026-11-20): UAT cycle 1, collected posts, and timetable reading.
+* 5.0 (2026-12-04): UAT cycle 2, the alpha test, and the Iteration 5 chat suite.
+* 6.0 (2026-12-13): the final measurement, the final chat evaluation, and the beta results.
 
 ## 1. Test Responsibility & Schedule
 
