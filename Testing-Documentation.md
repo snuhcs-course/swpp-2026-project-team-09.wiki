@@ -2,7 +2,7 @@
 
 **Team 9, Bonnie and Claude:** 김태현 · 안진영 · 윤유상 · 함재현
 
-**Version:** 6.0 · **Describes:** commit 06c27526 on main (each result names its own commit and date) · **Last updated:** 2026-12-13
+**Version:** 6.0 · **Describes:** commit a0a76474 on main (each result names its own commit and date) · **Last updated:** 2026-12-13
 
 **Contents**
 
@@ -288,7 +288,7 @@ Tests by component and level. All pass in CI (nightly run 49095141970 at a8aeb46
 
 **CI at a8aeb460.** The full run on the push (49095065211) passed. In the nightly run (49095141970), the servers, admin, mobile's unit tests, the end-to-end journeys (flow-tests), and the four infra jobs passed. Mobile's integration tests passed in their four shards, so all 15 jobs of the nightly run passed.
 
-**The final commits.** At 472187c8, the full run on the push (49099998042) and the nightly run (49100725110, all 15 jobs) passed. After 1fe94753 and 96571d0b, the only source change is one rule file of main-server (src/assistant/refusals/refusal-tools.ts), with one unit test added. Coverage was therefore not measured again, and the app and the other servers are unchanged since a8aeb460. The last two commits, a67c9817 and 06c27526, change only the app’s version, its update setting, and the size of one map mark, and their full runs (49107912640 and 49115053197) passed.
+**The final commits.** At 472187c8, the full run on the push (49099998042) and the nightly run (49100725110, all 15 jobs) passed. After 1fe94753 and 96571d0b, the only source change is one rule file of main-server (src/assistant/refusals/refusal-tools.ts), with one unit test added. Coverage was therefore not measured again, and the app and the other servers are unchanged since a8aeb460. The last two commits, a67c9817 and 06c27526, change only the app’s version, its update setting, and the size of one map mark, and their full runs (49107912640 and 49115053197) passed. At 06c27526, the app's integration tests (run 49116047631) and main-server's whole suite (run 49117805960) passed as well. The two commits after it, f6fcc344 and a0a76474, change only the README and one test file.
 
 **The beta build.** On 2026-12-09, the nightly run 48218398154 at d0176d10, the build the beta evaluated, passed all 15 jobs: 16,434 of 16,434 tests in 1,699 files, with none skipped. That is main-server 7,528, socket-server 68, worker-server 237, admin 207, mobile 5,125 unit and 3,255 integration, and the 14 end-to-end tests.
 
@@ -811,7 +811,7 @@ The Assistant takes what the User types on the map screen, calls tools, and answ
 
 #### Results: final evaluation (2026-12-13)
 
-* **Date and commits:** 2026-12-13, at c7075503, whose main-server folder is the same as that of the final commit 06c27526.  
+* **Date and commits:** 2026-12-13, at c7075503, whose main-server folder is the same as that of the final commit.  
 * **Runs:** the 275 suite cases three times each (N = 825), with the settings of the Plan. No run met an error of the harness or the provider. The separate set of 30 was not run.  
 * **Headline:** pass rate 89.5 % \[87.2, 91.4\], pass@3 92.4 % \[88.6, 95.0\], and pass^3 85.8 % \[81.2, 89.4\].
 
