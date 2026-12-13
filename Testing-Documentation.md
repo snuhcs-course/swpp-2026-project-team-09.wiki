@@ -200,7 +200,7 @@ for p in admin flow-tests main-server mobile socket-server worker-server; do (cd
 cp mobile/.env.example mobile/.env && sed -i '' "s|^KAKAO_NATIVE_APP_KEY=.*|KAKAO_NATIVE_APP_KEY=$KAKAO_NATIVE_APP_KEY|" mobile/.env
 ```
 
-Coverage of the servers and admin: each package's whole suite (pnpm test:cov), then its unit tests alone (pnpm test:cov:unit), each followed by its file-set table. At 0c7bd80f, main-server's pnpm test:cov exits 1 on the failing tests of 2.2.
+Coverage of the servers and admin: each package's whole suite (pnpm test:cov), then its unit tests alone (pnpm test:cov:unit), each followed by its file-set table.
 
 ```bash
 for p in main-server socket-server worker-server admin; do
@@ -209,7 +209,7 @@ for p in main-server socket-server worker-server admin; do
 done
 ```
 
-flow-tests, then the infra checks (on macOS, bats exits 1 and so does targets.sh, see 2.2):
+flow-tests, then the infra checks:
 
 ```bash
 (cd flow-tests && pnpm test)
