@@ -242,7 +242,7 @@ adb emu kill
 #### Final measurement (2026-12-13)
 
 * **Date and machine:** 2026-12-13, on GitHub Actions runners (ubuntu-latest). A measurement on the MacBook was dropped, because tests timed out under other load.  
-* **Commits:** main-server at 1fe94753 on main. The other four components at 96571d0b, where their source is the same as at a8aeb460, the commit this document describes.  
+* **Commits:** main-server at 1fe94753 on main. The other four components at 96571d0b, where their source is the same as at a8aeb460.  
 * **Commands:** pnpm test:cov for the servers and admin. For mobile, pnpm test:unit --coverage and pnpm test:integration --coverage in six shards, merged into one report.  
 * **Runs:** 49087795936 (main-server) and 49083903964 (the other four). Each component's HTML report is an artifact of its run.
 
@@ -282,7 +282,7 @@ Tests passed and failed in the same runs:
 
 **CI at a8aeb460.** The full run on the push (49095065211) passed. In the nightly run (49095141970), the servers, admin, mobile's unit tests, the end-to-end journeys (flow-tests), and the four infra jobs passed. Mobile's integration tests passed in their four shards, so all 15 jobs of the nightly run passed.
 
-**The final commit.** At 472187c8, the full run on the push (49099998042) passed. After 1fe94753 and 96571d0b, the only source change is one rule file of main-server (src/assistant/refusals/refusal-tools.ts), with one unit test added. Coverage was therefore not measured again, and the app and the other servers are unchanged since a8aeb460.
+**The final commits.** At 472187c8, the full run on the push (49099998042) passed. After 1fe94753 and 96571d0b, the only source change is one rule file of main-server (src/assistant/refusals/refusal-tools.ts), with one unit test added. Coverage was therefore not measured again, and the app and the other servers are unchanged since a8aeb460. The last commit, a67c9817, changes only the app’s version and update setting, and its full run (49107912640) passed.
 
 **The beta build.** On 2026-12-09, the nightly run 48218398154 at d0176d10, the build the beta evaluated, passed all 15 jobs: 16,434 of 16,434 tests in 1,699 files, with none skipped. That is main-server 7,528, socket-server 68, worker-server 237, admin 207, mobile 5,125 unit and 3,255 integration, and the 14 end-to-end tests.
 
