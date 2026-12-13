@@ -316,7 +316,7 @@ A turn is one POST /assistant/messages. The server keeps no conversation, so the
 
 A Plan is worked out from exact intervals and a fixed order, not from a score. Its input is the conditions the model read from the User's words (the people, the time window, and preferences), and its output is the Plans that fit (US-08, US-09).
 
-The server computes the Plan, not the model, for three reasons. A model asked to plan would need every person's timetable, every open Restaurant, and the walking times between 230 Places in its prompt, which is slow and costly. It could still return a time that overlaps a Class, while code returns the same exact answer every time, so a Plan can be tested and recalculated without the model. And only the server can apply each Friend's sharing level to the positions it uses.
+**The hard part** is that a model cannot be trusted with the arithmetic of a meeting: asked when several people are free, it can return a time that overlaps a Class or a place that does not exist. So the server computes the Plan, not the model, for three reasons. A model asked to plan would need every person's timetable, every open Restaurant, and the walking times between 230 Places in its prompt, which is slow and costly. It could still return a time that overlaps a Class, while code returns the same exact answer every time, so a Plan can be tested and recalculated without the model. And only the server can apply each Friend's sharing level to the positions it uses.
 
 1. **Free time.** Each person's gaps between the Classes of their current timetable and the timed steps of every Quest they hold, alone or with others.  
 2. **Shared time.** Everyone's gaps, intersected inside the window of the meal or the meeting. The earliest stretch that fits is used.  
@@ -332,7 +332,7 @@ The server computes the Plan, not the model, for three reasons. A model asked to
 
 **Recalculating.** A Plan is computed on request and never stored. To recalculate it or to make a party from it, the app sends back only the conditions and the phone's location, and the server runs the same planner again. To make a party, the Plan shown must still start at the same time. If it does not, the server answers PLAN_CHANGED.
 
-**Travel Times** are looked up, never computed on a request. An offline command writes the walking seconds between all 230 Places and the 14 Shuttle Stops over OpenStreetMap's paths, at 1.397 m/s on the flat (fitted to 13 calibration walks) and slower on slopes by Tobler's hiking function.
+**Travel Times** were the second hard part. Kakao's walking routes may not be stored, and straight-line distance misleads on a hilly campus, so we built our own table and fitted it to walks we timed ourselves. The times are looked up, never computed on a request. An offline command writes the walking seconds between all 230 Places and the 14 Shuttle Stops over OpenStreetMap's paths, at 1.397 m/s on the flat (fitted to 13 calibration walks) and slower on slopes by Tobler's hiking function.
 
 A shuttle trip, on weekdays from 08:00 to 21:00, is chosen only when it is at least 3 minutes faster, and its ride times are medians over logged vehicles (ADR 0010). The app draws walked parts along Kakao's walking route, but the minutes come from the table.
 
@@ -342,7 +342,7 @@ Only the phone calls the library, in the User's own Library Session (decision 10
 
 #### 3.7.4 Reading a timetable screenshot and switching versions
 
-Pixels place a block exactly but cannot name its day or hour. The model reads days, hours, and text but places edges only roughly (ADR 0015, US-07). With the User's one-time agreement, the phone sends the picture alone to POST /timetable/readings.
+**The hard part** is that neither pixels nor the model can read a timetable alone, and a model given the whole picture skipped blocks. Pixels place a block exactly but cannot name its day or hour. The model reads days, hours, and text but places edges only roughly (ADR 0015, US-07). With the User's one-time agreement, the phone sends the picture alone to POST /timetable/readings.
 
 1. Code finds the day columns and the colored blocks from the pixels alone, with sharp, on a 330-pixel-wide copy.  
 2. Two model calls run at once. One reads the layout (the hour labels and each block's day and rough times), and the other reads each block's text.  
